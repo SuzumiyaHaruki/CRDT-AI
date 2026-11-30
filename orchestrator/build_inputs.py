@@ -8,6 +8,13 @@ TITLES = ["Requirements Analysis and Formalization", "Algorithm Construction",
 DELIVERABLES = [(1, 2), (3, 4), (5, 6, 7), (8, 9, 10)]
 
 
+def version(text):
+    match = re.search(r"(?m)^\*\*Version:\*\*\s+(\S+)", text)
+    if not match:
+        raise ValueError("Requirements version not found")
+    return match[1]
+
+
 def section(text, number, level=2):
     pattern = rf"(?m)^{'#' * level} {re.escape(number)}(?:\.| )"
     match = re.search(pattern, text)
@@ -20,16 +27,16 @@ def section(text, number, level=2):
 
 def render(text, stage):
     header = (f"# Stage {stage} — {TITLES[stage - 1]}\n\n"
-              "Source: `requirements/requirements_EN.md`.\n"
+              f"Source: `requirements/requirements_EN.md`, version {version(text)}.\n"
               "This is a stage-specific input pack, NOT a completed deliverable.\n"
-              "Quoted sections below preserve the canonical English text. The full requirements "
-              "and approved predecessor artifacts are supplied by the orchestrator.\n"
+              "Quoted sections below preserve the canonical English text. Earlier inputs and "
+              "approved artifacts remain in the same session and workspace; read them as needed.\n"
               "The source document's Parts I–IV are not the four execution stages.\n"
-              "See state/notes.md for pending business decisions.\n\n")
+              "Business decisions and revision feedback, if any, are supplied by the controller.\n\n")
     selections = {
         1: [(str(n), 2) for n in range(1, 15)],
         2: [("15", 2)],
-        3: [("16.1", 3), ("16.2", 3)],
+        3: [("16.1", 3), ("16.2", 3), ("19.1", 3), ("19.2", 3)],
         4: [("10", 2), ("16.3", 3), ("18", 2), ("19", 2)],
     }
     chunks = [section(text, n, level) for n, level in selections[stage]]
@@ -50,12 +57,8 @@ def main():
     for stage in range(1, 5):
         path = ROOT / "workspace" / f"stage_{stage}" / "input.md"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(render(text, stage), encoding="utf-8")
+        path.write_text(render(text, stage), encoding="utf-8", newline="\n")
         print(path.relative_to(ROOT))
-    import run
-    state_path = ROOT / "state" / "pipeline_state.json"
-    if not state_path.exists():
-        run.write_json(state_path, run.initial_state())
 
 
 if __name__ == "__main__":

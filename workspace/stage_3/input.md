@@ -1,10 +1,10 @@
 # Stage 3 — Correctness and Verification
 
-Source: `requirements/requirements_EN.md`.
+Source: `requirements/requirements_EN.md`, version 1.9.
 This is a stage-specific input pack, NOT a completed deliverable.
-Quoted sections below preserve the canonical English text. The full requirements and approved predecessor artifacts are supplied by the orchestrator.
+Quoted sections below preserve the canonical English text. Earlier inputs and approved artifacts remain in the same session and workspace; read them as needed.
 The source document's Parts I–IV are not the four execution stages.
-See state/notes.md for pending business decisions.
+Business decisions and revision feedback, if any, are supplied by the controller.
 
 ### 16.1 Correctness Argument
 
@@ -18,11 +18,32 @@ Explain why local operations, remote incorporation, and any cleanup steps preser
 
 Actively search for counterexamples to the selected design. Provide a syntactically valid TLA+ specification (`.tla`) and one or more TLC configuration files (`.cfg`), with a documented command for reproduction. A different machine-checkable formalism requires explicit approval.
 
-The model SHALL represent the proposed algorithm and its relation to the abstract application semantics, including update delivery, incorporation, duplicate and reordered delivery, and disconnection/reconnection where relevant. It SHALL identify any abstractions, bounds, fairness conditions, and omitted behaviors and explain their relation to the design. Check the applicable safety and liveness properties within the finite model under explicitly stated progress assumptions. Include configurations exercising both message directions, at least two conversations, conversation opening and cross-conversation isolation, and at least three replicas and multiple messages where tractable; if resource limits prevent a check, report that limitation and the actual bounds reached.
+The model SHALL represent the proposed algorithm and its relation to the abstract application semantics, including update delivery, incorporation, duplicate and reordered delivery, and disconnection/reconnection where relevant. It SHALL identify any abstractions, bounds, fairness conditions, and omitted behaviors and explain their relation to the design. Check the applicable safety and liveness properties within the finite model under explicitly stated progress assumptions. Include configurations exercising both message directions, at least two conversations, conversation opening, closing, and switching, automatic acknowledgement on external delivery and synchronization, cross-conversation isolation, and at least three replicas and multiple messages where tractable; if resource limits prevent a check, report that limitation and the actual bounds reached.
 
 If the execution environment provides TLC, run the model checker, record the tool version, exact command, configuration, checked properties, actual output, and counterexample traces. If tooling is unavailable or execution fails, report the blocker and mark the corresponding claims unverified. Report only actual tool results; distinguish completed proofs from outstanding proof obligations.
 
 An executable Python reference model and property-based tests (e.g., Hypothesis) MAY supplement the formal model. Record the actual commands, seeds or reproduction instructions, and results for any tests executed.
+
+---
+
+### 19.1 Independent Verification
+
+The final artifacts SHALL allow an independent reviewer to reproduce the checks without access to the designer's conversation history. Each result SHALL identify its exact requirements and algorithm revisions.
+
+---
+
+### 19.2 Verification Evidence Report
+
+For every mandatory requirement, report the applicable verification method and result. Use the following categories:
+
+- **Proven:** A correctness argument establishes the property under the stated execution model, with assumptions and proof obligations identified.
+- **Boundedly Checked:** A formal tool found no counterexample within stated finite bounds. This is not an unbounded theorem.
+- **Experimentally Observed:** A reference execution or test produced the expected result under the stated conditions.
+- **Unverified:** The claim remains proposed, incomplete, or unchecked.
+- **Violated:** A valid counterexample has been found.
+- **Not Applicable:** The property does not apply to a particular component's responsibility; the reason must be stated, and responsibility must be identified elsewhere if the property is mandatory.
+
+A property may be supported by multiple evidence types.
 
 ---
 

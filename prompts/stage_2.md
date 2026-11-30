@@ -1,6 +1,7 @@
 # Stage 2 — Algorithm Construction
 
-Use the English requirements, state/notes.md and approved Stage 1 artifacts.
+Use this stage's input.md and approved Stage 1 artifacts.
+Recover earlier requirements from workspace/stage_1/input.md when needed.
 Business semantics must be confirmed. Follow Section 15. Write in English.
 
 Produce under workspace/stage_2/:
@@ -14,7 +15,11 @@ Explain the defining mathematical CRDT conditions. Preserve original target sets
 atomic bulk effects, distinguish message and event identities, and account for duplicate
 and reordered delivery. Do not assume stronger networks, synchronized clocks, or continued
 availability of payloads from the external messaging system.
-Label the chosen algorithm revision in the artifacts. No unexplained library calls.
+Distinguish device-local open/close/switch state from replicated acknowledgement updates.
+Define automatic acknowledgement during external acceptance and remote incorporation,
+including its causal predecessors and atomic observable effects, without enlarging an
+earlier operation's target set or synchronizing the active conversation itself.
+Use the algorithm revision supplied by the orchestrator. No unexplained library calls.
 
 Report new business issues as blockers. Return the standard JSON report and stop before
 the verification stage.

@@ -1,10 +1,10 @@
 # Stage 4 — Efficiency and Final Evaluation
 
-Source: `requirements/requirements_EN.md`.
+Source: `requirements/requirements_EN.md`, version 1.9.
 This is a stage-specific input pack, NOT a completed deliverable.
-Quoted sections below preserve the canonical English text. The full requirements and approved predecessor artifacts are supplied by the orchestrator.
+Quoted sections below preserve the canonical English text. Earlier inputs and approved artifacts remain in the same session and workspace; read them as needed.
 The source document's Parts I–IV are not the four execution stages.
-See state/notes.md for pending business decisions.
+Business decisions and revision feedback, if any, are supplied by the controller.
 
 ## 10. Efficiency Requirements and Objectives
 

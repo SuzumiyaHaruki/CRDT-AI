@@ -5,3 +5,6 @@ __pycache__/
 logs/
 state/pipeline.lock
 *.tmp
+workspace/stage_3/*_states/
+workspace/stage_3/*_TTrace_*.tla
+workspace/stage_3/*_TTrace_*.bin

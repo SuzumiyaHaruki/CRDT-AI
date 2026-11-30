@@ -1,0 +1,12 @@
+{
+  "stage": 3,
+  "summary": "Created the five required deliverables and supporting TLC configurations/output for requirements 1.9, run stage_3_001, algorithm stage_2_001. Positive checks passed: 24,505 exploratory states and 238 states across nine three-replica scenarios. Expected negative-control counterexamples and verification limits are documented. No algorithm defect found.",
+  "blockers": [],
+  "unresolved_obligations": [],
+  "experiment": 2,
+  "model": "gpt-6-astra",
+  "reasoning_effort": "xhigh",
+  "run_id": "stage_3_001",
+  "requirements_version": "1.9",
+  "algorithm_revision": "stage_2_001"
+}

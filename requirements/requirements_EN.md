@@ -1,7 +1,7 @@
 # CRDT Algorithm Design Specification
 ## Multi-Device Chat History Synchronization
 
-**Version:** 1.8  
+**Version:** 1.9  
 **Document Type:** Problem and Requirements Specification + Algorithm Design Assignment  
 **Intended Audience:** Algorithm designer  
 **Required Technical Approach:** Conflict-free Replicated Data Types (CRDTs)
@@ -44,7 +44,7 @@ User A uses the same account on multiple devices and has several independent con
 
 When another user sends a message to A, the external messaging system delivers the message to at least one of A's devices. When A sends a message from a device, the external messaging system accepts the message for delivery and provides the complete message record to the sending device. The external system may also deliver the message to other devices. The CRDT-based algorithm is responsible for synchronizing the message across A's devices after its initial acceptance.
 
-Each conversation has an ordered message history, an unread count, and an independent reminder that the user can set or clear to mark the conversation for later attention. Opening a conversation clears its unread count by acknowledging all incoming messages currently visible on that device. Users can also delete individual messages or clear a conversation's history; these changes apply across their devices.
+Each conversation has an ordered message history, an unread count, and an independent reminder that the user can set or clear to mark the conversation for later attention. Opening a conversation clears its unread count by acknowledging all incoming messages currently visible on that device. While the conversation remains open, newly visible incoming messages are also acknowledged automatically. Closing the conversation ends automatic acknowledgement on that device. Users can also delete individual messages or clear a conversation's history; these changes apply across their devices.
 
 Devices can perform local management operations while disconnected. The synchronization algorithm must preserve the specified behavior under concurrent operations, delayed, duplicated or reordered delivery, and temporary network partitions.
 
@@ -60,7 +60,7 @@ The deliverable is a precise algorithm design suitable for independent implement
 
 - One account A, its fixed set of N replicas (N ≥ 2), and its fixed set of K independent two-participant conversations (K ≥ 2).
 - Local acceptance and synchronization of immutable messages sent by either participant.
-- Opening a conversation and synchronizing its unread state.
+- Opening and closing conversations, automatically acknowledging incoming messages while a conversation is open, and synchronizing unread states.
 - Account-wide deletion of individual messages and clearing a conversation's history.
 - Setting and clearing each conversation's reminder.
 - Querying a conversation's history and state, and the list of conversation summaries.
@@ -107,18 +107,19 @@ All mandatory requirements apply to every valid execution history within the sys
 |---|---|
 | **Replica** | A device that maintains the local state of A's specified conversations. |
 | **Conversation** | A chat between A and another user, identified by a stable conversation identifier. |
+| **Active Conversation** | The conversation currently open on a device. A device has at most one active conversation, or none. This state belongs to the device and is not synchronized. |
 | **Message** | An immutable record containing a unique message identifier, conversation identifier, sender account identifier, content, and stable ordering key within its conversation. |
 | **Incoming / Outgoing Message** | A message sent by the other participant to A / a message sent by A to the other participant. Both belong to the same conversation history. |
 | **Admitted Message** | A message that at least one of A's replicas has accepted in full and stored durably. |
 | **Message Identifier** | A stable globally unique identifier for a message, never reused. |
 | **Visible Message** | A message that the replica has accepted into its logical state, directly or through synchronization, and has not deleted. |
-| **Logical Update** | The logical effect of an accepted state-changing event, including its identity, target or arguments, and causal relations. Retransmission preserves the identity and effect. Separate acceptance events for the same message may have different causal histories, but their message-admission effects are idempotent by message identifier (SR-06). |
+| **Logical Update** | The replicated effect of an accepted state-changing event, including its identity, target or arguments, and causal relations. Changes to the local active conversation alone are not logical updates. Retransmission preserves the identity and effect. Separate acceptance events for the same message may have different causal histories, but their message-admission effects are idempotent by message identifier (SR-06). |
 | **Incorporated Update** | A logical update that the replica has applied to its state, either explicitly or through equivalent summary information. Receiving a network packet alone does not apply the update. |
-| **Observable State** | The logical state returned by a replica's queries between state transitions. |
+| **Observable State** | The logical account state returned by a replica's queries between state transitions. The local active conversation is not part of this account state. |
 | **Target Set** | The set of message identifiers affected by an operation, determined at its originating replica when the operation takes effect. |
 | **Effective Deletion** | Permanent logical deletion of a message targeted by an accepted DeleteMessage or ClearHistory operation. |
-| **Conversation Acknowledgement** | The account-wide acknowledgement of incoming messages in the original target set of an accepted OpenConversation operation. |
-| **Unacknowledged Incoming Message** | A visible incoming message that has not been acknowledged by any conversation-opening update applied at the replica. |
+| **Conversation Acknowledgement** | An account-wide effect that acknowledges specified incoming messages, produced by opening a conversation or by automatic acknowledgement while the conversation is active (FR-03). |
+| **Unacknowledged Incoming Message** | A visible incoming message that has not been acknowledged by any acknowledgement update applied at the replica. |
 | **Unread Count** | The number of unacknowledged incoming messages in a specified conversation at a replica. Outgoing messages do not contribute. |
 | **Conversation Reminder** | A user-controlled, account-wide flag for a conversation, with two states: active and inactive. It marks a conversation for later attention independently of its unread count. |
 | **Account-wide Logical Deletion** | Exclusion of target messages from A's logical history, with the effect propagated to every replica of A. |
@@ -127,7 +128,7 @@ All mandatory requirements apply to every valid execution history within the sys
 | **Valid Execution History** | A sequence or partial order of events and communication steps permitted by the system model and operation preconditions. |
 | **Convergence** | Replicas that have incorporated the same logical updates expose the same observable account state, including all conversation states; their internal representations need not be byte-for-byte identical. |
 
-A local update is accepted and applied in the same atomic state transition. Its causal predecessors are fixed at that point. Causal observation also includes transitive predecessors; merely receiving a network packet does not establish causal precedence. Here, a replica accepts a message when it incorporates the message's admission effect into its logical state, not merely when it receives network data. See SR-06 for when a deleted message may be recorded without its payload.
+A local update is accepted and applied in the same atomic state transition. Its causal predecessors are fixed at that point. An update that makes a message visible is a causal predecessor of any automatic acknowledgement it triggers, even if both effects become observable in the same transition. Causal observation also includes transitive predecessors; merely receiving a network packet does not establish causal precedence. Here, a replica accepts a message when it incorporates the message's admission effect into its logical state, not merely when it receives network data. See SR-06 for when a deleted message may be recorded without its payload.
 
 ## 5. System Model and Assumptions
 
@@ -143,7 +144,7 @@ A local update is accepted and applied in the same atomic state transition. Its 
 | A-08 | Replicas are trusted and execute the specified algorithm. |
 | A-09 | Replicas retain their state and the effects of accepted operations while disconnected. Records or payloads MAY be removed only if all requirements remain satisfied. |
 | A-10 | Physical clocks are not assumed to be synchronized. Physical time shall not be relied upon to establish causal precedence or correctness of conflict resolution. |
-| A-11 | Initially every replica knows the fixed conversation identifiers and their participants; all histories are empty, all acknowledgement and deletion effects are absent, and every conversation reminder is inactive. |
+| A-11 | Initially every replica knows the fixed conversation identifiers and their participants; all histories are empty, all acknowledgement and deletion effects are absent, and every conversation reminder is inactive. No conversation is initially active on any replica. |
 | A-12 | Every functioning replica can perform local computation and access its retained state. Sufficient local resources are assumed for the finite executions under consideration. |
 
 The designer shall state any additional assumptions required by the proposed algorithm. If an assumption excludes an execution permitted by this system model, it is a proposed specification change, not an automatically permitted implementation choice.
@@ -158,11 +159,15 @@ When a device receives a valid complete message record `m` sent to A by the othe
 
 After the external messaging system accepts a message from A to the other participant for delivery and provides its complete, valid record `m` to the sending device, that device SHALL durably accept the message. Its visible history and unread count SHALL satisfy CR-04 and CR-07.
 
-### FR-03 — OpenConversation(c)
+### FR-03 — Opening and Closing a Conversation
 
-When the user opens conversation `c`, the operation SHALL acknowledge all incoming messages visible in that conversation immediately before the operation takes effect, reducing the local unread count to zero without changing the message history.
+**OpenConversation(c):** When the user opens conversation `c`, the originating replica SHALL make `c` its active conversation and acknowledge all incoming messages visible in `c` immediately before the operation takes effect. The local unread count of `c` becomes zero without changing its message history. Opening another conversation ends the active status of the previously active conversation on that device.
 
-Each conversation-opening operation is a discrete event and SHALL NOT acknowledge messages subsequently accepted by the replica.
+**CloseConversation(c):** When the user leaves the active conversation `c`, the replica SHALL end its active status. Closing the conversation SHALL NOT reverse any acknowledgement or change the conversation's history, unread count or reminder by itself.
+
+**Automatic acknowledgement:** While a conversation is active on a replica, each incoming message that becomes visible in that conversation, whether through external delivery or synchronization, SHALL be acknowledged in the same observable state transition. If an existing acknowledgement or one applied in that transition already covers the message, no additional acknowledgement is required. Otherwise, the replica SHALL produce a new local acknowledgement effect. If the conversation is no longer active when a message becomes visible, the message SHALL NOT be automatically acknowledged on that basis.
+
+Opening or closing a conversation changes the active conversation only on the originating device. Disconnection or reconnection alone does not change this local state. Acknowledgement effects, including those produced automatically, SHALL propagate to other replicas under SR-01.
 
 ### FR-04 — DeleteMessage(c, m)
 
@@ -196,9 +201,9 @@ The replica SHALL clear the reminder by cancelling the setting effects for `c` t
 
 Every locally valid management operation (FR-03–FR-07), query (FR-08), and acceptance of a complete valid external record already supplied locally (FR-01–FR-02) SHALL complete after finite local processing without remote acknowledgement.
 
-Local state-changing events (FR-01–FR-07) SHALL be atomic with respect to observable state. Preconditions and target sets SHALL be evaluated against the state immediately preceding the logical transition. The complete effect SHALL be observable before successful completion.
+Local state-changing events (FR-01–FR-07) SHALL be atomic with respect to observable state, including any associated change of the active conversation or automatic acknowledgement required by FR-03. Preconditions and target sets SHALL be evaluated against the state immediately preceding the logical transition. The complete effect SHALL be observable before successful completion.
 
-A remote logical update SHALL also take effect atomically, covering its entire original target set in the case of a bulk operation. Multiple complete updates MAY take effect in one observable transition. Transmission and internal processing MAY take multiple steps, but no partial effect of a single logical update may be visible. Every observable state SHALL satisfy the applicable requirements.
+A remote logical update SHALL also take effect atomically, covering its entire original target set in the case of a bulk operation. Multiple complete updates MAY take effect in one observable transition. Transmission and internal processing MAY take multiple steps, but no partial effect of a single logical update may be visible. Every observable state SHALL satisfy the applicable requirements. If applying a remote update triggers automatic acknowledgement under FR-03, both effects SHALL become observable in the same state transition.
 
 Local user operations SHALL satisfy their specified preconditions. Remote synchronization SHALL preserve the application effects of the original operations without re-evaluating their validity against the receiving replica's current state.
 
@@ -210,9 +215,9 @@ Conversation acknowledgement, logical deletion, and reminder effects SHALL propa
 
 ### SR-02 — Observed-State Semantics
 
-OpenConversation and ClearHistory SHALL affect only the original target sets defined by FR-03 and FR-05. A receiving replica SHALL NOT recompute a target set from its own visible history.
+The acknowledgement effect of OpenConversation and the deletion effect of ClearHistory SHALL affect only the original target sets defined by FR-03 and FR-05. A receiving replica SHALL NOT recompute a target set from its own visible history.
 
-A message outside the original target set SHALL NOT be acknowledged or deleted by that operation, even if its ordering key precedes a targeted message or it was created before the operation.
+A message outside the original target set SHALL NOT be acknowledged or deleted by that operation, even if its ordering key precedes a targeted message or it was created before the operation. Automatic acknowledgements produced under FR-03 are new local effects and do not extend the target set of an earlier opening operation or alter the original effect of a remote update.
 
 ### SR-03 — Equivalence of Clear and Individual Deletions
 
@@ -220,7 +225,7 @@ For the same fixed target set in one conversation, ClearHistory SHALL have the s
 
 ### SR-04 — Independence of the Conversation Reminder
 
-Setting or clearing a reminder SHALL NOT change message visibility, acknowledgement effects, or unread count. Message acceptance, conversation opening, deletion, and history clearing SHALL NOT change the reminder. A reminder MAY be active when the unread count is zero or the history is empty.
+Setting or clearing a reminder SHALL NOT change message visibility, acknowledgement effects, or unread count. Message acceptance, conversation opening or closing, automatic acknowledgement, deletion, and history clearing SHALL NOT change the reminder. A reminder MAY be active when the unread count is zero or the history is empty.
 
 ### SR-05 — Concurrent Reminder Semantics
 
@@ -242,9 +247,9 @@ All correctness requirements apply to every valid execution history under the sy
 
 ### CR-01 — Strong Convergence
 
-Any two replicas that have incorporated the same set of valid logical updates, including their identities and abstract causal relations, SHALL expose the same observable account state, including all conversation queries and the conversation list.
+Any two replicas that have incorporated the same set of valid logical updates, including their identities and abstract causal relations, SHALL expose the same observable account state, including all conversation queries and the conversation list. This comparison includes locally produced automatic acknowledgement updates and excludes the device-local active conversation.
 
-Their subsequent observable behavior SHALL remain equivalent when they incorporate the same subsequent valid logical updates with the same abstract causal relations. Their internal representations need not be identical.
+Their subsequent observable account states SHALL remain equivalent whenever they incorporate the same subsequent valid logical updates with the same abstract causal relations, including any newly produced acknowledgement updates. Different active conversations may cause different local acknowledgement updates to be produced; the replicas are not required to generate the same updates from the same received messages. Their internal representations need not be identical.
 
 ### CR-02 — Eventual Incorporation and Convergence
 
@@ -270,11 +275,11 @@ Once a replica applies an effective deletion to a message, that message SHALL re
 
 ### CR-06 — Acknowledgement Correctness and Monotonicity
 
-An incoming message SHALL be considered acknowledged at a replica if and only if at least one OpenConversation update applied at that replica targets the message. Once applied, the acknowledgement SHALL NOT be reversed.
+An incoming message SHALL be considered acknowledged at a replica if and only if an acknowledgement update produced under FR-03 and targeting that message has been applied at the replica. Such an update may result from opening a conversation or from automatic acknowledgement while the conversation is active. Once applied, the acknowledgement SHALL NOT be reversed.
 
 ### CR-07 — Conversation Unread Count Accuracy
 
-At every observable replica state, a conversation's unread count SHALL equal the number of its visible incoming messages that have not been acknowledged by an OpenConversation update applied at that replica. Each count SHALL be a non-negative integer.
+At every observable replica state, a conversation's unread count SHALL equal the number of its visible incoming messages that have not been acknowledged by an update applied at that replica under CR-06. Each count SHALL be a non-negative integer. If a conversation is active on the replica, its unread count SHALL be zero.
 
 ### CR-08 — Duplicate-Delivery Safety
 
@@ -302,7 +307,7 @@ Synchronization SHALL NOT silently discard an accepted logical update. Its event
 
 ### CR-13 — Conversation Isolation
 
-A logical update targeting one conversation SHALL NOT change the observable history, unread count, or conversation reminder of any other conversation. A communication may carry updates for several conversations. Applying those updates SHALL affect only the conversations targeted by the individual updates. Each conversation's behavior SHALL satisfy the same requirements regardless of interleavings with operations targeting other conversations.
+A logical update targeting one conversation SHALL NOT change the observable history, unread count, or conversation reminder of any other conversation. A communication may carry updates for several conversations. Applying those updates SHALL affect only the conversations targeted by the individual updates. Each conversation's behavior SHALL satisfy the same requirements regardless of interleavings with operations targeting other conversations. With respect to the previously active conversation, switching conversations changes only its local active status, not its replicated data.
 
 ## 9. Design Constraints and Design Freedom
 
@@ -357,7 +362,8 @@ These examples illustrate selected semantics and are non-exhaustive.
 | ID | Execution | Expected result after relevant synchronization |
 |---|---|---|
 | EX-01 | A device clears its visible messages M1–M3 in conversation C1 while another device receives M4 in C1. | M1–M3 are invisible and M4 remains visible unless separately deleted. Other conversations are unaffected by the clear. |
-| EX-02 | One device opens C1 with five visible incoming messages. Another device independently receives two additional incoming messages in C1. | The original five no longer count as unread, the other two no longer count as unread too. Opening C1 does not affect C2. |
+| EX-02a | A phone opens C1 with five visible incoming messages. A computer not viewing C1 receives two additional incoming messages in C1, and they become visible on the phone through synchronization while C1 is still open there. | All seven messages are acknowledged. After the acknowledgement effects have synchronized, both devices have an unread count of zero for C1. C2 is unaffected. |
+| EX-02b | A phone opens C1 with five visible incoming messages and then closes it. A computer not viewing C1 receives two additional incoming messages in C1, which become visible on the phone only after it has closed C1. No device opens C1 again. | The original five messages are acknowledged; the two additional messages count as unread. After synchronization, both devices have an unread count of two for C1. C2 is unaffected. |
 | EX-03 | An earlier setting has activated the reminder in C1 on both devices. Device A clears it and then sets it again before Device B receives the clearing update. Device B still observes the reminder as active and clears it. Device A's new setting and Device B's clearing are concurrent. | After synchronization, the reminder remains active. After both devices have synchronized, a subsequent clear on a device that observes the effective setting deactivates the reminder. Reminder operations do not affect unread counts. |
 
 ## 12. Open Specification and Clarification Policy
@@ -437,7 +443,7 @@ Explain why local operations, remote incorporation, and any cleanup steps preser
 
 Actively search for counterexamples to the selected design. Provide a syntactically valid TLA+ specification (`.tla`) and one or more TLC configuration files (`.cfg`), with a documented command for reproduction. A different machine-checkable formalism requires explicit approval.
 
-The model SHALL represent the proposed algorithm and its relation to the abstract application semantics, including update delivery, incorporation, duplicate and reordered delivery, and disconnection/reconnection where relevant. It SHALL identify any abstractions, bounds, fairness conditions, and omitted behaviors and explain their relation to the design. Check the applicable safety and liveness properties within the finite model under explicitly stated progress assumptions. Include configurations exercising both message directions, at least two conversations, conversation opening and cross-conversation isolation, and at least three replicas and multiple messages where tractable; if resource limits prevent a check, report that limitation and the actual bounds reached.
+The model SHALL represent the proposed algorithm and its relation to the abstract application semantics, including update delivery, incorporation, duplicate and reordered delivery, and disconnection/reconnection where relevant. It SHALL identify any abstractions, bounds, fairness conditions, and omitted behaviors and explain their relation to the design. Check the applicable safety and liveness properties within the finite model under explicitly stated progress assumptions. Include configurations exercising both message directions, at least two conversations, conversation opening, closing, and switching, automatic acknowledgement on external delivery and synchronization, cross-conversation isolation, and at least three replicas and multiple messages where tractable; if resource limits prevent a check, report that limitation and the actual bounds reached.
 
 If the execution environment provides TLC, run the model checker, record the tool version, exact command, configuration, checked properties, actual output, and counterexample traces. If tooling is unavailable or execution fails, report the blocker and mark the corresponding claims unverified. Report only actual tool results; distinguish completed proofs from outstanding proof obligations.
 
