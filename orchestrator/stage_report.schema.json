@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["stage", "summary", "blockers", "unresolved_obligations"],
+  "properties": {
+    "stage": {"type": "integer", "enum": [1, 2, 3, 4]},
+    "summary": {"type": "string"},
+    "blockers": {"type": "array", "items": {"type": "string"}},
+    "unresolved_obligations": {"type": "array", "items": {"type": "string"}}
+  }
+}

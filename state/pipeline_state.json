@@ -1,0 +1,15 @@
+{
+    "session_id":  null,
+    "current_stage":  1,
+    "status":  "pending",
+    "attempts":  {
+                     "2":  0,
+                     "4":  0,
+                     "1":  0,
+                     "3":  0
+                 },
+    "feedback":  "",
+    "pending_decisions":  [
+                              "EX-02 未读语义待用户确认"
+                          ]
+}
