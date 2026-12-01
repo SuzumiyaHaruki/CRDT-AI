@@ -1,185 +1,255 @@
 # D-04 — Algorithm Specification
 
-Revision: **S4-r1** (final proposed design). Selected candidate: B in `candidate_designs.md`. Executable-style definitions are in `pseudocode.md`; the two files jointly define the design. Stage 1 D-01/D-02 remain the abstract requirements and verification oracle. Stage 3 contains the correctness arguments and event-level TLC evidence; Stage 4 contains the cache-refinement checks, final cost analysis and traceability. S4-r1 adds only local generation and acknowledgement-coverage caches; business semantics, event identity/encoding and environmental assumptions are unchanged. The S2-r1 baseline is preserved under `../stage_4/baseline/`.
+## 1. Selected construction and scope
 
-## 1. Construction and decisions
+This specification defines **causal deltas with shared immutable target trees**, selected in [D-03](candidate_designs.md). [pseudocode.md](pseudocode.md) is normative for the transition and transport procedures described here. The Stage 1 abstract semantics remain the oracle; no business requirement, precondition, system assumption, or scope boundary is changed.
 
-The replicated account core is an operation-driven product of grow-only message-ID sets and componentwise-maximum reminder vectors. Operations have immutable causal contexts and origin sequence numbers. Causal delivery is enforced at incorporation, not assumed of the network. Each local accepted event is durably recorded and applied before completion. Incoming visibility and any newly required acknowledgement commit together. Active conversation is device-local.
+The account data is a product of immutable message identity, monotone acknowledgement/deletion facts, and max-vector reminder components. Logical deltas are incorporated in causal order. Persistent ID trees encode fixed opening/clearing targets. Per-source endpoint streams, immutable-object fetching, and fixed receipts provide dissemination. All-member receipt permits asynchronous log retirement and later deleted-payload cleanup. No local operation waits for those receipts.
 
-Every origin retains its own events and sends them to every other fixed replica. A source-destination stream has at most one unacknowledged event head; streams from different origins operate independently. Each event and required object is an immutable finite chunk sequence. Fair repeated transmission, fixed replies, and causal-past induction give eventual incorporation under A-07, even during continued work.
+Fixed membership, retained state, valid immutable records, stable message ordering, trusted replicas, and A-07's endpoint fairness are the only environmental assumptions. Counters are unbounded mathematical integers with finite encodings at every finite prefix. Implementations must not silently wrap them. A local atomic transaction is a required implementation mechanism, not a distributed lock or an added network assumption. Crash recovery remains outside scope.
 
-The design deliberately retains all historical events, target blobs, and complete message records. It deduplicates complete records by message ID and reuses equal recent target blobs. It only reclaims obsolete transport state. This avoids any dependency on external refetch, synchronization barriers, deletion certificates, clocks, or bounded partitions. It also gives the storage-growth limitations quantified in D-03. More aggressive compaction is not part of this revision.
+## 2. Identifiers and immutable encodings
 
-## 2. Domains and deterministic encoding
+Each replica has an agreed index in `0..N-1`. Each logical update has a dot `(origin, n)`, where n is the next positive local logical-update number, and a context vector `ctx[0..N-1]`. At creation, ctx is a copy of the origin's incorporated vector V; thus `ctx[origin] = n-1`. An update's causal predecessors are exactly all dots `(i,j)` with `1 <= j <= ctx[i]`. This exact-prefix representation is justified by causal incorporation, not assumed of network delivery.
 
-Replicas use the initialized fixed R and C, with stable participant mapping. Replica IDs have a fixed enumeration for vector slots. Counters are unbounded nonnegative integers; a practical encoding must extend rather than wrap. An event dot is `(origin in R, positive sequence)`. Distinct events created at one origin use consecutive sequence numbers, including redundant external admissions, empty opens/clears, closes, and generated acknowledgements. Queries create no event.
+Objects have stable typed keys and canonical byte encodings:
 
-`Encode` is an injective, length-delimited, deterministic encoding of the tagged structures below. Integers use canonical nonnegative variable-length encoding; tuple and array lengths and field types are explicit. Message IDs and immutable records use their agreed value encoding, with exact equality, not a probabilistic hash. Record ordering uses exactly the total comparison supplied under A-04. Lexicographic order of canonical ID bytes is used only to represent target sets, never to order conversation histories. Content is opaque bytes; arbitrary binary content need not be text.
-
-Object keys are tagged to prevent namespace collisions:
-
-- `EVENT(dot)`: an immutable event header/context/arguments.
-- `TARGET(dot)`: the immutable canonical target array first allocated by that dot's origin.
-- `RECORD(mid)`: the unique immutable complete record for a message ID.
-
-No hash collision assumption is needed. Every target array is sorted by ID encoding and contains each ID exactly once. An inline target is `EMPTY` or `ONE(mid)`; larger targets use `REF(TARGET(dot))`. The first event using a new blob owns its key; subsequent events at that origin may reuse it. A target never points at receiver state or at a message-order watermark.
-
-## 3. Retained state
-
-All entries described as retained are durable under A-09. A local serialized transaction publishes all changes atomically. This is a local synchronization mechanism, not a global lock or consensus protocol. Crash recovery is outside scope, but successful return still means the required state has been durably accepted.
-
-| Field at replica r | Meaning and initial value |
+| Key | Immutable contents |
 |---|---|
-| `vv[R]` | Incorporated contiguous prefix for each origin, initially zero. `vv[r]` is also the next local sequence minus one. |
-| `events[dot]` | Every incorporated immutable event, indexed by dot. Initially empty. Own events are the durable source for outbound streams. Remote events are retained as well. |
-| `records[mid]` | One complete immutable record per cached ID, including received-but-unaccepted records and deleted records. Initially empty. Never removed in this revision. |
-| `targets[key]` | Complete immutable target arrays, including received-but-not-yet-used arrays. Initially empty. Never removed. |
-| `accepted`, `deleted`, `acked` | Exact sets of message IDs, initially empty. `acked` contains only incoming IDs. All three grow monotonically. |
-| `setMax[c][o]`, `clearMax[c][o]` | Greatest sequence of an incorporated SET from o in c; greatest o-slot of an incorporated RESET context in c. Initially zero for all c,o. |
-| `visibleOrder[c]` | Exact visible record-ID index in the external stable message order, with immutable record references in its nodes for direct query traversal. Empty initially. |
-| `visibleIds[c]`, `incomingIds[c]` | Exact visible IDs and visible incoming IDs in canonical ID order. Empty initially. They support target capture. |
-| `unread[c]`, `reminder[c]` | Cached exact query values, initially 0 and false. |
-| `active` | Local conversation or none, initially none. Never copied from a peer. |
-| `lastTarget[c,kind]` | Most recent target reference created locally for OPEN or CLEAR_HISTORY in c, initially EMPTY. Only a reuse cache; not replicated business state. |
-| `visibleVersion[c]`, `incomingVersion[c]` | Local unbounded membership-generation counters, initially zero. Increment the former on each actual insertion/removal in visibleIds, and the latter on each actual insertion/removal in incomingIds. Duplicate or already-deleted admission changes neither. |
-| `lastTargetVersion[c,kind]` | Generation at which lastTarget was captured, initially zero for both kinds because the initial indexes and targets are empty. OPEN uses incomingVersion; CLEAR_HISTORY uses visibleVersion. |
-| `coveredTargets` | Local exact set of immutable target references known fully contained in acked; initially `{EMPTY}`. Add a reference only after applying its entire acknowledgement target. Never synchronize this cache or use it to infer a new acknowledgement. |
-| `outApplied[q]` | Largest own sequence confirmed incorporated at peer q, initially zero. Monotone, never reset on reconnection. |
-| `inHead[o]` | Complete or assembling current event from origin o, with immutable referenced-object requests; none initially. |
-| `fetch[mid]` | At most one selected `(origin,headDot)` supplying a missing record. No entry initially. |
-| Transport tables | Partial byte assemblies, per-head outgoing chunk acknowledgements, stable probe/request tasks, and fair queue cursors. Initially empty. |
+| `EVENT(origin,n)` | Complete update header described below. |
+| `MESSAGE(m)` | Complete immutable record for globally unique message ID m. |
+| `LEAF(m)` | Target-tree node with key m, empty children, and height 1. |
+| `NODE(origin,t)` | Target-tree node `(m,left,right,height)` allocated with a separate never-reused local tree counter t. |
+| `CERT(origin,k)` | Stable-deletion certificate with its own consecutive per-origin certificate number k. |
 
-Received bytes/complete cached objects are not incorporation. In particular, membership in `records` alone does not make a message accepted or visible. Fixed membership supplies peers to the protocol; no dynamic discovery or membership change is assumed.
+`EMPTY` is the empty tree and needs no object. Object equality is by the typed key and immutable bytes. Message identity relies on A-03; node identity uses disjoint origin/counter names. No probabilistic hash, content-address collision assumption, physical clock, or global ID allocator is needed. Canonical serialization encodes `(typed key, contents)` with explicit tags, lengths, and integer encodings; all fields can be reconstructed without ambiguity. Store or cache that canonical byte blob once per retained object, with random access to fixed chunks. Do not reserialize a whole large object separately for every chunk request. Compression may not change an object's identity or decoded content.
 
-## 4. Event schemas and causal meaning
+An update header contains `(dot, ctx, kind, conversation, argument)`. Kinds and arguments are:
 
-Every event has `dot`, `ctx[R]`, `conversation`, `kind`, and these arguments:
-
-| Kind | Arguments and replicated effect |
+| Kind | Argument and meaning |
 |---|---|
-| ADMIT | `mid`; add mid to accepted, preserving identity. Requires its complete record locally before incorporation. |
-| OPEN | exact target reference; add all target IDs to acked. This event does not activate a remote replica. |
-| AUTO_ACK | `ONE(mid)`; add that incoming ID to acked. Generated only by new local visibility while active and not already acknowledged. |
-| CLOSE | no arguments; account effect is empty. Local origin separately closes its active conversation in the same transaction. |
-| DELETE_ONE | `ONE(mid)`; add mid to deleted. |
-| CLEAR_HISTORY | exact target reference; add every target ID to deleted atomically. |
-| SET | no arguments; `setMax[c][dot.origin] = max(old,dot.sequence)`. |
-| RESET | no extra arguments; `clearMax[c] = componentwise_max(old,ctx)`. |
+| ADMIT | Message ID and immutable non-content header `(conversation,sender,ordering key)`; complete record is MESSAGE(m). Multiple dots for m are allowed. |
+| ACK_OPEN | Root of the origin's pre-state incoming-visible ID tree. |
+| ACK_AUTO | Singleton root LEAF(m) for the incoming ID newly visible in an active conversation. |
+| DELETE_ONE | Singleton root LEAF(m). |
+| DELETE_ALL | Root of the origin's pre-state visible ID tree. |
+| SET_REMINDER | No additional argument; the dot identifies the setting. |
+| CLEAR_REMINDER | No additional argument; ctx is the cancellation boundary. |
+| CLOSE | No account-data argument; neutral account effect, with local active-state change only at the origin. |
 
-Before a new local event, copy current `vv` into its ctx, then assign dot `(r,vv[r]+1)`. Consequently `ctx[r]=dot.sequence-1`. A remote event u is causally eligible exactly when `u.dot.sequence=vv[u.origin]+1` and `vv >= u.ctx` componentwise. Its full encoded body, any target array, and any ADMIT record must also be available before incorporation. All earlier updates of every referenced origin are thus incorporated, including those in other conversations.
+Empty opens and clears still create an update with EMPTY target. Repeated external acceptances create distinct dots, even when their message-admission fact is already present. This choice preserves their causal histories explicitly. Remote receipt never invents a second ADMIT dot for synchronization; it incorporates the original one. Locally generated automatic acknowledgement is a distinct update following its triggering update, committed in the same observable transition.
 
-Inductively, the incorporated update set is exactly the union of origin prefixes represented by vv and is causally closed. A local ctx describes its exact causal predecessors: all updates already incorporated before that local event, including local events and transitive predecessors. In an ADMIT-plus-AUTO_ACK transaction, the ADMIT is incorporated internally before AUTO_ACK's ctx is captured. They share an observation boundary but are distinct causally ordered updates.
+## 3. State and initialization
 
-No receiver creates a new identity for a retransmission. Every valid supplied external delivery, even a duplicate record, does create a fresh ADMIT event in this revision; its message effect remains idempotent by mid. No origin has to run a SET/RESET, delete, open, or clear precondition at a receiver. Trusted structural assertions can detect implementation defects, but cannot reject an effect because the receiving conversation state differs from the origin's state.
+### 3.1 Semantic and query state
 
-## 5. Account projection and indexes
+| State | Meaning and initial value |
+|---|---|
+| `V[N]` | Highest incorporated consecutive sequence for every origin; initially all zero. The abstract incorporated set is all dots within these prefixes. |
+| `Messages[m]` | Accepted immutable non-content header plus monotone Boolean fields ack, deleted, globallyDeleted, allAccepted; initially empty. globallyDeleted and allAccepted are storage evidence, not new business effects. allAccepted records proof that every fixed member has accepted this ID. |
+| `Payload[m]` | Complete record bytes when retained. Every accepted non-deleted ID has a complete record. Initially empty. |
+| `SetMax[c][i]` | Greatest sequence of an incorporated SET_REMINDER for c from i, or zero. |
+| `CancelMax[c][i]` | Greatest ctx[i] among incorporated CLEAR_REMINDER updates for c, or zero. |
+| `VisibleIDs[c]`, `IncomingIDs[c]` | Persistent AVL roots of exactly visible IDs and visible incoming IDs; initially EMPTY. |
+| `HistoryIndex[c]` | Local ordered index of visible IDs using the supplied stable message order; initially empty. This index is not transmitted as a target. |
+| `Unread[c]` | Exact count of visible incoming IDs whose ack field is false; initially zero. |
+| `LiveSettingOrigins[c]` | Number of origins i with SetMax[c][i] > CancelMax[c][i]; initially zero. Derived local cache, not independently replicated. |
+| `active` | Device-local active conversation or none; initially none. |
 
-For each conversation c:
+Messages membership is logical acceptance. Its immutable header must agree with every complete record for that ID. Acknowledgement and deletion facts are never erased from Messages. Under causal incorporation every target ID has already been admitted locally: the originating operation observed an admission, its ctx includes that admission, and receiver readiness incorporates that prefix first. Thus no unknown-message tombstone placeholder is needed in this implementation, although the Stage 1 oracle allows one.
+
+### 3.2 Retained algorithm and transport state
+
+| State | Purpose |
+|---|---|
+| `Outbox[n]` | This replica's own EVENT headers not yet known incorporated at every replica; indexed by local sequence. No remote event log is retained after incorporation. |
+| `AppliedBy[p]` | Highest own-origin sequence known incorporated by peer p, from fixed APPLIED receipts; initially zero. Self is represented by V[self]. |
+| `Retired` | Greatest own-origin prefix retired from Outbox; initially zero. |
+| `Objects`, `ClosedTree`, `MinKey`, `MaxKey` | Locally retained immutable target nodes, complete-descendant availability status, and cached subtree extrema for validation; separate from message records and headers. |
+| `Covered[ACK/DELETE/GC,node]` | Memo that every ID in that immutable subtree already has the corresponding monotone fact locally. EMPTY is always covered. |
+| `KeepRoot[origin,c,targetKind]` | Latest processed root separately for ACK_OPEN, ACK_AUTO, DELETE_ALL, and DELETE_ONE from that origin and conversation; initially EMPTY. Separating singleton and bulk kinds preserves useful sharing across repeated opens. |
+| `Pending[origin,n]` | Announced or fetched remote headers not yet incorporated, with needed immutable objects. Old replay announcements do not enter this table. |
+| `CertOut[k]`, `certSeq`, `CertAppliedBy[p]`, `CertV[origin]` | Separate consecutive stream for stable-deletion certificates and their processed-prefix receipts; all counters initially zero. |
+| Transfer work | Missing-object fragment requests, received fragments, complete staged objects, and fair work queues. Requests carry the event or certificate that pins their source objects. |
+| `treeSeq` | Separate local node allocation counter; initially zero, never reset by garbage collection. |
+
+Every accepted local update is durably stored with its effects and source Outbox entry in the local atomic transition. Outbox references pin the exact target DAG and any record still needed for transmission. A remote receiver may discard its completed event header after advancing V and emitting its receipt: the origin retains responsibility until every replica has incorporated it. This uses fixed membership and retained state, not an external archive or a single server authority.
+
+## 4. Observable projection
+
+For conversation c:
 
 ```text
-Visible(c) = {m in accepted : records[m].conversation=c and m not in deleted}
-Acknowledged(m) = (m in acked)
-Unread(c) = count(m in Visible(c) where incoming(records[m]) and m not in acked)
-Reminder(c) = exists o in R : setMax[c][o] > clearMax[c][o]
-History(c) = complete records of Visible(c), sorted by the supplied total order
+Visible(c) = {m in Messages : Messages[m].conversation = c
+                              and not Messages[m].deleted}
+Unread(c) = card({m in Visible(c) : incoming(m) and not Messages[m].ack})
+Reminder(c) = exists i : SetMax[c][i] > CancelMax[c][i]
+QueryConversation(c) = (complete Payload records for Visible(c),
+                         sorted by supplied message order,
+                         Unread(c), Reminder(c))
+QueryConversationList() = {(c, Unread(c), Reminder(c)) : c in conversations}
 ```
 
-The three visibility indexes and the cached counts/flags always equal this projection. They are not independent CRDTs. On new accepted visibility, insert into all applicable indexes and increment unread only for an unacknowledged incoming message. Increment the associated membership generations in the same transaction, on both local and remote application. On first acknowledgement, decrement unread only if that incoming ID is currently visible. On first deletion of a visible ID, remove it from all applicable indexes, increment their generations, and decrement unread only if it was incoming and unacknowledged. Neither operation erases any acknowledgement. Repeated updates cannot decrement a count or increment a membership generation again.
+The cached roots, ordered index, unread count, and LiveSettingOrigins must equal these equations after every transaction. Reminder queries use LiveSettingOrigins[c] > 0 in O(1) array access. For each modified reminder-vector component, subtract its old survival indicator and add its new indicator in the same transaction. A set changes one origin component; a clear changes all N cancellation components. The authoritative vectors remain retained; the cache is not a CRDT merge field. Queries read one local consistent snapshot and change no logical or active state. Materialization may take finite local time and output space. Every specified conversation appears in the list, including empty ones.
 
-SET and RESET recompute the reminder predicate from the two vectors. Other event kinds never change these vectors. Reminder events never change message indexes, accepted/deleted/acked sets, or unread. The list query contains exactly the K specified conversations, including empty ones, with the same cached unread and reminder as the corresponding conversation query.
+## 5. Local transitions and target application
 
-## 6. Local operations and observation boundaries
+Local user operations and complete externally supplied records enter a fair serialized local transaction queue. Targets and guards are evaluated at execution against the immediate pre-state. Network fetching takes place outside transactions. Each commit includes all state changes, index updates, source log entries, and triggered automatic acknowledgement; no intermediate candidate is queryable.
 
-All valid local invocations execute through a fair local serialization queue. They read the immediate pre-transaction state, materialize finite targets, and finish with finite local work. Internal transactions do not wait for remote data or acknowledgements. Network receptions can be buffered while a finite transaction runs. Queries copy a consistent local snapshot and do not change any logical state.
+| Action | Guard and pre-state target | Atomic effect |
+|---|---|---|
+| ReceiveMessage(m) | Valid complete incoming record | Durably accept/merge immutable identity; store complete record unless local deletion and allAccepted or globallyDeleted evidence permit omission; emit ADMIT. If newly visible incoming in active conversation, emit ACK_AUTO after it within the transaction. |
+| SendMessage(m) or optional outgoing external delivery | Valid complete outgoing record already supplied by external system | Same ADMIT rule; no incoming unread contribution or automatic acknowledgement. |
+| OpenConversation(c) | c specified; `Troot = IncomingIDs[c]` before changing active | Set active to c and emit ACK_OPEN(Troot). Apply all target acknowledgements; unread becomes zero. No history or reminder changes. |
+| CloseConversation(c) | active = c | Set active to none and emit CLOSE. This update's account effect is neutral; receiving it does not change another device's active state. |
+| DeleteMessage(c,m) | m visible in c | Emit DELETE_ONE(LEAF(m)); apply deletion to exactly m. |
+| ClearHistory(c) | c specified; `Troot = VisibleIDs[c]` | Emit DELETE_ALL(Troot); delete exactly that fixed target atomically. Empty target is valid. active is unchanged. |
+| SetReminder(c) | Reminder(c) false | Emit SET_REMINDER; raise SetMax[c][self] to its dot sequence. |
+| ClearReminder(c) | Reminder(c) true | Emit CLEAR_REMINDER; take componentwise max of CancelMax[c] with its ctx. |
 
-| Operation | Origin behavior |
+For an ADMIT, if Messages already contains the ID, retain existing flags and do not insert another visible instance. If it was deleted, it stays invisible. Otherwise a first admission creates one visible instance and its complete record. A first incoming visible instance increments unread unless already acknowledged; in this causal design acknowledgement before the first local admission is not incorporated, so its initial flag is false. If active, ACK_AUTO sets the flag and removes that unread contribution before publication.
+
+For each previously unacknowledged target of an ACK, set ack=true and decrement unread only if the ID is currently visible and incoming. For each previously undeleted target of DELETE, set deleted=true, remove the ID from the visible/incoming/order indexes, and decrement unread only if it was unacknowledged incoming. Neither action changes the other flag or a reminder. Payload removal follows the storage-evidence rules in Section 9, also checked when a local deletion becomes effective.
+
+Target application recursively visits an immutable AVL subtree. If Covered[class,node] is true, its entire subtree can be skipped. Otherwise apply the class to its children and its own ID, then mark the node covered. All these steps occur in the same transaction. Leaf effects are idempotent and permanent, so a covered subtree remains covered through every future continuation. A memo alone is never used to infer an unreceived target; the complete immutable subtree is available when first processed. Root closure and memo lookups avoid rescanning already retained complete trees.
+
+## 6. Remote incorporation and causal correctness
+
+An EVENT from origin o with sequence n is eligible only when:
+
+1. `n = V[o] + 1` and `ctx[i] <= V[i]` for every i;
+2. its complete header has been fetched and its target subtree, if any, is fully available;
+3. for ADMIT(m), a complete local record is available unless Messages[m].deleted is already true.
+
+The source stores complete records until the Section 9 rule makes omission safe. A source may omit a locally deleted record after every member has accepted that ID, even before deletion is globally applied; a destination then already has its complete record or permanent deletion. Receiver readiness never exposes a visible record without bytes. If a duplicate admission targets an already deleted ID, missing payload is allowed and unnecessary to fetch. No out-of-order remote operation guard is re-evaluated; only the origin's trusted fixed header and target are applied.
+
+In one transaction, apply the effect, advance V[o] to n, and, if this creates a visible incoming ID in active, generate a fresh local ACK_AUTO using the updated V. That acknowledgement's context therefore includes the triggering update, all its causal ancestors, and all earlier local effects. Commit both together. Then send the fixed `APPLIED(receiver,o,n)` receipt. Replay with `n <= V[o]` only resends that receipt; it does not apply a target, allocate a dot, change active, or generate an acknowledgement.
+
+Causal closure holds initially and inductively. A local update records exactly the existing incorporated prefixes. A remote update is applied only after all its ctx prefixes and the preceding own-origin prefix. Consequently each V describes a causally closed set. Cross-conversation predecessors are included; the Stage 1 transitive reminder-clear case H-20 is handled by waiting for the setting ancestor before the dependent event can incorporate. Packet arrival is not incorporation.
+
+The single-event remote commit granularity is a design choice permitted by FR-09. A network packet never causes an implicit execution of OpenConversation or ClearHistory at the receiver. Source events may wait behind a causally earlier event in another conversation, but local actions and queries continue without that event. No fixed remote latency is claimed.
+
+## 7. CRDT laws and refinement argument
+
+### 7.1 Semantic join
+
+Ignoring derived indexes, transport state, active, and payload garbage collection, define semantic state as an accepted-message map with immutable headers, grow-only ack/deleted facts, and SetMax/CancelMax arrays. Compatible maps join by union; flags join by OR; vectors join by componentwise max. The initial state is bottom. Each join is associative, commutative, and idempotent, and each update contributes an inflationary fact. This is a product join-semilattice. Payload storage is a separately justified representation of the immutable accepted record, not a non-monotone message deletion operation on the join-semilattice.
+
+The implementation transmits deltas with causal contexts and exact-target manifests, rather than invoking an unspecified library merge. Concurrent ADMITs for one ID give the same message fact; any applied deletion permanently dominates its visibility. Acknowledgements and deletions commute as independent monotone flags. Reminder clears contribute fixed ctx maxima for their conversation; settings contribute fixed origin sequence maxima. These fixed contributions commute. Duplicate packets are additionally suppressed by V to avoid generating spurious local effects.
+
+### 7.2 Reminder representation lemma
+
+For a fixed origin i, its update sequence is totally ordered. A clear q cancels precisely the settings for c from i whose sequence is at most q.ctx[i]. The union of these cancellation prefixes is the prefix ending at CancelMax[c][i]. Among all incorporated settings from i, one survives iff the greatest setting sequence SetMax[c][i] exceeds that boundary. Taking existence across i gives exactly SR-05. Missing or old settings cannot be revived by max joins or replay. A new local set has a fresh sequence above any clear that could causally precede it.
+
+### 7.3 Refinement and atomicity
+
+Map V to the Stage 1 ghost incorporated update prefixes. Map Messages membership and its flags to Accepted/Acked/Deleted, and the reminder arrays to the setting-survival predicate just proved. Each target root enumerates exactly the origin snapshot fixed in the local transaction; persistent nodes cannot later enlarge that set. Each complete remote delta adds its original contribution. Covered memos skip only contributions already included, so they do not change this mapping. Source retirement changes neither V nor semantic facts.
+
+By induction on committed transactions, the query indexes match the semantic projection, every visible message has a complete local record, and active implies unread zero. Concurrent source histories may generate distinct automatic acknowledgements; comparison for CR-01 includes those dots. Equal logical-update sets and causal relations yield equal map flags and reminder maxima, hence equal query results. The design does not require replicas' object stores, node identities, memos, or active states to match.
+
+## 8. Synchronization and progress protocol
+
+### 8.1 Endpoint streams
+
+Each source sends its own updates to every other fixed replica through the asynchronous endpoint communication permitted by A-06–A-07; routes may use relays. A relay has no authority over management operations. There is no need for an always-online device, FIFO channel, reliable packet, or external message service. The protocol provides retries at the application endpoints.
+
+For every source/peer pair, the source repeatedly offers the oldest own-origin update not yet covered by that peer's AppliedBy prefix. Window size is one. An offer is the fixed packet `OFFER(UPDATE,source,n)`. The peer fetches immutable EVENT/source-target/record objects as needed and returns fixed APPLIED only after incorporation. A source takes max with received AppliedBy values. It does not stop offering an unacknowledged prefix because a later update exists. The certificate stream uses the same rule with its separate sequence and CERT_DONE receipt.
+
+Offer scheduling round-robins the finite set of peers and both streams. Object fetching round-robins outstanding immutable objects/fragments using a FIFO circular work queue: a serviced still-incomplete item is requeued at the tail and new items append at the tail. Each fixed queued item has only finitely many items ahead at any finite point, so continuing arrivals cannot starve it. Network receive work, local transactions, offer work, and request work are also fairly scheduled; no worker holds a local transaction while waiting for a packet.
+
+### 8.2 Immutable-object transfer
+
+Objects are split into fixed L-byte body chunks, with one chunk for an empty byte encoding. The requester repeats `GET(ticket,key,chunkIndex)`. A ticket is the source update or certificate whose retained root/header pins the object. Starting with chunk zero learns the total chunk count. The source answers with a fixed `DATA(ticket,key,index,total,bytes)` packet for that immutable chunk. The requester retains received chunks, requests every missing index fairly, and publishes the object only after complete assembly and decoding.
+
+Tree nodes name child object keys. Once a node is decoded, missing child nodes are requested under the same ticket. ClosedTree becomes true only after both child closures are true; EMPTY is always closed. Nodes and records already held are reused across tickets and updates and acquire a pending-ticket pin before the cached-object fast path returns. Fetching does not apply an account effect or advance V. Event headers contain references, not a partial user-visible bulk deletion.
+
+Source tickets remain serviceable until their receiver has incorporated the update or processed the certificate. After all recipients have done so, stale requests can be ignored. A locally deleted record may become unavailable before a concurrent duplicate-admission ticket retires only under Section 9: every recipient already accepted that ID and therefore has either its complete record or permanent deletion. Pending payload requests recheck available complete copies and local deletion and are cancelled when unnecessary. A missing still-required record, header or target is an implementation error, never an instruction to fetch from the external system.
+
+### 8.3 Eventual-incorporation argument
+
+Fix a source update u and destination p. Only finitely many own-origin updates precede u. If the current head offer remains unacknowledged, its fixed OFFER is sent infinitely often by fair scheduling and delivered under A-07. If an object fragment remains needed, its fixed GET is sent infinitely often; infinitely many delivered GETs cause the fixed DATA response to be sent infinitely often, so that chunk is eventually delivered. Each object and target DAG has finite size. Complete assembly and tree-closure tasks are fairly scheduled. Source retention prevents the needed objects from disappearing.
+
+Causal dependencies form a finite acyclic past for each accepted update. Induct over that past and over source sequence: predecessor heads eventually incorporate, enabling the fixed update; then its finite local transaction runs. The fixed APPLIED receipt is sent on every subsequently delivered duplicate offer. If receipts keep getting lost, offers and hence that same receipt repeat infinitely, so A-07 eventually delivers a receipt. The stream advances. New local updates append behind old work and cannot invalidate this argument.
+
+Apply this argument to every source and destination. Every accepted logical update, including generated acknowledgements, neutral closes, and superseded message/reminder effects, eventually incorporates while updates continue. If updates cease, the finite remaining prefixes incorporate everywhere and the semantic projection converges. Complete never-deleted records are supplied by their admission source and remain locally available at every accepting replica. Local computation never depends on this progress argument for operation completion.
+
+## 9. Retirement, payload cleanup, and target-node collection
+
+### 9.1 Operation-header retirement
+
+At source r, `stable = min(V[r], AppliedBy[p] for every p != r)`. Every dot `(r,n)` with n <= stable has been incorporated by every fixed replica. The source may retire these Outbox entries in increasing order. V and all semantic facts remain; replay is recognized by prefix. This is an asynchronous reclamation condition, not a global barrier: no operation or replica pauses waiting for all-member receipt.
+
+Before removing a DELETE_ONE or DELETE_ALL header with a nonempty target, create a certificate with the next local certificate number k, containing its original delete dot, conversation, and exact target root. Pin the root in CertOut[k] before unpinning the update. The certificate states that every replica has incorporated this particular deletion. All replicas are trusted, so a statement emitted only by this rule requires no cryptographic protocol. No certificate is created for an unconfirmed deletion. An empty deletion target has no payload to reclaim: retire its confirmed business header without emitting a certificate or advancing certSeq. Its original logical update still propagates normally. Certificate numbers enumerate emitted certificates and need not equal delete-dot sequence numbers.
+
+When retiring an own-origin ADMIT, set Messages[m].allAccepted=true after all-member APPLIED evidence, before forgetting its header. This evidence remains local and monotone. If m is already locally deleted, release its payload and encoded bytes; otherwise retain its visible record. When m later becomes deleted, the same test permits immediate release. An admission receipt at only some peers is insufficient.
+
+The safety lemma is per destination: known prior acceptance plus permanent state retention means either m is still visible with a complete record, or it is deleted and needs no payload. Thus allAccepted plus local deletion suffices to stop serving this source's copy. A never-globally-admitted deleted record remains retained, preventing the initial-delivery counterexample. Source headers and exact targets still obey the all-member retirement rule; this optimization removes no logical update.
+
+### 9.2 Deleted-payload certificates
+
+Process the certificate locally and disseminate it through the separate reliable certificate stream. The receiver verifies its origin, consecutive certificate sequence, and `V[delete.origin] >= delete.sequence`, then fetches its complete target root. Every target must already be deleted at the receiver. For every target, set globallyDeleted=true and allAccepted=true, and remove its complete payload if present. Keep immutable header, acceptance membership, ack, and deleted facts. No history, unread count, reminder, V, or active state changes.
+
+The receiver then advances CertV[origin] and returns fixed CERT_DONE. Repeated offers below CertV only repeat the receipt. Once every peer processed a certificate, its source removes CertOut's entry and releases its root pin. Certificate processing is idempotent and may use Covered[GC,node]. No latest GC root is retained solely for caching: pending/transaction pins protect the receiver until completion, and CertOut protects the source until all fixed peers confirm. On completion only these live obligations and any overlapping business/index roots retain the nodes. A later distinct certificate may need to refetch and revisit collected nodes; this is an explicit memory/traffic trade-off. Replay of the same certificate is still recognized by CertV without fetching its target.
+
+Safety follows because all fixed replicas had applied a permanent deletion before the certificate was created. No replica can later need that payload to expose the ID. A concurrent or future duplicate ADMIT can incorporate without it, since each replica already has the deletion. A freshly externally supplied duplicate after globallyDeleted may be durably accepted as deleted without retaining its complete bytes. A still-pending old GET is harmless; its recipient can already cancel that need from local deletion. Never-deleted records are never removed. Payload copies and delayed chunks already in the network are irrelevant to logical deletion and may be discarded on receipt.
+
+Certificates are storage-control information, not new business updates or new deletions. They require eventual processing for this design's cleanup progress, but they do not enter V or fabricate causal precedence among business events. Their own counter and prefix state prevents unbounded per-certificate replay sets.
+
+### 9.3 Target-node collection
+
+Run finite local mark-and-sweep when desired, including after retirement, with roots:
+
+- Current VisibleIDs and IncomingIDs roots for every conversation.
+- All target roots in live Outbox and CertOut entries.
+- Target roots and already received child graphs pinned by pending event/certificate transfers and an in-progress transaction.
+- KeepRoot's latest target for each `(origin, conversation, ACK_OPEN/ACK_AUTO/DELETE_ALL/DELETE_ONE)`.
+
+Traverse only locally stored nodes; unresolved referenced nodes remain pending requests. Remove unmarked node objects, ClosedTree/extrema entries, and Covered memos for those nodes. Drop completed fragment staging once its decoded object or processed prefix makes it redundant; cancel obsolete tasks after incorporation/receipt progress. Canonical-byte caches are owned by the corresponding object and are not independent retention roots: retiring a header, collecting a node, or safely removing a payload also releases its cached encoding, except for transient in-flight or query pins. Do not reset any sequence counter. Sources retain every object reachable from a live ticket; receiver-side collection is allowed to require refetching an unretained old target under a later live ticket.
+
+This rule removes only representation objects. Message acceptance/ack/deletion flags, reminder vectors, V, receipt prefixes, and storage-safety flags persist. Deleted IDs cannot be forgotten merely because a certificate exists: external redelivery remains possible. No TTL, bounded-disconnection assumption, or claim of bounded lifetime metadata is made.
+
+## 10. Computational, storage, and communication costs
+
+Use D-03's parameters. Let lambda be the maximum balanced-map lookup cost over the current message, object, memo, pending-work, and protocol tables. For example, O(log(Z + M + W + W_gc + F + NK + 2)) comparisons bounds it when W_gc counts pending certificates and F counts fragment/request bookkeeping entries. Tree key updates cost O(log(V_c + 2)). Byte copying/serialization and output costs are added explicitly.
+
+| Operation | Worst-case local work, excluding packet waiting |
 |---|---|
-| ReceiveMessage(m) | Complete valid incoming record is already supplied. Store/reuse the immutable record; append/apply ADMIT. If it creates incoming visibility in the active conversation without acknowledgement, append/apply AUTO_ACK before commit. |
-| SendMessage(m) | Require the successful external acceptance and complete valid outgoing record described by FR-02; otherwise same admission path. Optional external delivery of outgoing records to other devices uses this same record-admission path without a new external send. |
-| OpenConversation(c) | No active-status precondition. Capture exactly incomingIds[c] before mutation, reuse/allocate its immutable target encoding, set active=c, append/apply OPEN. The previous active conversation loses only local active status. |
-| CloseConversation(c) | Require active=c. Set active=none, append/apply CLOSE. Replicated account state does not change. |
-| DeleteMessage(c,m) | Require m in visibleIds[c]. Append/apply DELETE_ONE with that ID. |
-| ClearHistory(c) | Capture exactly visibleIds[c], including outgoing and acknowledged messages. Reuse/allocate target encoding, append/apply CLEAR_HISTORY. Empty targets are allowed. |
-| SetReminder(c) | Require reminder[c]=false. Append/apply SET. |
-| ClearReminder(c) | Require reminder[c]=true. Append/apply RESET, using its pre-state ctx as cancellation coverage. |
-| QueryConversation(c) | Return complete records in visibleOrder[c], unread[c], reminder[c] from one state. |
-| QueryConversationList() | Return the unordered set of K `(c,unread[c],reminder[c])` summaries from one state. |
+| New complete external admission | O(record bytes + N + lambda + log(V_c + 2)); incoming active adds a singleton ACK_AUTO header and comparable metadata work. |
+| Duplicate external admission | O(record validation/read bytes + N + lambda); no new visible/index entry. Existing immutable payload bytes can be reused. |
+| Open | Root capture O(1); O(N + (1 + t_new)lambda) target processing. A first target can have t_new = O(a); an unchanged covered root has t_new = 0. |
+| Close or SetReminder/ClearReminder | O(N + lambda), including context creation and reminder max/existence tests. |
+| Individual delete | O(N + lambda + log(V_c + 2)). |
+| ClearHistory | Root capture O(1); O(N + d(lambda + log(V_c + 2))) worst case for new deletion facts. Empty/covered targets are cheaper. |
+| Remote application | O(N) readiness/context work plus the corresponding effect cost; add singleton auto-acknowledgement when needed. Missing objects are staged, not waited for inside the transaction. |
+| Object service and staging | A chunk request/response costs O(lambda + chunk bytes + packet-header bytes) local work; first-fragment setup for an object with q chunks adds at most O(q lambda) request/slot initialization, and complete assembly/decoding costs O(object bytes + q). Closing newly fetched target nodes costs O((1 + z_new)lambda) key/map work. Repeated packet work is charged each time. |
+| QueryConversation | O(V_c + full output bytes + lambda) with ordered traversal and the exact reminder cache. |
+| QueryConversationList | O(K) array accesses and output summaries using LiveSettingOrigins. The count needs O(log(N+1)) bits per conversation. |
+| Stable-deletion certificate | O(1 + target nodes newly visited times lambda) plus payload removal bookkeeping; no physical-erasure claim. |
+| Receipt and log retirement | Receipt bookkeeping costs O(lambda) plus packet-field processing. Retiring k confirmed headers/certificates costs O(N + k lambda), plus GC-target application work for any newly created deletion certificates. |
+| Node tracing | O(number of retained roots + stored reachable edges + stored node count) plus dictionary-management costs; finite local background work. |
 
-Automatic acknowledgement uses exactly the newly visible unacknowledged incoming ID produced by an ADMIT. This design incorporates one remote event per transition, so at most one AUTO_ACK is needed by that event. All earlier visible incoming messages of an active conversation are already acknowledged by induction. An already applied acknowledgement prevents a redundant auto event. Remote OPEN does not change active. Closing before incorporation prevents an auto-ack based on the old activity, even if the record bytes arrived earlier.
+Persistent indexes allocate O(log(V_c + 2)) nodes per visible insertion/removal. Each message is inserted visibly at most once and removed at most once at a replica. Whole-update staging needs the complete referenced DAG and any full record before commit. An implementation can use a local write set or persistent roots; copying the entire account state per operation is not required by the atomicity pseudocode.
 
-When an event is already incorporated (`sequence <= vv[origin]`), reception only resends a fixed APPLIED response and updates transport housekeeping. It has no account effect and creates no AUTO_ACK. An independent new ADMIT event for an already accepted ID similarly creates no new visibility. A deleted ID never returns to any visibility index.
+At replica r, storage separates: complete visible bytes B_vis; deleted bytes B_dead lacking allAccepted or stable-deletion evidence; immutable accepted-message headers/flags O(M ell); reminder arrays O(KNw) plus O(K log(N+1)) cache bits; incorporated/receipt/certificate prefixes O(Nw); source headers O(Nw W_r); pinned target DAG Z nodes; pending object fragments and header staging; and local query indexes O(M ell). Certificate queues and their roots are additional pending work, even when business Outbox is drained. Canonical encodings, staging, and pinned query outputs must be counted if they create additional byte copies; two ownership references to one immutable blob do not count twice. Repeated neutral actions and duplicate admissions grow source backlog linearly while any peer remains unconfirmed, then are summarized by prefixes. Repeated reminder toggles do not permanently add one setting record per toggle.
 
-## 7. Exact target reuse
+For one destination, useful incremental bytes are the missing record bytes plus O(Nw + ell) for each update header and O(z_new ell) for missing target nodes, plus certificate headers/targets and request/receipt framing. Root object encodings include height, keys, and child IDs; ell must include those variable-length fields. A source fanout uses N-1 logical endpoint streams; it does not flood each received update from every replica. A record is fetched once per destination while retained, independently of the number of ADMIT dots for it. Previously discarded unnecessary objects can be fetched again and must be charged again.
 
-First compare the current relevant membership generation with lastTargetVersion[c,kind]. If equal, reuse lastTarget directly: no membership change has occurred since its exact capture. Otherwise materialize the origin's pre-state target as canonical tuple T. Compare T by exact ID equality with the previous target; reuse the reference if equal, or use EMPTY/ONE for size zero/one, or store TARGET(newEventDot)=T. Update both lastTarget and lastTargetVersion to the captured reference/current generation, even if equality reused an older reference. The candidate event dot is known before creation because local transactions are serialized. No counter can wrap, decrease or be reset independently of these caches.
+First synchronization among initialized replicas transfers all pending admitted records and updates needed by those replicas, with no external reread. Reconnection transfers the retained source suffix after that peer's last receipt, plus any replay caused by lost receipts; the receiver's V suppresses reapplication. Pending sources elsewhere also resume their own streams, resolving cross-origin dependencies. Already held records/closed target nodes are reused. In a no-loss run, the fragment scheme uses one request and one data response per fetched fragment, plus offers and processing receipts; unsolicited or overlapping retries can add packets even without loss and are charged to R_wire. Actual wire bytes are the sum of every transmitted packet's body and framing h. A-07 supplies eventual delivery, not a bound on R_wire.
 
-Reusing a target does not reuse an event: every invocation still has a fresh dot and ctx and the same exact target T as S2-r1. All blob arrays remain immutable and retained. A receiver uses the original target rather than recomputing it from current visibility. For OPEN or AUTO_ACK, ApplyAck returns immediately if the target reference is in coveredTargets. Otherwise it iterates the entire original target, applies its acknowledgement, and adds the reference to coveredTargets after the loop in the same transaction. This is safe because the cache certifies T is already contained in the monotone acked set. It skips no event logging, vector advance or dissemination obligation. Other event kinds never use this shortcut.
+Steady state after all receipts, certificates, and tracing contains O(M) semantic records, O(KN) counters, and up to O(NM) retained latest-target nodes, with visible payload only. During prolonged disconnection, W_r and B_dead may grow without a fixed bound, and pinned persistent versions can approach O(NM log(M + 2)) lifetime-created nodes across sources. These are practical trade-offs identified in D-03; later checkpoints or earlier deletion-aware transfer would require additional specified rules and proofs.
 
-The generation equality and coverage-subset invariants are proved in D-05's S4 appendix and checked by `../stage_4/TargetCache.tla` and cache_experiment.py. This optimization removes repeated scans of unchanged targets; it does not share overlapping arrays, change wire traffic, or reduce historical retention. D-08 supersedes D-03's preliminary local-operation costs.
+## 11. Requirement and verification handoff
 
-## 8. Synchronization protocol
+| Requirements | Defining rules and Stage 1 obligations |
+|---|---|
+| FR-01–FR-02, SR-06, CR-03–CR-05 | Sections 2–6 and 9: immutable ID admission, full visible records, permanent deleted flag, all-member-safe payload removal; P-01–P-04, O-02–O-03. |
+| FR-03, CR-06–CR-07 | Sections 4–6: exact open root, local active control, singleton automatic effect in the same transaction; P-05–P-07. |
+| FR-04–FR-05, SR-02–SR-03 | Sections 2, 5–6: immutable target trees and atomic complete application; P-09, P-14. |
+| FR-06–FR-07, SR-04–SR-05 | Sections 4–7: guarded settings and causal max cancellation; P-08, P-10. |
+| FR-08, CR-11, CR-13 | Sections 3–5 and 7: query indexes, fixed conversation summaries, local switching and projection isolation; P-10–P-11. |
+| FR-09, CR-10 | Sections 5–6 and pseudocode: finite local transactions with no communication waits; P-12–P-14, L-04. |
+| SR-01, CR-01–CR-02, CR-08–CR-09, CR-12 | Sections 6–9: causal prefix readiness, CRDT laws, stable retries, receipts and retirement; P-15–P-16, L-01–L-03. |
+| DC-01–DC-05 | Sections 1–2 and 7–9: explicit CRDT, no global lock/barrier/consensus, no central management order, no physical-clock correctness, no library-only definition; O-01, O-04–O-06. |
+| ER-01–ER-06 | Section 10 and D-03: parameters, local/remote/query costs, useful versus actual traffic, retention/growth/cleanup, equivalent baseline; E-01–E-06. |
 
-### 8.1 Communication interface and framing
-
-`SEND(destination,bytes)` submits an unreliable packet between replicas, possibly over relays. Its only network guarantees are A-06–A-07: after disruption, every pair is reachable, and infinitely repeating a fixed packet to a reachable endpoint yields infinitely many deliveries. The design does not assume direct physical links, simultaneous pre-reconnection availability, reliable routing delivery per attempt, clock bounds, or a special server. It uses A-07 at its stated reachable-endpoint boundary; any relay is merely part of that permitted network path. The origin retains the information, so relay storage is not a custody assumption.
-
-Choose a positive finite payload chunk bound f as a protocol constant. Encode each object once into immutable bytes, split into deterministic nonoverlapping chunks of at most f bytes, and include object kind/key, current stream head dot, source/destination, total length, chunk count, and chunk index in each DATA packet. An empty encoding still has one chunk. The same chunk retransmission has exactly the same bytes and headers. Length and index bounds are checked before storage. A complete object is installed only after all chunks are present and the deterministic decoding succeeds. Conflicting bytes for an identical immutable key are excluded by A-03/A-08 and the algorithm; detecting them is an implementation-error check, not a Byzantine protocol.
-
-Control packets are immutable tuples: `CHUNK_ACK(head,key,index)`, `NEED(head,key)`, `PROBE(head)`, and `APPLIED(head)`, with endpoints. They do not piggyback a changing timestamp or vector. Repeated responses have the same bytes, allowing A-07's fixed-packet clause to apply to replies as well as data.
-
-### 8.2 Outbound streams
-
-For each other replica q, r's head is event `(r,outApplied[q]+1)` if that event exists in events. Creating new local events does not replace this head. Start/retry its EVENT chunks; retain per-chunk acknowledgements for that head. Keep sending the fixed PROBE for the head until APPLIED arrives, even after all EVENT chunks have been acknowledged. On a valid NEED for a target or record referenced by the head, enqueue its immutable chunks once, retaining acknowledgement state rather than restarting it on repeated NEED.
-
-Only a trusted APPLIED from q advances outApplied[q], monotonically. Since incorporation is causal and contiguous, an APPLIED for sequence n proves all this origin's events through n are incorporated there. Outbound state for covered heads may then be dropped. The next own-origin event becomes eligible. Old chunk acknowledgements, probes, and requests cannot decrease the prefix or reopen an old head.
-
-### 8.3 Reception, object fetching, and incorporation
-
-A received event with sequence at or below vv[origin] gets APPLIED immediately. Otherwise it is the next stream head; future sequence gaps cannot be emitted by this stop-and-wait sender to a retained-state receiver, because the sender requires APPLIED to advance. Assert this invariant, and do not reinterpret a gap as incorporation. Assemble its EVENT object, store the resulting pending event, and fetch missing referenced objects independently of causal eligibility.
-
-A missing target blob is requested from the event's origin until complete. A missing record chooses one pending referencing head as `fetch[mid]`; all other pending admissions for that ID wait on the same record cache. Only this chosen source/head is requested, repeatedly, until the record is available. It cannot advance past that ADMIT while the record is missing at the destination, and it retains the record permanently. Thus no failover assumption is needed for progress after A-07 connectivity. If the complete record arrives externally in the meantime, the fetch is satisfied; subsequent redundant transfer bytes are ignored/acknowledged safely.
-
-Receiving a complete record or target installs a cache object but does not apply any account effect. A fair ready-event scheduler checks heads from all origins. For a complete event whose ctx is dominated by vv and whose objects are ready, it takes the local transaction, rechecks readiness, applies the full event, advances vv, logs it, and generates/applies any required AUTO_ACK before releasing the transaction. Only after the durable commit does it send APPLIED to that event's origin. A PROBE received later resends APPLIED if covered; otherwise it refreshes any still-missing object request. Dependency absence is not resolved by skipping an event.
-
-There is no separate request protocol for missing causal predecessor events: their origins already have persistent own-origin streams to every replica. All those streams must be serviced independently. A causal wait on one incoming head does not block reception, object assembly, other eligible heads, or local user operations.
-
-### 8.4 Fair service, retries, and progress
-
-Use round-robin service of local invocations, incoming packet processing, complete-ready-event checks, and outbound/request/probe tasks. Local invocations and packet arrivals enter FIFO queues; each has finitely many predecessors at insertion in a finite execution prefix. Each remote origin gets readiness checks independently. Within transmission work, pending frames are in a FIFO round-robin queue: service one, then append it to the tail if still required. Insert new tasks at the tail and never reset an existing task's position. A fixed pending task therefore receives infinitely many service opportunities if it remains pending. Operations/chunk handling are finite local work; no queue class waits for a remote reply while holding the local transaction.
-
-If a required DATA chunk never gets acknowledged, it is sent infinitely often. Under A-07 it is delivered infinitely often and the receiver sends the same CHUNK_ACK infinitely often; either that acknowledgement or a later APPLIED eventually arrives. A lost NEED is repeated unchanged. On its delivery the source retains the requested chunk tasks until acknowledged or the head is incorporated. If the update has already incorporated but APPLIED was lost, unchanged PROBE repetitions elicit unchanged APPLIED repetitions. A finite object thus eventually assembles whenever required. Repeated NEED does not replace its chunk identity or erase received progress.
-
-For an arbitrary accepted event u and destination q, induct over u's finite causal past and its earlier own-origin events. Those predecessors eventually incorporate at q, allowing u to become its source's head and satisfy ctx. u's immutable event and objects eventually arrive by the preceding argument. Readiness remains enabled until fair processing incorporates u. There is no cycle among causal predecessors; any cross-stream wait cycle would contradict strict causal precedence. Each new AUTO_ACK is another accepted finite-past event covered by the same argument. Continued new work is queued behind existing heads/tasks and cannot invalidate this induction. This establishes the proposed CR-02 progress argument, rather than assuming updates eventually arrive.
-
-## 9. CRDT laws and refinement argument
-
-The account core is
-
-```text
-X = (accepted, deleted, acked, setMax, clearMax)
-X <= Y iff each set is included and each vector entry is <= its counterpart.
-join(X,Y) = (set unions, componentwise vector maxima).
-```
-
-Union/max are associative, commutative and idempotent. Each event contributes a fixed inflationary delta: an admitted ID, exact acknowledged/deleted IDs, a setting dot's sequence, or a RESET's fixed ctx. Different admissions of one ID add the same set element. The record/target/event maps also combine by compatible immutable union. Metadata vv represents complete prefixes and is only advanced together with complete effects; joining vv alone or replacing account state with a received vector is not a defined operation. Query indexes, active status, and network queues are not independent joinable CRDT state.
-
-For any fixed set of incorporated valid events, X is its join and equals the Stage 1 accepted/deleted/acknowledged projections. For reminder settings from origin o, all their sequences are totally ordered. RESET covers exactly those with sequence <= its ctx[o], because causal incorporation has no gaps. The union of all incorporated resets covers the prefix through clearMax[c][o]. There is an uncancelled incorporated setting from o iff the largest setting sequence setMax[c][o] exceeds that coverage; keeping only the maximum loses no reminder meaning. This proves equivalence to D-02's setting/cancellation sets, including concurrency and transitive cross-conversation causality.
-
-Indexes are updated by the exact before/after membership predicates in Section 5. ADMIT requires a complete locally stored record, so every visible record is complete. Deletion is permanent by message ID, independent of admission dot. All incoming visibility in active is acknowledged before a boundary; induction from empty active state proves unread=0 there. Local SET's fresh dot exceeds every previously observed reset's coverage of its own origin. Local RESET's ctx covers all incorporated settings, so it clears the local reminder; concurrent unseen settings remain uncovered. Other conversations' projections never change as a side effect.
-
-Thus the construction has a direct refinement argument for D-02 P-01–P-12. Its union/max algebra gives convergence for the same complete update set; generated acknowledgement events must be included in that comparison. Fair dissemination gives P-14, and finite quiescent update sets then give P-15. Finite local loops over available state give P-13. A finite number of external/user events creates only finitely many additional auto-acks: at most one first visible transition per incoming message per replica, and duplicate transport generates none. The proof claims remain subject to the independent verification/repair work required in Stage 3.
-
-## 10. Cleanup, limitations, and requirement handoff
-
-Safe cleanup in S4-r1 is limited to:
-
-1. Partial assemblies and pending event references for a head once vv covers it; the event is in events and any complete objects are retained.
-2. Outgoing chunk queues/bitmaps and probes once peer APPLIED covers the head; the durable source log remains.
-3. A missing-object request/fetch entry once its complete object is cached or its head is already incorporated. Delayed responses can only add compatible cached data or elicit APPLIED.
-4. Previous lastTarget cache pointers when replaced; their referenced immutable arrays remain in targets. Coverage markers may be discarded without changing acknowledgement effects; retaining them gives the stated repeated-target cost bound. Invalidating a lastTarget cache requires marking its generation invalid together with the pointer; this revision keeps those caches initialized and updated rather than dropping them.
-
-Do not remove any events, complete records, target arrays, accepted IDs, acknowledgement IDs, deletion IDs, or reminder vector information. Every visible full record remains local, and every record originally supplied to an origin remains available to its receivers. Deleted payloads can therefore still be transmitted on retained-state reconnection in this revision; this is a cost limitation, not a payload omission claim. Safe future deleted-payload removal needs a new proof/protocol as discussed in D-03. Forgetting deletion identity remains unsafe under future external redelivery even after all-replica agreement.
-
-No global locking/barrier/consensus is used; all completion depends on finite local work (FR-09; DC-02). Replica sequences order only one origin's events; they are not a centralized definitive order (DC-03). No physical clock enters correctness or conflict resolution (DC-04). The core laws and operations are explicit, rather than delegated to a CRDT library (DC-01, DC-05). Message source retention and demand transfer meet the stated SR-06 responsibility without external refetch. D-03 supplies preliminary ER-01–ER-06 costs and the equivalent full-state reference.
-
-All Section 15.2 definition items are addressed here and in pseudocode. The final cost/evidence/limitation ledger is in Stage 4 D-08–D-10. No material semantic blockers or pending decisions were found. The concrete packet/queue/index implementation remains unmechanized; bounded event and cache checks are not production-code certification. Remaining bottlenecks include O(N) event contexts, permanent historical metadata/payloads, changing-target duplication and stop-and-wait latency. Final independent acceptance is not asserted.
+This is the final candidate after Stage 4 optimizations: exact cached reminder cardinalities, omission of empty deletion certificates, no long-lived completed-GC root cache, and earlier locally deleted-payload release after confirmed all-member admission. Business updates, causal contexts, source windows and atomicity are unchanged. Stage 3 artifacts and the Stage 4 complexity/traceability reports record current proofs, bounded checks, measurements, trade-offs and evidence limits. No unresolved semantic decision is known.

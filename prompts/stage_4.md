@@ -18,5 +18,6 @@ Produce under workspace/stage_4/:
 - limitations.md (D-09).
 - traceability_matrix.md (D-10).
 
-Submit a consistent final design package and report all remaining requirements or work
-for human review. Feedback continues from the current files.
+Submit the final candidate for human review when Section 16.3's completion conditions
+are met. If work is interrupted, report the remaining work and its impact under Section 20.
+Feedback continues from the current files.

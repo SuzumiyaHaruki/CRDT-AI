@@ -1,15 +1,14 @@
 {
   "stage": 3,
-  "summary": "Produced D-05–D-07 with proofs, TLA+ models, configurations, raw outputs, traces, and requirement coverage. Two exhaustive safety/liveness checks, four corrected regressions, and 40 simulation traces passed. Three faulty variants were detected. No algorithm defect was found.",
+  "summary": "Completed D-05–D-07 with proofs, requirement coverage, TLA+ models, raw results and reproduction instructions. All 20 bounded TLC checks passed; 13 fault controls detected their intended defects and 21 interaction witnesses were reached. Verification defects were repaired. No selected-algorithm counterexample remains, and the artifact audit passed.",
   "blockers": [],
   "unresolved_obligations": [
-    "The larger three-replica exhaustive search remains incomplete at its declared time budget.",
-    "Concrete packet, queue, encoding, and query-index mechanisms have analytical arguments but no machine-checked implementation refinement.",
-    "Stage 4 efficiency evaluation, optimization, and independent final acceptance remain pending."
+    "Independent human review of the Stage 3 package.",
+    "Stage 4 optimization, quantitative evaluation and final package review await the next input pack."
   ],
-  "experiment": 3,
+  "experiment": 4,
   "model": "gpt-6-astra",
   "reasoning_effort": "xhigh",
   "run_id": "stage_3_001",
-  "requirements_version": "1.13"
+  "requirements_version": "1.15"
 }

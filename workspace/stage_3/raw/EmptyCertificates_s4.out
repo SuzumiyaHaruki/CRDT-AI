@@ -1,0 +1,31 @@
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed 20261201 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 5600] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_3\EmptyCertificates.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{e7b24063-1a01-4b3b-9313-82446a9aa9bb}\AC\Temp\tlc-16062536679910195316\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{e7b24063-1a01-4b3b-9313-82446a9aa9bb}\AC\Temp\tlc-16062536679910195316\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{e7b24063-1a01-4b3b-9313-82446a9aa9bb}\AC\Temp\tlc-16062536679910195316\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{e7b24063-1a01-4b3b-9313-82446a9aa9bb}\AC\Temp\tlc-16062536679910195316\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{e7b24063-1a01-4b3b-9313-82446a9aa9bb}\AC\Temp\tlc-16062536679910195316\_TLCTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{e7b24063-1a01-4b3b-9313-82446a9aa9bb}\AC\Temp\tlc-16062536679910195316\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{e7b24063-1a01-4b3b-9313-82446a9aa9bb}\AC\Temp\tlc-16062536679910195316\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module EmptyCertificates
+Semantic errors:
+
+*** Errors: 1
+
+line 15, col 45 to line 15, col 45 of module EmptyCertificates
+
+The operator > requires 2 arguments.
+
+
+Starting... (2026-12-01 12:41:53)
+Error: Parsing or semantic analysis failed.
+Finished in 00s at (2026-12-01 12:41:53)

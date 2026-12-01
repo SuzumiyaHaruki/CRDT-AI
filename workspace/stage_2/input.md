@@ -4,9 +4,9 @@
 
 ### 15.1 Candidate Design Evaluation
 
-Compare materially different feasible approaches by state representation, incorporation mechanism, correctness argument and implementation complexity. Give preliminary parameterized costs under Section 10, workload priorities, likely bottlenecks and a baseline with equivalent semantics.
+Derive representative workloads and priorities from the usage patterns in Section 10. Compare materially different feasible approaches by state representation, incorporation mechanism, correctness argument, implementation complexity and computation, communication and long-term storage costs across those workloads. Identify dominant bottlenecks and establish a baseline with equivalent semantics.
 
-Select an approach based on correctness and costs for those priorities. Explain the trade-offs and when another candidate would be preferable. If only one feasible approach is found, explain why the alternatives considered were rejected.
+Select an approach based on correctness and these costs. Justify higher costs in priority workloads by semantic requirements, system-model limits, specific cost trade-offs or correctness obstacles in alternative designs; identify feasible reductions for subsequent optimization. Greater modeling or proof effort alone is insufficient. Explain when alternatives would be preferable, or why they were rejected if only one approach is feasible.
 
 ### 15.2 Complete Algorithm Definition
 

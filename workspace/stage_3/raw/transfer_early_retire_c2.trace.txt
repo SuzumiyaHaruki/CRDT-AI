@@ -1,0 +1,45 @@
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ pending = FALSE
+/\ online = TRUE
+/\ received = {}
+/\ applied = FALSE
+/\ offer = FALSE
+/\ everOffered = FALSE
+/\ stable = FALSE
+/\ retained = TRUE
+/\ requests = {}
+/\ known = FALSE
+/\ receipt = FALSE
+/\ churn = FALSE
+/\ data = {}
+
+State 2: <Offer line 13, col 3 to line 15, col 100 of module Transfer>
+/\ pending = FALSE
+/\ online = TRUE
+/\ received = {}
+/\ applied = FALSE
+/\ offer = TRUE
+/\ everOffered = TRUE
+/\ stable = FALSE
+/\ retained = TRUE
+/\ requests = {}
+/\ known = FALSE
+/\ receipt = FALSE
+/\ churn = FALSE
+/\ data = {}
+
+State 3: <Retire line 42, col 3 to line 44, col 109 of module Transfer>
+/\ pending = FALSE
+/\ online = TRUE
+/\ received = {}
+/\ applied = FALSE
+/\ offer = TRUE
+/\ everOffered = TRUE
+/\ stable = FALSE
+/\ retained = FALSE
+/\ requests = {}
+/\ known = FALSE
+/\ receipt = FALSE
+/\ churn = FALSE
+/\ data = {}

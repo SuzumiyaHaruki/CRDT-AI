@@ -1,0 +1,513 @@
+{
+  "method": "Five measured samples after one warm-up; no running recorded TLC process.",
+  "environment": {
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "command": [
+    "C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\query_experiments.py",
+    "queries_v1"
+  ],
+  "queries": [
+    {
+      "N": 2,
+      "K": 100,
+      "state": "inactive",
+      "baseline": {
+        "median_ns": 25900,
+        "samples_ns": [
+          25900,
+          31900,
+          26200,
+          25800,
+          25400
+        ]
+      },
+      "optimized": {
+        "median_ns": 3400,
+        "samples_ns": [
+          3200,
+          3800,
+          3500,
+          3400,
+          3400
+        ]
+      },
+      "median_ratio": 7.617647058823529
+    },
+    {
+      "N": 2,
+      "K": 100,
+      "state": "early",
+      "baseline": {
+        "median_ns": 20000,
+        "samples_ns": [
+          19100,
+          20300,
+          20000,
+          19900,
+          20100
+        ]
+      },
+      "optimized": {
+        "median_ns": 3400,
+        "samples_ns": [
+          2900,
+          3500,
+          3600,
+          3400,
+          3400
+        ]
+      },
+      "median_ratio": 5.882352941176471
+    },
+    {
+      "N": 2,
+      "K": 100,
+      "state": "last",
+      "baseline": {
+        "median_ns": 28000,
+        "samples_ns": [
+          27700,
+          28000,
+          28100,
+          28400,
+          27700
+        ]
+      },
+      "optimized": {
+        "median_ns": 3500,
+        "samples_ns": [
+          3000,
+          3500,
+          3500,
+          3400,
+          3500
+        ]
+      },
+      "median_ratio": 8.0
+    },
+    {
+      "N": 8,
+      "K": 1000,
+      "state": "inactive",
+      "baseline": {
+        "median_ns": 509100,
+        "samples_ns": [
+          536100,
+          551900,
+          497000,
+          491900,
+          509100
+        ]
+      },
+      "optimized": {
+        "median_ns": 33700,
+        "samples_ns": [
+          26500,
+          42000,
+          34800,
+          33700,
+          33600
+        ]
+      },
+      "median_ratio": 15.106824925816024
+    },
+    {
+      "N": 8,
+      "K": 1000,
+      "state": "early",
+      "baseline": {
+        "median_ns": 203900,
+        "samples_ns": [
+          190800,
+          278400,
+          235800,
+          203900,
+          197200
+        ]
+      },
+      "optimized": {
+        "median_ns": 35200,
+        "samples_ns": [
+          28700,
+          42100,
+          35500,
+          35200,
+          34600
+        ]
+      },
+      "median_ratio": 5.792613636363637
+    },
+    {
+      "N": 8,
+      "K": 1000,
+      "state": "last",
+      "baseline": {
+        "median_ns": 486300,
+        "samples_ns": [
+          486300,
+          519300,
+          489700,
+          483600,
+          486000
+        ]
+      },
+      "optimized": {
+        "median_ns": 33900,
+        "samples_ns": [
+          26300,
+          38600,
+          34000,
+          33700,
+          33900
+        ]
+      },
+      "median_ratio": 14.345132743362832
+    },
+    {
+      "N": 32,
+      "K": 1000,
+      "state": "inactive",
+      "baseline": {
+        "median_ns": 1476600,
+        "samples_ns": [
+          1466800,
+          1476600,
+          1475900,
+          1518500,
+          1548200
+        ]
+      },
+      "optimized": {
+        "median_ns": 34500,
+        "samples_ns": [
+          25600,
+          39400,
+          35900,
+          34500,
+          33800
+        ]
+      },
+      "median_ratio": 42.8
+    },
+    {
+      "N": 32,
+      "K": 1000,
+      "state": "early",
+      "baseline": {
+        "median_ns": 203100,
+        "samples_ns": [
+          198000,
+          213000,
+          211600,
+          199600,
+          203100
+        ]
+      },
+      "optimized": {
+        "median_ns": 34300,
+        "samples_ns": [
+          25500,
+          37600,
+          33700,
+          34300,
+          34500
+        ]
+      },
+      "median_ratio": 5.921282798833819
+    },
+    {
+      "N": 32,
+      "K": 1000,
+      "state": "last",
+      "baseline": {
+        "median_ns": 1644500,
+        "samples_ns": [
+          1631400,
+          2019600,
+          1894400,
+          1465900,
+          1644500
+        ]
+      },
+      "optimized": {
+        "median_ns": 36900,
+        "samples_ns": [
+          28300,
+          41100,
+          36900,
+          37100,
+          35200
+        ]
+      },
+      "median_ratio": 44.56639566395664
+    },
+    {
+      "N": 128,
+      "K": 1000,
+      "state": "inactive",
+      "baseline": {
+        "median_ns": 6070900,
+        "samples_ns": [
+          6308000,
+          6070900,
+          5788900,
+          5783100,
+          6156800
+        ]
+      },
+      "optimized": {
+        "median_ns": 36000,
+        "samples_ns": [
+          30600,
+          42100,
+          36800,
+          36000,
+          35300
+        ]
+      },
+      "median_ratio": 168.63611111111112
+    },
+    {
+      "N": 128,
+      "K": 1000,
+      "state": "early",
+      "baseline": {
+        "median_ns": 223900,
+        "samples_ns": [
+          219400,
+          235500,
+          223900,
+          227900,
+          218500
+        ]
+      },
+      "optimized": {
+        "median_ns": 33700,
+        "samples_ns": [
+          26200,
+          37800,
+          34300,
+          33600,
+          33700
+        ]
+      },
+      "median_ratio": 6.643916913946588
+    },
+    {
+      "N": 128,
+      "K": 1000,
+      "state": "last",
+      "baseline": {
+        "median_ns": 6017200,
+        "samples_ns": [
+          5842500,
+          6017200,
+          5708200,
+          6091300,
+          6182200
+        ]
+      },
+      "optimized": {
+        "median_ns": 35700,
+        "samples_ns": [
+          38500,
+          40400,
+          35700,
+          34600,
+          34000
+        ]
+      },
+      "median_ratio": 168.54901960784315
+    },
+    {
+      "N": 128,
+      "K": 10000,
+      "state": "inactive",
+      "baseline": {
+        "median_ns": 58955900,
+        "samples_ns": [
+          58955900,
+          57175600,
+          60715900,
+          55926600,
+          65080800
+        ]
+      },
+      "optimized": {
+        "median_ns": 618500,
+        "samples_ns": [
+          787400,
+          673900,
+          495400,
+          618500,
+          514000
+        ]
+      },
+      "median_ratio": 95.32077607113986
+    },
+    {
+      "N": 128,
+      "K": 10000,
+      "state": "early",
+      "baseline": {
+        "median_ns": 3070000,
+        "samples_ns": [
+          3070000,
+          2806600,
+          3977000,
+          2870700,
+          3535600
+        ]
+      },
+      "optimized": {
+        "median_ns": 610300,
+        "samples_ns": [
+          391400,
+          561400,
+          8850200,
+          690800,
+          610300
+        ]
+      },
+      "median_ratio": 5.030312960838931
+    },
+    {
+      "N": 128,
+      "K": 10000,
+      "state": "last",
+      "baseline": {
+        "median_ns": 69687000,
+        "samples_ns": [
+          69687000,
+          62255400,
+          95714600,
+          59013500,
+          125873100
+        ]
+      },
+      "optimized": {
+        "median_ns": 1177200,
+        "samples_ns": [
+          708300,
+          1177200,
+          1310600,
+          1116500,
+          1412800
+        ]
+      },
+      "median_ratio": 59.19724770642202
+    }
+  ],
+  "mutations": [
+    {
+      "N": 2,
+      "valid_set_clear_pairs": 1000,
+      "baseline": {
+        "median_ns": 184700,
+        "samples_ns": [
+          200900,
+          189700,
+          184600,
+          184700,
+          184100
+        ]
+      },
+      "optimized": {
+        "median_ns": 339800,
+        "samples_ns": [
+          331600,
+          328100,
+          341000,
+          339800,
+          346300
+        ]
+      },
+      "optimized_to_baseline_ratio": 1.8397401191120737
+    },
+    {
+      "N": 8,
+      "valid_set_clear_pairs": 1000,
+      "baseline": {
+        "median_ns": 472600,
+        "samples_ns": [
+          432800,
+          432700,
+          565400,
+          520300,
+          472600
+        ]
+      },
+      "optimized": {
+        "median_ns": 828100,
+        "samples_ns": [
+          824000,
+          823200,
+          836300,
+          1020100,
+          828100
+        ]
+      },
+      "optimized_to_baseline_ratio": 1.7522217520101566
+    },
+    {
+      "N": 32,
+      "valid_set_clear_pairs": 1000,
+      "baseline": {
+        "median_ns": 1381300,
+        "samples_ns": [
+          1343200,
+          1670900,
+          1381300,
+          1385200,
+          1371600
+        ]
+      },
+      "optimized": {
+        "median_ns": 2665900,
+        "samples_ns": [
+          2665900,
+          2650000,
+          2663400,
+          4095900,
+          3003800
+        ]
+      },
+      "optimized_to_baseline_ratio": 1.9299934843987547
+    },
+    {
+      "N": 128,
+      "valid_set_clear_pairs": 1000,
+      "baseline": {
+        "median_ns": 5214800,
+        "samples_ns": [
+          5214800,
+          5084900,
+          5824300,
+          5870700,
+          5155400
+        ]
+      },
+      "optimized": {
+        "median_ns": 10709100,
+        "samples_ns": [
+          11213900,
+          10233300,
+          11447400,
+          10411100,
+          10709100
+        ]
+      },
+      "optimized_to_baseline_ratio": 2.0535974534018564
+    }
+  ],
+  "seconds": 1.8501917000103276,
+  "sha256": {
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\query_experiments.py": "e249a8d15e99bc5e1f4dbb0baa2104ad3e4425184f457e29b8c9d7468c4a38b9",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\cost_experiments.py": "ad661ab3ecc7c4809e473cb83ccb32850ff91cfe02ab971de4f11da545502a30",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\pseudocode.md": "efc21f6d89d2e7415c09621af75ff1e8402eb7a3e907c13b7408bb6d100e3845"
+  }
+}

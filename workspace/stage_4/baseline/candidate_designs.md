@@ -1,124 +1,110 @@
-# D-03 — Candidate Designs
+# D-03 — Candidate Designs and Selection
 
-Status: Stage 2 initial selection, revision S2-r1. This document uses Stage 1 D-01 and D-02 without changing their business semantics or assumptions. The selected design is specified by `algorithm_specification.md` and `pseudocode.md`. Costs below are analytical estimates for explicit representations, not benchmark results. Independent verification and optimization evaluation remain assigned to later packs.
+## 1. Scope and decision
 
-## 1. Selection
+Select **C: causally incorporated deltas with shared immutable target trees and asynchronous retirement after receipt by every replica**. [D-04](algorithm_specification.md) defines the design, and [pseudocode.md](pseudocode.md) defines its executable-level rules. This decision uses the Stage 1 [requirements analysis](../stage_1/requirements_analysis.md) and [formal properties](../stage_1/formal_properties.md), without changing their business semantics or adding environmental assumptions.
 
-Select **B: causal operation deltas with exact reusable targets**. Its account data is a product of monotone message-identity sets and monotone reminder vectors. Immutable, uniquely identified operations carry causal contexts. Replicas incorporate complete operations in causal order, generate automatic acknowledgements atomically with visibility, and disseminate their own accepted updates through fair, retried per-destination streams. Full message records are transferred on demand and retained once per message ID at each replica.
+The selection prioritizes incremental traffic for large histories and repeated opening of mostly unchanged conversations. It shares target data across operations, deduplicates message payload by immutable message ID, and reclaims completed operation logs. It accepts an N-component causal context per update, causal head-of-line blocking of remote updates, and retention of outstanding headers while a replica is disconnected. These costs are explicit trade-offs, not semantic necessities. Workloads dominated by extremely many offline operations on small histories can favor candidate A.
 
-The decision prioritizes incremental traffic for growing histories, duplicate-admission safety, straightforward independent verification, and offline completion. Exact target blobs are reused for consecutive equal open/clear targets, reducing repeated transmission when a conversation is opened frequently without history changes. This does not eliminate target enumeration or the cost of many distinct overlapping targets. All operation metadata and complete records, including deleted records, remain retained in this revision. These are explicit storage costs, not correctness assumptions about bounded history or disconnection.
+This is an analytical selection, not a measured performance result. Stage 3 must verify the specified construction, and Stage 4 must evaluate the comparisons quantitatively. No material semantic question or human decision is pending.
 
-There are three feasible alternatives below. No business change or restrictive environmental assumption is requested. All candidates must use message-ID permanent deletion, exact observed targets, causal reminder cancellation, atomic bulk effects, complete visible records, and newly generated acknowledgements on active-conversation visibility. A plain LWW Boolean, admission-tag-only remove set, unread reset counter, or message-order watermark is not an equivalent candidate (D-01 Sections 3.1–3.7).
+## 2. Workloads and priorities
 
-## 2. Shared comparison parameters
-
-| Symbol | Meaning |
-|---|---|
-| N, K | Fixed replicas and conversations. |
-| M, V_c, I_c | Distinct admitted IDs including deleted ones; visible and visible incoming counts in conversation c at the replica being measured. |
-| B, B_vis, b_m | Bytes of all distinct complete admitted records; visible-record bytes; bytes of one record. |
-| L, L_a | Total accepted logical updates, including empty operations and automatic acknowledgements; admission-event count separately. L_a can greatly exceed M. |
-| t, t_open, t_clear | Exact operation target size; I_c for open; V_c for clear. |
-| w, mu, v | Encoded counter size, maximum encoded ID size in the measured prefix, and a vector size `v=O(N*w)`. Counters grow without wraparound; w is not a lifetime constant. |
-| E | Sum of encoded event bytes, `O(L*(v+mu+header))` for B; target lists and full records are outside E. |
-| J, Q, Q_b | Number, total member count, and total encoded bytes of retained distinct target blobs, keyed by immutable blob IDs. Equal content under different IDs may still occupy multiple blobs. |
-| DeltaL, DeltaQ_b, DeltaB | Events, target bytes, and record bytes missing at a retained-state receiver. |
-| f, F, X_b | Fixed positive data-chunk byte limit; number of useful data/control frames in a transfer; extra wire bytes from retries, duplicate/stale packets, and probes. |
-| W, Z | Pending delivery work and temporary assembly/transfer storage; their units must be reported for each experiment. |
-
-Local dictionary/index operations use balanced exact maps/sets with `O(log(2+M+L))` comparisons and linear traversal output. Key comparison and integer costs must be charged in a bit/byte model; the tables use unit comparison costs and charge explicit vector scans and serialized bytes separately. No expected constant-time hash-table assumption is needed. Receiving/decoding b bytes costs O(b); copying query results costs at least their output bytes.
-
-Network fairness gives no uniform finite upper bound on X_b or elapsed time. All traffic expressions describe useful transfers plus stated protocol overhead and X_b. N, K, M, L, and the loss schedule are independent parameters. Reconnection means an already initialized replica with retained state, not a new-device bootstrap.
-
-## 3. Feasible candidates
-
-### A. Full-state monotone snapshots — equivalent reference baseline
-
-Maintain accepted-ID, deletion-ID, and acknowledged-ID sets, complete records, a causal prefix vector, and two N-entry vectors per conversation: greatest setting sequence per origin and greatest reset-covered sequence per origin. A reminder is active when some setting maximum exceeds its reset coverage. Immutable snapshots include all these fields and their causal prefix. Merge whole snapshots by set/map union and componentwise maximum, then generate any required local automatic acknowledgements before exposing the result. Snapshots never copy another replica's active conversation. The snapshot prefix represents every incorporated update up to that origin's count, including equivalent no-op effects; all component contributions for those updates are present.
-
-Snapshots are frozen finite objects, retried in fixed chunks until complete incorporation is acknowledged. Each source-destination pair finishes its current snapshot and then captures another if local information advanced. It must not continually replace a pending snapshot with a newer one: the fixed-packet fairness argument would fail. Round-robin pair service and retained snapshots provide progress under continued operations. Snapshot reception can incorporate several complete updates atomically, which is permitted by FR-09. Automatic acknowledgements are local inflationary changes included in later snapshots.
-
-The core join is a product semilattice. The finite-snapshot protocol preserves complete causal effects and payloads at the merge boundary. Observed target effects are computed exactly at their origin and summarized in monotone sets; resets summarize causal prefixes. The convergence proof must show that the summary is equivalent to the original effects and that an entire bulk effect is present in every snapshot that claims its incorporation.
-
-Without retaining an operation log, converged resident state is approximately `O(B + M*mu + K*N*w + N*w)` plus indexes. A frozen pending snapshot can add this amount per outstanding destination if implemented by copying; persistent sharing can reduce copying but pins referenced data. Each full transfer costs `S=O(B + M*mu + K*N*w + N*w)` useful bytes. Repeating h synchronization cycles costs `O(h*(N-1)*S)` for one source sending to every peer; full mesh is another factor of N. Incremental or reconnection transfer still sends S regardless of DeltaB. An unchanged state needs no new snapshot, but a one-message change after a large history induces another full-state transfer.
-
-Local work is comparable to B's message/index updates and exact target enumeration. Remote merge examines O(M+KN) state entries plus payload/serialization bytes, rather than just missing effects. This baseline has the same application semantics, including automatic acknowledgement and reminder rules; concrete schedules may generate different acknowledgements because snapshots batch visibility differently. Compare equal workloads and report that scheduling difference, rather than claiming equal intermediate histories.
-
-Prefer A for small histories, infrequent synchronization, or when avoiding historical operation metadata matters more than repeated payload traffic. It is the reference baseline for ER-06. Its snapshot transport must receive the same fairness treatment as B; assuming reliable full-state delivery would be an unfair comparison.
-
-### B. Causal operation deltas with exact reusable targets — selected
-
-Represent each event by `(origin,sequence)`, a complete N-entry causal prefix, conversation, kind, and small arguments. Separate complete records by message ID from event metadata. Open and clear use an exact ID list, inline for zero/one member and otherwise in an immutable target blob. Compare a new target against the last target for that conversation and operation kind; reuse its reference if equal. Store every accepted event and every referenced blob permanently.
-
-Each origin has a stop-and-wait stream of its own events to every other replica. Streams proceed independently; a destination acknowledges only complete causal incorporation. Referenced objects are fetched independently of causal readiness. Sources retain all objects, and all origins keep servicing their streams. This permits an induction over finite causal pasts even when one stream is waiting on another. No local user operation waits for a stream.
-
-The account core uses set union and componentwise maximum; transport enforces causal prefixes and atomic effects. Record caches may contain received-but-unaccepted records, so they are not the visibility set. Duplicate events are suppressed by incorporated prefixes; independent duplicate admissions still create distinct causal events but project to one accepted message ID. Incoming new visibility produces a separate local acknowledgement event inside the same observable transition.
-
-Incremental useful transfer to a receiver is `O(DeltaL*(v+mu+header) + DeltaQ_b + DeltaB)` plus framing/control and X_b. Records are fetched from one selected supplier per missing ID, so distinct simultaneous admission events do not force multiple useful record downloads at that receiver. Equal recent target blobs are sent once and then referenced. Resident converged storage is `O(B + E + Q_b + M*mu + K*N*w)` plus indexes and small peer state. In particular, E grows with duplicate admission events even if B does not.
-
-The principal implementation costs are causal buffering, exact cache/index updates, immutable object assembly, and fair stream service. The principal weaknesses are O(N) event context, permanent event logs, retained deleted payloads, and potentially large Q_b when targets change repeatedly. They are measurable trade-offs for a small explicit verification surface. No membership barrier is needed to make progress or to reclaim transient transport buffers.
-
-### C. Causal-cut target encoding with retained historical indexes
-
-Use B's causal event stream, but encode open/clear targets by the event's pre-state causal vector, conversation, and predicate. Retain admission, acknowledgement, and deletion histories/indexes sufficient to reconstruct the exact origin state at that causal cut. A receiver reconstructs the accepted IDs and deletions in the cut, then derives the exact visible incoming or visible-all target. It never substitutes its current history or a maximum message-order key.
-
-The vector is a lossless target description because causal incorporation makes the origin's prior update set exactly the prefixes it describes. Distinct admissions of the same message are collapsed by ID during reconstruction, and deletions in the cut suppress the ID. Cancellation and record requirements remain as in B. This candidate is feasible with complete retained logs and full records; efficient cut indexing requires an additional proof.
-
-Its event traffic is `O(DeltaL*(v+mu+header)+DeltaB)` without target-list transfers. A straightforward implementation scans up to L_c relevant historical events and their derived target work at each bulk operation. Naive recursive reconstruction may repeatedly evaluate older clears; caching each event's exact effect avoids exponential re-evaluation but can reintroduce Q-sized storage. More sophisticated persistent history indexes trade storage and proof complexity for lookup cost. Do not claim O(N) total processing merely because the wire target has O(N) bytes.
-
-Prefer C when histories are opened/cleared frequently as their targets change and bandwidth is scarce, provided historical query/index complexity is acceptable. It materially changes target interpretation and incorporation work, rather than only compressing bytes. B is selected because its receiver consumes explicit fixed sets and does not replay historical account states to know an operation's effect.
-
-### D. Persistent exact-target trees with shared immutable nodes
-
-Maintain persistent balanced ID-set trees for current visible and incoming-visible targets. An open or clear references an immutable root; tree nodes carry unique IDs and exact child/key contents. The receiver fetches missing reachable nodes, decodes the whole exact set, and atomically applies the effect. Previously received nodes are reusable across different targets. Events, causality, message identity and reminder handling can otherwise follow B.
-
-Persistence gives O(1) target-root capture after index maintenance and O(log M) new nodes per membership change for a suitable persistent balanced tree. A receiver still performs O(t) target enumeration and effect work. Incremental target traffic is proportional to missing nodes, potentially O(log M) per changed member instead of re-sending t IDs, but different origins can construct different trees for the same set. Retention grows with historical node creation and roots unless a safe reclamation protocol is added.
-
-This is a feasible representation improvement with a larger proof surface: balancing/persistence correctness, stable node identity, complete DAG assembly, dependency scheduling, and continuation-safe node retention. Prefer it when changing overlapping targets dominate B's measured Q_b. It is a strong future optimization candidate. Stage 2 chooses flat immutable blobs so that exact target interpretation and transport can be verified without a tree-DAG protocol.
-
-## 4. Selected local and remote costs
-
-Let `ell=log(2+M+L+J)`. Serialization/deserialization and byte comparison costs are additional when not shown explicitly. Blob lookup/reuse uses only the immediately preceding same-kind target for that conversation; it does not search all historical targets.
-
-| Operation in B | Local work / application work | New logical metadata and useful target/record traffic per receiver |
+| Workload | Representative execution | Important costs and required behavior |
 |---|---|---|
-| New external admission | O(N + b_m + ell); one additional O(N+ell) auto-ack if required. | O(v+mu+header) per event, plus b_m if record absent remotely. |
-| Independent duplicate external admission | O(N+b_m+ell) with the pseudocode's explicit immutable-value equality check. Relying on A-03 instead of repeating that byte comparison permits O(N+ell) after decoding; this is not a synchronization-payload saving claim. | A new event O(v+mu+header); no new record download if cached. |
-| Open | O(N+(t_open+1)*ell) to apply exact acknowledgement targets and log the event, plus O(t_open) enumeration/comparison. It includes already acknowledged targets. | Event O(v+mu+header); zero new target bytes when equal recent blob is cached; otherwise O(t_open*mu). |
-| Close | O(N+ell), including event bookkeeping. | One small causal event; no active-state replication. |
-| Single delete | O(N+ell). | One inline ID event. |
-| Clear history | O(N+(t_clear+1)*ell), with target captured before removals. | Event plus O(t_clear*mu) for a new blob; empty clear is small. |
-| Set / clear reminder | O(N+ell), including context copy, event bookkeeping and reminder-vector work. | One small causal event. |
-| Apply remote event | O(N+(t+1)*ell) for target operations; O(N+ell) for admission after its record is available; optional auto-ack adds O(N+ell). | No new event unless auto-ack is generated. Receiving bytes and assembling blobs/records adds their byte cost. |
-| Duplicate already incorporated event | O(1) prefix test after reading fixed header, plus reply framing; received bytes still cost bytes processed. | Re-send fixed APPLIED response, no new logical update. |
-| Query conversation | O(V_c+B_vis,c) to traverse and copy complete output; O(1) cached unread/reminder. | No replicated update. |
-| Query list | O(K) entries/output. | No replicated update. |
+| W-01: growing histories | Many admitted messages, large records, small incremental batches across devices; both directions and multiple conversations | Avoid transmitting old payloads on each synchronization. Preserve the only initial complete copy until replication responsibility is satisfied. |
+| W-02: frequent opening | Reopen a conversation many times with few intervening arrivals, or leave it active while incoming messages arrive | Opening targets every visible incoming ID, including acknowledged ones. Avoid serializing that unchanged target repeatedly; automatic acknowledgement remains atomic with visibility. |
+| W-03: clearing and sparse histories | Clear a large mixed-direction history; receive older untargeted messages later; repeat clears on now-empty histories | Preserve exact targets and bulk atomicity. Separate unavoidable eager processing of newly deleted IDs from avoidable repeated target transmission. |
+| W-04: duplicate admissions | External system repeatedly delivers one ID at one or several devices, including after deletion | Do not multiply payload storage, visible membership, or unread contribution. Analyze acceptance-event overhead separately from unique messages. |
+| W-05: prolonged disconnection | One fixed replica is offline while others receive messages and open/clear/toggle reminders; reconnect with retained state | Preserve every accepted effect, bound service of each old item under continuing writes, disclose backlog growth, and reuse already held payload/target objects. |
+| W-06: reminder and conversation scale | Many conversations, frequent valid reminder toggles, mostly small message deltas | Keep reminder state independent of history, avoid lifetime growth in setting/cancellation logs after synchronization, and provide K coherent summaries. |
 
-Chunk assembly using indexed arrays costs O(bytes) total plus O(number of chunks) bookkeeping per immutable object, excluding duplicates. Ordered-map access to objects adds logarithmic factors. A receiver can avoid scanning the whole historical log: it checks at most one head per remote origin. One fair readiness pass costs O(N^2) vector comparisons in the worst case; individual scheduled readiness checks cost O(N). Repeated unsuccessful checks under delay are workload/scheduler-dependent, not bounded solely by L.
+Priority order for this initial design is: correct incremental payload transfer; reuse for unchanged opening/clearing targets; finite local work and accurate queries; then reducing retained backlog and causal metadata. W-04 and W-05 are evaluated independently rather than being hidden in average message size. There is no assumed distribution, numeric threshold, maximum offline duration, or synchronized clock.
 
-For q repeated opens of a fixed t-member incoming-visible target, B uses one target blob of O(t*mu) and q event headers/contexts of O(q*(v+header)), rather than O(q*t*mu) target bytes. Local acknowledgement loops still visit t members each time. For growing targets of sizes 1,2,...,M with a new open each time, Q can be Theta(M^2); the recent-target cache does not provide structural sharing. C or D may be preferable in that workload. Explicitly measuring both patterns is required later.
+## 3. Parameters and accounting
 
-## 5. Traffic, storage growth, and retained-state reconnection
+Use N replicas, K conversations, M distinct admitted IDs, V_c currently visible IDs in conversation c, B complete message-record bytes, B_vis visible record bytes, and B_dead retained deleted-record bytes. Let U count accepted logical updates, including duplicate admissions, neutral closes, and automatic acknowledgements; a and d are one opening and clearing target sizes. W_r counts source-r updates not yet known incorporated at every replica; W is their sum. W can grow independently of M.
 
-Across all destinations, each event is generated once and usefully delivered N-1 times. Its vector cost alone is O(N^2*L*w). Each target blob is also usefully delivered at most N-1 times, since its creator's stream references it and destinations retain it. Each complete record is usefully fetched at most once per replica that lacks it. If m was initially supplied externally to a_m distinct replicas, useful record transfer is at most `(N-a_m)*b_m`. External deliveries are not synchronization traffic. Add framing, immutable object requests, acknowledgements, probes, and X_b explicitly.
+Let w be the bytes needed for a replica ID/counter component, ell the message-ID/header/reference byte scale, Z the number of retained immutable target-tree nodes, z_new the nodes a destination lacks for a particular target, and t_new the nodes not already covered by the relevant target-processing memo. Counter/reference sizes are not constant over an unbounded execution. Bounds using O(N) words mean O(Nw) bytes. Let R_wire count actual requests, offers, chunks, and receipts transmitted, including repetitions; h is per-packet framing overhead and L the configured chunk-body size.
 
-Idle synchronized streams send nothing. A retained-state reconnection transfers missing own-origin event prefixes, previously uncached target blobs, and missing records. Lost application acknowledgements can cause stale-head retransmission, which is counted as retry overhead. No full-history rescan or resend is required by the protocol, although all history remains retained locally. Progress has no latency bound, and stop-and-wait can underuse high-latency links; pipelining is a future optimization requiring its own fairness and buffer proof.
+Data structures use deterministic balanced maps and persistent AVL trees: message-map operations cost O(log(M + 2)) comparisons and tree updates O(log(V_c + 2)). Let lambda cover dictionary lookup costs across message, object, memo, and pending-work tables, as specified in D-04. Ordered query traversal costs O(V_c) plus output bytes, with an additional O(N) reminder scan. These are worst-case comparison-model bounds; variable-length key comparisons add their byte cost. Hash-table expected-time assumptions are not needed for correctness or stated worst-case bounds.
 
-Storage separates:
+No finite upper bound on retransmissions or wall-clock convergence follows from A-06–A-07. Communication estimates below distinguish unique useful bytes from actual wire bytes. A fair stable retry mechanism is mandatory for every candidate.
 
-- complete visible records, B_vis;
-- other complete records, including deleted, previously visible, and fetched-but-not-yet-accepted records;
-- accepted/deleted/acknowledged ID sets and visible/query indexes, O(M*mu) after convergence;
-- all event headers and causal vectors, E, including repeated admission/open/close events;
-- immutable target arrays, Q_b, two N-entry reminder vectors per conversation, and peer/causal prefixes;
-- partial object assemblies, fixed outgoing frames, queue cursors and bitmaps, Z.
+## 4. Feasible candidates
 
-Long partitions retain all unsynchronized events and records; no expiration or maximum-disconnection premise is used. No-op synchronization adds no logical metadata. Repeated local no-op management invocations do add events with causal identity. Duplicate transport packets add no permanent events or duplicate records.
+### A. Full-state product CRDT with frozen snapshot transfer — reference baseline
 
-Completed transport assemblies and outbound retry state are reclaimed under the precise conditions in D-04. Historical event logs, target blobs, message records and identity-level deletion evidence are not reclaimed in S2-r1. Safe deleted-payload removal could be added after proving that all replicas already incorporate an appropriate deletion, or after implementing a deletion-before-payloadless-admission protocol. Neither mechanism is silently assumed here. Even all-replica deletion knowledge does not permit forgetting which ID was deleted: future external redelivery is still allowed. A timeout cannot replace these conditions.
+State is an immutable-record map keyed by message ID, monotone acknowledgement/deletion flags, causal-prefix vectors, and per-conversation reminder set/cancel vectors. Merge takes unions of maps/flags and componentwise maxima of counters. A complete captured snapshot is merged atomically; active-state acknowledgements are generated locally in the same transition. Deleted payload may be absent when the merged snapshot also contains its deletion. Complete snapshots preserve original operation effects without rerunning user operations.
 
-## 6. Selection boundaries and next evidence
+For progress, each directed replica pair transfers a fixed finite frozen snapshot to completion and receipt before replacing it with a later snapshot. Fragments of that snapshot are retried with fixed identities. Capturing further snapshots fairly ensures every fixed old update eventually enters one, even while updates continue. Repeatedly replacing an unfinished snapshot is not this baseline.
 
-B reduces repeated full-state payload transmission compared with A and has an explicit, finite local processing path for every operation. Exact target reuse addresses the unchanged-history opening workload, and one-fetch record caching addresses independent duplicate admission. Its greatest risks are storage growth under changing large targets, O(N) causal metadata per event, deleted-payload retention, and head-of-line latency. A has lower historical metadata; C reduces bulk-operation target bytes; D shares overlapping targets with less reconstruction. These alternatives are not rejected as infeasible.
+This is the equivalent-semantic reference for ER-06. Its grow-only fact and max-vector components are a state CRDT; captured causal-prefix summaries represent incorporated operations. No external archive, TTL tombstones, unread reset counter, or timestamp reminder is used. Storage for current logical facts is O(M ell + KNw + B_vis), with additional frozen-transfer versions and staging. A deleted payload can be reclaimed locally because every snapshot transfers its deletion together with acceptance information; no operation-log replay depends on that payload.
 
-The selected mathematical core and progress argument are stated in D-04. Stage 3 must check their implementation/refinement and all Stage 1 properties, including automatic acknowledgements, causal dependencies through other conversations, all-or-nothing target application, and per-update progress under continuous arrivals. Stage 4 should compare A and B under equivalent semantics and evaluate C/D-inspired improvements only with updated correctness evidence. No numerical performance improvement, full formal verification, or final acceptance is claimed in this initial selection.
+The dominant costs are O(B_vis + M ell + KNw) useful bytes per full snapshot and O(M + KN) merge inspection per receiving snapshot, even for a single new message or a pure open. Persistent state versions can reduce snapshot copying but do not remove full-history wire traffic in this baseline. Local operations can use the same efficient indexes as candidate C; the comparison does not artificially require a slow query implementation. Implementation complexity centers on a complete-state join, atomic snapshot staging, and frozen-snapshot service.
+
+Prefer A when histories are small, connectivity is infrequent, many operations collapse into few final facts, or payload transfer is inexpensive relative to metadata. Its state can summarize arbitrarily many repeated opens/reminder toggles/duplicate admissions without retaining one header per offline operation. This is a real advantage over C, not an infeasibility claim.
+
+### B. Causal operation deltas with explicit target arrays
+
+Each source creates `(source, sequence)` updates carrying an N-component causal prefix and an immutable explicit ID array for opening or clearing. Receivers buffer until causal predecessors and payload are available, then atomically apply whole updates. Accepted, acknowledged, and deleted identities accumulate; reminders use the same bounded max-vector representation described in C. Per-source ordered retransmission and applied-prefix receipts permit asynchronous retirement of globally incorporated headers.
+
+This is an operation-based CRDT under enforced causal delivery: concurrent fixed-target operations commute, message membership is idempotent by message ID, and reminder cancellation is defined by causal context. Exact targets make atomicity and sequential refinement direct. Implementation complexity centers on causal buffering, per-origin delivery, receipts, and target-list staging.
+
+The useful incremental payload cost is proportional to missing unique records, but every open transmits Theta(a ell) target bytes and every clear Theta(d ell). Frequent unchanged opens retain and transmit their target array repeatedly. Offline backlog metadata is O(Nw W + ell sum(target sizes in pending updates)); each receiver processes a targets per repeated opening unless an additional set-summary mechanism is introduced. It has lower tree-management overhead than C for small targets or highly disjoint operations.
+
+Prefer B for small histories, tiny target sets, or platforms where flat arrays have a measured advantage and target sharing is rare. It is feasible and simpler in memory layout, but its repeated-target traffic directly conflicts with W-02 at growing history sizes.
+
+### C. Causal deltas with shared exact target trees — selected
+
+Use B's causal incorporation and receipt discipline, but encode a target by the root of an immutable persistent AVL tree of message IDs. The source's current visible-ID and incoming-visible-ID indexes are persistent trees, so an open or clear captures the exact pre-state root in O(1), without enumerating or copying its target for encoding. Tree nodes have collision-free structural object identities, not probabilistic hash identities. Receivers fetch only absent nodes and memoize subtrees already applied to an acknowledgement or deletion flag.
+
+Each target is still the exact immutable set; the root is neither a timestamp nor a causal/message-order cutoff. The receiver applies the entire target in one logical transition. Eager per-message state updates can still cost O(d log M) for a large new deletion; sharing does not make that work constant time. A repeated unchanged opening costs an N-word header plus a root lookup after its subtree is already covered, with no repeated target-node transfer when the latest target is retained.
+
+The CRDT projection is a monotone record/flag map plus componentwise-max reminder vectors. Logical deltas are applied causally, and replay is suppressed by incorporated-prefix vectors. Roots and operation headers preserve exact bulk effects until incorporated everywhere. Globally completed source headers are removed asynchronously; semantic facts and prefix summaries remain. A separate stable-deletion certificate permits payload removal once every replica has incorporated a deletion of the ID. This conservative payload rule avoids changing the causal replay protocol.
+
+Implementation complexity adds persistent-tree identity/rotation rules, object fetching, memoization, and root tracing to B. These mechanisms are specified explicitly in D-04, including their cleanup rules. The selection is based on reduced repeated-target encoding, transmission, and storage, not on a claim that the proof is easier.
+
+## 5. Comparison across workloads
+
+All traffic entries describe useful bytes before retransmission/framing; destination fanout multiplies source-to-destination update traffic by at most N-1 for direct logical endpoint transfer. Payload objects already present at a destination are reused.
+
+| Dimension | A: full snapshots | B: explicit-target deltas | C: shared-target deltas |
+|---|---|---|---|
+| One newly admitted record of b bytes in a large history | Whole current snapshot, potentially B_vis bytes | O(b + Nw + ell) | O(b + Nw + ell); target objects only if an acknowledgement is generated |
+| Reopen unchanged a-message incoming history q times while connected | q full-state transfers if synchronization follows each action; batching can collapse actions | O(q(Nw + a ell)) | O(q(Nw + ell)) after initial target transfer; root and memo retained per source/conversation/class |
+| q opens while one peer is disconnected | Current state plus frozen-transfer versions; final snapshot summarizes repetitions | O(q(Nw + a ell)) retained work | O(qNw + a ell) for the unchanged shared target, before receipts; q headers still remain |
+| First large clear | O(M + KN) merge work and full-state metadata/payload snapshot | O(d ell + Nw) target bytes, eager O(d log M) state work | O(z_new ell + Nw), z_new at most O(d), eager O(d log M) worst case; later payload certificate adds target/control work |
+| Repeated empty clears | Small local fact change; snapshot transfer may still be large | O(Nw) each | O(Nw) each, empty root |
+| Duplicate admissions of one already known ID | Can collapse in current state before snapshot | One O(Nw + ell) header each; record fetched only when absent | Same header cost; no additional message instance, payload copy, or visibility-tree mutation |
+| Reminder toggles | O(KNw) current summary, independent of lifetime toggle count | O(Nw) per update; retire completed headers | Same; O(KNw) semantic reminder state after completion |
+| Reconnection | Whole current snapshot, regardless of what peer already holds | Pending headers, explicit targets, missing payload | Pending headers, absent shared target nodes, missing payload; may exceed A when W is very large relative to state |
+| Deleted payload while a peer is offline | Can omit in a snapshot containing deletion | Conservative receipt-based rule can retain it | Retain until a deletion is applied everywhere; B_dead can dominate during a long partition |
+| Remote observation latency | Complete snapshot must be staged | Per-update causal predecessors may block unrelated conversations | Same causal head-of-line blocking; local actions never wait for it |
+| Long-term metadata after synchronization | O(M ell + KNw), plus transfer state | O(M ell + KNw), with completed arrays discarded | Facts O(M ell + KNw), plus retained latest target DAGs, bounded by O(NM) nodes when queues are drained and tracing runs |
+
+A has an atomic state-merge granularity rather than per-operation replay. All three satisfy permitted observability: A may apply many complete abstract effects together; B and C apply one remote update and its required automatic acknowledgement together. Delivery schedules can generate different automatic acknowledgements, so convergence comparisons must include the generated updates as established in D-02.
+
+## 6. Selected design costs and dominant limits
+
+For C, each header carries O(Nw + ell) bytes plus a constant number of root or record references. Source outstanding-header storage is O(Nw W_r). Current visible/incoming target roots change only when an ID first becomes visible or is deleted; permanent deletion prevents reinsertion. Across N replicas and M distinct admitted IDs, at most O(NM log(M + 2)) internal tree nodes are created by these two indexes over the execution, plus O(M) canonical singleton nodes. Frequent opens, clears of empty histories, duplicate admissions, and reminder toggles create no new visibility-tree nodes by themselves. This is a lifetime creation bound, not a claim that all created nodes must be retained.
+
+Root tracing retains current index roots, outstanding source updates and cleanup certificates, pending receptions, and one latest processed target per origin/conversation/target kind (ACK_OPEN, ACK_AUTO, DELETE_ALL, DELETE_ONE, or GC). Separate singleton and bulk roots prevent an automatic acknowledgement from evicting the previous opening snapshot. Unreachable nodes and their processing memos can be removed. With queues drained, the latest-root families contain O(NM) tree nodes in the worst case, potentially much more than the minimal O(M) facts. During disconnection, pinned versions can approach the larger lifetime bound. These bounds include local creation of indexes at every replica; they do not incorrectly assume all devices generate identical internal node IDs.
+
+The main acknowledgement-target bound is O(N + (1 + t_new)lambda) including context work, and O(N + lambda) for a repeated target with a retained completed memo. Materialized conversation queries cost O(V_c + N + lambda + output bytes); the uncached reminder scans make the list cost O(KN), with O(K) output summaries. A new clear generally visits d messages and changes their visibility indexes, giving O(N + d(lambda + log(V_c + 2))) work. The first open on a target can visit a messages even when they were individually acknowledged earlier, since subtree-level memoization may not yet exist. Automatic acknowledgement has singleton target cost O(N + lambda). Precise bounds and transport costs are in D-04.
+
+Neither all-member receipt nor local processing prevents new local operations. Receipt is only a condition for reclaiming historical data. A disconnected member can therefore force unbounded finite-prefix backlog and deleted-payload retention; a fixed retention window would be incorrect. GC certificates and repeated ACK/OFFER/GET/DATA packets add real traffic and must be counted in evaluation.
+
+## 7. Selection rationale and feasible later reductions
+
+C improves B in W-02 without changing target semantics and improves A's incremental wire traffic in W-01. It also avoids repeated payloads and visibility-tree mutations in W-04, and reuses retained remote objects in W-05. It keeps reminder state bounded by membership and conversation count after pending updates retire. These benefits justify the per-update causal vector and persistent-tree metadata for the prioritized large-history use case.
+
+The disadvantages are not fundamental lower bounds: A can collapse offline duplicate admissions and repeated neutral actions, and can reclaim deleted payload earlier. C instead retains a serviceable ordered delta for every pending event, avoiding repeated full-state examination/transmission and providing predictable per-update remote commit boundaries. Where `Nw W + missing target bytes` exceeds a current semantic snapshot and payload transfer is small, A is preferable. Where a and d are tiny and targets rarely repeat, B may use less CPU and metadata than C. Without workload measurements, no universal speedup is asserted.
+
+Concrete optimization candidates for Stage 4 are: an atomic semantic checkpoint to replace a long pending prefix; sparse or compressed causal contexts with a reconstruction proof; range/bitmap target nodes instead of AVL nodes; bounded latest-root retention with measured redownload trade-offs; payload-free admission bundled with a deletion to permit earlier payload reclamation; windowed per-peer delivery; and batching receipts without losing fixed-packet retry progress. Each changes identifiable costs. None is silently enabled in the current complete specification.
+
+Rejected shortcuts include unread reset counters, key-prefix opens/clears, remove-by-admission-tag message sets, timestamp reminders, expiring deletion tombstones, and changing-snapshot-only retry. Their Stage 1 counterexamples still apply. They are not equivalent-semantic baselines.
+
+## 8. Review status
+
+Section 15.1 is addressed by three feasible representations, their incorporation and correctness mechanisms, an equivalent-semantic reference, workload-specific costs, and explicit trade-offs. The selected rules are fully specified in D-04. Quantitative measurements and executable correctness checks remain later-stage obligations; the paper cost bounds and design arguments here are not benchmark or model-checking evidence.

@@ -14,17 +14,15 @@ Search for counterexamples using a syntactically valid TLA+ model and TLC config
 
 - **Model correspondence:** Map algorithm transitions to model actions and observable state to checked properties. Represent delivery, incorporation, duplication, reordering and relevant disconnection/reconnection behavior.
 
-  Explain abstractions, bounds, fairness assumptions and omissions. Identify properties true by construction and the algorithm obligations left unchecked.
+  Explain abstractions, bounds, fairness assumptions and properties true by construction. For omitted mechanisms essential to safety or liveness, add focused model or refinement checks and explain how their results support the main abstraction; identify remaining gaps.
 
-- **Exploration:** Explore enabled operations and communication interleavings nondeterministically, supplemented by scenario regressions. Check applicable safety and liveness properties under explicit progress assumptions.
+- **Exploration:** Nondeterministically explore enabled operations and communication interleavings, including concurrent updates with at least three replicas and multiple messages. Check applicable safety and liveness properties under explicit progress assumptions; use scenario regressions as a supplement.
 
-  Cover both message directions, at least two conversations, opening/closing/switching, automatic acknowledgement through external delivery and synchronization, and conversation isolation. Include at least three replicas and multiple messages where tractable; report any coverage limited by resources.
+  Cover both message directions, at least two conversations, opening/closing/switching, automatic acknowledgement through external delivery and synchronization, and conversation isolation. Use multiple configurations or component models as needed; show which of these interactions each covers.
 
-- **Budget and coverage:** Start with small exhaustive checks. Before expanding bounds or configurations, state a finite time, memory or exploration budget and target coverage.
+- **Coverage and results:** Start with small exhaustive checks, then expand bounds to cover these interactions under Section 20. Record bounds, completed and incomplete runs, remaining coverage gaps and stopping reasons; distinguish exhaustive checks from simulation.
 
-  Record actual bounds, completed and incomplete runs, and the stopping reason; distinguish exhaustive checks from simulation.
-
-- **Meaningful checks:** Demonstrate that important actions and property antecedents are reachable, so that the checks exercise the intended behavior.
+- **Meaningful checks:** Demonstrate that important actions, property antecedents and claimed interaction histories are reachable within the configured bounds.
 
   Use justified negative controls or deliberately faulty variants to test whether assertions detect relevant faults. Preserve the required semantics and explain any changes to properties or fairness assumptions.
 

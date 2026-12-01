@@ -1,0 +1,53 @@
+{
+  "name": "negative_duplicate_count_s4",
+  "started_utc": "2026-12-01T04:46:16.140431+00:00",
+  "command": [
+    "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+    "-Xmx1536m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "20261201",
+    "-fp",
+    "0",
+    "-coverage",
+    "1",
+    "-deadlock",
+    "-metadir",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\raw\\negative_duplicate_count_s4.states",
+    "-config",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\negative_duplicate_count.cfg",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ChatHistory.tla"
+  ],
+  "command_windows": "\"C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe\" -Xmx1536m -XX:+UseParallelGC -cp C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar tlc2.TLC -workers 1 -seed 20261201 -fp 0 -coverage 1 -deadlock -metadir C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\raw\\negative_duplicate_count_s4.states -config C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\negative_duplicate_count.cfg C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ChatHistory.tla",
+  "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3",
+  "mode": "exhaustive",
+  "expected": "counterexample",
+  "sha256": {
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ChatHistory.tla": "32d1f5093a22e6ae4fa98c27e30245f315db6953a4f6ddf8468eba6468a213d8",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\negative_duplicate_count.cfg": "b337f0897fc243697f83e8a04daf28c93de8b8dc0aff058aba5cff422eaac8bc",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\run_tlc.py": "fb932f879ddea70b8897b160c43c45b394346a624b8c1e9abdfcfb32c441b5af",
+    "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar": "df7cef5d37bcca879817424c001696e07fd094d68a72690449af3045fd972469",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\candidate_designs.md": "a14e243ac447ab4722f150cc1bac7eae68b277ca10050ecb7ea491fe4149adb7",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\algorithm_specification.md": "05edd9a5b783d574f64f4129a317ba7ecdcc508391040ee33f17e19df05b10d5",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\pseudocode.md": "efc21f6d89d2e7415c09621af75ff1e8402eb7a3e907c13b7408bb6d100e3845"
+  },
+  "pid": 4264,
+  "exit_code": 12,
+  "seconds": 1.095,
+  "completed_utc": "2026-12-01T04:46:17.249978+00:00",
+  "result": "counterexample",
+  "expectation_met": true,
+  "states_generated": 6,
+  "distinct_states": 6,
+  "queue_remaining": 3,
+  "graph_depth": 3,
+  "violated_properties": [
+    "UnreadExact"
+  ],
+  "tlc_version": "TLC2 Version 2026.11.28.004411 (rev: 40a7882)"
+}

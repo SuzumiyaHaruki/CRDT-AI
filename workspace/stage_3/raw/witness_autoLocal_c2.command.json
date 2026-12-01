@@ -1,0 +1,39 @@
+{
+  "name": "witness_autoLocal_c2",
+  "started_utc": "2026-12-01T05:32:40.747320+00:00",
+  "command": [
+    "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+    "-Xmx1536m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "20261201",
+    "-fp",
+    "0",
+    "-coverage",
+    "1",
+    "-deadlock",
+    "-metadir",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\raw\\witness_autoLocal_c2.states",
+    "-config",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_autoLocal.cfg",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ChatHistory.tla"
+  ],
+  "command_windows": "\"C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe\" -Xmx1536m -XX:+UseParallelGC -cp C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar tlc2.TLC -workers 1 -seed 20261201 -fp 0 -coverage 1 -deadlock -metadir C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\raw\\witness_autoLocal_c2.states -config C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_autoLocal.cfg C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ChatHistory.tla",
+  "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3",
+  "mode": "exhaustive",
+  "expected": "counterexample",
+  "sha256": {
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ChatHistory.tla": "09719c02dac5d5d5c1b269ce1ec99b0ba7ab5acc231543d450d064951d63cd6d",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_autoLocal.cfg": "c76617a00faafc8f30aa6b2db69a9ab7952b660e7a25c599c72ae4fd75d2650c",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\run_tlc.py": "fb932f879ddea70b8897b160c43c45b394346a624b8c1e9abdfcfb32c441b5af",
+    "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar": "df7cef5d37bcca879817424c001696e07fd094d68a72690449af3045fd972469",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\candidate_designs.md": "adeb78ee4db2ae842669b5133850318bfc6a6aebcaeae011814498a83689a388",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\algorithm_specification.md": "3892afec220dfe01e9a46fcd443f132bfe4501fe5d63fa50eb354cfe5e965b08",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\pseudocode.md": "0674a75019925f5ec139b92a61e07c717e7067141cc5a1d3810e9f4c7db8f2a0"
+  }
+}

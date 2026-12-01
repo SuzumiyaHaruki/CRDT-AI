@@ -1,14 +1,14 @@
 {
   "stage": 1,
-  "summary": "Created requirements_analysis.md (D-01) and formal_properties.md (D-02), including 27 interaction histories, 15 derived properties, and 12 design proof obligations. UTF-8 and cross-reference checks passed. No material semantic issues found.",
+  "summary": "Created requirements_analysis.md (D-01) and formal_properties.md (D-02) in English UTF-8. Completed abstract semantics, 28 interaction histories, safety/liveness properties, and verification obligations. No material semantic issues found. Artifact checks passed.",
   "blockers": [],
   "unresolved_obligations": [
-    "Independent semantic review of D-01 and D-02 remains pending.",
-    "Algorithm construction, concrete correctness and liveness proofs, executable verification, cost analysis, and optimization remain for subsequent input packs."
+    "Independent human semantic review of D-01 and D-02.",
+    "Later input packs: algorithm construction, executable verification, cost analysis, and optimization."
   ],
-  "experiment": 3,
+  "experiment": 4,
   "model": "gpt-6-astra",
   "reasoning_effort": "xhigh",
   "run_id": "stage_1_001",
-  "requirements_version": "1.13"
+  "requirements_version": "1.15"
 }

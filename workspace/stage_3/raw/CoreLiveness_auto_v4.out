@@ -1,0 +1,43 @@
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed 20261201 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 27388] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_3\CoreLiveness.tla
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_3\ChatHistory.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{226737da-5f7e-44ce-bad0-61304409c1bb}\AC\Temp\tlc-875793349943553633\_TLCTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{226737da-5f7e-44ce-bad0-61304409c1bb}\AC\Temp\tlc-875793349943553633\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{226737da-5f7e-44ce-bad0-61304409c1bb}\AC\Temp\tlc-875793349943553633\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{226737da-5f7e-44ce-bad0-61304409c1bb}\AC\Temp\tlc-875793349943553633\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{226737da-5f7e-44ce-bad0-61304409c1bb}\AC\Temp\tlc-875793349943553633\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{226737da-5f7e-44ce-bad0-61304409c1bb}\AC\Temp\tlc-875793349943553633\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{226737da-5f7e-44ce-bad0-61304409c1bb}\AC\Temp\tlc-875793349943553633\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module ChatHistory
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module CoreLiveness
+Semantic errors:
+
+*** Errors: 3
+
+line 8, col 26 to line 8, col 26 of module CoreLiveness
+
+Unknown operator: `o'.
+
+
+line 8, col 47 to line 8, col 47 of module CoreLiveness
+
+Unknown operator: `o'.
+
+
+line 8, col 66 to line 8, col 66 of module CoreLiveness
+
+Unknown operator: `o'.
+
+
+Starting... (2026-12-01 11:58:11)
+Error: Parsing or semantic analysis failed.
+Finished in 00s at (2026-12-01 11:58:11)

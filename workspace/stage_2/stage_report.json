@@ -1,14 +1,14 @@
 {
   "stage": 2,
-  "summary": "Created candidate_designs.md, algorithm_specification.md, and pseudocode.md. Selected causal operation deltas with exact reusable targets and fair retried synchronization. Updated Stage 1 continuity notes. UTF-8 and structural checks passed; no material semantic issues found.",
+  "summary": "Created candidate_designs.md, algorithm_specification.md, and pseudocode.md. Selected causal deltas with shared immutable target trees, receipt-based log retirement, and safe deleted-payload cleanup. UTF-8 and document checks passed. No known semantic blockers.",
   "blockers": [],
   "unresolved_obligations": [
-    "Independent review and Stage 3 executable correctness/compliance verification remain pending.",
-    "Stage 4 must evaluate costs and optimization, particularly retained logs and deleted payloads, changing-target growth, and stop-and-wait latency."
+    "Independent design review and Stage 3 executable verification of safety, causal delivery, progress, and cleanup.",
+    "Stage 4 quantitative evaluation and optimization, particularly disconnected-replica backlog and deleted-payload retention."
   ],
-  "experiment": 3,
+  "experiment": 4,
   "model": "gpt-6-astra",
   "reasoning_effort": "xhigh",
   "run_id": "stage_2_001",
-  "requirements_version": "1.13"
+  "requirements_version": "1.15"
 }

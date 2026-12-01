@@ -1,0 +1,25 @@
+{
+  "result": "pass",
+  "checked_utc": "2026-12-01T05:48:47.042375+00:00",
+  "required_deliverables": 10,
+  "relative_document_links": 287,
+  "numbered_requirement_rows": 39,
+  "evidence_counts": {
+    "completed_formal_checks": 22,
+    "negative_controls": 16,
+    "reachability_witnesses": 23
+  },
+  "sha256": {
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_1\\requirements_analysis.md": "9662490b4a886b89f79af594104071f04458c4ff43501cf42d1ba5578c099181",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_1\\formal_properties.md": "8075b7269c22191761f5d224e8fba2a58a3e47105ce448e0e97be12c69e6c658",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\candidate_designs.md": "adeb78ee4db2ae842669b5133850318bfc6a6aebcaeae011814498a83689a388",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\algorithm_specification.md": "3892afec220dfe01e9a46fcd443f132bfe4501fe5d63fa50eb354cfe5e965b08",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\pseudocode.md": "0674a75019925f5ec139b92a61e07c717e7067141cc5a1d3810e9f4c7db8f2a0",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\correctness_proof.md": "1e278eb165a30a0f3c8c7452031f25f29371219fdfc348317a820c976f3ff89f",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\counterexample_analysis.md": "98acc3e4ebc1657b8b0de83c4d92d0a2719d03ac2a1ed8a52e700d9149400060",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ChatHistory.tla": "09719c02dac5d5d5c1b269ce1ec99b0ba7ab5acc231543d450d064951d63cd6d",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ChatHistory.cfg": "6ac3130f2b8941897618d104899dbd91d05a3b813597b9855942cbc5295116cb",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\verification_report.md": "55e16cf1b59332393f0bd95521d20c6912e60e9f8544bf44addfbcc7a1e70860"
+  },
+  "scope": "Static package audit; formal-run identity/outcomes audited by build_evidence.py."
+}

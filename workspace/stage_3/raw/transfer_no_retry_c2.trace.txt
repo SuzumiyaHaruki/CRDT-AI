@@ -1,0 +1,79 @@
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ pending = FALSE
+/\ online = TRUE
+/\ received = {}
+/\ applied = FALSE
+/\ offer = FALSE
+/\ everOffered = FALSE
+/\ stable = FALSE
+/\ retained = TRUE
+/\ requests = {}
+/\ known = FALSE
+/\ receipt = FALSE
+/\ churn = FALSE
+/\ data = {}
+
+State 2: <OtherWork line 57, col 14 to line 58, col 112 of module Transfer>
+/\ pending = FALSE
+/\ online = TRUE
+/\ received = {}
+/\ applied = FALSE
+/\ offer = FALSE
+/\ everOffered = FALSE
+/\ stable = FALSE
+/\ retained = TRUE
+/\ requests = {}
+/\ known = FALSE
+/\ receipt = FALSE
+/\ churn = TRUE
+/\ data = {}
+
+State 3: <Offer line 13, col 3 to line 15, col 100 of module Transfer>
+/\ pending = FALSE
+/\ online = TRUE
+/\ received = {}
+/\ applied = FALSE
+/\ offer = TRUE
+/\ everOffered = TRUE
+/\ stable = FALSE
+/\ retained = TRUE
+/\ requests = {}
+/\ known = FALSE
+/\ receipt = FALSE
+/\ churn = TRUE
+/\ data = {}
+
+State 4: <Heal line 55, col 9 to line 56, col 104 of module Transfer>
+/\ pending = FALSE
+/\ online = TRUE
+/\ received = {}
+/\ applied = FALSE
+/\ offer = TRUE
+/\ everOffered = TRUE
+/\ stable = TRUE
+/\ retained = TRUE
+/\ requests = {}
+/\ known = FALSE
+/\ receipt = FALSE
+/\ churn = TRUE
+/\ data = {}
+
+State 5: <LoseOffer line 45, col 14 to line 46, col 112 of module Transfer>
+/\ pending = FALSE
+/\ online = TRUE
+/\ received = {}
+/\ applied = FALSE
+/\ offer = FALSE
+/\ everOffered = TRUE
+/\ stable = TRUE
+/\ retained = TRUE
+/\ requests = {}
+/\ known = FALSE
+/\ receipt = FALSE
+/\ churn = TRUE
+/\ data = {}
+
+State 6: Stuttering
+Finished checking temporal properties in 00s at 2026-12-01 13:32:32

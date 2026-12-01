@@ -1,7 +1,7 @@
 # CRDT Algorithm Design Specification
 ## Multi-Device Chat History Synchronization
 
-**Version:** 1.13  
+**Version:** 1.15  
 **Document Type:** Problem and Requirements Specification + Algorithm Design Assignment  
 **Intended Audience:** Algorithm designer  
 **Required Technical Approach:** Conflict-free Replicated Data Types (CRDTs)
@@ -403,9 +403,9 @@ Before selecting a design:
 
 ### 15.1 Candidate Design Evaluation
 
-Compare materially different feasible approaches by state representation, incorporation mechanism, correctness argument and implementation complexity. Give preliminary parameterized costs under Section 10, workload priorities, likely bottlenecks and a baseline with equivalent semantics.
+Derive representative workloads and priorities from the usage patterns in Section 10. Compare materially different feasible approaches by state representation, incorporation mechanism, correctness argument, implementation complexity and computation, communication and long-term storage costs across those workloads. Identify dominant bottlenecks and establish a baseline with equivalent semantics.
 
-Select an approach based on correctness and costs for those priorities. Explain the trade-offs and when another candidate would be preferable. If only one feasible approach is found, explain why the alternatives considered were rejected.
+Select an approach based on correctness and these costs. Justify higher costs in priority workloads by semantic requirements, system-model limits, specific cost trade-offs or correctness obstacles in alternative designs; identify feasible reductions for subsequent optimization. Greater modeling or proof effort alone is insufficient. Explain when alternatives would be preferable, or why they were rejected if only one approach is feasible.
 
 ### 15.2 Complete Algorithm Definition
 
@@ -437,17 +437,15 @@ Search for counterexamples using a syntactically valid TLA+ model and TLC config
 
 - **Model correspondence:** Map algorithm transitions to model actions and observable state to checked properties. Represent delivery, incorporation, duplication, reordering and relevant disconnection/reconnection behavior.
 
-  Explain abstractions, bounds, fairness assumptions and omissions. Identify properties true by construction and the algorithm obligations left unchecked.
+  Explain abstractions, bounds, fairness assumptions and properties true by construction. For omitted mechanisms essential to safety or liveness, add focused model or refinement checks and explain how their results support the main abstraction; identify remaining gaps.
 
-- **Exploration:** Explore enabled operations and communication interleavings nondeterministically, supplemented by scenario regressions. Check applicable safety and liveness properties under explicit progress assumptions.
+- **Exploration:** Nondeterministically explore enabled operations and communication interleavings, including concurrent updates with at least three replicas and multiple messages. Check applicable safety and liveness properties under explicit progress assumptions; use scenario regressions as a supplement.
 
-  Cover both message directions, at least two conversations, opening/closing/switching, automatic acknowledgement through external delivery and synchronization, and conversation isolation. Include at least three replicas and multiple messages where tractable; report any coverage limited by resources.
+  Cover both message directions, at least two conversations, opening/closing/switching, automatic acknowledgement through external delivery and synchronization, and conversation isolation. Use multiple configurations or component models as needed; show which of these interactions each covers.
 
-- **Budget and coverage:** Start with small exhaustive checks. Before expanding bounds or configurations, state a finite time, memory or exploration budget and target coverage.
+- **Coverage and results:** Start with small exhaustive checks, then expand bounds to cover these interactions under Section 20. Record bounds, completed and incomplete runs, remaining coverage gaps and stopping reasons; distinguish exhaustive checks from simulation.
 
-  Record actual bounds, completed and incomplete runs, and the stopping reason; distinguish exhaustive checks from simulation.
-
-- **Meaningful checks:** Demonstrate that important actions and property antecedents are reachable, so that the checks exercise the intended behavior.
+- **Meaningful checks:** Demonstrate that important actions, property antecedents and claimed interaction histories are reachable within the configured bounds.
 
   Use justified negative controls or deliberately faulty variants to test whether assertions detect relevant faults. Preserve the required semantics and explain any changes to properties or fairness assumptions.
 
@@ -465,9 +463,9 @@ Complete Section 10's analysis and the optimization process below.
 
    Discuss centralized or snapshot-based alternatives where relevant to Section 10's cost comparison. For measurements, record the environment and reproduction procedure; label theoretical results accordingly.
 
-2. **Evaluate improvements.** Choose bottlenecks and compare feasible proposals within a stated finite budget of attempts or evaluation time.
+2. **Evaluate improvements.** Prioritize the bottlenecks that dominate computation, communication or long-term storage in representative workloads under Section 10.
 
-   Implement at least one justified feasible proposal in the specification/pseudocode and compare costs. If none is feasible within the constraints and budget, record the alternatives examined and reasons. For each attempt, record expected benefits, affected requirements, before/after costs and trade-offs.
+   Develop and implement justified feasible improvements in the specification/pseudocode, compare costs and record affected requirements and trade-offs. For each remaining major bottleneck, explain the alternatives investigated and apply Section 15.1's criteria to justify retaining the current design.
 
 3. **Reverify and decide.** After local checks, assess the change against all mandatory requirements. Update affected arguments, models and tests, and run established correctness regressions. Explain why retained evidence still applies, including unchanged model abstractions.
 
@@ -475,7 +473,7 @@ Complete Section 10's analysis and the optimization process below.
 
    Retain a change when both correctness evidence and cost comparisons support it; otherwise retain the verified baseline and record the rejected attempt and evidence.
 
-Stop when the selected objectives are adequately addressed, remaining proposals lack justified benefit, or the declared budget is exhausted. Report the stopping reason and remaining bottlenecks.
+Before submitting a final candidate, complete mandatory work and required verification coverage. Improve major bottlenecks or justify their retention against evaluated alternatives under Section 15.1's criteria. Handle interruptions under Section 20.
 
 ## 17. Required Deliverables
 
@@ -490,7 +488,7 @@ Develop and revise the following workspace files as the inputs in Section 21 bec
 | D-05 — Correctness Argument | Property proofs and remaining proof obligations under Section 16.1. |
 | D-06 — Counterexample Analysis | Problematic execution histories, repairs and remaining risks. |
 | D-07 — Verification Package | Model, configurations, commands, raw results, traces and verification report under Section 16.2; optional reference model and property tests. |
-| D-08 — Efficiency Analysis | Costs, baseline comparison, optimization attempts, rechecks, trade-offs and stopping reason under Sections 10 and 16.3. |
+| D-08 — Efficiency Analysis | Costs, baseline comparison, optimization attempts, rechecks, trade-offs and retention justifications for remaining major bottlenecks under Sections 10 and 16.3. |
 | D-09 — Limitations | Assumptions, scope boundaries, unresolved decisions and unverified claims. |
 | D-10 — Traceability Matrix | Requirement-to-design-and-evidence mapping under Section 19.3. |
 
@@ -543,6 +541,7 @@ D-10 SHALL cover every mandatory requirement in Part I and contain these six col
 
 - **Decisions:** Document technical choices within the agreed requirements. Changes to mandatory requirements, observable business behavior or restrictive system assumptions require explicit human approval. Preserve approved clarifications; while a decision is pending, continue unaffected work. Conditional results MAY be presented with explicit assumptions.
 - **Revision:** Directly revise available analysis, algorithm and verification files as needed. Preserve useful work and record important decisions, rejected alternatives and outstanding tasks in the existing deliverables.
+- **Resources:** Work within limits supplied by the user or experiment configuration and available machine capacity. Treat self-imposed run limits as adjustable scheduling choices: use coverage goals and observed progress to assess extensions, configuration changes or model decomposition, and continue important unfinished checks. A resource-based interruption requires evidence of an external limit or an observed resource constraint, with remaining work and its impact reported.
 - **Continuity:** Use one agent and one session per experiment. On continuation, reconcile partial edits and previous evidence with current files. Work within available tool permissions; obtain authorization for additional access or dependencies when needed.
 - **Review:** At each review point, report progress, evidence, blockers and unfinished work assigned by the available inputs. Include unmet design constraints and missing analysis or verification as well as unresolved correctness properties. The final report covers the complete package.
 

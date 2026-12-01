@@ -1,0 +1,180 @@
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed 20261201 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 20852] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_3\Transfer.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{891f0b59-8fef-46ac-8c91-5da4b7b0b5c9}\AC\Temp\tlc-14434469014675498742\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{891f0b59-8fef-46ac-8c91-5da4b7b0b5c9}\AC\Temp\tlc-14434469014675498742\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{891f0b59-8fef-46ac-8c91-5da4b7b0b5c9}\AC\Temp\tlc-14434469014675498742\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{891f0b59-8fef-46ac-8c91-5da4b7b0b5c9}\AC\Temp\tlc-14434469014675498742\_TLCTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{891f0b59-8fef-46ac-8c91-5da4b7b0b5c9}\AC\Temp\tlc-14434469014675498742\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{891f0b59-8fef-46ac-8c91-5da4b7b0b5c9}\AC\Temp\tlc-14434469014675498742\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{891f0b59-8fef-46ac-8c91-5da4b7b0b5c9}\AC\Temp\tlc-14434469014675498742\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Transfer
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Transfer
+Starting... (2026-12-01 13:32:33)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-01 13:32:33.
+Error: Invariant RetainResponsibility is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ pending = FALSE
+/\ online = TRUE
+/\ received = {}
+/\ applied = FALSE
+/\ offer = FALSE
+/\ everOffered = FALSE
+/\ stable = FALSE
+/\ retained = TRUE
+/\ requests = {}
+/\ known = FALSE
+/\ receipt = FALSE
+/\ churn = FALSE
+/\ data = {}
+
+State 2: <Offer line 13, col 3 to line 15, col 100 of module Transfer>
+/\ pending = FALSE
+/\ online = TRUE
+/\ received = {}
+/\ applied = FALSE
+/\ offer = TRUE
+/\ everOffered = TRUE
+/\ stable = FALSE
+/\ retained = TRUE
+/\ requests = {}
+/\ known = FALSE
+/\ receipt = FALSE
+/\ churn = FALSE
+/\ data = {}
+
+State 3: <Retire line 42, col 3 to line 44, col 109 of module Transfer>
+/\ pending = FALSE
+/\ online = TRUE
+/\ received = {}
+/\ applied = FALSE
+/\ offer = TRUE
+/\ everOffered = TRUE
+/\ stable = FALSE
+/\ retained = FALSE
+/\ requests = {}
+/\ known = FALSE
+/\ receipt = FALSE
+/\ churn = FALSE
+/\ data = {}
+
+The coverage statistics at 2026-12-01 13:32:33 (see https://explain.tlapl.us/module-coverage-statistics for how to interpret the following statistics).
+<pending line 4, col 34 to line 4, col 40 of module Transfer>: 2
+<online line 4, col 11 to line 4, col 16 of module Transfer>: 2
+<received line 4, col 59 to line 4, col 66 of module Transfer>: 1
+<applied line 5, col 11 to line 5, col 17 of module Transfer>: 1
+<offer line 4, col 27 to line 4, col 31 of module Transfer>: 2
+<everOffered line 5, col 46 to line 5, col 56 of module Transfer>: 2
+<stable line 4, col 19 to line 4, col 24 of module Transfer>: 2
+<retained line 5, col 36 to line 5, col 43 of module Transfer>: 1
+<requests line 4, col 43 to line 4, col 50 of module Transfer>: 1
+<known line 5, col 29 to line 5, col 33 of module Transfer>: 1
+<receipt line 5, col 20 to line 5, col 26 of module Transfer>: 1
+<churn line 5, col 59 to line 5, col 63 of module Transfer>: 2
+<data line 4, col 53 to line 4, col 56 of module Transfer>: 1
+<Init line 8, col 1 to line 8, col 4 of module Transfer>: 3:3
+  line 8, col 12 to line 8, col 70 of module Transfer: 3
+  line 9, col 12 to line 9, col 48 of module Transfer: 3:7
+  line 9, col 53 to line 9, col 65 of module Transfer: 3
+  line 10, col 12 to line 10, col 56 of module Transfer: 3
+  line 11, col 12 to line 11, col 43 of module Transfer: 3
+<Offer line 12, col 1 to line 12, col 5 of module Transfer>: 1:6
+  line 13, col 6 to line 13, col 11 of module Transfer: 3
+  line 13, col 16 to line 13, col 21 of module Transfer: 9
+  |line 13, col 17 to line 13, col 21 of module Transfer: 6
+  line 13, col 26 to line 13, col 31 of module Transfer: 9
+  |line 13, col 27 to line 13, col 31 of module Transfer: 6
+  line 13, col 37 to line 13, col 51 of module Transfer: 6
+  |line 13, col 37 to line 13, col 41 of module Transfer: 3
+  line 13, col 56 to line 13, col 67 of module Transfer: 6
+  |line 13, col 57 to line 13, col 67 of module Transfer: 3
+  line 14, col 6 to line 14, col 37 of module Transfer: 6
+  line 15, col 6 to line 15, col 100 of module Transfer: 6
+<ReceiveOffer line 16, col 1 to line 16, col 12 of module Transfer>: 1:3
+  line 17, col 6 to line 17, col 36 of module Transfer: 3
+  line 18, col 6 to line 18, col 47 of module Transfer: 3
+  line 19, col 6 to line 19, col 47 of module Transfer: 3
+  line 20, col 6 to line 20, col 96 of module Transfer: 3
+<Get line 21, col 1 to line 21, col 6 of module Transfer>: 0:0
+  line 24, col 6 to line 24, col 32 of module Transfer: 0
+  line 25, col 6 to line 25, col 109 of module Transfer: 0
+<Serve line 26, col 1 to line 26, col 8 of module Transfer>: 0:0
+  line 27, col 6 to line 27, col 41 of module Transfer: 2
+  line 28, col 6 to line 28, col 29 of module Transfer: 0
+  line 28, col 34 to line 28, col 52 of module Transfer: 0
+  line 29, col 6 to line 29, col 104 of module Transfer: 0
+<ReceiveData line 30, col 1 to line 30, col 14 of module Transfer>: 0:0
+  line 31, col 6 to line 31, col 25 of module Transfer: 2
+  line 32, col 6 to line 32, col 21 of module Transfer: 0
+  line 32, col 26 to line 32, col 52 of module Transfer: 0
+  line 33, col 6 to line 33, col 104 of module Transfer: 0
+<Apply line 34, col 1 to line 34, col 5 of module Transfer>: 0:0
+  line 36, col 6 to line 36, col 18 of module Transfer: 0
+  line 36, col 23 to line 36, col 36 of module Transfer: 0
+  line 36, col 41 to line 36, col 53 of module Transfer: 0
+  line 37, col 6 to line 37, col 94 of module Transfer: 0
+<ReceiveReceipt line 38, col 1 to line 38, col 14 of module Transfer>: 0:0
+  line 39, col 27 to line 39, col 40 of module Transfer: 0
+  line 39, col 45 to line 39, col 55 of module Transfer: 0
+  line 40, col 6 to line 40, col 104 of module Transfer: 0
+<Retire line 41, col 1 to line 41, col 6 of module Transfer>: 1:3
+  line 42, col 6 to line 42, col 13 of module Transfer: 2
+  line 42, col 29 to line 42, col 47 of module Transfer: 6
+  |line 42, col 29 to line 42, col 33 of module Transfer: 4
+  line 42, col 52 to line 42, col 62 of module Transfer: 2
+  line 43, col 6 to line 43, col 20 of module Transfer: 2
+  |line 43, col 16 to line 43, col 20 of module Transfer: 3
+  line 44, col 6 to line 44, col 109 of module Transfer: 2
+<LoseOffer line 45, col 1 to line 45, col 9 of module Transfer>: 0:0
+  line 45, col 26 to line 45, col 37 of module Transfer: 0
+  line 46, col 6 to line 46, col 112 of module Transfer: 0
+<LoseGet line 47, col 1 to line 47, col 10 of module Transfer>: 0:0
+  line 47, col 18 to line 47, col 31 of module Transfer: 2
+  line 47, col 36 to line 47, col 59 of module Transfer: 0
+  line 48, col 6 to line 48, col 109 of module Transfer: 0
+<LoseData line 49, col 1 to line 49, col 11 of module Transfer>: 0:0
+  line 49, col 19 to line 49, col 28 of module Transfer: 2
+  line 49, col 33 to line 49, col 48 of module Transfer: 0
+  line 50, col 6 to line 50, col 113 of module Transfer: 0
+<LoseReceipt line 51, col 1 to line 51, col 11 of module Transfer>: 0:0
+  line 51, col 30 to line 51, col 43 of module Transfer: 0
+  line 52, col 6 to line 52, col 110 of module Transfer: 0
+<Toggle line 53, col 1 to line 53, col 6 of module Transfer>: 1:1
+  line 53, col 14 to line 53, col 20 of module Transfer: 2
+  |line 53, col 15 to line 53, col 20 of module Transfer: 1
+  line 53, col 25 to line 53, col 39 of module Transfer: 1
+  line 54, col 6 to line 54, col 111 of module Transfer: 1
+<Heal line 55, col 1 to line 55, col 4 of module Transfer>: 1:1
+  line 55, col 12 to line 55, col 18 of module Transfer: 2
+  |line 55, col 13 to line 55, col 18 of module Transfer: 1
+  line 55, col 23 to line 55, col 34 of module Transfer: 1
+  line 55, col 39 to line 55, col 50 of module Transfer: 1
+  line 56, col 6 to line 56, col 104 of module Transfer: 1
+<OtherWork line 57, col 1 to line 57, col 9 of module Transfer>: 1:1
+  line 57, col 14 to line 57, col 29 of module Transfer: 1
+  line 58, col 6 to line 58, col 112 of module Transfer: 1
+<TypeOK line 66, col 1 to line 66, col 6 of module Transfer>
+  line 66, col 11 to line 67, col 204 of module Transfer: 7
+<AtomicObject line 68, col 1 to line 68, col 12 of module Transfer>
+  line 68, col 17 to line 68, col 42 of module Transfer: 7
+<SoundReceipt line 69, col 1 to line 69, col 12 of module Transfer>
+  line 69, col 17 to line 69, col 32 of module Transfer: 7
+<RetainResponsibility line 70, col 1 to line 70, col 20 of module Transfer>
+  line 70, col 25 to line 70, col 42 of module Transfer: 7
+End of statistics.
+8 states generated, 7 distinct states found, 4 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 00s at (2026-12-01 13:32:33)
+Trace exploration spec path: C:\Users\23359\Desktop\CRDT\workspace\stage_3\Transfer_TTrace_1796103153.tla

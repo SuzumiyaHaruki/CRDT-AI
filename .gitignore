@@ -7,5 +7,6 @@ state/pipeline.lock
 *.tmp
 workspace/stage_*/*_states/
 workspace/stage_*/runs/*/states/
+workspace/stage_*/raw/*.states/
 workspace/stage_*/**/*_TTrace_*.tla
 workspace/stage_*/**/*_TTrace_*.bin

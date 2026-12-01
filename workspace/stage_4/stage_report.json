@@ -1,15 +1,13 @@
 {
   "stage": 4,
-  "summary": "Completed D-08–D-10 and updated the design to S4-r1. Retained the exact-target cache optimization after 24,000 component comparisons, TLC checks, and refreshed regressions. Supplied the six-column traceability matrix and final source/evidence hashes.",
+  "summary": "Completed D-01–D-10 and finalized three optimization groups. Verification passed 22 bounded formal checks, detected all 16 fault controls, and reached 23 coverage witnesses. Evaluated 12 cost workloads and 19 timing cases. Final evidence and traceability audit passed; candidate submitted for human review.",
   "blockers": [],
   "unresolved_obligations": [
-    "Independent human acceptance remains pending.",
-    "The larger three-replica exhaustive search and concrete transport/index/encoding/transaction implementation refinement remain unchecked.",
-    "End-to-end production performance is unmeasured; reported evidence comprises analytical costs and component measurements."
+    "Independent human acceptance under Section 18."
   ],
-  "experiment": 3,
+  "experiment": 4,
   "model": "gpt-6-astra",
   "reasoning_effort": "xhigh",
   "run_id": "stage_4_001",
-  "requirements_version": "1.13"
+  "requirements_version": "1.15"
 }
