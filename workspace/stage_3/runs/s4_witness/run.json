@@ -1,0 +1,35 @@
+{
+  "command": [
+    "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+    "-Xmx1024m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-coverage",
+    "1",
+    "-metadir",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\runs\\s4_witness\\states",
+    "-config",
+    "Witness.cfg",
+    "Regressions"
+  ],
+  "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3",
+  "started_utc": "2026-11-30T15:32:56.400926+00:00",
+  "time_budget_seconds": 60,
+  "heap_mib": 1024,
+  "elapsed_seconds": 0.961,
+  "status": "completed",
+  "exit_code": 12,
+  "mode": "exhaustive",
+  "hashes": {
+    "ChatHistory.tla": "8ef7c17c055496f13d0debaf7155eb724185945f262324e14c94650e844dda36",
+    "Witness.cfg": "d691c9cc94d423ae3fcee0adce1c8c2ddfb920677e160079e83c9ff1c63318ed",
+    "Regressions.tla": "3f329f1a781754a09ae75878e65ce82d5155fe557a6a61201ee9a4943ed109f5",
+    "..\\stage_2\\algorithm_specification.md": "73916677bbeadaadd81fbab95f8d6b53e95c4245b4f38acf86952643049a5356",
+    "..\\stage_2\\pseudocode.md": "4ee1c20fd4c01e3848bcfcf750a906535c89e05d44e0af702015761dbde258f0",
+    "run_tlc.py": "53414789e38a391ec5cb2ae4d81499cfe7347dd53700d4c6d7c898b8a8f6e175"
+  }
+}

@@ -1,0 +1,300 @@
+[
+  {
+    "name": "auto",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 0,
+    "seconds": 0.887,
+    "budget": 60,
+    "statistics": [
+      "Progress(14) at 2026-11-30 23:10:23: 24 states generated, 14 distinct states found, 0 states left on queue.",
+      "Model checking completed. No error has been found.",
+      "24 states generated, 14 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 14."
+    ]
+  },
+  {
+    "name": "clear",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 0,
+    "seconds": 0.852,
+    "budget": 60,
+    "statistics": [
+      "Progress(13) at 2026-11-30 23:10:26: 21 states generated, 13 distinct states found, 0 states left on queue.",
+      "Model checking completed. No error has been found.",
+      "21 states generated, 13 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 13."
+    ]
+  },
+  {
+    "name": "duplicate",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 0,
+    "seconds": 0.842,
+    "budget": 60,
+    "statistics": [
+      "Progress(8) at 2026-11-30 23:10:25: 12 states generated, 8 distinct states found, 0 states left on queue.",
+      "Model checking completed. No error has been found.",
+      "12 states generated, 8 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 8."
+    ]
+  },
+  {
+    "name": "final_auto",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 0,
+    "seconds": 0.986,
+    "budget": 60,
+    "statistics": [
+      "Progress(18) at 2026-11-30 23:23:50: 28 states generated, 18 distinct states found, 0 states left on queue.",
+      "Model checking completed. No error has been found.",
+      "28 states generated, 18 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 18."
+    ]
+  },
+  {
+    "name": "final_clear",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 0,
+    "seconds": 0.867,
+    "budget": 60,
+    "statistics": [
+      "Progress(13) at 2026-11-30 23:23:53: 21 states generated, 13 distinct states found, 0 states left on queue.",
+      "Model checking completed. No error has been found.",
+      "21 states generated, 13 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 13."
+    ]
+  },
+  {
+    "name": "final_duplicate",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 0,
+    "seconds": 0.899,
+    "budget": 60,
+    "statistics": [
+      "Progress(8) at 2026-11-30 23:23:52: 12 states generated, 8 distinct states found, 0 states left on queue.",
+      "Model checking completed. No error has been found.",
+      "12 states generated, 8 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 8."
+    ]
+  },
+  {
+    "name": "final_noauto",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 12,
+    "seconds": 0.96,
+    "budget": 60,
+    "statistics": [
+      "Error: Invariant Safety is violated.",
+      "Error: The behavior up to this point is:",
+      "40 states generated, 39 distinct states found, 35 states left on queue.",
+      "The depth of the complete state graph search is 3."
+    ]
+  },
+  {
+    "name": "final_reminder",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 0,
+    "seconds": 0.914,
+    "budget": 60,
+    "statistics": [
+      "Progress(11) at 2026-11-30 23:23:51: 14 states generated, 11 distinct states found, 0 states left on queue.",
+      "Model checking completed. No error has been found.",
+      "14 states generated, 11 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 11."
+    ]
+  },
+  {
+    "name": "final_resetall",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 12,
+    "seconds": 0.854,
+    "budget": 60,
+    "statistics": [
+      "Error: Invariant Safety is violated.",
+      "Error: The behavior up to this point is:",
+      "12 states generated, 10 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 10."
+    ]
+  },
+  {
+    "name": "final_resurrect",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 12,
+    "seconds": 0.93,
+    "budget": 60,
+    "statistics": [
+      "Error: Invariant Safety is violated.",
+      "Error: The behavior up to this point is:",
+      "9 states generated, 6 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 6."
+    ]
+  },
+  {
+    "name": "final_witness",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 12,
+    "seconds": 0.982,
+    "budget": 60,
+    "statistics": [
+      "Error: Invariant NoWitness is violated.",
+      "Error: The behavior up to this point is:",
+      "28 states generated, 18 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 18."
+    ]
+  },
+  {
+    "name": "noauto",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 12,
+    "seconds": 0.928,
+    "budget": 60,
+    "statistics": [
+      "Error: Invariant Safety is violated.",
+      "Error: The behavior up to this point is:",
+      "40 states generated, 39 distinct states found, 35 states left on queue.",
+      "The depth of the complete state graph search is 3."
+    ]
+  },
+  {
+    "name": "reminder",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 0,
+    "seconds": 0.938,
+    "budget": 60,
+    "statistics": [
+      "Progress(11) at 2026-11-30 23:10:24: 14 states generated, 11 distinct states found, 0 states left on queue.",
+      "Model checking completed. No error has been found.",
+      "14 states generated, 11 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 11."
+    ]
+  },
+  {
+    "name": "resetall",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 12,
+    "seconds": 0.83,
+    "budget": 60,
+    "statistics": [
+      "Error: Invariant Safety is violated.",
+      "Error: The behavior up to this point is:",
+      "12 states generated, 10 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 10."
+    ]
+  },
+  {
+    "name": "resurrect",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 12,
+    "seconds": 0.946,
+    "budget": 60,
+    "statistics": [
+      "Error: Invariant Safety is violated.",
+      "Error: The behavior up to this point is:",
+      "9 states generated, 6 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 6."
+    ]
+  },
+  {
+    "name": "simulation",
+    "mode": "simulation",
+    "status": "time_budget",
+    "exit_code": 1,
+    "seconds": 60.034,
+    "budget": 60,
+    "statistics": []
+  },
+  {
+    "name": "simulation_short",
+    "mode": "simulation",
+    "status": "completed",
+    "exit_code": 0,
+    "seconds": 2.848,
+    "budget": 60,
+    "statistics": [
+      "Progress: 17817 states checked, 40 traces generated (trace length: mean=60, var(x)=0, sd=0)",
+      "The number of states generated: 17817"
+    ]
+  },
+  {
+    "name": "small_fixed",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 0,
+    "seconds": 29.88,
+    "budget": 60,
+    "statistics": [
+      "Progress(6) at 2026-11-30 23:07:29: 11,948 states generated (11,948 s/min), 3,874 distinct states found (3,874 ds/min), 2,313 states left on queue.",
+      "Progress(12) at 2026-11-30 23:07:52: 82,571 states generated, 11,545 distinct states found, 0 states left on queue.",
+      "Model checking completed. No error has been found.",
+      "82571 states generated, 11545 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 12."
+    ]
+  },
+  {
+    "name": "small_initial",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 150,
+    "seconds": 0.495,
+    "budget": 60,
+    "statistics": [
+      "Error: Parsing or semantic analysis failed."
+    ]
+  },
+  {
+    "name": "three_exhaustive",
+    "mode": "exhaustive",
+    "status": "time_budget",
+    "exit_code": 1,
+    "seconds": 90.082,
+    "budget": 90,
+    "statistics": [
+      "Progress(5) at 2026-11-30 23:09:15: 92,534 states generated (92,534 s/min), 34,445 distinct states found (34,445 ds/min), 27,017 states left on queue.",
+      "Progress(8) at 2026-11-30 23:10:15: 1,617,118 states generated (1,524,584 s/min), 323,535 distinct states found (289,090 ds/min), 164,083 states left on queue."
+    ]
+  },
+  {
+    "name": "triple_small",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 0,
+    "seconds": 53.349,
+    "budget": 60,
+    "statistics": [
+      "Progress(4) at 2026-11-30 23:11:57: 1,067 states generated (1,067 s/min), 501 distinct states found (501 ds/min), 363 states left on queue.",
+      "Progress(11) at 2026-11-30 23:12:44: 23,541 states generated, 3,492 distinct states found, 0 states left on queue.",
+      "Model checking completed. No error has been found.",
+      "23541 states generated, 3492 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 11."
+    ]
+  },
+  {
+    "name": "witness",
+    "mode": "exhaustive",
+    "status": "completed",
+    "exit_code": 12,
+    "seconds": 0.951,
+    "budget": 60,
+    "statistics": [
+      "Error: Invariant NoWitness is violated.",
+      "Error: The behavior up to this point is:",
+      "24 states generated, 14 distinct states found, 0 states left on queue.",
+      "The depth of the complete state graph search is 14."
+    ]
+  }
+]

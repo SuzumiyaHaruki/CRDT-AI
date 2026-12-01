@@ -1,0 +1,20 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 57 and seed -6945479256048327403 with 1 worker on 8 cores with 910MB heap and 64MB offheap memory [pid: 3316] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_3\..\stage_4\TargetCache.tla
+
+Fatal errors while parsing TLA+ spec in file ../stage_4/TargetCache
+
+Unknown location
+
+File name '../stage_4/TargetCache' does not match the name 'TargetCache' of the top level module it contains.
+*** Errors: 1
+
+Unknown location
+
+File name '../stage_4/TargetCache' does not match the name 'TargetCache' of the top level module it contains.
+
+
+
+Starting... (2026-11-30 23:32:19)
+Error: Parsing or semantic analysis failed.
+Finished in 00s at (2026-11-30 23:32:19)

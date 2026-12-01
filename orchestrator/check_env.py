@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def check(argv, tlc=False):
+    if not argv[0]:
+        return {"ok": False, "output": "Not found on PATH"}
     try:
         result = subprocess.run(argv, capture_output=True, text=True, encoding="utf-8",
                                 errors="replace", timeout=30)
@@ -23,29 +25,28 @@ def check(argv, tlc=False):
 
 
 def main(codex_name="codex"):
-    results = {"python": {"ok": sys.version_info >= (3, 10), "path": sys.executable,
-                          "output": sys.version}}
-    for name, flag in (("codex", "--version"), ("git", "--version"), ("java", "-version")):
-        path = shutil.which(codex_name if name == "codex" else name)
-        result = check([path, flag]) if path else {"ok": False, "output": "Not found on PATH"}
-        results[name] = dict(result, path=path)
+    try:
+        installed = runtime.tool_paths()
+    except ValueError as error:
+        print(f"FAILED java: {error}")
+        return 1
+    jar = ROOT / ".tools/tla2tools.jar"
+    commands = {"python": [installed["python"], "-c", "import json, sys; print(sys.version)"],
+                "codex": [shutil.which(codex_name), "--version"], "git": [shutil.which("git"), "--version"],
+                "java": [installed["java"], "-version"],
+                "tlc": [installed["java"], "-cp", str(jar), "tlc2.TLC", "-help"]}
+    results = {name: dict(check(argv, tlc=name == "tlc"), path=str(jar) if name == "tlc" else argv[0])
+               for name, argv in commands.items()}
+    results["python"]["ok"] &= sys.version_info >= (3, 10)
     if results["codex"]["ok"]:
         results["codex_login"] = check([results["codex"]["path"], "login", "status"])
-    jar = ROOT / ".tools/tla2tools.jar"
-    results["tlc"] = {"ok": False, "path": str(jar), "output": "Java or TLC JAR unavailable"}
-    if jar.is_file() and results["java"]["ok"]:
-        results["tlc"].update(check([results["java"]["path"], "-cp", str(jar), "tlc2.TLC", "-help"], tlc=True))
-    if results["codex"]["ok"]:
-        commands = {"sandbox_python": [sys.executable, "--version"]}
-        if results["java"]["ok"]:
-            commands["sandbox_java"] = [results["java"]["path"], "-version"]
-            if jar.is_file():
-                commands["sandbox_tlc"] = [results["java"]["path"], "-cp", str(jar), "tlc2.TLC", "-help"]
-        for name, argv in commands.items():
-            results[name] = check(runtime.sandbox_command(results["codex"]["path"], ROOT, 3, argv),
-                                  tlc=name == "sandbox_tlc")
+        for name in ("python", "java", "tlc"):
+            if results[name]["ok"]:
+                results["sandbox_" + name] = check(runtime.sandbox_command(results["codex"]["path"], ROOT, 3, commands[name]),
+                                                   tlc=name == "tlc")
     for name, result in results.items():
-        print(f"{'OK' if result['ok'] else 'FAILED'} {name}: {result['output']}")
+        status = "OK" if result["ok"] else "OPTIONAL" if name == "git" else "FAILED"
+        print(f"{status} {name}: {result['output']}")
     path = ROOT / "logs/checks/environment_check.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

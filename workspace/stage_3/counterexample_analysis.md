@@ -1,82 +1,47 @@
-# D-06 — Counterexample Search and Analysis
+# D-06 — Counterexamples, Repairs, and Remaining Risks
 
-Requirements **1.9**; experiment **2**; run **stage_3_001**; algorithm revision **stage_2_001**. Stage **3** only.
+Baseline design: S2-r1; current design: S4-r1 through the refinement in D-05 L-18–L-20. The executed checks found no valid algorithm counterexample in their completed bounds. This excludes the incomplete larger search and does not certify production code. Sections 1–3 preserve the baseline ledger; Section 4 records final continuation. Deliberate mutant/witness failures are expected diagnostics, not unresolved violations of the saved algorithm.
 
-## 1. Outcome and search scope
+## 1. Failure and repair ledger
 
-No counterexample to the approved algorithm was found in the completed positive TLC configurations. The broad two-replica check exhausted 24,505 distinct states with at most two local user/acceptance operations. Nine selected three-replica schedules exhausted 238 distinct states, with both conversations, all four message IDs, and longer causal/bulk/active histories represented across the schedules. These are bounded results, not an exhaustive search of arbitrary three-replica workloads or an implementation test.
+| ID | Classification | Evidence and consequence | Resolution |
+|---|---|---|---|
+| F-01 | Tool invocation failure | Initial PowerShell invocation of the supplied absolute Java/Python paths raised `DriveNotFoundException` for the FileSystem provider before launching the executable. | Used `C:\Windows\System32\cmd.exe` with absolute executable paths. Python and TLC then ran normally. No access escalation or dependency installation was needed; no outstanding tool blocker. |
+| F-02 | Model syntax/abstraction authoring defect | `runs/small_initial/output.log`: TLC exit 150, two semantic errors. The empty sequence adjacent to `=` tokenized incorrectly, and a dependent bounded quantifier used r outside its binding scope. | Spaced the empty sequence and nested the dependent quantifier. Also parenthesized the admission-payload readiness disjunction explicitly. Failed source is retained as `runs/small_initial/model_failed.tla`. No check result from this run is claimed. `small_fixed` and all later checks use the repaired source. |
+| F-03 | Expected mutation detection | `runs/final_noauto/output.log`: exit 12, Safety violated. An open active conversation receives incoming ID 1, but mutant `Fault="NoAuto"` suppresses the required local acknowledgement. | Healthy model keeps the atomic acknowledgement. The two-operation exhaustive control reaches a positive-unread active state. The same invariant is unchanged in successful healthy runs. |
+| F-04 | Expected mutation detection | `runs/final_resurrect/output.log`: exit 12, Safety violated. P and Q independently admit ID 1; P deletes it; applying Q's admission at P removes its deletion under mutant `Fault="Resurrect"`. | Healthy ADMIT never removes deleted IDs. This control fails on the concurrent duplicate-admission continuation, before the later fresh external redelivery in the scenario. The healthy Duplicate scenario also checks that redelivery and replay remain harmless. |
+| F-05 | Expected mutation detection | `runs/final_resetall/output.log`: exit 12, Safety violated. R incorporates two concurrent settings, then P's reset that saw only P's setting. Mutant `Fault="ResetAll"` cancels R's currently known settings as well. | Healthy reset uses its original causal coverage. The independent setting-ID/cancellation oracle expects Q's concurrent setting to survive, so it detects the wrong receiver-dependent cancellation. Healthy Reminder regression passes and then clears the surviving setting with a new valid local reset. |
+| F-06 | Intentional reachability witness | `runs/final_witness/output.log`: exit 12, NoWitness violated at the final Auto scenario state (state 18). | This is success for a negative reachability invariant: all six flags are present. It establishes actual reachability of external auto-ack, synchronized auto-ack, switch, duplicate, reorder, and reconnect. Healthy Auto uses Safety, Expected, and eventual Finished instead and passes. |
+| F-07 | Resource-limited exploration | `runs/three_exhaustive/run.json`: 90-second cap; no completed graph. Last printed progress: 323,535 distinct states, 164,083 still queued. | Reported as incomplete, not Boundedly Checked for the full configuration. Added a completed three-replica one-user-operation check and deeper prescribed scenarios; did not raise the budget silently. |
+| F-08 | Resource-limited simulation | `runs/simulation/run.json`: 1,000 requested traces of depth 100 did not finish within 60 seconds. No final trace count was emitted. | No completed-trace or coverage claim from this run. A separate 40-trace, depth-60 run completed with seed 1703; results are reported as simulation only. |
+| F-09 | Evidence-runner metadata defect | The first runner version assigned its `started_utc` field after execution, so in small_initial, small_fixed, and three_exhaustive it is effectively a completion timestamp. | Current runner captures start before launch. Earlier raw metadata is preserved, with this limitation. Use their TLC timestamps and `elapsed_seconds` for timing. Commands, source hashes, budgets, exit codes and checker results are unaffected. |
+| F-10 | Scenario correspondence defect | Initial Auto and Reminder plans used same-origin receipt out of order beyond what the selected stop-and-wait stream can emit. This is allowed by the generic safety overapproximation, but was too permissive for a concrete regression witness. | Auto now uses a first event from replica 2 whose dependency from replica 1 has not arrived at replica 3. Reminder delivers its reset only after the receiver incorporates the preceding same-origin setting, then delays reset incorporation. The complete scenario/control suite was rerun within the original 60-second per-run budgets as `final_*`. The initial unprefixed suite and its source snapshots are retained and superseded for concrete scenario claims. |
 
-Two deliberate negative controls produced real TLC counterexamples: equating delivered bytes with incorporation, and removing the progress fairness assumption. They validate distinctions used by the approved design and demonstrate that the checks can fail. They do not violate the approved requirements under their assumptions, and do not require reopening Stage 2. No approved algorithm file was changed.
+The final model has not weakened Safety or its fairness settings to make a healthy run pass. Mutants are explicit configuration values that alter model effect logic while retaining the original-event oracle and unchanged checked invariants. Scenario scheduling restricts exploration and is reported separately from nondeterministic exhaustive exploration. The existing Stage 2 algorithm and pseudocode were not modified in response to a mutant.
 
-## 2. Explored positive histories
+## 2. Scenario content and nonvacuity
 
-The fixed records in ChatHistory.tla are: m1 incoming C1, m2 outgoing C1, m3 incoming C2, and m4 incoming C1. Their stable display order is ascending ID. The scenario configuration uses all four IDs; the broad configuration uses m1–m3. Event dots `(r,n)` are distinct from these IDs. These schedules are encoded in `Schedules`, not described as hypothetical test coverage. TLC checked the invariants and temporal properties over their entire reachable graphs, including the fair synchronization suffix.
+`Regressions.tla` supplies exact plans and a pc variable. `Finished` is checked under weak fairness of Step so a blocked or disabled planned operation cannot yield a vacuous pass. Every local plan invocation checks the relevant user precondition. Safety is checked after every intermediate state, including delivery/fetch states that precede incorporation.
 
-| Case | Encoded history and checked consequence |
-|---|---|
-| 1 | R1 opens C1 while empty. R2 admits m1; separate delivery and application at R1 generate a fresh automatic acknowledgement atomically. R2 also admits outgoing m2, R3 admits incoming m3 in C2, and R1 switches to C2 before applying m3. Both synchronization-triggered acknowledgements are causal; C2 active unread is zero. |
-| 2 | R1 opens C1, R2 admits m1, and bytes arrive at R1. R1 closes before applying them, so m1 becomes unread after close. Duplicate delivery does not acknowledge it. R3 independently admits the same m1 and R2 admits outgoing m2. R1 ultimately has unread one, not two and not zero. |
-| 3 | R1 admits incoming m1 and outgoing m2, then clears exactly both. R2 incorporates the bulk deletion before either admission and later incorporates the admissions without resurrection. R3's C2 message is independent. |
-| 4 | R1 sets s0; R2 observes it. R1 clears then sets s1, while R2 clears based only on s0. R3 receives the concurrent clear, s1, the earlier clear, and s0 out of causal order. s1 remains effective and the reminder is active. |
-| 5 | C1 setting s precedes R2's C2 admission t. R3 has a separate effective C1 setting, incorporates t without s, and clears C1. R3's clear context cancels the still-unincorporated s when it arrives. The C2 update itself does not change C1 account data. |
-| 6 | R1 remains active through a disconnect, accepts m1 locally, and auto-acknowledges it. R2 separately incorporates admission and acknowledgement; a duplicate acknowledgement delivery changes no account state. R2 deletes m1. R1 disconnects/reconnects again, applies deletion, and receives an old admission copy without resurrection. An outgoing message is also admitted at R3. |
-| 7 | R1 admits two incoming messages {m1,m4}, opens C1 with a two-target acknowledgement, then clears both with one bulk event. R2 receives the bulk deletion before the acknowledgement; neither effect is split. C2 has an independent admitted message. |
-| 8 | R1 sees only higher-key m4, opens, closes, and clears it. R3 independently admits lower-key unseen m1 and outgoing m2. m1 becomes visible at inactive R1 and remains unread; the old open/clear cannot expand to include it. Switching R1 to C2 leaves C1's unread count unchanged. |
-| 9 | R1 sees {m1,m2}; R2 sees {m2,m4}; R3 sees m4 and opens C1 to acknowledge it. R1 clears {m1,m2}, R2 clears {m2,m4}, and R3 admits m3 in C2. This combines overlapping bulk targets, a third replica's acknowledgement, outgoing messages, and an independent conversation. After fair synchronization C1 is empty and every replica's C2 unread is one. The tail can generate another automatic acknowledgement before a delayed deletion; that fresh event is included in convergence and progress checks. |
+- **Auto:** P accepts incoming 1, opens its conversation, accepts outgoing 2, switches to C2, then accepts incoming 3 while active. Replica 3 disconnects/reconnects. Replica 2 incorporates admission 1 and creates its first local event, a C2 setting; that event reaches replica 3 before its cross-origin dependency. Replica 3 opens C1, fetches and incorporates admission 1, automatically acknowledges it, and replays it. `Expected` requires all six witness flags by completion. Different active states and realizable cross-origin dependency reordering are exercised.
+- **Reminder:** P and Q set concurrently and P clears only its setting. R incorporates P's setting and receives P's reset, then incorporates Q's concurrent setting before applying that reset. Q's setting must survive. R then validly clears it. This tests three replicas, delayed incorporation of an original effect, and receiver state different from the origin's state.
+- **Duplicate:** Two origins independently admit the same ID; one deletes it and then receives the other admission. A new external delivery of the deleted ID and replay follow. The final visible set is empty and the deletion fact persists.
+- **Clear:** P sees incoming 1 and outgoing 2, Q alone accepts incoming 4 in the same conversation, P sets its reminder and clears only its current history. Later admission 4 survives; opening/closing acknowledges it. P then accepts and opens incoming 3 in C2. Final visible IDs are 3 and 4, both unread counts are zero, and C1's reminder remains active. Every intermediate state satisfies the oracle.
 
-The broad configuration additionally explores all enabled choices of local admission, opening, closing, switching via Open, deletion, clear, set, and reminder clear within its two-operation bound; packet delivery/application interleavings; duplicate deliveries; and arbitrary disconnection/reconnection before eventual stable reachability. It does not restrict application to a single predetermined trace. Some longer interactions cannot fit in two operations, which is why the separate scenarios are necessary.
+These plans extend Stage 1's manual histories rather than pretending to execute all H-01–H-27 separately. Broader interleavings are explored nondeterministically in the generic model. Structural fields abstract away actual payload bytes and ordering keys; the Clear scenario establishes exact-ID targeting, not an executable stable-order index test.
 
-## 3. Actual TLC trace: delivery is not incorporation
+## 3. Remaining risks and verification limits
 
-Configuration: `ChatHistory_negative_delivery.cfg`. Raw output: `tlc_negative_delivery.out`. TLC exit code **12**, with the explicit message `Invariant IncorrectDeliveryImpliesIncorporation is violated.` Four states were generated and four were distinct; the trace has depth four.
+The model does not include exact byte encodings, target reuse/interning, chunk acknowledgements, per-peer stop-and-wait cursors, scheduler queues, physical persistence, or balanced-tree query indexes. It uses complete-event delivery and finite payload availability actions, with causal incorporation and atomic effects. D-05 supplies arguments for the omitted specified mechanisms. A future implementation/refinement check must still verify that code implements those contracts. This is an **Unverified implementation/refinement obligation**, not a known specification violation.
 
-The intentionally false invariant is `ready[r] subseteq have[r]` for every replica. The actual trace is:
+Abstract weak fairness for completed delivery/fetch is stronger than merely attempting a network send. Its justification comes from the fixed-packet retry, custody and fair-service proof; the checker alone does not establish end-to-end A-07 progress. The finite user-operation budget also means no finite check proves eventual delivery under infinitely continuing new work; that claim rests on D-05 L-14–L-16.
 
-1. Initial: all active values zero; all E/have/Ready sets empty; all clocks zero.
-2. R1 opens empty C1: active is `(1,0,0)`, with no logical event allocated.
-3. R2 accepts incoming m1: event `(2,1)` exists, `have[2]={(2,1)}`, `payload[2]={1}`, and R2's clock is `(0,1,0)`. R1 still has no incorporated effect.
-4. DATA is delivered to R1: `ready[1]={(2,1)}`, but `have[1]={}` and R1's clock remains `(0,0,0)`.
+The three-replica larger exhaustive run is incomplete. Simulation and fixed scenarios cannot fill its unexplored state space. There is no blanket “all tests prove correctness” claim. The remaining cost risks from D-03 also persist: historical log and deleted-payload retention, quadratic cumulative changing targets in some workloads, O(N) context per event, and stop-and-wait latency. They are optimization/evaluation obligations, not safety counterexamples under A-12.
 
-The approved algorithm deliberately permits state 4. It has not yet made m1 visible at R1 and need not acknowledge it until application. Treating this as incorporation would corrupt causal knowledge and could acknowledge a message on the basis of an active state that changes before visibility. This trace is an actual TLC result, not an invented failure of the approved algorithm.
+No material specification ambiguity or additional environmental assumption requiring approval was discovered. The package remains provisional until subsequent required evaluation and independent review are complete.
 
-## 4. Actual TLC trace: eventual incorporation requires fairness
+## 4. Stage 4 continuation
 
-Configuration: `ChatHistory_negative_fairness.cfg`. Raw output: `tlc_negative_fairness.out`. This configuration uses `UnfairSpec`, which omits fairness without changing account transitions. TLC exit code **13**, with `Temporal property EventuallyIncorporated was violated.` The finite graph contained 24 generated/20 distinct states, search depth 20. TLC printed a 17-state prefix followed by state 18 marked `Stuttering`.
+S4-r1's exact local caches passed differential component checks and a separate cache-invariant model. Two authoring/invocation issues were repaired without changing business semantics: a path-qualified top-level module name was rejected by TLC (`runs/s4_cache/`), and a cache-model Boolean assignment needed parentheses so comparison failures were recorded rather than disabling the action (`../stage_4/runs/cache_final/`, superseded). The repaired model is checked in Stage 4/runs/cache_checked. StaleVersion and SkipUncovered controls each violate the unchanged Refinement assertion as intended; raw traces are in Stage 4/runs/stale_control and coverage_control. These are two additional fault sensitivities, not saved-algorithm defects.
 
-The trace begins with case 2 above: empty opening, R2 acceptance of m1, delivery to R1, close, then incorporation while inactive. It includes a duplicate DATA delivery (the diagnostic duplicate bit flips), R3's independent admission `(3,1)` of the same message, and R2's outgoing admission `(2,2)`. Reachability heals; R1 incorporates the outgoing admission and the duplicate-message admission, and R2 incorporates `(3,1)`.
-
-At the last ordinary state:
-
-```
-stable = TRUE; online = {1,2,3}
-have[1] = {(2,1),(2,2),(3,1)}
-have[2] = {(2,1),(2,2),(3,1)}
-have[3] = {(3,1)}
-ready[3] = {(2,1)}
-```
-
-The behavior then stutters forever instead of applying R3's ready event. This violates eventual incorporation despite restored connectivity. The positive configurations exclude it through the explicitly documented processing/retry fairness. TLC itself warned that the stuttering counterexample may be caused by the missing fairness constraint. This is a demonstrated failure of an unsupported no-fairness claim, not a counterexample under A-07.
-
-## 5. Modeling defects found and corrected within Stage 3
-
-Three early failures affected only the new verification artifact:
-
-- The first SANY run rejected numeric record-field syntax in the schedule table (`Encountered "|->" ... token "1"`). The table was changed to a sequence indexed by case number.
-- The next SANY run rejected an unbracketed temporal action predicate (`[] followed by action not of form [A]_v`). StepSafety was rewritten with the proper stuttering action syntax.
-- The first executable run reported `Successor state is not completely specified ... variable ... test`. The case selector was made unchanged in Next and its fairness actions. The partial run generated eight states, seven distinct, and is not positive evidence.
-
-These were modeling/encoding mistakes, not counterexamples to stage_2_001. Subsequent completed checks reported no errors. Raw diagnostic outputs are described in the verification report, including the fact that the first parser output was overwritten after a denied rename. No failed run is counted as a successful safety or liveness check.
-
-## 6. Remaining risks and evidence limits
-
-The event-level model does not parse fragmented byte encodings or implement the physical durable-write primitive. It abstracts the concrete FIFO application queue to arbitrary selection, which broadens safety interleavings; its liveness fairness represents the consequence of the separately proved finite FIFO service. Direct/relay topology is collapsed to endpoint reachability. The mathematical proof, rather than a model of the wire scheduler, supports fixed-fragment delivery under continuing arrivals.
-
-The model has bounded local workload and no crashes or malicious input, consistent with the stated scope. It does not demonstrate a numeric latency bound, bounded storage, acceptable throughput, or production performance. The approved algorithm retains deleted payloads and all logical events indefinitely. There is no unsafe reclamation rule to test, and this result does not authorize adding one.
-
-The three-replica scenario mode is deterministic apart from stuttering/fair scheduling, and its final synchronization order is chosen canonically. It is not evidence that every three-replica network permutation was explored. The independent broad run explores more scheduling choices but a much smaller operation bound. Fingerprint-based TLC exploration also retains its reported collision caveat. These limits must accompany any later acceptance summary.
-
-No new material business ambiguity, approved-algorithm defect, or unfinished Stage 3 counterexample-analysis obligation was identified. No Stage 2 reopening is requested.
-
-## 7. Verification evidence label
-
-All commands, configurations, positive results, and negative traces here concern **requirements 1.9 / experiment 2 / run stage_3_001 / algorithm stage_2_001**. Full reproduction commands and requirement-level evidence categories are in `verification_report.md`. No Python reference execution or property-based test was run.
+All established scenarios and core fault controls were rerun as s4_ runs against current specification/pseudocode hashes. The core safety/liveness recheck passed with 11,545 states. D-08 completes the finite optimization/evaluation process, D-09 states the remaining limitations, and D-10 replaces the historical work-status ledger for final review. No required artifact or semantic decision remains pending; independent acceptance and the explicitly unverified implementation/measurement claims remain.

@@ -1,0 +1,33 @@
+{
+  "command": [
+    "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+    "-Xmx1024m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-coverage",
+    "1",
+    "-metadir",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\runs\\stale_control\\states",
+    "-config",
+    "StaleVersion.cfg",
+    "TargetCache"
+  ],
+  "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4",
+  "started_utc": "2026-11-30T15:33:29.718434+00:00",
+  "time_budget_seconds": 60,
+  "heap_mib": 1024,
+  "elapsed_seconds": 1.09,
+  "status": "completed",
+  "exit_code": 12,
+  "hashes": {
+    "TargetCache.tla": "c1ef91878166a493ac4612c623945e850adeb589fcebabac921733b94ff44215",
+    "StaleVersion.cfg": "9f5e62c7838cfde1c305ffd8dc82bb66d31f35b5fbf9275e9f079fb2be640c50",
+    "run_cache_tlc.py": "0003898a75965141a301e6db27df07164e7a3277e46e35da489bd1702c306a68",
+    "..\\stage_2\\algorithm_specification.md": "73916677bbeadaadd81fbab95f8d6b53e95c4245b4f38acf86952643049a5356",
+    "..\\stage_2\\pseudocode.md": "4ee1c20fd4c01e3848bcfcf750a906535c89e05d44e0af702015761dbde258f0"
+  }
+}

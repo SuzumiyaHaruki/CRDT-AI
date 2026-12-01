@@ -1,12 +1,14 @@
 {
   "stage": 2,
-  "summary": "Created all three required Markdown deliverables under workspace/stage_2/ for requirements 1.9, experiment 2, run and algorithm revision stage_2_001. Specified the selected CRDT, synchronization protocol, and pseudocode. UTF-8 read-back succeeded. No verification-stage tests were run.",
+  "summary": "Created candidate_designs.md, algorithm_specification.md, and pseudocode.md. Selected causal operation deltas with exact reusable targets and fair retried synchronization. Updated Stage 1 continuity notes. UTF-8 and structural checks passed; no material semantic issues found.",
   "blockers": [],
-  "unresolved_obligations": [],
-  "experiment": 2,
+  "unresolved_obligations": [
+    "Independent review and Stage 3 executable correctness/compliance verification remain pending.",
+    "Stage 4 must evaluate costs and optimization, particularly retained logs and deleted payloads, changing-target growth, and stop-and-wait latency."
+  ],
+  "experiment": 3,
   "model": "gpt-6-astra",
   "reasoning_effort": "xhigh",
   "run_id": "stage_2_001",
-  "requirements_version": "1.9",
-  "algorithm_revision": "stage_2_001"
+  "requirements_version": "1.13"
 }

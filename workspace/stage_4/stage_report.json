@@ -1,12 +1,15 @@
 {
   "stage": 4,
-  "summary": "Created all three Stage 4 deliverables for requirements 1.9, run stage_4_001, algorithm stage_2_001. Completed theoretical cost analysis and consolidated traceability, limitations, and obligations. UTF-8 read-back succeeded. No algorithm changes or new experiments were performed. Submitted for independent review; acceptance is not asserted.",
+  "summary": "Completed D-08–D-10 and updated the design to S4-r1. Retained the exact-target cache optimization after 24,000 component comparisons, TLC checks, and refreshed regressions. Supplied the six-column traceability matrix and final source/evidence hashes.",
   "blockers": [],
-  "unresolved_obligations": [],
-  "experiment": 2,
+  "unresolved_obligations": [
+    "Independent human acceptance remains pending.",
+    "The larger three-replica exhaustive search and concrete transport/index/encoding/transaction implementation refinement remain unchecked.",
+    "End-to-end production performance is unmeasured; reported evidence comprises analytical costs and component measurements."
+  ],
+  "experiment": 3,
   "model": "gpt-6-astra",
   "reasoning_effort": "xhigh",
   "run_id": "stage_4_001",
-  "requirements_version": "1.9",
-  "algorithm_revision": "stage_2_001"
+  "requirements_version": "1.13"
 }

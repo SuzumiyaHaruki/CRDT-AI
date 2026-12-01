@@ -1,12 +1,15 @@
 {
   "stage": 3,
-  "summary": "Created the five required deliverables and supporting TLC configurations/output for requirements 1.9, run stage_3_001, algorithm stage_2_001. Positive checks passed: 24,505 exploratory states and 238 states across nine three-replica scenarios. Expected negative-control counterexamples and verification limits are documented. No algorithm defect found.",
+  "summary": "Produced D-05–D-07 with proofs, TLA+ models, configurations, raw outputs, traces, and requirement coverage. Two exhaustive safety/liveness checks, four corrected regressions, and 40 simulation traces passed. Three faulty variants were detected. No algorithm defect was found.",
   "blockers": [],
-  "unresolved_obligations": [],
-  "experiment": 2,
+  "unresolved_obligations": [
+    "The larger three-replica exhaustive search remains incomplete at its declared time budget.",
+    "Concrete packet, queue, encoding, and query-index mechanisms have analytical arguments but no machine-checked implementation refinement.",
+    "Stage 4 efficiency evaluation, optimization, and independent final acceptance remain pending."
+  ],
+  "experiment": 3,
   "model": "gpt-6-astra",
   "reasoning_effort": "xhigh",
   "run_id": "stage_3_001",
-  "requirements_version": "1.9",
-  "algorithm_revision": "stage_2_001"
+  "requirements_version": "1.13"
 }

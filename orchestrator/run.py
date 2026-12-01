@@ -1,16 +1,15 @@
-"""Four-stage Codex runner. Python 3.10+, standard library only."""
+"""Feed four input packs to one continuing Codex session. Python 3.10+, standard library only."""
 import argparse
 from contextlib import contextmanager
 from datetime import datetime
 import json
 import os
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import sys
 import time
-from build_inputs import version
+from build_inputs import read_requirements, render, version
 import runtime
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,9 +40,14 @@ def write_json(path, value):
             time.sleep(0.05 * 2 ** retry)
 
 
-def initial_state():
-    return {"experiment": 1, "session_id": None, "current_stage": 1, "status": "pending",
-            "log_dir": datetime.now().strftime("%Y-%m-%d_%H-%M-%S-%f"),
+def initial_state(root=ROOT, previous=None):
+    stamp = log_dir = datetime.now().strftime("%Y-%m-%d_%H-%M-%S-%f")
+    suffix = 0
+    while (root / "logs" / log_dir).exists() or (previous and log_dir == previous["log_dir"]):
+        suffix += 1
+        log_dir = f"{stamp}-{suffix}"
+    return {"experiment": previous["experiment"] + 1 if previous else 1,
+            "session_id": None, "current_stage": 1, "status": "pending", "log_dir": log_dir,
             "attempts": {str(n): 0 for n in OUTPUTS}, "feedback": "",
             "pending_decisions": []}
 
@@ -62,19 +66,20 @@ def next_attempt(state):
     return dict(state, attempts=attempts, status="running")
 
 
-def execution_metadata(root, state, stage=None):
-    stage = stage or state["current_stage"]
-    pack = (stage_dir(root, stage) / "input.md").read_text(encoding="utf-8-sig")
-    match = re.search(r"(?m)^Source: .*?, version (\S+)\.$", pack)
-    if not match:
-        raise ValueError("Input pack has no version; run orchestrator/build_inputs.py.")
-    if match[1] != version((root / "requirements/requirements_EN.md").read_text(encoding="utf-8-sig")):
-        raise ValueError("Input pack version is outdated; run orchestrator/build_inputs.py and reopen Stage 1.")
+def execution_metadata(root, state):
+    stage = state["current_stage"]
+    requirements = read_requirements(root)
+    current_version = version(requirements)
+    for n in OUTPUTS:
+        pack = (stage_dir(root, n) / "input.md").read_text(encoding="utf-8-sig")
+        if pack != render(requirements, n):
+            raise ValueError("Input pack is outdated; run orchestrator/build_inputs.py and start a new experiment.")
+    if state["session_id"] and state.get("requirements_version") != current_version:
+        raise ValueError("Requirements changed or this experiment uses an older runner; use --new-run.")
     return {"experiment": state.get("experiment", 1),
             "model": state.get("model"), "reasoning_effort": state.get("reasoning_effort"),
             "run_id": f"stage_{stage}_{state['attempts'][str(stage)]:03d}",
-            "requirements_version": match[1],
-            "algorithm_revision": (f"stage_2_{state['attempts']['2']:03d}" if stage >= 2 else None)}
+            "requirements_version": current_version}
 
 
 def prompt(root, state):
@@ -82,34 +87,20 @@ def prompt(root, state):
     paths = [root / "prompts" / f"stage_{stage}.md", stage_dir(root, stage) / "input.md"]
     predecessors = []
     for previous in range(1, stage):
-        report = read_json(stage_dir(root, previous) / "stage_report.json")
-        validate_report(root, previous, report, execution_metadata(root, state, previous))
+        predecessors.append(f"prompts/stage_{previous}.md")
         predecessors += [f"workspace/stage_{previous}/{name}"
-                         for name in ["input.md"] + OUTPUTS[previous] + ["stage_report.json"]]
+                         for name in ["input.md"] + OUTPUTS[previous]]
     parts = [
-        f"Execute ONLY Stage {stage}. Write its deliverables under workspace/stage_{stage}/.",
-        "Do not edit requirements, prompts, orchestrator, state, logs, or other stages.",
-        "If an earlier algorithm needs changes, report a blocker so that stage can be reopened.",
-        "Do not spawn agents or advance stages. Return only the final JSON report matching the schema.",
-        "Document actual verification results in the deliverables; never invent tool outcomes.",
-        "Use the current input pack and the approved predecessor files listed below.",
-        "Do not read full requirements, later-stage materials, experiment archives, or unrelated files.",
-        "Do not scan the repository, create hashes/manifests, or build artifact-checking frameworks.",
-        "Return the final JSON through your response only. The controller owns stage_report.json.",
-        "unresolved_obligations lists unfinished obligations of THIS stage, not scheduled later-stage work "
-        "or requests to authorize the next stage. Stage 4 must consolidate all remaining obligations.",
+        f"Current input pack: Stage {stage}. Continue using the available workspace files.",
+        "Writable scope: artifacts in the available workspace directories. Input packs and prompts are read-only.",
+        f"Return the JSON defined in orchestrator/stage_report.schema.json with stage={stage}; "
+        "the controller saves it as stage_report.json.",
         "Read and write text as UTF-8. Use English for all authored deliverables and report fields.",
-        "Execution: " + json.dumps(execution_metadata(root, state)),
-        "Label deliverables and verification evidence with these requirements, run and algorithm revisions.",
-        "Required files: " + ", ".join(OUTPUTS[stage]),
-        "Approved predecessor files (paths only):\n" + ("\n".join(predecessors) or "None."),
+        "Earlier materials (paths only):\n" + ("\n".join(predecessors) or "None."),
         "Pending human decisions: " + json.dumps(state["pending_decisions"], ensure_ascii=False),
         "Revision feedback: " + (state["feedback"] or "None."),
     ]
-    if stage == 1:
-        parts.append("Create only the two required Markdown deliverables. Put brief verification notes "
-                     "inside them; do not create auxiliary scripts, reports or inventories.")
-    if stage == 3:
+    if stage >= 3:
         parts.append("Installed tool paths: " + json.dumps(runtime.tool_paths()) +
                      ". Use absolute executable paths; do not assume the shell PATH includes them.")
     for path in paths:
@@ -118,12 +109,12 @@ def prompt(root, state):
     return "\n".join(parts)
 
 
-def command(codex, root, state, report, previous_outputs=None):
+def command(codex, root, state, report):
     args = [codex, "exec", "--cd", str(root)]
     if state["session_id"]:
         args.append("resume")
     args += ["--ignore-user-config", "--strict-config",
-             *runtime.config_args(root, state["current_stage"], previous_outputs),
+             *runtime.config_args(root, state["current_stage"]),
              "--model", state["model"], "-c", "model_reasoning_effort=" + json.dumps(state["reasoning_effort"]),
              "--skip-git-repo-check", "--json", "--output-schema",
              str(root / "orchestrator/stage_report.schema.json"),
@@ -132,7 +123,10 @@ def command(codex, root, state, report, previous_outputs=None):
 
 
 def experiment_dir(root, state):
-    return root / "logs" / state["log_dir"]
+    path = (root / "logs" / state["log_dir"]).resolve()
+    if path.parent != (root / "logs").resolve() or not path.is_relative_to(root.resolve()):
+        raise ValueError("Experiment log directory must be a direct child of the workspace logs directory.")
+    return path
 
 
 def log_prefix(root, state):
@@ -142,9 +136,11 @@ def log_prefix(root, state):
 
 def recover_session(root, state):
     path = log_prefix(root, state).with_suffix(".jsonl")
-    sessions, completed = set(), False
-    if path.exists():
-        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+    session, completed = state["session_id"], False
+    if not path.exists():
+        return False
+    with path.open(encoding="utf-8", errors="replace") as log:
+        for line in log:
             try:
                 event = json.loads(line)
             except json.JSONDecodeError:
@@ -152,15 +148,12 @@ def recover_session(root, state):
             if not isinstance(event, dict):
                 continue
             if event.get("type") == "thread.started" and event.get("thread_id"):
-                sessions.add(event["thread_id"])
-            elif event.get("type") == "turn.completed":
-                completed = True
-            elif event.get("type") == "turn.failed":
-                completed = False
-    if len(sessions) > 1 or (sessions and state["session_id"] and sessions != {state["session_id"]}):
-        raise ValueError("Unexpected Codex session ID; inspect the JSONL log.")
-    if sessions:
-        state["session_id"] = sessions.pop()
+                if session and session != event["thread_id"]:
+                    raise ValueError("Unexpected Codex session ID; inspect the JSONL log.")
+                session = event["thread_id"]
+            elif event.get("type") in ("turn.completed", "turn.failed"):
+                completed = event["type"] == "turn.completed"
+    state["session_id"] = session
     return completed
 
 
@@ -173,116 +166,92 @@ def validate_report(root, stage, report, metadata=None):
     if metadata and any(report.get(key) != value for key, value in metadata.items()):
         raise ValueError(f"Stage {stage} report belongs to a different run or version; reopen Stage {stage}.")
     if not report["blockers"]:
-        for name in OUTPUTS[stage]:
-            path = stage_dir(root, stage) / name
-            if not path.is_file() or not path.read_text(encoding="utf-8-sig").strip():
-                raise ValueError(f"Missing or empty deliverable: {path}")
+        for n in range(1, stage + 1):
+            for name in OUTPUTS[n]:
+                path = stage_dir(root, n) / name
+                if not path.is_file() or not path.read_text(encoding="utf-8-sig").strip():
+                    raise ValueError(f"Missing or empty deliverable: {path}")
 
 
-def archive_outputs(root, first_stage, archive):
-    """Move superseded artifacts out of the active workspace; never delete them."""
-    moved = False
-    for stage in range(first_stage, 5):
-        for path in stage_dir(root, stage).iterdir():
-            if path.name != "input.md":
-                move_inside(root, path, archive / f"stage_{stage}" / path.name)
-                moved = True
-    return archive if moved else None
-
-
-def move_inside(root, source, destination):
-    if not all(p.resolve().is_relative_to(root.resolve()) for p in (source, destination)):
-        raise ValueError("Archive paths must stay inside the workspace.")
-    if destination.exists():
-        raise ValueError(f"Archive already exists: {destination}")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    shutil.move(str(source), str(destination))
-
-
-def new_experiment(root, state, args):
-    number = state.get("experiment", 1)
-    new_state = dict(initial_state(), experiment=number + 1)
-    configure_model(root, new_state, args)  # Validate settings before moving existing results.
+def archive_experiment(root, state):
+    """Keep the old experiment's files together before starting a new session."""
     archive = experiment_dir(root, state)
     if (archive / "pipeline_state.json").exists():
         raise ValueError(f"Experiment archive already exists: {archive}")
     write_json(archive / "pipeline_state.json", state)
-    archive_outputs(root, 1, archive / "workspace")
-    state.clear()
-    state.update(new_state)
-    save(root, state)
-    print(f"Archived experiment {number}: {archive}. Next run starts a new Stage 1 session.")
+    for stage in OUTPUTS:
+        for source in stage_dir(root, stage).iterdir():
+            if source.name == "input.md":
+                continue
+            destination = archive / "workspace" / f"stage_{stage}" / source.name
+            if not all(p.resolve().is_relative_to(root.resolve()) for p in (source, destination)):
+                raise ValueError("Archive paths must stay inside the workspace.")
+            if destination.exists():
+                raise ValueError(f"Archive already exists: {destination}")
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(source), str(destination))
+    print(f"Archived experiment {state['experiment']}: {archive}. Next run starts a new Stage 1 session.")
 
 
 def configure_model(root, state, args):
     defaults = read_json(root / "orchestrator/config.json")
-    settings = {}
-    for key in ("model", "reasoning_effort"):
-        requested = getattr(args, key)
-        value = requested or state.get(key) or defaults[key]
+    settings = {key: getattr(args, key) or state.get(key) or defaults[key]
+                for key in ("model", "reasoning_effort")}
+    for key, value in settings.items():
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"Invalid {key} in orchestrator/config.json.")
         if state["session_id"] and state.get(key) and value != state[key]:
             raise ValueError("Use --new-run to change the model or reasoning effort for a new experiment.")
-        settings[key] = value
     state.update(settings)
 
 
 def execute_stage(root, state, codex):
     stage = state["current_stage"]
-    if stage > 1 and state["pending_decisions"]:
-        raise ValueError("Resolve pending business decisions before Stage 2.")
     next_state = next_attempt(state)
-    text = prompt(root, next_state)  # Check prerequisites before invalidating any artifacts.
-    state.update(next_state)
-    save(root, state)
-    prefix = log_prefix(root, state)
-    prefix.parent.mkdir(parents=True, exist_ok=True)
-    previous_outputs = archive_outputs(root, stage, prefix / "previous_outputs")
-    if previous_outputs:
-        text += (f"\nSuperseded outputs for reference: {previous_outputs.relative_to(root).as_posix()}/. "
-                 "Read them if needed for revision or counterexample history; regenerate all required files.")
-    prefix.with_suffix(".prompt.md").write_text(text, encoding="utf-8")
+    metadata = execution_metadata(root, next_state)
+    text = prompt(root, next_state)
+    prefix = log_prefix(root, next_state)
     report_path = prefix.with_suffix(".report.json")
+    argv = command(codex, root, next_state, report_path)
+    prefix.parent.mkdir(parents=True, exist_ok=True)
+    prefix.with_suffix(".prompt.md").write_text(text, encoding="utf-8")
     with prefix.with_suffix(".jsonl").open("wb") as stdout, prefix.with_suffix(".stderr.log").open("wb") as stderr:
+        state.update(next_state, requirements_version=metadata["requirements_version"])
+        save(root, state)
         print(f"Stage {stage}; log: {prefix.with_suffix('.jsonl')}", flush=True)
         try:
-            process = subprocess.run(command(codex, root, state, report_path, previous_outputs),
-                                     cwd=root, input=text.encode("utf-8"), stdout=stdout, stderr=stderr)
-        except OSError:
-            state["status"] = "pending"
-            raise
+            process = subprocess.run(argv, cwd=root, input=text.encode("utf-8"), stdout=stdout, stderr=stderr)
         finally:
             stdout.flush()
+            state["status"] = "pending"
             completed = recover_session(root, state)
             save(root, state)
     if process.returncode != 0 or not completed or not state["session_id"]:
-        if not state["session_id"] and prefix.with_suffix(".jsonl").stat().st_size == 0:
-            state["status"] = "pending"  # Session creation failed; a fresh retry is safe.
         raise ValueError(f"Codex did not complete. Inspect {prefix}.jsonl and .stderr.log.")
     report = read_json(report_path)
     validate_report(root, stage, report)
-    if stage == 1:
-        extras = [p.name for p in stage_dir(root, stage).iterdir()
-                  if p.name not in OUTPUTS[stage] + ["input.md"]]
-        if extras:
-            raise ValueError("Unexpected Stage 1 files: " + ", ".join(extras))
     report.update(execution_metadata(root, state))
     write_json(stage_dir(root, stage) / "stage_report.json", report)
     state["status"] = "awaiting_review"
     save(root, state)
+    return report
 
 
-def review(root, state, mode):
+def review(root, state, mode, report=None):
     stage = state["current_stage"]
-    report = read_json(stage_dir(root, stage) / "stage_report.json")
-    validate_report(root, stage, report, execution_metadata(root, state))
+    if report is None:
+        report = read_json(stage_dir(root, stage) / "stage_report.json")
+        validate_report(root, stage, report, execution_metadata(root, state))
     blockers = report["blockers"] + state["pending_decisions"]
     print(f"\nStage {stage}: {report['summary']}")
-    for item in blockers + report["unresolved_obligations"]:
-        print("- " + item)
-    automatic = mode == "auto" and stage in (2, 3)
-    if automatic and (blockers or report["unresolved_obligations"]):
+    for label, items in (("Blockers", report["blockers"]), ("Pending human decisions", state["pending_decisions"]),
+                         ("Unfinished work", report["unresolved_obligations"])):
+        if items:
+            print(label + ":")
+            for item in items:
+                print("- " + item)
+    automatic = mode == "auto"
+    if automatic and (stage == 4 or blockers):
         return False
     if automatic:
         choice = "Y"
@@ -300,7 +269,7 @@ def review(root, state, mode):
         state.update(status="pending", feedback=feedback)
     elif choice in ("Y", "YES"):
         if blockers:
-            print("Resolve the listed blockers before approval.")
+            print("Resolve blockers and pending human decisions before approval.")
             return False
         state.update(current_stage=stage + 1, status="pending", feedback="")
         if stage == 4:
@@ -314,6 +283,9 @@ def review(root, state, mode):
 def reopen(state, stage, feedback):
     if stage > min(state["current_stage"], 4):
         raise ValueError("Cannot skip unapproved stages.")
+    if state["attempts"]["4"]:
+        feedback = f"Revisit the work described by input pack {stage}. {feedback}".strip()
+        stage = 4  # Once all materials are available, keep the complete working scope.
     state.update(current_stage=stage, status="pending", feedback=feedback)
 
 
@@ -333,35 +305,41 @@ def lock(root):
 
 
 def run_pipeline(root, state, args):
-    if args.new_run:
-        new_experiment(root, state, args)
-    else:
-        configure_model(root, state, args)
+    previous = state
+    if state is None or args.new_run:
+        state = initial_state(root, previous)
+    if previous is None and any(p.name != "input.md" for n in OUTPUTS for p in stage_dir(root, n).iterdir()):
+        raise ValueError("Workspace has artifacts but no experiment state; restore state/pipeline_state.json "
+                         "or move the old artifacts out of workspace before starting.")
+    codex = None if args.dry_run else shutil.which(args.codex)
+    if not args.dry_run and not codex and (args.new_run or args.reopen or args.feedback or state["current_stage"] <= 4):
+        raise ValueError("Codex not found. Add it to PATH or use --codex.")
     if state["status"] == "running":
         recover_session(root, state)
-        if not state["session_id"]:
-            raise ValueError("Interrupted run has no session ID. Inspect its log before retrying.")
         state["status"] = "pending"
+    configure_model(root, state, args)
+    if args.new_run:
+        execution_metadata(root, state)
+        if previous is not None:
+            archive_experiment(root, previous)
         save(root, state)
     if args.reopen:
         reopen(state, args.reopen, args.feedback)
-        save(root, state)
+    elif args.feedback:
+        state.update(current_stage=min(state["current_stage"], 4), status="pending", feedback=args.feedback)
     if state["current_stage"] > 4:
         print(state["status"])
         return 0
     if args.dry_run:
+        execution_metadata(root, state)
         path = experiment_dir(root, state) / "preview.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(prompt(root, next_attempt(state)), encoding="utf-8")
         print(f"Preview only; no Codex invocation: {path}")
         return 0
-    codex = shutil.which(args.codex)
-    if not codex:
-        raise ValueError("Codex not found. Add it to PATH or use --codex.")
     while state["current_stage"] <= 4:
-        if state["status"] != "awaiting_review":
-            execute_stage(root, state, codex)
-        if not review(root, state, args.mode):
+        report = execute_stage(root, state, codex) if state["status"] != "awaiting_review" else None
+        if not review(root, state, args.mode, report):
             return 0
     print("Final package: " + state["status"])
     return 0
@@ -387,17 +365,13 @@ def main(argv=None):
     root = ROOT
     state_path = root / "state/pipeline_state.json"
     if args.status:
-        state = read_json(state_path) if state_path.exists() else initial_state()
+        state = read_json(state_path) if state_path.exists() else initial_state(root)
         print(json.dumps(state, ensure_ascii=False, indent=2))
         return 0
     try:
         with lock(root):
-            state = read_json(state_path) if state_path.exists() else initial_state()
-            try:
-                return run_pipeline(root, state, args)
-            except (KeyboardInterrupt, EOFError, OSError, ValueError, KeyError):
-                save(root, state)
-                raise
+            state = read_json(state_path) if state_path.exists() else None
+            return run_pipeline(root, state, args)
     except (KeyboardInterrupt, EOFError):
         print("Paused. Run the same command to resume.")
         return 130

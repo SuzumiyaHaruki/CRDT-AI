@@ -1,0 +1,344 @@
+{
+  "environment": {
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 204 Stepping 3, GenuineIntel"
+  },
+  "tests": {
+    "seed_start": 4100,
+    "seeds": 12,
+    "steps_per_seed": 2000,
+    "compared_transitions": 24000,
+    "stale_generation_control_detected": true
+  },
+  "microbenchmarks": [
+    {
+      "messages": 128,
+      "opens": 1,
+      "baseline_ns": [
+        12800,
+        9500,
+        7100,
+        7100,
+        7100
+      ],
+      "optimized_ns": [
+        14100,
+        8100,
+        11500,
+        7000,
+        6800
+      ],
+      "baseline_median_ns": 7100,
+      "optimized_median_ns": 8100,
+      "baseline": {
+        "capture_member_visits": 128,
+        "ack_member_visits": 128,
+        "target_blobs": 1,
+        "covered_entries": 1
+      },
+      "optimized": {
+        "capture_member_visits": 128,
+        "ack_member_visits": 128,
+        "target_blobs": 1,
+        "covered_entries": 2
+      }
+    },
+    {
+      "messages": 128,
+      "opens": 16,
+      "baseline_ns": [
+        91100,
+        88000,
+        89200,
+        132500,
+        101300
+      ],
+      "optimized_ns": [
+        9600,
+        8800,
+        9200,
+        15400,
+        10400
+      ],
+      "baseline_median_ns": 91100,
+      "optimized_median_ns": 9600,
+      "baseline": {
+        "capture_member_visits": 2048,
+        "ack_member_visits": 2048,
+        "target_blobs": 1,
+        "covered_entries": 1
+      },
+      "optimized": {
+        "capture_member_visits": 128,
+        "ack_member_visits": 128,
+        "target_blobs": 1,
+        "covered_entries": 2
+      }
+    },
+    {
+      "messages": 128,
+      "opens": 128,
+      "baseline_ns": [
+        950200,
+        799700,
+        761000,
+        861200,
+        815900
+      ],
+      "optimized_ns": [
+        137700,
+        28900,
+        32200,
+        52200,
+        30900
+      ],
+      "baseline_median_ns": 815900,
+      "optimized_median_ns": 32200,
+      "baseline": {
+        "capture_member_visits": 16384,
+        "ack_member_visits": 16384,
+        "target_blobs": 1,
+        "covered_entries": 1
+      },
+      "optimized": {
+        "capture_member_visits": 128,
+        "ack_member_visits": 128,
+        "target_blobs": 1,
+        "covered_entries": 2
+      }
+    },
+    {
+      "messages": 1024,
+      "opens": 1,
+      "baseline_ns": [
+        45800,
+        48500,
+        70300,
+        40800,
+        44800
+      ],
+      "optimized_ns": [
+        61300,
+        49400,
+        46400,
+        42900,
+        87200
+      ],
+      "baseline_median_ns": 45800,
+      "optimized_median_ns": 49400,
+      "baseline": {
+        "capture_member_visits": 1024,
+        "ack_member_visits": 1024,
+        "target_blobs": 1,
+        "covered_entries": 1
+      },
+      "optimized": {
+        "capture_member_visits": 1024,
+        "ack_member_visits": 1024,
+        "target_blobs": 1,
+        "covered_entries": 2
+      }
+    },
+    {
+      "messages": 1024,
+      "opens": 16,
+      "baseline_ns": [
+        857300,
+        690800,
+        630700,
+        649200,
+        729500
+      ],
+      "optimized_ns": [
+        51200,
+        46300,
+        42900,
+        166700,
+        46400
+      ],
+      "baseline_median_ns": 690800,
+      "optimized_median_ns": 46400,
+      "baseline": {
+        "capture_member_visits": 16384,
+        "ack_member_visits": 16384,
+        "target_blobs": 1,
+        "covered_entries": 1
+      },
+      "optimized": {
+        "capture_member_visits": 1024,
+        "ack_member_visits": 1024,
+        "target_blobs": 1,
+        "covered_entries": 2
+      }
+    },
+    {
+      "messages": 1024,
+      "opens": 128,
+      "baseline_ns": [
+        6088100,
+        5379500,
+        5007600,
+        7310900,
+        5297500
+      ],
+      "optimized_ns": [
+        69000,
+        62100,
+        61800,
+        73700,
+        65200
+      ],
+      "baseline_median_ns": 5379500,
+      "optimized_median_ns": 65200,
+      "baseline": {
+        "capture_member_visits": 131072,
+        "ack_member_visits": 131072,
+        "target_blobs": 1,
+        "covered_entries": 1
+      },
+      "optimized": {
+        "capture_member_visits": 1024,
+        "ack_member_visits": 1024,
+        "target_blobs": 1,
+        "covered_entries": 2
+      }
+    },
+    {
+      "messages": 4096,
+      "opens": 1,
+      "baseline_ns": [
+        196900,
+        213200,
+        249500,
+        337600,
+        758500
+      ],
+      "optimized_ns": [
+        217400,
+        203500,
+        361300,
+        463600,
+        357300
+      ],
+      "baseline_median_ns": 249500,
+      "optimized_median_ns": 357300,
+      "baseline": {
+        "capture_member_visits": 4096,
+        "ack_member_visits": 4096,
+        "target_blobs": 1,
+        "covered_entries": 1
+      },
+      "optimized": {
+        "capture_member_visits": 4096,
+        "ack_member_visits": 4096,
+        "target_blobs": 1,
+        "covered_entries": 2
+      }
+    },
+    {
+      "messages": 4096,
+      "opens": 16,
+      "baseline_ns": [
+        3343200,
+        3191600,
+        3510100,
+        3379500,
+        2896500
+      ],
+      "optimized_ns": [
+        508800,
+        634600,
+        223300,
+        280500,
+        221000
+      ],
+      "baseline_median_ns": 3343200,
+      "optimized_median_ns": 280500,
+      "baseline": {
+        "capture_member_visits": 65536,
+        "ack_member_visits": 65536,
+        "target_blobs": 1,
+        "covered_entries": 1
+      },
+      "optimized": {
+        "capture_member_visits": 4096,
+        "ack_member_visits": 4096,
+        "target_blobs": 1,
+        "covered_entries": 2
+      }
+    },
+    {
+      "messages": 4096,
+      "opens": 128,
+      "baseline_ns": [
+        21708600,
+        25023400,
+        28952200,
+        20769600,
+        20930900
+      ],
+      "optimized_ns": [
+        245200,
+        280400,
+        234500,
+        233400,
+        231500
+      ],
+      "baseline_median_ns": 21708600,
+      "optimized_median_ns": 234500,
+      "baseline": {
+        "capture_member_visits": 524288,
+        "ack_member_visits": 524288,
+        "target_blobs": 1,
+        "covered_entries": 1
+      },
+      "optimized": {
+        "capture_member_visits": 4096,
+        "ack_member_visits": 4096,
+        "target_blobs": 1,
+        "covered_entries": 2
+      }
+    }
+  ],
+  "theoretical_accounting": [
+    {
+      "messages": 128,
+      "replicas": 3,
+      "repeated_opens": 128,
+      "record_bytes": 262144,
+      "delta_metadata_bytes": 49152,
+      "delta_protocol_profile_bytes": 110880,
+      "delta_total_useful_profile_bytes": 422176,
+      "snapshot_logical_bytes": 34900208,
+      "profile_event_bytes": 88,
+      "arbitrary_retransmissions": "add measured X_b; no finite universal bound"
+    },
+    {
+      "messages": 1024,
+      "replicas": 3,
+      "repeated_opens": 128,
+      "record_bytes": 2097152,
+      "delta_metadata_bytes": 235520,
+      "delta_protocol_profile_bytes": 627552,
+      "delta_total_useful_profile_bytes": 2960224,
+      "snapshot_logical_bytes": 278984944,
+      "profile_event_bytes": 88,
+      "arbitrary_retransmissions": "add measured X_b; no finite universal bound"
+    },
+    {
+      "messages": 4096,
+      "replicas": 3,
+      "repeated_opens": 128,
+      "record_bytes": 8388608,
+      "delta_metadata_bytes": 874496,
+      "delta_protocol_profile_bytes": 2399328,
+      "delta_total_useful_profile_bytes": 11662432,
+      "snapshot_logical_bytes": 1115846896,
+      "profile_event_bytes": 88,
+      "arbitrary_retransmissions": "add measured X_b; no finite universal bound"
+    }
+  ],
+  "elapsed_seconds": 2.715189399998053,
+  "source_sha256": "0c5e25ba1af90309ec978d492a869296153d0564461dd9650af6aedad8c45186"
+}

@@ -1,451 +1,566 @@
-# D-04 — Critical Transition Pseudocode
+# D-04 — Precise Pseudocode
 
-Requirements version: **1.9**. Experiment: **2**. Run: **stage_2_001**. Algorithm revision: **stage_2_001**. Authorized stage: **2**.
+Revision: **S4-r1**, normative companion to `algorithm_specification.md`. Names correspond to that file's retained state and event schemas. Event-level and cache-refinement checks are recorded in Stages 3–4; this pseudocode is not a deployed implementation. Pseudocode integers do not overflow. Maps and sets compare exact keys; no CRDT library, probabilistic filter, clock-based ordering, or reliable-delivery primitive is hidden in a helper. S2-r1 is preserved in `../stage_4/baseline/`; only the local target-generation/coverage caches below change its processing.
 
-This pseudocode implements the selected construction in `algorithm_specification.md`. It is a precise algorithm description, not an executed program or verification artifact. All integers are unbounded nonnegative integers unless constrained otherwise. Maps and sets have exact equality; immutable values may share storage. The fixed participant mapping and external stable total-order comparator are inputs already provided by A-02–A-04. No CRDT or reliable-synchronization library is invoked.
+## 1. Execution and data-structure primitives
 
-## 1. State, transaction mechanics, and causality
+All actions at one replica run on a local serialized actor. `ATOMIC ... COMMIT_DURABLE` means no query or other actor action can observe an intermediate account or active state, and all required retained changes are durable before commit completes. It can be implemented by a finite local transaction/lock; it never spans a remote wait. Crash recovery is outside scope. Required computations and object sizes are finite at every finite execution prefix.
 
+`Map.get/put/contains`, `Set.add/remove/contains`, and `OrderedSet.insert/erase` have their ordinary exact meanings; repeated insert/remove is idempotent. Immutable-map installation accepts an absent key or an exactly equal existing value. A different value under an immutable key is an implementation defect outside the trusted-valid-input model. Balanced search trees may implement dictionaries with worst-case logarithmic comparisons. `tuple(S)` enumerates an ordered set in its comparator order. `COPY` makes a value snapshot, not a mutable alias. Vector comparisons and maxima visit all N components. Record ordering is the external comparator; target ordering is canonical ID-byte order.
+
+`REQUIRE` checks a local invocation precondition in the transaction's pre-state. Failure returns a local invalid-invocation result without accepting an event. Valid histories contain no such failures. Assertions elsewhere are invariants/structural validity checks, not remote re-evaluation of user preconditions. Input records are assumed complete, valid and immutable as in A-03–A-04. Copying or retaining their immutable value must finish before successful external admission.
+
+The `visibleOrder` wrapper resolves a mid to its immutable record once on insert/erase, then uses that record's supplied total-order comparison along the tree path. Nodes retain immutable record references, not copied payloads. `entries()` traverses these nodes in message order and yields `(mid,record)` directly. This avoids a separate dictionary lookup for every record returned by a query; it does not change ID-based membership or deletion semantics.
+
+```text
+Initialize(r, R, C, participants):
+    vv = zero_vector(R)
+    events = {}; records = {}; targets = {}
+    accepted = {}; deleted = {}; acked = {}
+    coveredTargets = {EMPTY}
+    active = NONE
+    for c in C:
+        setMax[c] = zero_vector(R)
+        clearMax[c] = zero_vector(R)
+        visibleOrder[c] = OrderedSet(external_message_comparator)
+        visibleIds[c] = OrderedSet(canonical_ID_comparator)
+        incomingIds[c] = OrderedSet(canonical_ID_comparator)
+        unread[c] = 0; reminder[c] = false
+        lastTarget[c, OPEN] = EMPTY
+        lastTarget[c, CLEAR_HISTORY] = EMPTY
+        visibleVersion[c] = 0; incomingVersion[c] = 0
+        lastTargetVersion[c, OPEN] = 0
+        lastTargetVersion[c, CLEAR_HISTORY] = 0
+    for q in R - {r}:
+        outApplied[q] = 0
+        Out[q] = NONE
+        In[q] = NONE
+    assemblies = {}; fetch = {}
+    txQueue = FIFO(); txById = {}
+    packetQueue = FIFO(); invocationQueue = FIFO()
+    initialize independent cyclic cursors for peers, origins and action classes
+
+Incoming(mid):
+    m = records[mid]
+    return m.sender == participants[m.conversation].other
+
+Visible(mid):
+    return mid in accepted and mid not in deleted
+
+NextDot():
+    return (r, vv[r] + 1)
+
+ResolveTarget(ref):
+    if ref == EMPTY: return ()
+    if ref.tag == ONE: return (ref.mid,)
+    assert ref.tag == REF and ref.key in targets
+    return targets[ref.key]       # immutable canonical tuple
+
+TargetReady(ref):
+    return ref is EMPTY or ref.tag == ONE or ref.key in targets
+
+PutImmutable(table, key, value):
+    if key in table: assert table[key] == value
+    else: table[key] = immutable COPY(value)
+
+StoreRecord(m):
+    assert m is complete and valid for its specified conversation
+    PutImmutable(records, m.id, m)
+    delete fetch[m.id] if present
+    # Changes no accepted/deleted/acked set, visibility index, or count.
+
+CaptureTarget(c, kind, ids, proposedDot):
+    assert kind in {OPEN, CLEAR_HISTORY}
+    generation = incomingVersion[c] if kind == OPEN else visibleVersion[c]
+    if lastTargetVersion[c,kind] == generation:
+        return lastTarget[c,kind]
+    T = tuple(ids)               # ordered pre-state snapshot, exact and duplicate-free
+    old = lastTarget[c,kind]
+    if T == ResolveTarget(old): ref = old
+    else if length(T) == 0: ref = EMPTY
+    else if length(T) == 1: ref = ONE(T[0])
+    else:
+        key = TARGET(proposedDot)
+        PutImmutable(targets, key, T)
+        ref = REF(key)
+    lastTarget[c,kind] = ref
+    lastTargetVersion[c,kind] = generation
+    return ref
 ```
-Published = Root(E={}, P={}, K=[0]*N, seq=0, active=NONE)
-Confirmed[peer] = {} for every peer != self
-Parts = {}                   # dot -> (fragmentCount, index -> immutable bytes)
-Sources = {}                 # dot -> set of peers
-Ready = {}                   # dot -> (Event, optional full Record)
-UserQueue, PacketQueue, ApplyQueue, ReceiptQueue = empty FIFO queues
-ReceiptPending = {}          # set of (peer, dot)
-DataRound = []; DataCursor = 0
-TransmitNext = DATA
 
-function Draft():
-    S = Published
-    return Root(copy_map(S.E), copy_map(S.P), copy_vector(S.K), S.seq, S.active)
-    # Copy containers, sharing only immutable Event/Record values.
-    # No map or vector reachable from Published is mutated by a draft.
+If a membership generation is unchanged, the captured immutable target is still exact. On a changed generation, comparison may still reuse an older equal set, but the generation is refreshed. A non-inline target key is allocated only inside the transaction accepting proposedDot; serialized execution prevents that dot being reused by another event. No account observation depends on cache representation. Both generations must be updated on remote as well as local membership changes.
 
-procedure Publish(D):
-    # Single local serialized transition; no query/handler runs inside it.
-    # Store the complete new root and new immutable values durably locally.
-    # Then atomically expose D as Published; return only after this completes.
-    # This is a local durable-state primitive, not a network action.
-    Published = D
+## 2. Core effect application and causal incorporation
 
-function Stamp(e):
-    v = copy_vector(e.context)
-    v[e.dot.origin] = e.dot.sequence
-    return v
+`TargetKinds` below are OPEN, AUTO_ACK, DELETE_ONE and CLEAR_HISTORY. CLOSE/SET/RESET have no target argument. Only ADMIT can introduce visibility, so one event returns at most one newly visible incoming ID. Every original target retains its exact meaning; S4-r1 avoids iteration only when coveredTargets already certifies the entire acknowledgement target.
 
-function Precedes(x, y):
-    return x.dot.sequence <= y.context[x.dot.origin]
+```text
+ObjectsReady(u):
+    if u.kind == ADMIT: return u.mid in records
+    if u.kind in TargetKinds: return TargetReady(u.target)
+    return true
 
-procedure AddEvent(D, e, fullRecord=NONE):
-    # Caller supplies one complete well-formed, origin-valid immutable event.
-    # This does NOT recheck its originating user precondition or target set.
-    if e.dot in D.E:
-        assert D.E[e.dot] == e
-        if e.kind == ADMIT: assert D.P[e.argument] == fullRecord
+CausalReady(u):
+    o,n = u.dot
+    return n == vv[o] + 1 and
+           u.ctx[o] == n - 1 and
+           for_all(i in R, vv[i] >= u.ctx[i])
+
+RefreshReminder(c):
+    reminder[c] = exists(i in R, setMax[c][i] > clearMax[c][i])
+
+ApplyAck(c, ref):
+    if ref in coveredTargets: return
+    T = ResolveTarget(ref)
+    for mid in T:
+        assert mid in records and records[mid].conversation == c
+        assert Incoming(mid)
+        if mid not in acked:
+            if Visible(mid): unread[c] -= 1
+            acked.add(mid)
+    coveredTargets.add(ref)      # certify only after the entire target is covered
+
+ApplyDelete(c, T):
+    for mid in T:
+        assert mid in records and records[mid].conversation == c
+        if Visible(mid):
+            if Incoming(mid) and mid not in acked: unread[c] -= 1
+            visibleOrder[c].erase(mid)
+            visibleIds[c].erase(mid)
+            visibleVersion[c] += 1
+            if Incoming(mid):
+                incomingIds[c].erase(mid)
+                incomingVersion[c] += 1
+        deleted.add(mid)
+        # Never erase an acknowledgement, admission, or full record.
+
+ApplyBase(u):                     # caller holds the local transaction
+    assert CausalReady(u) and ObjectsReady(u)
+    assert u.dot not in events
+    c = u.conversation
+    assert c in C
+    newlyVisibleIncoming = NONE
+
+    switch u.kind:
+        ADMIT:
+            mid = u.mid
+            assert records[mid].conversation == c
+            if mid not in accepted:
+                accepted.add(mid)
+                if mid not in deleted:
+                    visibleOrder[c].insert(mid)
+                    visibleIds[c].insert(mid)
+                    visibleVersion[c] += 1
+                    if Incoming(mid):
+                        incomingIds[c].insert(mid)
+                        incomingVersion[c] += 1
+                        if mid not in acked: unread[c] += 1
+                        newlyVisibleIncoming = mid
+        OPEN, AUTO_ACK:
+            ApplyAck(c, u.target)
+        DELETE_ONE, CLEAR_HISTORY:
+            ApplyDelete(c, ResolveTarget(u.target))
+        CLOSE:
+            pass                  # no remote active-state effect
+        SET:
+            o,n = u.dot
+            setMax[c][o] = max(setMax[c][o], n)
+            RefreshReminder(c)
+        RESET:
+            for i in R: clearMax[c][i] = max(clearMax[c][i], u.ctx[i])
+            RefreshReminder(c)
+
+    PutImmutable(events, u.dot, u)
+    vv[u.dot.origin] = u.dot.sequence
+    return newlyVisibleIncoming
+
+CompleteAuto(c, mid):              # same local transaction as visibility
+    if mid != NONE and active == c and mid not in acked:
+        Emit(AUTO_ACK, c, target=ONE(mid))
+
+Emit(kind, c, args):               # same transaction; no send/wait
+    u = Event(dot=NextDot(), ctx=COPY(vv), conversation=c,
+              kind=kind, args=immutable COPY(args))
+    assert u.ctx[r] == u.dot.sequence - 1
+    mid = ApplyBase(u)
+    CompleteAuto(c, mid)
+    return u.dot
+```
+
+`Emit -> CompleteAuto -> Emit` recurses at most once: AUTO_ACK cannot introduce visibility. The ADMIT has already advanced vv before AUTO_ACK captures its context. The two events become externally observable only at the caller's commit. An index is never queried between the temporary unread increment and the acknowledgement decrement.
+
+The assertions that target records exist follow from causal closure: at the origin every target was visible, so an admission for that ID precedes the operation; the receiver incorporates that admission first, requiring its record. Target visibility at this receiver is not asserted. This deliberately selects causal buffering for D-01 histories H-07, H-14 and H-19, rather than applying their effects without prerequisites.
+
+## 3. Local API and queries
+
+Every named conversation is required to be in C. `AcceptExternal` is shared by incoming ReceiveMessage, successful outgoing SendMessage, and optional external delivery of outgoing records to another replica. The caller supplies the appropriate external success/valid-record condition; the CRDT never performs the inter-account send itself.
+
+```text
+AcceptExternal(m):
+    ATOMIC:
+        REQUIRE complete valid immutable m already supplied locally
+        StoreRecord(m)
+        Emit(ADMIT, m.conversation, mid=m.id)
+    COMMIT_DURABLE
+    return success
+
+ReceiveMessage(m):
+    REQUIRE m.sender == participants[m.conversation].other
+    return AcceptExternal(m)
+
+SendMessage(m):
+    REQUIRE external service accepted the send and supplied m; m.sender == A
+    return AcceptExternal(m)
+
+AcceptOptionalOutgoingDelivery(m):
+    REQUIRE valid outgoing record m supplied externally; m.sender == A
+    return AcceptExternal(m)
+
+OpenConversation(c):
+    ATOMIC:
+        REQUIRE c in C
+        ref = CaptureTarget(c, OPEN, incomingIds[c], NextDot())
+        active = c
+        Emit(OPEN, c, target=ref)
+    COMMIT_DURABLE
+
+CloseConversation(c):
+    ATOMIC:
+        REQUIRE active == c
+        active = NONE
+        Emit(CLOSE, c, no_args)
+    COMMIT_DURABLE
+
+DeleteMessage(c, mid):
+    ATOMIC:
+        REQUIRE c in C and mid in visibleIds[c]
+        Emit(DELETE_ONE, c, target=ONE(mid))
+    COMMIT_DURABLE
+
+ClearHistory(c):
+    ATOMIC:
+        REQUIRE c in C
+        ref = CaptureTarget(c, CLEAR_HISTORY, visibleIds[c], NextDot())
+        Emit(CLEAR_HISTORY, c, target=ref)
+    COMMIT_DURABLE
+
+SetReminder(c):
+    ATOMIC:
+        REQUIRE c in C and reminder[c] == false
+        Emit(SET, c, no_args)
+    COMMIT_DURABLE
+
+ClearReminder(c):
+    ATOMIC:
+        REQUIRE c in C and reminder[c] == true
+        Emit(RESET, c, no_args)
+    COMMIT_DURABLE
+
+QueryConversation(c):
+    ATOMIC_READ:
+        REQUIRE c in C
+        history = [COPY(entry.record) for entry in visibleOrder[c].entries()]
+        result = (history, unread[c], reminder[c])
+    return result
+
+QueryConversationList():
+    ATOMIC_READ:
+        result = set((c, unread[c], reminder[c]) for c in C)
+    return result
+
+OnConnectivityChange():
+    # No logical transition. Preserve active, all retained data, and queue progress.
+    # SEND may fail/drop while unreachable; the task remains pending.
+    pass
+```
+
+## 4. Immutable transport objects and tasks
+
+Wire frames have a fixed header `(tag,source,destination,headDot,...)`. A DATA frame additionally identifies its object key, total byte length, count, index and chunk bytes. Its event dot belongs to its source, even when the object is a globally named record. CHUNK_ACK, NEED, PROBE and APPLIED use the exact tuple formats in the specification. No changing vector/timestamp is added to a retry frame.
+
+`Encode`/`Decode` are exact inverses on canonical well-formed objects as defined in the specification. `Chunks(key)` uses the canonical encoding of the immutable source value, with slices `[j*f,min((j+1)*f,length))`, count `max(1,ceil(length/f))`, and canonical empty chunk if needed. The source may cache the encoding. It never changes while a transfer is pending. Full target lists and full records are separate objects from event bytes.
+
+```text
+SourceValue(key):
+    if key.tag == EVENT: return events[key.dot]
+    if key.tag == TARGET: return targets[key]
+    if key.tag == RECORD: return records[key.mid]
+
+Chunks(key):
+    bytes = Encode(SourceValue(key))
+    return deterministic_chunks(bytes, f)  # includes total length/count/index
+
+HasObject(key):
+    if key.tag == RECORD: return key.mid in records
+    if key.tag == TARGET: return key in targets
+    if key.tag == EVENT:
+        return key.dot in events or
+               (In[key.dot.origin] != NONE and
+                In[key.dot.origin].dot == key.dot and
+                In[key.dot.origin].event != NONE)
+
+ReferencedKeys(u):
+    if u.kind == ADMIT: return {RECORD(u.mid)}
+    if u.kind in TargetKinds and u.target.tag == REF: return {u.target.key}
+    return {}
+
+EnsureTask(id, fixedPacket, mode):
+    if id in txById: return       # do not restart or move an existing task
+    task = (id, immutable fixedPacket, mode)
+    txById[id] = task
+    txQueue.push_back(task)
+
+QueueReply(fixedPacket):
+    # Deduplicate only replies that are currently queued.
+    EnsureTask((REPLY, fixedPacket), fixedPacket, ONE_SHOT)
+
+TaskAlive(task):
+    if task.mode == ONE_SHOT: return true
+    p = task.packet
+    if p.tag == DATA:
+        return Out[p.destination] != NONE and
+               Out[p.destination].dot == p.headDot and
+               (p.key,p.index) not in Out[p.destination].chunkAcked
+    if p.tag == PROBE:
+        return Out[p.destination] != NONE and Out[p.destination].dot == p.headDot
+    if p.tag == NEED:
+        o = p.destination
+        if In[o] == NONE or In[o].dot != p.headDot or HasObject(p.key): return false
+        if p.key.tag == RECORD: return fetch.get(p.key.mid) == (o,p.headDot)
+        return true
+
+TransmitOneTask():
+    if txQueue.empty(): return
+    task = txQueue.pop_front()
+    if not TaskAlive(task):
+        delete txById[task.id]
         return
-    if e.kind == ADMIT:
-        m = e.argument
-        assert fullRecord != NONE
-        assert fullRecord.id == m and fullRecord.conversation == e.conversation
-        if m in D.P: assert D.P[m] == fullRecord
-        else: D.P[m] = immutable(fullRecord)
-    D.E[e.dot] = immutable(e)
-    D.K = componentwise_max(D.K, Stamp(e))
-    assert D.K[self] == D.seq
-    # For remote events, no valid remote context can know an unallocated
-    # future self dot. For local events, Emit has just advanced D.seq.
-
-function Emit(D, kind, c, argument, fullRecord=NONE):
-    assert D.K[self] == D.seq
-    ctx = immutable(copy_vector(D.K))
-    D.seq = D.seq + 1
-    e = Event((self,D.seq), ctx, kind, c, immutable(argument))
-    AddEvent(D, e, fullRecord)
-    return e
-```
-
-`AddEvent` is used inside the draft only. Publication is the observable boundary. The order of draft additions fixes the order of distinct local events within that boundary. In particular an ADMIT is logically incorporated before Emit allocates its triggered ACK_AUTO, without exposing the intermediate draft. No transport callback, query, or second local operation runs during this boundary. A valid remote event whose origin is self is already present in E because local events are never forgotten; the duplicate branch handles its echo.
-
-The local storage model already requires durable accepted state. Publish's implementation can stage immutable values and replace a local root under a single local executor; it requires no distributed storage transaction. Physical crash recovery is out of scope. Each map copy, fold, and write is finite at any finite execution prefix.
-
-## 2. Complete observation functions
-
-```
-function Fold(S, c):
-    admitted = {}; deleted = {}; acknowledged = {}
-    settings = []; clearings = []
-    for e in values(S.E):
-        if e.conversation != c: continue
-        if e.kind == ADMIT: admitted.add(e.argument)
-        else if e.kind in {DELETE_ONE, DELETE_ALL}:
-            deleted = deleted union e.argument
-        else if e.kind == ACK_OPEN:
-            acknowledged = acknowledged union e.argument
-        else if e.kind == ACK_AUTO:
-            acknowledged = acknowledged union e.argument.targets
-        else if e.kind == SET: settings.append(e)
-        else if e.kind == CLEAR: clearings.append(e)
-
-    visible = admitted minus deleted
-    effective = {}
-    for s in settings:
-        cancelled = false
-        for q in clearings:
-            if Precedes(s,q):
-                cancelled = true
-                break
-        if not cancelled: effective.add(s.dot)
-
-    incomingVisible = {}
-    for m in visible:
-        assert m in S.P
-        assert S.P[m].conversation == c
-        if S.P[m].sender == OtherParticipant[c]: incomingVisible.add(m)
-    unread = size(incomingVisible minus acknowledged)
-    return View(visible, incomingVisible, acknowledged, unread,
-                reminder=(size(effective) > 0))
-
-function QueryConversation(c):
-    require c in Conversations
-    S = Published
-    v = Fold(S,c)
-    ids = sort(v.visible, comparator=external_total_order_for(c,S.P))
-    return ([S.P[m] for m in ids], v.unread, v.reminder)
-
-function QueryConversationList():
-    S = Published
-    result = {}
-    for c in Conversations:
-        v = Fold(S,c)
-        result.add((c,v.unread,v.reminder))
-    return result             # unordered; exactly one entry per conversation
-```
-
-These functions execute against one root with no concurrent transition. They never create acknowledgements, change active, or touch causal knowledge. `sort` uses the given stable total order and does not infer unread/deletion membership from ordering keys. Fold performs explicit set operations and setting/clearing comparisons; there is no hidden conflict resolver. A record is never looked up for a deletion/acknowledgement target unless its admission makes it relevant to visibility.
-
-## 3. Automatic acknowledgement and external acceptance
-
-```
-procedure AutoAckIfNeeded(D, wasVisible, m, triggeringDot):
-    rec = D.P[m]                   # admission always supplied the full record
-    c = rec.conversation
-    v = Fold(D,c)
-    if not wasVisible and m in v.visible and D.active == c
-       and rec.sender == OtherParticipant[c] and m not in v.acknowledged:
-        Emit(D, ACK_AUTO, c, AutoArgument(targets={m}, trigger=triggeringDot))
-        # Emit captures K after the triggering admission has been added.
-        # Thus triggeringDot.sequence <= acknowledgement.context[origin].
-
-function AcceptExternalRecord(record, sourceKind):
-    # sourceKind is RECEIVE_INCOMING, ACCEPTED_OUTGOING, or OUTGOING_COPY.
-    # ACCEPTED_OUTGOING means the external system has already accepted it
-    # and supplied the complete valid record; this function does not send it.
-    require complete_and_valid(record, fixed_conversations_and_participants)
-    c = record.conversation; m = record.id
-    if sourceKind == RECEIVE_INCOMING:
-        require record.sender == OtherParticipant[c]
+    SEND(task.packet.destination, EncodeFrame(task.packet))
+    if task.mode == ONE_SHOT:
+        delete txById[task.id]
+    else if TaskAlive(task):
+        txQueue.push_back(task)   # same bytes; new tasks join behind existing ones
     else:
-        require sourceKind in {ACCEPTED_OUTGOING, OUTGOING_COPY}
-        require record.sender == A
-    if m in Published.P: assert Published.P[m] == record
-    wasVisible = (m in Fold(Published,c).visible)
-    D = Draft()
-    e = Emit(D, ADMIT, c, m, fullRecord=record)
-    AutoAckIfNeeded(D, wasVisible, m, e.dot)
-    Publish(D)
-    return SUCCESS
-
-function ReceiveMessage(record):
-    return AcceptExternalRecord(record, RECEIVE_INCOMING)
-
-function SendMessage(record):
-    return AcceptExternalRecord(record, ACCEPTED_OUTGOING)
-
-function ReceiveOutgoingCopy(record):
-    return AcceptExternalRecord(record, OUTGOING_COPY)
+        delete txById[task.id]
 ```
 
-`complete_and_valid` checks the supplied record's required immutable fields, stable conversation and sender mapping, and external acceptance condition already present in the business input. It is not an external RPC. Repeated external deliveries execute a new Emit(ADMIT) with a new event dot; they still refer to the one message ID. Network retransmissions never execute AcceptExternalRecord. Even if already deleted, an external record is accepted and retained without making it visible or producing an automatic acknowledgement.
+`SEND` is a nonblocking unreliable submission, not a delivery or incorporation guarantee. Its failure/drop leaves the repeated task alive. EncodeFrame is deterministic. One-shot replies are safe because their prompting DATA/NEED/PROBE is retried whenever necessary; repeated prompts create repeated identical replies after prior replies have been sent. All task-table operations are local and finite.
 
-## 4. Local management operations
+## 5. Source streams and object requests
 
-```
-function OpenConversation(c):
-    require c in Conversations
-    T = immutable(copy_set(Fold(Published,c).incomingVisible))
-    D = Draft()
-    D.active = c
-    if T != {}: Emit(D, ACK_OPEN, c, T)
-    Publish(D)
-    return SUCCESS
+`Out[q]` contains `dot`, `offeredKeys`, and `chunkAcked`. Each origin sends only its own events. An immutable target reused by a later event still exists at its original creator. Because records and targets are never removed, every valid requested object is available at that event's source.
 
-function CloseConversation(c):
-    require c in Conversations and Published.active == c
-    D = Draft()
-    D.active = NONE
-    Publish(D)
-    return SUCCESS
+```text
+OfferObject(q, head, key):
+    out = Out[q]
+    assert out != NONE and out.dot == head
+    if key in out.offeredKeys: return
+    chunks = Chunks(key)
+    out.offeredKeys[key] = chunks.count
+    for chunk in chunks:
+        p = DATA(source=r, destination=q, headDot=head, key=key,
+                 totalLength=chunk.totalLength, count=chunk.count,
+                 index=chunk.index, bytes=chunk.bytes)
+        EnsureTask((DATA,q,head,key,chunk.index), p, REPEAT_WHILE_ALIVE)
 
-function DeleteMessage(c,m):
-    require c in Conversations and m in Fold(Published,c).visible
-    D = Draft()
-    Emit(D, DELETE_ONE, c, {m})
-    Publish(D)
-    return SUCCESS
+MaintainStream(q):
+    if Out[q] != NONE and Out[q].dot.sequence <= outApplied[q]:
+        Out[q] = NONE            # its stale task predicates become false
+    if Out[q] == NONE:
+        d = (r, outApplied[q]+1)
+        if d not in events: return
+        Out[q] = (dot=d, offeredKeys={}, chunkAcked={})
+        OfferObject(q, d, EVENT(d))
+    d = Out[q].dot
+    EnsureTask((PROBE,q,d), PROBE(r,q,d), REPEAT_WHILE_ALIVE)
 
-function ClearHistory(c):
-    require c in Conversations
-    T = immutable(copy_set(Fold(Published,c).visible))
-    if T == {}: return SUCCESS
-    D = Draft()
-    Emit(D, DELETE_ALL, c, T)
-    Publish(D)
-    return SUCCESS
+OnNeed(q, head, key):
+    if Out[q] == NONE or Out[q].dot != head: return   # stale request
+    u = events[head]
+    assert key in ReferencedKeys(u)
+    assert SourceValue(key) exists
+    OfferObject(q, head, key)     # repeated NEED preserves transfer progress
 
-function SetReminder(c):
-    require c in Conversations and not Fold(Published,c).reminder
-    D = Draft()
-    Emit(D, SET, c, NONE)
-    Publish(D)
-    return SUCCESS
+OnChunkAck(q, head, key, index):
+    if Out[q] == NONE or Out[q].dot != head: return
+    if key not in Out[q].offeredKeys: return
+    assert 0 <= index < Out[q].offeredKeys[key]
+    Out[q].chunkAcked.add((key,index))
+    # Does not advance outApplied. Byte receipt is not incorporation.
 
-function ClearReminder(c):
-    require c in Conversations and Fold(Published,c).reminder
-    D = Draft()
-    Emit(D, CLEAR, c, NONE)
-    Publish(D)
-    return SUCCESS
-```
-
-`require` is evaluated when the request reaches its serialized logical transition; failure returns INVALID with no changes. Local-user preconditions are not promised at request enqueue time. Switching uses OpenConversation, including acknowledgement of the new conversation's full incoming snapshot. A close, disconnection, or reconnection does not undo any prior acknowledgement. Connection changes have no account-state handler. Empty operations do not allocate artificial logical events. Nonempty opening includes already acknowledged incoming targets in T, preserving the specified original snapshot exactly.
-
-## 5. Remote incorporation and incorporation receipts
-
-```
-procedure RequestReceipt(peer,d):
-    assert d in Published.E        # never receipt merely received bytes
-    if (peer,d) not in ReceiptPending:
-        ReceiptPending.add((peer,d))
-        ReceiptQueue.push_back((peer,d))
-
-procedure ApplyOneReady():
-    if ApplyQueue.empty(): return
-    d = ApplyQueue.pop_front()
-    (e,record) = Ready[d]
-    if d not in Published.E:
-        if e.kind == ADMIT:
-            wasVisible = (e.argument in Fold(Published,e.conversation).visible)
-        D = Draft()
-        AddEvent(D,e,record)
-        if e.kind == ADMIT:
-            AutoAckIfNeeded(D,wasVisible,e.argument,e.dot)
-        Publish(D)
-    else:
-        assert Published.E[d] == e
-        if e.kind == ADMIT: assert Published.P[e.argument] == record
-    for peer in Sources.get(d,{}): RequestReceipt(peer,d)
-    delete Ready[d]
-    delete Sources[d] if present
-    delete Parts[d] if present
+OnApplied(q, head):
+    assert head.origin == r and 1 <= head.sequence <= vv[r]
+    outApplied[q] = max(outApplied[q], head.sequence)
+    if Out[q] != NONE and Out[q].dot.sequence <= outApplied[q]:
+        Out[q] = NONE
+    # Durable events/records/targets are untouched; maintenance opens the next head.
 ```
 
-Remote Open/Close are not replicated commands: ACK_OPEN applies its fixed acknowledgement set without changing active. A DELETE_ALL is stored as one full event; Fold then includes every original target simultaneously. No validity test against local visibility/reminder state is performed in ApplyOneReady. There is no causal-dependency readiness predicate: complete event data suffices. An ACK_AUTO sent elsewhere is just an immutable acknowledgement event at this receiver; its trigger need not already be incorporated. K advances only inside AddEvent.
+An APPLIED may cover a head after some CHUNK_ACK replies were lost; it safely closes all its transmission tasks. Receiving old APPLIED cannot reset progress. Fixed membership and retained state mean receiver prefixes do not go backwards, so a source never needs to restart earlier accepted own-origin events on reconnection.
 
-## 6. Encoding and fixed fragments
+## 6. Destination assembly, fetch selection, and ready processing
 
-The following codec definitions specify finite deterministic transfer units. Canonical external-field serialization is a fixed lossless encoding of the supplied immutable values, not a hash. All initialized replicas use it consistently. It preserves equality and provides the given total-order comparator separately. It never turns message creation/display order into causality.
+`In[o]` contains a dot and a complete event or NONE. `assemblies[(head,key)]` has immutable expected length/count plus an indexed chunk array, an initially false received bitmap, and an initially zero `receivedCount`. Record and target caches retain complete objects; duplicate assembly bytes may be dropped after cache installation. The actor processes whole received frames serially. Calls to QueueReply enqueue future sends; no network processing is performed inside an account transaction.
 
-```
-ENC_NAT(n):
-    # n >= 0. Let raw be n in minimal big-endian bytes; zero has raw=[0].
-    # Encode len(raw) as a self-delimiting natural followed by raw.
-    # The self-delimiting length is unsigned base-128 varint:
-    # emit successive low 7-bit groups, high bit 1 if more groups remain,
-    # stopping with high bit 0. Use no redundant leading zero groups.
-    return VARINT(length(raw)) || raw
-
-ENC_BYTES(b): return ENC_NAT(length(b)) || b
-ENC_LIST(items): return ENC_NAT(length(items)) || concatenation(items)
-
-function EncodeEvent(e, P):
-    header = kind_tag(e.kind) || encode_dot(e.dot)
-             || concat(ENC_NAT(e.context[i]) for i=0..N-1)
-             || ENC_BYTES(canonical_id(e.conversation))
-    if e.kind == ADMIT:
-        body = ENC_BYTES(canonical_id(e.argument))
-               || encode_complete_record(P[e.argument])
-    else if e.kind in {ACK_OPEN, DELETE_ONE, DELETE_ALL}:
-        body = encode_exact_id_set(e.argument)
-    else if e.kind == ACK_AUTO:
-        body = encode_exact_id_set(e.argument.targets)
-               || encode_dot(e.argument.trigger)
-    else: body = empty_bytes       # SET / CLEAR
-    return header || body
-
-encode_dot((origin,n)):
-    return ENC_NAT(fixed_index(origin)) || ENC_NAT(n)
-
-encode_exact_id_set(T):
-    ids = lexicographically_sort([canonical_id(m) for m in T])
-    return ENC_LIST([ENC_BYTES(b) for b in ids])
-
-encode_complete_record(rec):
-    return ENC_BYTES(canonical_id(rec.id))
-        || ENC_BYTES(canonical_id(rec.conversation))
-        || ENC_BYTES(canonical_id(rec.sender))
-        || ENC_BYTES(canonical_content(rec.content))
-        || ENC_BYTES(canonical_order_value(rec.order_key))
-
-function DecodeEvent(blob):
-    # Invert the encodings above, using fixed kind tags and field schema.
-    # Check every length, arity, origin index, positive sequence, N counters,
-    # self context = sequence-1, known conversation, exact unique sorted IDs,
-    # and complete record identity/conversation/sender on ADMIT.
-    # ACK_AUTO has one target and a trigger covered by its context.
-    # DELETE_ONE has one target; emitted bulk/open sets are nonempty.
-    # Require complete input consumption and canonical re-encoding equality.
-    # Return the Event and ADMIT's complete Record (otherwise NONE).
-    # Do not require records or user preconditions for other targets locally.
-    return (parsed_event, optional_record)
-
-B0 = 16384
-
-function FragmentCount(S,d):
-    L = length(EncodeEvent(S.E[d],S.P))
-    return max(1, (L+B0-1) integer_divide B0)
-
-function Fragment(S,d,i):
-    blob = EncodeEvent(S.E[d],S.P)
-    n = max(1,(length(blob)+B0-1) integer_divide B0)
-    assert 0 <= i < n
-    body = blob[i*B0 : min((i+1)*B0,length(blob))]
-    return DATA(d,i,n,body)
-```
-
-Kind tags are distinct fixed small integers in the enumeration order given in the specification; DATA and RECEIPT are distinct packet tags. Packet fields use the same dot/natural/bytes encoding. `canonical_id`, `canonical_content`, and `canonical_order_value` are pure, lossless field serializers for the external record types, with fixed type tags where types vary (text is UTF-8, raw bytes are length-preserved). They do not perform network work or conflict resolution. Canonical re-encoding uses the supplied decoded record for an admission and needs no previously stored P. No hashes, transport nonce, timestamp, or retry-dependent field is used. Fragment generation may be cached as immutable bytes; this pseudocode permits recomputing the whole encoding per fragment, an expensive but explicit cost, not constant work.
-
-## 7. Packet processing and reassembly
-
-```
-procedure OnDeliveredPacket(peer,packet):
-    require peer in Replicas and peer != self
-    # Called by the serialized dispatcher for one completely received packet.
-    if packet.kind == RECEIPT:
-        d = packet.dot
-        if d in Published.E: Confirmed[peer].add(d)
-        return                   # no E, K, seq, P, or active change
-
-    require packet.kind == DATA
-    (d,i,n,body) = packet.fields
-    require n >= 1 and 0 <= i < n
-    require (i < n-1 and length(body) == B0)
-         or (i == n-1 and 1 <= length(body) <= B0)
-
-    if d in Published.E:
-        RequestReceipt(peer,d)
+```text
+OnData(o, head, key, totalLength, count, index, bytes):
+    assert head.origin == o and o != r
+    assert well_formed_chunk_header(totalLength,count,index,length(bytes),f)
+    if head.sequence <= vv[o]:
+        QueueReply(APPLIED(r,o,head))
         return
-    if d not in Sources: Sources[d] = {}
-    Sources[d].add(peer)
-    if d in Ready: return        # source remembered; no early receipt
+    assert head.sequence == vv[o]+1   # proved by stop-and-wait + retained prefixes
+    if In[o] == NONE: In[o] = (dot=head, event=NONE)
+    assert In[o].dot == head
 
-    if d not in Parts: Parts[d] = (n,{})
-    assert Parts[d].fragmentCount == n
-    if i in Parts[d].slots: assert Parts[d].slots[i] == body
-    else: Parts[d].slots[i] = immutable(body)
-
-    if size(Parts[d].slots) == n:
-        blob = concatenate(Parts[d].slots[j] for j=0..n-1)
-        (e,record) = DecodeEvent(blob)
-        assert e.dot == d
-        Ready[d] = (e,record)
-        ApplyQueue.push_back(d)
-        delete Parts[d]          # Ready now owns all required event/record data
-```
-
-The receiver never adds a dot to E on the strength of a fragment, reassembly, receipt, large context component, or promise from a sender. Invalid encodings are outside valid trusted histories; they are rejected without publishing effects or sending incorporation receipts. No claim about malicious inputs or resource-exhaustion resistance is made. Complete packets may be lost, duplicated, reordered, or delayed by the network; fragments make a large logical event independent of packet-size choices while preserving atomic application.
-
-## 8. Fair retransmission and local execution
-
-```
-procedure SendAttempt(peer,packet):
-    # One addressed, nonblocking, finite transmission attempt through the
-    # communication model's direct/relay route. It may be lost or delayed.
-    # No delivery, retry, causal incorporation, or remote ack is hidden here.
-    SEND(peer, immutable(packet))
-
-procedure DataStep():
-    if DataCursor == length(DataRound):
-        DataRound = []
-        DataCursor = 0
-        S = Published
-        for peer in fixed_replica_order_excluding_self:
-            for d in sorted_dots(keys(S.E)):
-                if d not in Confirmed[peer]:
-                    for i=0..FragmentCount(S,d)-1:
-                        DataRound.append((peer,d,i))
-        # Snapshot is finite. Do not append new events to this running round.
-    if DataRound == []: return
-    (peer,d,i) = DataRound[DataCursor]
-    DataCursor = DataCursor + 1
-    if d not in Confirmed[peer]:
-        SendAttempt(peer,Fragment(Published,d,i))
-    # E/P never remove/change d, so its fragment count and bytes are unchanged.
-    # Skip confirmed entries without restarting or starving the rest.
-
-procedure ReceiptStep():
-    if ReceiptQueue.empty(): return
-    (peer,d) = ReceiptQueue.pop_front()
-    ReceiptPending.remove((peer,d))
-    SendAttempt(peer,RECEIPT(d))
-    # A lost receipt is retriggered by later duplicate DATA; see progress text.
-
-procedure TransmitStep():
-    if TransmitNext == DATA:
-        DataStep()
-        TransmitNext = RECEIPT
+    if key.tag == EVENT: assert key == EVENT(head)
     else:
-        ReceiptStep()
-        TransmitNext = DATA
+        assert In[o].event != NONE
+        assert key in ReferencedKeys(In[o].event)
 
-procedure RunWhileFunctioning():
-    forever, taking scheduled local steps:
-        if not UserQueue.empty():
-            request = UserQueue.pop_front()
-            execute its specified local operation or query to completion
-            return its result to its local caller
-        if not PacketQueue.empty():
-            (peer,packet) = PacketQueue.pop_front()
-            OnDeliveredPacket(peer,packet)
-        ApplyOneReady()
-        TransmitStep()
+    if HasObject(key):
+        QueueReply(CHUNK_ACK(r,o,head,key,index))
+        return                  # exact immutable cached object suffices
+
+    a = assemblies.get_or_create((head,key), expected=(totalLength,count))
+    assert a.expected == (totalLength,count)
+    if a.received[index]: assert a.chunks[index] == bytes
+    else:
+        a.chunks[index] = immutable COPY(bytes)
+        a.received[index] = true
+        a.receivedCount += 1
+    persist a                   # no account acceptance yet
+
+    if a.receivedCount == count:
+        value = Decode(concatenate a.chunks in index order)
+        assert Encode(value) has the declared exact length and canonical format
+        if key.tag == EVENT:
+            assert value.dot == head and value.ctx[o] == head.sequence-1
+            assert value.conversation in C and value has the schema for its kind
+            In[o].event = immutable value
+        else if key.tag == TARGET:
+            assert value is a sorted duplicate-free ID tuple with size > 1
+            PutImmutable(targets, key, value)
+        else if key.tag == RECORD:
+            assert value.id == key.mid
+            StoreRecord(value)
+        delete assemblies[(head,key)]
+    QueueReply(CHUNK_ACK(r,o,head,key,index))
+
+RefreshNeeds(o):
+    if In[o] == NONE or In[o].event == NONE: return
+    u = In[o].event
+    if u.dot.sequence <= vv[o]: return
+    for key in ReferencedKeys(u):
+        if HasObject(key): continue
+        if key.tag == RECORD:
+            if key.mid not in fetch: fetch[key.mid] = (o,u.dot)
+            if fetch[key.mid] != (o,u.dot): continue
+        # Target requests are to the same event origin. Record requests use one supplier.
+        EnsureTask((NEED,o,u.dot,key), NEED(r,o,u.dot,key), REPEAT_WHILE_ALIVE)
+
+OnProbe(o, head):
+    assert head.origin == o
+    if head.sequence <= vv[o]: QueueReply(APPLIED(r,o,head))
+    else:
+        assert head.sequence == vv[o]+1
+        RefreshNeeds(o)          # metadata chunks may still be incomplete
+
+TryIncorporate(o):
+    if In[o] == NONE or In[o].event == NONE: return
+    u = In[o].event
+    if not CausalReady(u) or not ObjectsReady(u): return
+    ATOMIC:
+        assert CausalReady(u) and ObjectsReady(u)  # serialized recheck
+        mid = ApplyBase(u)       # uses original effect; no user-precondition checks
+        CompleteAuto(u.conversation, mid)
+    COMMIT_DURABLE
+    d = u.dot
+    In[o] = NONE
+    delete all assemblies whose head == d
+    delete any fetch entry whose selected head == d
+    # For ADMIT, ObjectsReady means its record is already cached, so no live fetch is lost.
+    QueueReply(APPLIED(r,o,d))
+
+ProcessOnePacket():
+    if packetQueue.empty(): return
+    p = packetQueue.pop_front()
+    assert p.destination == r and p.source in R - {r}
+    dispatch by p.tag:
+        DATA      -> OnData(p.source, p.headDot, p.key, p.totalLength,
+                            p.count, p.index, p.bytes)
+        NEED      -> OnNeed(p.source, p.headDot, p.key)
+        CHUNK_ACK -> OnChunkAck(p.source, p.headDot, p.key, p.index)
+        APPLIED   -> OnApplied(p.source, p.headDot)
+        PROBE     -> OnProbe(p.source, p.headDot)
 ```
 
-External complete records and user operations enter UserQueue in local request order. Delivered packets enter PacketQueue in their actual arbitrary arrival order. Appending queues does not change account state or causal knowledge. Each iteration services at most one item of each class, each in finite time; a frame completing a large event or a large data-round construction is finite local work. New arrivals cannot insert ahead of an already queued item. An empty class does not wait for work. During disconnection SEND still returns after an attempt and local requests continue. An implementation may yield idle CPU time between steps, but must continue this fair processing/retry schedule as required by A-07; it cannot sleep indefinitely while work or retries are enabled.
+`well_formed_chunk_header` checks nonnegative total length, count `max(1,ceil(length/f))`, index in range, and the exact expected length of that slice. Assembly bytes from multiple objects/heads never mix. A target's canonical ID tuple is authoritative for that event even when some IDs are no longer visible at the receiver. Messages whose IDs are already deleted still have retained full records, and an incoming ADMIT uses that same record without resurrection.
 
-A fixed event/peer/fragment task is included in every round begun after incorporation until that peer's receipt is known. Each round has a fixed finite length; growing E cannot indefinitely extend the current round. Therefore each still-unconfirmed fragment is sent infinitely often in the absence of success. Fixed bytes make A-07 applicable. A received complete event enters the application FIFO once and waits behind finitely many entries, with no causal-dependency test to block it. Receipt retransmissions are not required to be proactive: if the sender lacks a receipt it keeps sending fixed DATA, and each later arrival after incorporation can schedule the fixed receipt again. Alternating receipt and data service prevents either traffic class from starving the other.
+Record fetch selection cannot strand the last source: the selected origin retains its complete record and keeps the same head until the destination incorporates it. Object transfer is not gated on that event's causal readiness. If another local delivery satisfies the record first, remaining transfer bytes are redundant and can be acknowledged without replacing the immutable value. The specification counts those bytes as overhead rather than claiming they never occur.
 
-## 9. Cleanup and invariant review
+## 7. Fair local scheduler and durable progress
 
-The only deletion of data in the pseudocode concerns obsolete drafts, redundant fragment arrays, complete-event staging after publication, and finished finite-round arrays. E and P are never deleted. Source entries are removed only after receipt requests have been queued. ReceiptPending entries are removed when an attempt is made; further duplicates can enqueue them again. Confirmed entries remain valid because receivers never forget incorporated effects. Reconnection does not reset any of these retained protocol or logical states.
+The algorithm needs no timer threshold. Processing and retry opportunities are local steps. Physical clocks may be used to rate-limit a real transport only if every indefinitely pending task still receives infinitely many opportunities; no timeout establishes causality, deletion stability, or successful incorporation.
 
-The following are construction invariants to be independently verified against this revision:
+```text
+ActorStep():
+    cls = next cyclic class in
+          [LOCAL, PACKET, STREAM, NEEDS, READY, TRANSMIT]
+    switch cls:
+        LOCAL:
+            if not invocationQueue.empty():
+                execute invocationQueue.pop_front() to its finite completion
+        PACKET:
+            ProcessOnePacket()
+        STREAM:
+            MaintainStream(next cyclic peer q in R-{r})
+        NEEDS:
+            RefreshNeeds(next cyclic origin o in R-{r})
+        READY:
+            TryIncorporate(next cyclic origin o in R-{r})
+        TRANSMIT:
+            TransmitOneTask()
 
-1. Every E dot has one immutable event; every ADMIT reference in E has one complete immutable P record. Multiple admission dots for one message yield one visible ID.
-2. K is max(stamp(e)) over incorporated E, and seq=K[self]. Context information about a missing event never inserts that event into E.
-3. ACK_OPEN and deletion targets are immutable origin snapshots. Remote application does not recompute them, and packet fragments cannot expose partial targets.
-4. Automatic acknowledgement allocation occurs after the triggering AddEvent and before Publish. The active-conversation unread count is zero at every published root.
-5. Received bytes and protocol receipts do not acknowledge conversations or create causal observation. An incorporation receipt is emitted only after the corresponding full event is in Published.E.
-6. The reminder fold compares original setting dots with original clearing contexts, including when a clear is applied before the setting or causality crosses conversations.
-7. Every accepted event remains reconstructible for every peer. Fixed-fragment rounds and FIFO service continue to serve old work under new traffic without external record retrieval.
+OnExternalInvocation(call): invocationQueue.push_back(call)
+OnPacketDelivered(frame):  packetQueue.push_back(DecodeFrame(frame))
+```
 
-## 10. Verification notes and stage outcome
+All enqueue/decoding work itself is finite. The functioning replica continues ActorStep under the supplied progress model. Empty classes simply return. Existing transmission tasks retain their FIFO position across duplicate NEED/maintenance calls, and each task sends at most one fixed packet per turn. Infinite new traffic cannot insert ahead of an already enqueued task or invocation. Cyclic READY/NEEDS visits let other origins progress while one head waits for causal dependencies. No causal wait retains the transaction lock.
 
-Evidence label: **requirements 1.9 / experiment 2 / run stage_2_001 / algorithm revision stage_2_001**.
+Progress proof obligations are concretely attached to these mechanisms:
 
-Manual pseudocode review followed the external/remote admission paths through AddEvent, AutoAckIfNeeded, and Publish; checked the use of the pre-state for opening/clearing targets; and checked that packet assembly and RECEIPT handling do not alter K or account state. The causal reminder and duplicate-admission desk examples are recorded in `algorithm_specification.md`. This is construction review, not a test execution or formal proof.
+- A permanently pending chunk, probe, or selected request is serviced infinitely often. Its bytes are fixed, so A-07 applies.
+- Duplicate chunk/probe delivery repeatedly produces the same reply; queued replies are also fairly sent. Thus dropped acknowledgements do not permanently block a stream.
+- A required immutable object has finitely many chunks. Partial receipt is retained, and repeated requests do not reset it.
+- Every finite-past event has finitely many own-origin predecessors. Their APPLIED responses eventually let it become the stream head; its causal prerequisites are covered by induction over accepted events.
+- Once event data, objects, and prerequisites are ready, readiness remains true until incorporation. A READY turn eventually applies it.
+- After incorporation, a lost final reply is recovered by PROBE or stale DATA. The source therefore eventually advances, even if the destination generates another local acknowledgement in the same commit.
 
-The only executed commands for source review were UTF-8 reads of approved Stage 1 artifacts and the supplied report schema, returning exit code 0. No executable implementation, simulator, model checker, proof assistant, test suite, benchmark, or later-stage artifact was created or run. There is no undisclosed synchronization, dependency-resolution, or garbage-collection call in this pseudocode. No unfinished Stage 2 obligation or blocker is identified.
+This is a constructive fairness argument for the defined protocol, not an assumption that every sent packet or every update is delivered. It depends only on A-07's eventual endpoint reachability/fair loss and the retained state required by A-09. It does not cover permanent device loss or changes of membership, which remain out of scope.
 
-Actual deliverable read-back used `$stage2Utf8 = [System.Text.UTF8Encoding]::new($false, $true)` and `$stage2Text = $stage2Utf8.GetString([System.IO.File]::ReadAllBytes($stage2Path))` in a PowerShell loop over only the three required Stage 2 Markdown paths. Result: exit code 0; all three decoded successfully as UTF-8 and returned the expected titles and requirements/experiment/run/algorithm labels. The pseudocode was not executed; this was a file-persistence check.
+## 8. Reclamation and implementation checks
+
+The only reclamation implemented above is removal of completed/stale assembly and per-head retry state, satisfied fetch entries, and replaced lastTarget pointers. Stale queued tasks are lazily removed when reached; their predicates prevent transmission after their head is covered. A retained complete object can make a partial duplicate assembly unnecessary; it may be freed immediately because the same complete object remains cached. No event, full record, target array, accepted/acknowledged/deleted ID, or reminder vector component is deleted or decreased.
+
+For verification, assert after every observable transaction:
+
+```text
+events' incorporated dots == {(o,n) : o in R and 1 <= n <= vv[o]}
+for each incorporated u: all dots covered by u.ctx are incorporated
+visibleIds[c] == Visible(c) as defined in the specification
+incomingIds[c] == {m in Visible(c) : Incoming(m)}
+visibleOrder[c] contains exactly Visible(c) in the supplied order
+unread[c] == count(m in incomingIds[c] where m not in acked)
+reminder[c] == exists(o in R, setMax[c][o] > clearMax[c][o])
+active == c implies unread[c] == 0
+every accepted ID has its complete record in records
+every ref in coveredTargets decodes to a subset of acked
+if lastTargetVersion[c,kind] equals its current membership generation:
+    ResolveTarget(lastTarget[c,kind]) equals the current exact target for c,kind
+outApplied[q] never exceeds q's actual incorporated prefix for origin r
+```
+
+The final assertion uses observer/ghost state only in verification, not runtime access to another device. Check the Stage 1 P-01–P-15 properties and H-01–H-27 histories against the same boundaries. Bulk operations must be checked before and after their entire transaction, while frame assembly and other synchronization steps remain observable without partial effects. In this revision admission-before-deletion at an active receiver can generate an acknowledgement that a batching alternative would avoid; the comparison must include the actual generated update sets.
+
+The saved pseudocode defines selected S4-r1. Stages 3–4 record current proofs, bounded checks, microbenchmarks and their limitations. Any future pipelining, causal-context compression, historical-log pruning, target-DAG encoding or deleted-payload removal must revise these definitions and refresh the accompanying evidence. The existing event-level model is unchanged because the two cache shortcuts preserve every original target and account effect.

@@ -1,75 +1,59 @@
-# CRDT 四阶段工作区
+# CRDT 算法设计实验
 
+围绕多设备聊天记录 CRDT，探索如何用规约引导 AI 完成算法设计、验证和性能优化。实验沿用同一个 Codex 会话，逐步提供四份材料，随后持续修订和验证。
+
+## 目录
 
 | 目录 | 内容 |
 |---|---|
-| requirements/ | 中英文需求文档 |
-| prompts/ | 四阶段提示词 |
-| workspace/stage_1/ | 输入材料；将生成 D-01、D-02 |
-| workspace/stage_2/ | 输入材料；将生成 D-03、D-04 |
-| workspace/stage_3/ | 输入材料；将生成 D-05、D-06、D-07 |
-| workspace/stage_4/ | 输入材料；将生成 D-08、D-09、D-10 |
-| orchestrator/ | 调度、环境检查和阶段输入生成脚本 |
-| logs/开始时间/ | 每次实验独立的日志、阶段报告和重跑前的旧产物 |
-| logs/checks/ | 环境检查及离线测试记录 |
-| state/ | 当前实验、会话、阶段和待决事项 |
+| requirements/ | 中英文需求规约及设计任务 |
+| prompts/ | 四份任务提示词 |
+| workspace/stage_1..4/ | 输入材料及语义分析、算法设计、验证、效率分析产物 |
+| orchestrator/ | 调度、输入生成、环境检查及测试 |
+| logs/开始时间/ | 本次实验的提示词、日志、报告和归档产物 |
+| logs/checks/ | 环境检查记录和离线测试临时文件 |
+| state/ | 当前会话、进度、模型设置及待决事项 |
 
-在普通 PowerShell 中运行：
+## 运行
 
 ```powershell
 cd "C:\Users\23359\Desktop\CRDT"
 python orchestrator/run.py --check-env
-python orchestrator/run.py --dry-run
-python orchestrator/run.py --mode guided
+python orchestrator/run.py --new-run --mode guided
 ```
 
-- 模型默认值在 orchestrator/config.json；可用 --model 和 --reasoning-effort 覆盖。
-- 示例：python orchestrator/run.py --mode guided --model gpt-6-astra --reasoning-effort xhigh。
-- 选用的模型和推理强度须得到当前 Codex 账号支持；调度器原样传递，不静默降级。
-- 当前实验的模型和推理强度会保存在状态及报告中，恢复时沿用；更换模型做新实验用 --new-run。
-- 默认 guided：每阶段结束后，Y 接受并继续，N 提出修改，Q 暂停。
-- 再次运行相同命令会继续同一个 Codex 会话。
-- --mode auto：无阻碍时自动推进阶段 2、3；阶段 1 和最终结果仍由人确认。
-- --status：查看当前状态。
-- --reopen 2 --feedback "修改意见"：回到指定阶段重做，后续阶段按顺序重新执行。
-- --new-run：将旧实验的输出和状态存入原实验目录，创建全新会话，从 Stage 1 开始。
-- --new-run --dry-run：只归档并准备新实验、生成提示词预览，不调用模型。之后直接 --mode guided 开始。
+暂停或失败后，用 `python orchestrator/run.py --mode guided` 继续。模型默认值在 `orchestrator/config.json`；新实验可通过 `--model` 和 `--reasoning-effort` 指定账号支持的设置，恢复时沿用。
 
-阶段划分依据英文规约第 21 节，不是文档的四个 Part。
-每轮只注入当前阶段输入、提示词和调度信息；前序材料通过同一会话及获批文件按需读取。
-不使用 notes.md。业务变更直接更新中英文需求文档，再重新生成输入并开始新实验。
-每次实验从准备时起使用固定的 logs/开始时间/ 目录，名称采用本地时间 YYYY-MM-DD_HH-MM-SS-微秒。
-暂停、恢复和重跑沿用该目录；新实验使用新的时间目录。日志始终留在原处，不再另设 archive 层。
-每轮发送的实际业务提示词保存在该目录的 stage_N_运行编号.prompt.md；CLI 仍会加入自身运行规范。
-新实验不提供旧实验结果，也不会恢复旧会话；--reopen 则保留当前实验的会话历史。
-程序检查报告格式、运行版本及交付文件是否齐全，内容正确性由人工和验证工具判断。
-TLC 的命令、配置、结果和算法版本写进阶段 3 的验证报告；程序不自动认定证明成立。
+| 参数 | 用途 |
+|---|---|
+| `--mode guided` | 默认模式。Y 通过审阅并继续，N 输入修改意见，Q 暂停。 |
+| `--mode auto` | 全程不提问；有阻碍或人工待决项时停止。其他未完成工作保留在报告中，继续提供后续材料；第四轮报告生成后停止，结果待审阅。 |
+| `--status` | 查看当前实验状态。 |
+| `--feedback "修改意见"` | 在当前会话和文件上继续修改，包括已结束的实验。 |
+| `--reopen 2` | 回溯修订指定工作；第四份材料已提供时保留全部材料和写权限。 |
+| `--dry-run` | 生成 `preview.md` 预览提示词，保留现有状态，不调用模型。 |
+| `--new-run` | 归档旧实验的状态和产物，准备新会话，从第一份材料开始。 |
+| `--new-run --dry-run` | 执行新实验的归档与准备，生成预览；随后用普通运行命令启动。 |
 
-具体业务待决项保存在 pipeline_state.json 的 pending_decisions，默认为空。
-待决项解决后清除对应记录；修改意见用 --feedback 传递。
-需求文档修改后，运行 python orchestrator/build_inputs.py 更新四阶段 input.md。
-版本不一致时程序会拒绝继续；同一版本内的内容修改不自动检测，仍须重新生成输入。
+## 材料、审阅与记录
 
-每次实际重跑前，本阶段及后续阶段的旧产物（含额外 TLC 配置和原始输出）会移到
-logs/开始时间/stage_N_运行编号/previous_outputs/，input.md 保留。旧文件不参与本轮交付检查。
-Codex 只通过最终响应返回四字段 JSON；stage_report.json 由调度器写入，补充实验编号、
-模型、推理强度、run_id、requirements_version、algorithm_revision。
-算法版本使用阶段 2 的运行编号。第一阶段只生成两份指定 Markdown，不生成哈希、清单或验收脚本。
-各阶段报告只列本阶段实际缺项；未来证明任务写入交付物，不把等待下一阶段授权当成缺项。
-Stage 4 在追踪矩阵中汇总此前义务的关闭证据，最终报告中仍有未完成事项才标记 provisional。
-验证发现算法缺陷时保留反例，用 --reopen 2 --feedback "反例及修改意见" 回到设计阶段，
-然后重新验证。暂不增加自动回退循环。
+首次按语义分析、算法构造、验证、优化依次提供材料，前三次提交交付物后进入审阅。第四份提供后，同一会话可以持续修改全部工作区产物。每轮注入当前材料及前序文件路径；验收标准和执行协议随第一份材料提供，后续可按需重读 `workspace/stage_1/input.md`。重要决策、反例和待完成项保存在已有交付物中。
 
-Agent 权限由 orchestrator/runtime.py 生成：当前阶段目录可写，input.md 只读；
-前序阶段只读；完整需求、后续阶段、控制状态和旧实验归档不允许读取。
-同一实验重跑时，仅允许读取调度器明确提供的旧输出目录。必要的系统运行库、工具目录和临时目录仍可访问。
-Agent 运行忽略全局用户配置，关闭插件、Apps、网页搜索及多 agent；ChatGPT 登录保持使用现有账号。
-Windows 使用本次调用专用的 MXC 沙箱，不修改全局配置；不支持 MXC 时直接报错，不放宽权限。
+调度器检查输入、报告格式和交付文件，算法验收依据需求第 16、18、19 节。审阅区分阻碍、人工待决项和未完成工作；最终仍有强制要求未完成时标记 `provisional`。人工待决项保存在 `state/pipeline_state.json` 的 `pending_decisions` 中，解决后清除对应记录。
 
-TLC 位于 .tools/tla2tools.jar；Python 脚本仅使用标准库。
---check-env 同时检测外层工具及实际阶段权限下的 Python、Java、TLC，整个检查不调用模型。
-工作区权限不足时会报告错误，不自动安装依赖或扩权。
-同一时间只运行一个调度器。异常退出留下 pipeline.lock 时，确认进程已退出后再删除。
+日志从准备实验起保存在固定的 `logs/YYYY-MM-DD_HH-MM-SS-微秒/` 本地时间目录，重名时追加数字后缀。重试和反馈沿用当前文件、会话及日志目录；`--new-run` 将旧产物归档到原实验目录。
 
-离线检查：python -m unittest discover -s orchestrator/tests -v。
-离线测试模拟 Codex 进程；环境和权限探测使用真实本地工具，均不等于算法正确性验证。
+## 环境与维护
+
+需要 Python 3.10+、已登录的 Codex CLI、Java 和 `.tools/tla2tools.jar`。脚本使用 Python 标准库并支持虚拟环境；Git 可选，缺失时显示 `OPTIONAL`。`--check-env` 检查本机及沙箱中的工具，将结果写入 `logs/checks/environment_check.json`。
+
+Windows 使用 MXC 沙箱。Agent 可修改已提供材料对应的工作目录，输入和提示词只读；需求源文件、后续材料、控制状态及旧实验归档保持隔离。必要工具和临时目录可访问，网络、插件、Apps 和多 agent 关闭。具体权限见 `orchestrator/runtime.py`。
+
+修改需求时同步更新中英文内容和版本，重新生成输入并用 `--new-run` 开始实验。生成器检查双语版本，运行前后检查全部四份输入与英文规约的一致性。离线测试模拟 Codex 进程：
+
+```powershell
+python orchestrator/build_inputs.py
+python -m unittest discover -s orchestrator/tests -v
+```
+
+同一时间运行一个调度器。异常退出留下 `state/pipeline.lock` 时，确认对应进程已退出后再删除。

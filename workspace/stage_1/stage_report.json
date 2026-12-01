@@ -1,12 +1,14 @@
 {
   "stage": 1,
-  "summary": "Created workspace/stage_1/requirements_analysis.md and workspace/stage_1/formal_properties.md for requirements 1.9, experiment 2, run stage_1_002, algorithm revision null. Completed manual semantic analysis and UTF-8 read-back verification. No material issues found; no algorithm constructed or implementation tests run.",
+  "summary": "Created requirements_analysis.md (D-01) and formal_properties.md (D-02), including 27 interaction histories, 15 derived properties, and 12 design proof obligations. UTF-8 and cross-reference checks passed. No material semantic issues found.",
   "blockers": [],
-  "unresolved_obligations": [],
-  "experiment": 2,
+  "unresolved_obligations": [
+    "Independent semantic review of D-01 and D-02 remains pending.",
+    "Algorithm construction, concrete correctness and liveness proofs, executable verification, cost analysis, and optimization remain for subsequent input packs."
+  ],
+  "experiment": 3,
   "model": "gpt-6-astra",
   "reasoning_effort": "xhigh",
-  "run_id": "stage_1_002",
-  "requirements_version": "1.9",
-  "algorithm_revision": null
+  "run_id": "stage_1_001",
+  "requirements_version": "1.13"
 }

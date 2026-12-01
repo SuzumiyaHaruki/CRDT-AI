@@ -1,241 +1,143 @@
 --------------------------- MODULE ChatHistory ---------------------------
 EXTENDS Naturals, FiniteSets, Sequences, TLC
-\* Requirements 1.9; experiment 2; run stage_3_001; algorithm stage_2_001.
-\* Event-level abstraction: complete immutable packets; publication includes
-\* any fresh local acknowledgement. Wire fragmentation is proved separately.
-CONSTANTS NR, NM, MaxUser, Mode, Cases
+CONSTANTS NR, NM, Budget, Fault, Track
 R == 1..NR
 C == 1..2
 M == 1..NM
-MC(m) == IF m = 3 THEN 2 ELSE 1
-Incoming == M \ {2}
-MaxSeq == MaxUser + NM
-Dots == R \X (1..MaxSeq)
-Zero == [r \in R |-> 0]
-Kinds == {"admit", "open", "auto", "delete", "bulk", "set", "clear"}
-VARIABLES log, have, clock, seq, active, payload, ready, online, stable,
-          duplicate, users, step, test, scope
-vars == <<log, have, clock, seq, active, payload, ready, online, stable,
-          duplicate, users, step, test, scope>>
-Used == DOMAIN log
-Max2(a,b) == IF a >= b THEN a ELSE b
-Join(a,b) == [r \in R |-> Max2(a[r],b[r])]
-Stamp(e) == [e.ctx EXCEPT ![e.id[1]] = e.id[2]]
-Targets(I,L,ks,c) == UNION {L[d].targets : d \in {x \in I : L[x].kind \in ks /\ L[x].c = c}}
-Admitted(I,L,c) == Targets(I,L,{"admit"},c)
-Deleted(I,L,c) == Targets(I,L,{"delete","bulk"},c)
-Acked(I,L,c) == Targets(I,L,{"open","auto"},c)
-Visible(I,L,c) == Admitted(I,L,c) \ Deleted(I,L,c)
-Unread(I,L,c) == Cardinality((Visible(I,L,c) \cap Incoming) \ Acked(I,L,c))
-Before(s,q,L) == s[2] <= L[q].ctx[s[1]]
-Reminder(I,L,c) == \E s \in I :
-  /\ L[s].kind = "set" /\ L[s].c = c
-  /\ ~\E q \in I : L[q].kind = "clear" /\ L[q].c = c /\ Before(s,q,L)
-AbstractReminder(I,L,c) == \E s \in I :
-  /\ L[s].kind = "set" /\ L[s].c = c
-  /\ ~\E q \in I : L[q].kind = "clear" /\ L[q].c = c /\ s \in L[q].past
-History(I,L,c) == LET V == Visible(I,L,c) IN
-  [i \in 1..Cardinality(V) |-> CHOOSE m \in V : Cardinality({x \in V : x < m}) = i-1]
-Obs(I,L,c) == <<History(I,L,c),Unread(I,L,c),Reminder(I,L,c)>>
-Past(I,L) == I \cup UNION {L[d].past : d \in I}
-Event(r,n,k,kind,c,T,past,snap,trig,a) ==
-  [id |-> <<r,n>>, ctx |-> k, kind |-> kind, c |-> c, targets |-> T,
-   past |-> past, snapshot |-> snap, trigger |-> trig, opened |-> a]
-New(r,kind,c,T) == Event(r,seq[r]+1,clock[r],kind,c,T,
-  Past(have[r],log),Visible(have[r],log,c),<<0,0>>,active[r])
+Conv(m) == IF m = 3 THEN 2 ELSE 1
+Incoming(m) == m # 2
+Kinds == {"admit", "open", "auto", "close", "delete", "clear", "set", "reset"}
+VARIABLES log, seen, state, active, pending, payload, online, stable, used, flags
+vars == <<log, seen, state, active, pending, payload, online, stable, used, flags>>
+Ids == 1..Len(log)
+Max(a,b) == IF a > b THEN a ELSE b
+MaxSet(S) == CHOOSE x \in S : \A y \in S : x >= y
+Prefix(S,o) == Cardinality({i \in S : log[i].o=o})
+Zero == [c \in C |-> [o \in R |-> 0]]
+EmptyState == [b |-> {}, d |-> {}, h |-> {}, v |-> {}, n |-> [c \in C |-> 0],
+               s |-> Zero, k |-> Zero]
+Vis(x,c) == {m \in x.v : Conv(m)=c}
+Inc(S) == {m \in S : Incoming(m)}
+Rem(x,c) == \E o \in R : x.s[c][o] > x.k[c][o]
+Event(r,k,c,T,S) == [o |-> r, num |-> Prefix(S,r)+1, kind |-> k,
+                     c |-> c, T |-> T, ctx |-> S,
+                     vc |-> [o \in R |-> Prefix(S,o)]]
+Base(x,u) ==
+ LET b == IF u.kind="admit" THEN x.b \cup u.T ELSE x.b
+     d == IF u.kind \in {"delete","clear"} THEN x.d \cup u.T
+          ELSE IF Fault="Resurrect" /\ u.kind="admit" THEN x.d \ u.T ELSE x.d
+     h == IF u.kind \in {"open","auto"} THEN x.h \cup u.T ELSE x.h
+     v == IF u.kind="admit" THEN x.v \cup (u.T \ d)
+          ELSE IF u.kind \in {"delete","clear"} THEN x.v \ u.T ELSE x.v
+     add == IF u.kind="admit" THEN Cardinality(Inc((u.T \ x.b) \ (d \cup h))) ELSE 0
+     sub == IF u.kind \in {"delete","clear","open","auto"}
+            THEN Cardinality(Inc(u.T \cap x.v) \ x.h) ELSE 0
+     s == IF u.kind="set" THEN [x.s EXCEPT ![u.c][u.o]=Max(@,u.num)] ELSE x.s
+     k == IF u.kind="reset" THEN
+              [x.k EXCEPT ![u.c]=[o \in R |-> Max(x.k[u.c][o],
+                 IF Fault="ResetAll" THEN Max(u.vc[o],x.s[u.c][o]) ELSE u.vc[o])]]
+          ELSE x.k
+ IN [b |-> b, d |-> d, h |-> h, v |-> v,
+     n |-> [x.n EXCEPT ![u.c]=@+add-sub], s |-> s, k |-> k]
+Mark(S) == IF Track THEN flags \cup S ELSE flags
+Init == /\ log = << >> /\ seen=[r \in R |-> {}]
+        /\ state=[r \in R |-> EmptyState] /\ active=[r \in R |-> 0]
+        /\ pending=[r \in R |-> {}] /\ payload=[r \in R |-> {}]
+        /\ online=R /\ stable=FALSE /\ used=0 /\ flags={}
 
-Init ==
-  /\ log = [d \in {} |-> 0]
-  /\ have = [r \in R |-> {}] /\ clock = [r \in R |-> Zero]
-  /\ seq = [r \in R |-> 0] /\ active = [r \in R |-> 0]
-  /\ payload = [r \in R |-> {}] /\ ready = [r \in R |-> {}]
-  /\ online = R /\ stable = FALSE /\ duplicate = FALSE
-  /\ users = 0 /\ step = 1 /\ test \in Cases /\ scope = {}
+Commit(r,u,L,S,a,tag) ==
+ LET x == Base(state[r],u)
+     need == IF a=u.c THEN Inc(x.v \ state[r].v) \ x.h ELSE {}
+     auto == need # {} /\ Fault # "NoAuto"
+     av == [o |-> r, num |-> Cardinality({i \in S : L[i].o=r})+1,
+            kind |-> "auto", c |-> u.c, T |-> need, ctx |-> S,
+            vc |-> [o \in R |-> Cardinality({i \in S : L[i].o=o})]]
+     fin == IF auto THEN Base(x,av) ELSE x
+ IN /\ log'=IF auto THEN Append(L,av) ELSE L
+    /\ seen'=[seen EXCEPT ![r]=IF auto THEN S \cup {Len(L)+1} ELSE S]
+    /\ state'=[state EXCEPT ![r]=fin]
+    /\ active'=[active EXCEPT ![r]=a]
+    /\ flags'=Mark((IF auto THEN {tag} ELSE {}) \cup
+                    (IF u.kind="open" /\ active[r] # 0 /\ active[r] # a
+                     THEN {"switch"} ELSE {}))
 
-Publish(r,e,a) ==
-  LET L1 == log @@ (e.id :> e)
-      I1 == have[r] \cup {e.id}
-      K1 == Join(clock[r],Stamp(e))
-      n1 == IF e.id[1] = r THEN Max2(seq[r],e.id[2]) ELSE seq[r]
-      fresh == (Visible(I1,L1,e.c) \ Visible(have[r],log,e.c)) \cap Incoming
-      need == IF e.kind = "admit" /\ a = e.c
-              THEN fresh \ Acked(I1,L1,e.c) ELSE {}
-      ae == Event(r,n1+1,K1,"auto",e.c,need,Past(I1,L1),
-                  Visible(I1,L1,e.c),e.id,a)
-      L2 == IF need = {} THEN L1 ELSE L1 @@ (ae.id :> ae)
-      I2 == IF need = {} THEN I1 ELSE I1 \cup {ae.id}
-  IN /\ log' = L2
-     /\ have' = [have EXCEPT ![r] = I2]
-     /\ clock' = [clock EXCEPT ![r] = IF need = {} THEN K1 ELSE Stamp(ae)]
-     /\ seq' = [seq EXCEPT ![r] = IF need = {} THEN n1 ELSE n1+1]
-     /\ active' = [active EXCEPT ![r] = a]
-     /\ payload' = [payload EXCEPT ![r] = IF e.kind = "admit"
-                                          THEN @ \cup e.targets ELSE @]
-     /\ scope' = {<<r,e.c>>}
+Local(r,k,c,T) ==
+ /\ used < Budget
+ /\ LET u == Event(r,k,c,T,seen[r])
+        L == Append(log,u)
+        a == IF k="open" THEN c ELSE IF k="close" THEN 0 ELSE active[r]
+    IN Commit(r,u,L,seen[r] \cup {Len(L)},a,"externalAuto")
+ /\ used'=used+1
+ /\ payload'=[payload EXCEPT ![r]=IF k="admit" THEN @ \cup T ELSE @]
+ /\ UNCHANGED <<pending,online,stable>>
+User == \E r \in R :
+  \/ \E m \in M : Local(r,"admit",Conv(m),{m})
+  \/ \E c \in C :
+      \/ Local(r,"open",c,Inc(Vis(state[r],c)))
+      \/ (active[r]=c /\ Local(r,"close",c,{}))
+      \/ Local(r,"clear",c,Vis(state[r],c))
+      \/ (Rem(state[r],c) /\ Local(r,"reset",c,{}))
+      \/ (~Rem(state[r],c) /\ Local(r,"set",c,{}))
+      \/ \E m \in Vis(state[r],c) : Local(r,"delete",c,{m})
+Deliver(r,i) ==
+ /\ i \in Ids /\ r # log[i].o /\ r \in online /\ log[i].o \in online
+ /\ pending'=[pending EXCEPT ![r]=@ \cup {i}]
+ /\ flags'=Mark((IF i \in pending[r] \/ i \in seen[r] THEN {"duplicate"} ELSE {})
+                 \cup (IF ~(log[i].ctx \subseteq seen[r]) THEN {"reorder"} ELSE {}))
+ /\ UNCHANGED <<log,seen,state,active,payload,online,stable,used>>
+Fetch(r,m) ==
+ /\ r \in online /\ m \notin payload[r]
+ /\ \E i \in Ids : log[i].kind="admit" /\ m \in log[i].T /\ log[i].o \in online
+ /\ payload'=[payload EXCEPT ![r]=@ \cup {m}]
+ /\ UNCHANGED <<log,seen,state,active,pending,online,stable,used,flags>>
+Incorporate(r,i) ==
+ /\ i \in Ids /\ i \in pending[r] \ seen[r]
+ /\ log[i].ctx \subseteq seen[r]
+ /\ log[i].num=Prefix(seen[r],log[i].o)+1
+ /\ (log[i].kind # "admit" \/ log[i].T \subseteq payload[r])
+ /\ Commit(r,log[i],log,seen[r] \cup {i},active[r],"syncAuto")
+ /\ UNCHANGED <<pending,payload,online,stable,used>>
+Toggle(r) == /\ ~stable
+             /\ online'=IF r \in online THEN online \ {r} ELSE online \cup {r}
+             /\ flags'=Mark(IF r \notin online THEN {"reconnect"} ELSE {})
+             /\ UNCHANGED <<log,seen,state,active,pending,payload,stable,used>>
+Heal == /\ ~stable /\ stable'=TRUE /\ online'=R
+        /\ UNCHANGED <<log,seen,state,active,pending,payload,used,flags>>
+Replay(r,i) == /\ i \in seen[r]
+               /\ flags'=Mark({"duplicate"})
+               /\ UNCHANGED <<log,seen,state,active,pending,payload,online,stable,used>>
+Next == \/ User \/ Heal \/ \E r \in R :
+          \/ Toggle(r) \/ \E m \in M : Fetch(r,m)
+          \/ \E i \in Ids : Deliver(r,i) \/ Incorporate(r,i) \/ Replay(r,i)
+Limit == Budget + NR*NM
+Fairness == /\ WF_vars(Heal)
+            /\ \A r \in R, i \in 1..Limit :
+                 /\ WF_vars(Deliver(r,i)) /\ WF_vars(Incorporate(r,i))
+            /\ \A r \in R, m \in M : WF_vars(Fetch(r,m))
+Spec == Init /\ [][Next]_vars /\ Fairness
+SafetySpec == Init /\ [][Next]_vars
 
-LocalFrame == /\ users' = users+1
-              /\ UNCHANGED <<ready,online,stable,duplicate>>
-Emit(r,kind,c,T,a) == /\ users < MaxUser
-                     /\ Publish(r,New(r,kind,c,T),a) /\ LocalFrame
-Admit(r,m) == Emit(r,"admit",MC(m),{m},active[r])
-Open(r,c) ==
-  LET T == Visible(have[r],log,c) \cap Incoming IN
-  /\ users < MaxUser
-  /\ IF T # {} THEN Publish(r,New(r,"open",c,T),c)
-     ELSE /\ active' = [active EXCEPT ![r] = c] /\ scope' = {<<r,c>>}
-          /\ UNCHANGED <<log,have,clock,seq,payload>>
-  /\ LocalFrame
-Close(r) == /\ users < MaxUser /\ active[r] # 0
-            /\ active' = [active EXCEPT ![r] = 0] /\ scope' = {}
-            /\ UNCHANGED <<log,have,clock,seq,payload>> /\ LocalFrame
-Delete(r,c,m) == /\ m \in Visible(have[r],log,c)
-                 /\ Emit(r,"delete",c,{m},active[r])
-ClearHistory(r,c) ==
-  LET T == Visible(have[r],log,c) IN
-  /\ users < MaxUser
-  /\ IF T # {} THEN Publish(r,New(r,"bulk",c,T),active[r])
-     ELSE /\ scope' = {} /\ UNCHANGED <<log,have,clock,seq,active,payload>>
-  /\ LocalFrame
-SetReminder(r,c) == /\ ~Reminder(have[r],log,c)
-                    /\ Emit(r,"set",c,{},active[r])
-ClearReminder(r,c) == /\ Reminder(have[r],log,c)
-                      /\ Emit(r,"clear",c,{},active[r])
-Deliver(r,d) ==
-  /\ d \in Used /\ r \in online
-  /\ \E s \in online : d \in have[s]
-  /\ ready' = [ready EXCEPT ![r] = IF d \in have[r] THEN @ ELSE @ \cup {d}]
-  /\ duplicate' = IF d \in have[r] \/ d \in ready[r] THEN ~duplicate ELSE duplicate
-  /\ scope' = {}
-  /\ UNCHANGED <<log,have,clock,seq,active,payload,online,stable,users>>
-Apply(r,d) ==
-  /\ d \in ready[r] /\ d \notin have[r]
-  /\ Publish(r,log[d],active[r])
-  /\ ready' = [ready EXCEPT ![r] = @ \ {d}]
-  /\ UNCHANGED <<online,stable,duplicate,users>>
-Toggle(r) ==
-  /\ ~stable /\ online' = IF r \in online THEN online \ {r} ELSE online \cup {r}
-  /\ scope' = {}
-  /\ UNCHANGED <<log,have,clock,seq,active,payload,ready,stable,duplicate,users>>
-Heal == /\ ~stable /\ stable' = TRUE /\ online' = R /\ scope' = {}
-        /\ UNCHANGED <<log,have,clock,seq,active,payload,ready,duplicate,users>>
-Local == \E r \in R :
-  \/ (\E m \in M : Admit(r,m))
-  \/ Close(r)
-  \/ (\E c \in C : Open(r,c) \/ ClearHistory(r,c) \/ SetReminder(r,c)
-                   \/ ClearReminder(r,c) \/ (\E m \in M : Delete(r,c,m)))
-Network == (\E r \in R : Toggle(r)) \/ Heal
-           \/ (\E r \in R,d \in Used : Deliver(r,d) \/ Apply(r,d))
-
-\* Deterministic business schedules; network steps still separate publication.
-\* Values are operation tags and arguments; delivery/apply use literal dots.
-Schedules == <<
-  <<<<"open",1,1>>,<<"admit",2,1>>,<<"deliver",1,2,1>>,
-          <<"apply",1,2,1>>,<<"admit",2,2>>,<<"admit",3,3>>,
-          <<"open",1,2>>,<<"deliver",1,3,1>>,<<"apply",1,3,1>>>>,
-  <<<<"open",1,1>>,<<"admit",2,1>>,<<"deliver",1,2,1>>,
-          <<"close",1>>,<<"apply",1,2,1>>,<<"deliver",1,2,1>>,
-          <<"admit",3,1>>,<<"admit",2,2>>>>,
-  <<<<"admit",1,1>>,<<"admit",1,2>>,<<"bulk",1,1>>,
-          <<"admit",3,3>>,<<"deliver",2,1,3>>,<<"apply",2,1,3>>,
-          <<"deliver",2,1,1>>,<<"apply",2,1,1>>,
-          <<"deliver",2,1,2>>,<<"apply",2,1,2>>>>,
-  <<<<"set",1,1>>,<<"deliver",2,1,1>>,<<"apply",2,1,1>>,
-          <<"clear",1,1>>,<<"set",1,1>>,<<"clear",2,1>>,
-          <<"deliver",3,2,1>>,<<"apply",3,2,1>>,
-          <<"deliver",3,1,3>>,<<"apply",3,1,3>>,
-          <<"deliver",3,1,2>>,<<"apply",3,1,2>>,
-          <<"deliver",3,1,1>>,<<"apply",3,1,1>>>>,
-  <<<<"set",1,1>>,<<"deliver",2,1,1>>,<<"apply",2,1,1>>,
-          <<"admit",2,3>>,<<"set",3,1>>,<<"deliver",3,2,1>>,
-          <<"apply",3,2,1>>,<<"clear",3,1>>,
-          <<"deliver",3,1,1>>,<<"apply",3,1,1>>>>,
-  <<<<"open",1,1>>,<<"toggle",1>>,<<"admit",1,1>>,
-          <<"toggle",1>>,<<"deliver",2,1,1>>,<<"apply",2,1,1>>,
-          <<"deliver",2,1,2>>,<<"apply",2,1,2>>,<<"deliver",2,1,2>>,
-          <<"delete",2,1,1>>,<<"toggle",1>>,<<"toggle",1>>,
-          <<"deliver",1,2,1>>,<<"apply",1,2,1>>,
-          <<"deliver",1,1,1>>,<<"admit",3,2>>>>,
-  <<<<"admit",1,1>>,<<"admit",1,4>>,<<"open",1,1>>,
-          <<"bulk",1,1>>,<<"admit",3,3>>,<<"deliver",2,1,4>>,
-          <<"apply",2,1,4>>,<<"deliver",2,1,3>>,<<"apply",2,1,3>>>>,
-  <<<<"admit",1,4>>,<<"open",1,1>>,<<"close",1>>,<<"bulk",1,1>>,
-     <<"admit",3,1>>,<<"admit",3,2>>,<<"deliver",1,3,1>>,
-     <<"apply",1,3,1>>,<<"open",1,2>>>>,
-  <<<<"admit",1,1>>,<<"admit",1,2>>,<<"deliver",2,1,2>>,
-     <<"apply",2,1,2>>,<<"admit",2,4>>,<<"deliver",3,2,1>>,
-     <<"apply",3,2,1>>,<<"open",3,1>>,<<"bulk",1,1>>,
-     <<"bulk",2,1>>,<<"admit",3,3>>>> >>
-Script == Schedules[test]
-Done == step > Len(Script)
-Scheduled == LET a == Script[step] IN CASE
-  a[1] = "admit" -> Admit(a[2],a[3]) [] a[1] = "open" -> Open(a[2],a[3])
-  [] a[1] = "close" -> Close(a[2]) [] a[1] = "bulk" -> ClearHistory(a[2],a[3])
-  [] a[1] = "set" -> SetReminder(a[2],a[3])
-  [] a[1] = "clear" -> ClearReminder(a[2],a[3])
-  [] a[1] = "delete" -> Delete(a[2],a[3],a[4])
-  [] a[1] = "toggle" -> Toggle(a[2])
-  [] a[1] = "deliver" -> Deliver(a[2],<<a[3],a[4]>>)
-  [] a[1] = "apply" -> Apply(a[2],<<a[3],a[4]>>)
-Pending == {p \in R \X Used : p[2] \notin have[p[1]]}
-Rank(p) == (p[1]-1)*NR*MaxSeq + (p[2][1]-1)*MaxSeq + p[2][2]
-Drain ==
-  /\ Pending # {}
-  /\ LET p == CHOOSE x \in Pending : \A y \in Pending : Rank(x) <= Rank(y)
-     IN IF p[2] \in ready[p[1]] THEN Apply(p[1],p[2]) ELSE Deliver(p[1],p[2])
-ScriptProgress == IF ~Done THEN Scheduled /\ step' = step+1
-                  ELSE (Heal \/ (stable /\ Drain)) /\ UNCHANGED step
-Next == /\ UNCHANGED test
-        /\ IF Mode = "script" THEN ScriptProgress
-           ELSE (Local \/ Network) /\ UNCHANGED step
-Fair == IF Mode = "script" THEN WF_vars(ScriptProgress /\ UNCHANGED test)
-        ELSE /\ WF_vars(Heal /\ UNCHANGED <<step,test>>)
-             /\ \A r \in R,d \in Dots : WF_vars(Deliver(r,d) /\ UNCHANGED <<step,test>>)
-             /\ \A r \in R,d \in Dots : WF_vars(Apply(r,d) /\ UNCHANGED <<step,test>>)
-Spec == Init /\ [][Next]_vars /\ Fair
-
-TypeOK == /\ Used \subseteq Dots /\ have \in [R -> SUBSET Used]
-          /\ ready \in [R -> SUBSET Used] /\ active \in [R -> 0..2]
-          /\ seq \in [R -> 0..MaxSeq] /\ payload \in [R -> SUBSET M]
-          /\ online \subseteq R /\ users \in 0..MaxUser
-          /\ \A d \in Used : log[d].kind \in Kinds /\ log[d].targets \subseteq M
-ActiveZero == \A r \in R : active[r] # 0 => Unread(have[r],log,active[r]) = 0
-PayloadExact == \A r \in R : payload[r] = UNION {Admitted(have[r],log,c) : c \in C}
-CausalExact == \A x,y \in Used : Before(x,y,log) <=> x \in log[y].past
-ClockExact == \A r \in R :
-  /\ clock[r][r] = seq[r]
-  /\ \A s \in R : clock[r][s] =
-      CHOOSE n \in 0..MaxSeq :
-        /\ \A d \in have[r] : Stamp(log[d])[s] <= n
-        /\ n = 0 \/ \E d \in have[r] : Stamp(log[d])[s] = n
-AbstractAgreement == \A r \in R,c \in C : Reminder(have[r],log,c) = AbstractReminder(have[r],log,c)
-Convergence == \A r,s \in R : have[r] = have[s] =>
-                 \A c \in C : Obs(have[r],log,c) = Obs(have[s],log,c)
-TargetValidity == \A d \in Used : LET e == log[d] IN
-  /\ \A m \in e.targets : MC(m) = e.c
-  /\ (e.kind = "open" => e.targets = e.snapshot \cap Incoming)
-  /\ (e.kind = "bulk" => e.targets = e.snapshot)
-  /\ (e.kind = "delete" => e.targets \subseteq e.snapshot /\ Cardinality(e.targets)=1)
-  /\ (e.kind = "auto" => /\ e.targets \subseteq Incoming /\ e.opened = e.c
-                         /\ e.trigger \in e.past /\ e.targets = log[e.trigger].targets)
-StepSafety == [][/\ \A r \in R,c \in C :
-                       /\ Deleted(have[r],log,c) \subseteq Deleted(have'[r],log',c)
-                       /\ Acked(have[r],log,c) \subseteq Acked(have'[r],log',c)
-                       /\ (<<r,c>> \notin scope' => Obs(have[r],log,c)=Obs(have'[r],log',c))]_vars
-EventuallyIncorporated == \A d \in Dots : (d \in Used) ~> (\A r \in R : d \in have[r])
-Healed == <>stable
-\* Negative controls: intentionally false comparison claim / omitted fairness.
-IncorrectDeliveryImpliesIncorporation == \A r \in R : ready[r] \subseteq have[r]
-UnfairSpec == Init /\ [][Next]_vars
-ScenarioOutcome == Mode # "script" \/ ~Done \/
-  CASE test = 1 -> active[1]=2 /\ Unread(have[1],log,2)=0
-    [] test = 2 -> active[1]=0 /\ Unread(have[1],log,1)=1
-    [] test = 3 -> Visible(have[2],log,1)={}
-    [] test = 4 -> Reminder(have[3],log,1)
-    [] test = 5 -> ~Reminder(have[3],log,1)
-    [] test = 6 -> 1 \notin Visible(have[1],log,1)
-    [] test = 7 -> Visible(have[2],log,1)={}
-    [] test = 8 -> /\ 1 \in Visible(have[1],log,1) /\ 4 \notin Visible(have[1],log,1)
-                  /\ Unread(have[1],log,1)=1
-    [] test = 9 -> (\A r \in R : have[r] = Used) =>
-                    \A r \in R : Visible(have[r],log,1)={} /\ Unread(have[r],log,2)=1
+Targets(r,K) == UNION {log[i].T : i \in {j \in seen[r] : log[j].kind \in K}}
+OracleRem(r,c) == \E s \in seen[r] :
+ log[s].kind="set" /\ log[s].c=c /\
+ ~\E d \in seen[r] : log[d].kind="reset" /\ log[d].c=c /\ s \in log[d].ctx
+Oracle == \A r \in R :
+ /\ state[r].b=Targets(r,{"admit"})
+ /\ state[r].d=Targets(r,{"delete","clear"})
+ /\ state[r].h=Targets(r,{"open","auto"})
+ /\ state[r].v=state[r].b \ state[r].d
+ /\ \A c \in C :
+       /\ state[r].n[c]=Cardinality(Inc(Vis(state[r],c)) \ state[r].h)
+       /\ Rem(state[r],c)=OracleRem(r,c)
+ActiveZero == \A r \in R : active[r] # 0 => state[r].n[active[r]]=0
+Complete == \A r \in R : state[r].b \subseteq payload[r]
+CausalClosed == \A r \in R : \A i \in seen[r] : log[i].ctx \subseteq seen[r]
+Convergence == \A r,q \in R : seen[r]=seen[q] => state[r]=state[q]
+Typing == /\ Len(log) <= Limit /\ used \in 0..Budget
+          /\ \A r \in R : /\ seen[r] \subseteq Ids /\ pending[r] \subseteq Ids
+                          /\ payload[r] \subseteq M /\ active[r] \in C \cup {0}
+Safety == Typing /\ Oracle /\ ActiveZero /\ Complete /\ CausalClosed /\ Convergence
+EventuallyIncorporated == \A r \in R, i \in 1..Limit : (i \in Ids) ~> (i \in seen[r])
+QuiescentConvergence == <>[](\A r,q \in R : state[r]=state[q])
+NoWitness == flags # {"externalAuto","syncAuto","switch","duplicate","reorder","reconnect"}
 =============================================================================

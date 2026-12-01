@@ -1,33 +1,49 @@
 """The same command permissions are used for agent runs and tool checks."""
 import json
 import os
+from functools import cache
 from pathlib import Path
+import re
 import shutil
+import subprocess
 import sys
 
 
+@cache
 def tool_paths():
-    return {"python": str(Path(sys.executable).resolve()), "java": shutil.which("java")}
+    java = shutil.which("java")
+    if java:
+        try:
+            result = subprocess.run([java, "-XshowSettings:properties", "-version"],
+                                    capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            raise ValueError(f"Cannot locate the Java runtime: {error}") from error
+        match = re.search(r"(?m)^\s*java\.home\s*=\s*(.+?)\s*$", result.stdout + result.stderr)
+        if result.returncode or not match or not Path(match[1]).is_absolute():
+            raise ValueError("Cannot determine java.home from the Java launcher.")
+        executable = Path(match[1]).resolve() / "bin" / ("java.exe" if os.name == "nt" else "java")
+        if not executable.is_file():
+            raise ValueError(f"Java runtime executable not found: {executable}")
+        java = str(executable)
+    return {"python": str(Path(sys.executable).absolute()), "java": java}
 
 
-def config_args(root, stage, previous_outputs=None):
+def config_args(root, stage):
     root = root.resolve()
     paths = {":minimal": "read", ":tmpdir": "write", ":slash_tmp": "write",
              root.as_posix(): "deny"}
     for n in range(1, stage + 1):
         directory = root / "workspace" / f"stage_{n}"
-        paths[directory.as_posix()] = "write" if n == stage else "read"
-    current = root / "workspace" / f"stage_{stage}"
-    paths[(current / "input.md").as_posix()] = "read"
-    paths[(current / "stage_report.json").as_posix()] = "deny"
-    paths[(root / "prompts" / f"stage_{stage}.md").as_posix()] = "read"
+        paths[directory.as_posix()] = "write"
+        paths[(directory / "input.md").as_posix()] = "read"
+        paths[(directory / "stage_report.json").as_posix()] = "deny"
+        paths[(root / "prompts" / f"stage_{n}.md").as_posix()] = "read"
     paths[(root / "orchestrator/stage_report.schema.json").as_posix()] = "read"
-    if previous_outputs:
-        paths[previous_outputs.resolve().as_posix()] = "read"
     tools = tool_paths()
-    paths[Path(tools["python"]).parent.as_posix()] = "read"
+    for directory in (Path(tools["python"]).parent, Path(sys.prefix), Path(sys.base_prefix)):
+        paths[directory.resolve().as_posix()] = "read"
     if tools["java"]:
-        paths[Path(tools["java"]).resolve().parents[1].as_posix()] = "read"
+        paths[Path(tools["java"]).parents[1].as_posix()] = "read"  # Confirmed java.home/bin/java.
     if (root / ".tools").is_dir():
         paths[(root / ".tools").as_posix()] = "read"
     filesystem = "{" + ", ".join(json.dumps(k) + "=" + json.dumps(v) for k, v in paths.items()) + "}"
