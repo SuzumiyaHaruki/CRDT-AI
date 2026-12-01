@@ -3,6 +3,9 @@ from pathlib import Path
 import json, subprocess, sys
 HERE = Path(__file__).resolve().parent
 groups = {
+ "audit_clear": [("ClearRefinement","ClearRefinement","pass")] +
+                [("ClearRefinement",n,"counterexample") for n in
+                 ["negative_clear_remote","negative_clear_facts","negative_clear_pin","witness_clear_late"]],
  "optimization": [("EmptyCertificates","EmptyCertificates","pass"),
                   ("TargetGraph","target_ephemeral","pass"),
                   ("ChatHistory","negative_reminder_cache","counterexample"),

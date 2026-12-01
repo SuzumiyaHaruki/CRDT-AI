@@ -31,10 +31,10 @@
     ],
     "fault": "drop the old root's right result during a single right rotation"
   },
-  "seconds": 1.956,
+  "seconds": 1.854,
   "sha256": {
     "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\avl_checks.py": "4dbbd858387fa56fccf1d52e21bfb9378fed4cb05407d2c8ec307a06e1b2b35f",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\pseudocode.md": "0674a75019925f5ec139b92a61e07c717e7067141cc5a1d3810e9f4c7db8f2a0"
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\pseudocode.md": "86fb1d677b13000182808bd637612683c2145a60ecd7169bc76498d487870f24"
   },
   "result": "pass"
 }

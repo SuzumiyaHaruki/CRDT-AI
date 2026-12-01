@@ -1,0 +1,39 @@
+{
+  "name": "retention_early_gc_c3",
+  "started_utc": "2026-12-01T07:58:46.195541+00:00",
+  "command": [
+    "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+    "-Xmx1536m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "20261201",
+    "-fp",
+    "0",
+    "-coverage",
+    "1",
+    "-deadlock",
+    "-metadir",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\raw\\retention_early_gc_c3.states",
+    "-config",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\retention_early_gc.cfg",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\Retention.tla"
+  ],
+  "command_windows": "\"C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe\" -Xmx1536m -XX:+UseParallelGC -cp C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar tlc2.TLC -workers 1 -seed 20261201 -fp 0 -coverage 1 -deadlock -metadir C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\raw\\retention_early_gc_c3.states -config C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\retention_early_gc.cfg C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\Retention.tla",
+  "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3",
+  "mode": "exhaustive",
+  "expected": "counterexample",
+  "sha256": {
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\Retention.tla": "761b9283d00c9d75910a6546f0bdc5975c36ab9821c5c40262d3286f1c069acd",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\retention_early_gc.cfg": "4199a60298aa1322629f82ef99470c68bf4dc7f2c3f2c5fe4a8f7f082f254af4",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\run_tlc.py": "fb932f879ddea70b8897b160c43c45b394346a624b8c1e9abdfcfb32c441b5af",
+    "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar": "df7cef5d37bcca879817424c001696e07fd094d68a72690449af3045fd972469",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\candidate_designs.md": "6c648d859004e02eaec7f74d4805813167035ea20c093178443f1d7c30f6955e",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\algorithm_specification.md": "65b50588e62d0aaa2fec3834690e2f3882f25e20a93209f0cad530edb57f1d45",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\pseudocode.md": "86fb1d677b13000182808bd637612683c2145a60ecd7169bc76498d487870f24"
+  }
+}

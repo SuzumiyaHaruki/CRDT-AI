@@ -56,11 +56,12 @@ class Traffic:
                 'packets':self.packets,'objects':self.objects}
 
 class Source:
-    def __init__(self,n=3,k=2):
+    def __init__(self,n=3,k=2,bulk_reset=False):
         self.n=n;self.k=k;self.records={};self.ack=set();self.deleted=set()
         self.active=None;self.sets=[0]*k;self.cancels=[0]*k
         self.tree=avl.Tree();self.vis=[None]*k;self.inc=[None]*k;self.events=[]
         self.node_bytes={};self.leaves=frozenset()
+        self.bulk_reset=bulk_reset;self.clear_allocations=0
     def nodes(self,roots):
         seen=set();todo=list(roots)
         while todo:
@@ -95,9 +96,14 @@ class Source:
         assert self.active==c;self.active=None;self.emit('CLOSE',c)
     def clear(self,c=0):
         target=self.ids(c);root=self.vis[c]
+        before=len(self.tree.nodes)
         for m in target:
-            self.deleted.add(m);self.vis[c]=self.tree.erase(self.vis[c],m)
-            if self.records[m][2]:self.inc[c]=self.tree.erase(self.inc[c],m)
+            self.deleted.add(m)
+            if not self.bulk_reset:
+                self.vis[c]=self.tree.erase(self.vis[c],m)
+                if self.records[m][2]:self.inc[c]=self.tree.erase(self.inc[c],m)
+        if self.bulk_reset:self.vis[c]=self.inc[c]=None
+        self.clear_allocations+=len(self.tree.nodes)-before
         self.refresh_leaves();self.emit('DELETE_ALL',c,root=root,target=target)
     def toggle(self,c=1):
         if self.sets[c]>self.cancels[c]:
@@ -187,7 +193,7 @@ class Candidate:
             for e in self.s.events[self.stable:stable]:
                 if e['kind']=='ADMIT':self.all_admitted.add(e['m'])
                 if e['kind']!='DELETE_ALL':continue
-                if self.mode in ('C1','C2') and not e['target']:continue
+                if self.mode in ('C1','C2','C3') and not e['target']:continue
                 self.certs+=1;self.cert_headers+=1
                 for i,p in enumerate(self.peers):
                     arg=e['target'] if self.mode=='B' else self.s.wire_key(e['root'])
@@ -222,21 +228,24 @@ class Candidate:
             roots+=list(gcroots.values())
         return {'pending_header_bytes':sum(len(enc((('EVENT',0,e['n']),self.header(e)))) for e in pending),
                 'retained_deleted_record_bytes':sum(len(enc(r)) for m,r in self.s.records.items()
-                    if m in self.s.deleted-self.gc and not (self.mode=='C2' and m in self.all_admitted)),
+                    if m in self.s.deleted-self.gc and not (self.mode in ('C2','C3') and m in self.all_admitted)),
                 'source_target_bytes':sum(self.s.node_size(t) for t in self.s.nodes(roots)) if self.mode.startswith('C') else 0,
                 'peer_target_bytes':sum(sum(self.s.node_size(t) for t in p['cache']) for p in self.peers) if self.mode.startswith('C') else 0}
     def result(self):
         return {**self.traffic.summary(),**self.storage(),'target_node_or_id_visits':self.target_visits,
                 'snapshot_components_inspected':self.snapshot_inspected,'certificates_emitted':self.cert_headers,
-                'oracle_comparisons':self.validations}
+                'oracle_comparisons':self.validations,
+                'source_clear_target_nodes_allocated':self.s.clear_allocations,
+                'source_lifetime_target_nodes_allocated':len(self.s.tree.nodes)}
 
-def experiment(name,m=128,q=0,size=1024,batch=1,n=3,loss=False):
-    s=Source(n);candidates=[Candidate(s,x,loss) for x in ('A','B','C0','C1','C2')]
+def experiment(name,m=128,q=0,size=1024,batch=1,n=3,loss=False,bulk_reset=False):
+    s=Source(n,bulk_reset=bulk_reset)
+    candidates=[Candidate(s,x,loss) for x in (('C3',) if bulk_reset else ('A','B','C0','C1','C2'))]
     def sync(which=None):
         for c in candidates:c.sync(which)
     def record(tag):return {c.mode:{**c.result(),'phase':tag} for c in candidates}
     for j in range(1,m+1):
-        conv=0 if name in ('open','clear','clear_offline','delete_offline','duplicates','offline','loss') else (j%2)
+        conv=0 if name in ('open','clear','clear_offline','delete_offline','clear_regrow','duplicates','offline','loss') else (j%2)
         s.admit(j,conv,size,incoming=(j%3!=0))
         if name=='growth' and j%batch==0:sync()
     sync()
@@ -245,6 +254,10 @@ def experiment(name,m=128,q=0,size=1024,batch=1,n=3,loss=False):
     for j in range(q):
         if name in ('open','loss'):s.open(0)
         elif name in ('clear','clear_offline'):s.clear(0)
+        elif name=='clear_regrow':
+            s.clear(0)
+            for k in range(16):s.admit(m+j*16+k+1,0,size,incoming=(k%3!=0))
+            s.open(0)
         elif name=='delete_offline':
             if j==0:s.clear(0)
             else:s.admit(1)
@@ -263,6 +276,8 @@ def experiment(name,m=128,q=0,size=1024,batch=1,n=3,loss=False):
     return {'workload':name,'messages':m,'extra_calls':q,'record_content_bytes':size,
             'batch':batch,'replicas':n,'conversations':2,'loss_first_data_and_receipt':loss,
             'logical_updates':len(s.events),'source_avl_nodes_allocated':len(s.tree.nodes),
+            'semantic_history_sha256':hashlib.sha256(enc(tuple(
+                (e['n'],e['kind'],e['c'],e['m'],e['target'],e['ctx']) for e in s.events))).hexdigest(),
             'initial':initial,'before_reconnect':before,'final':final}
 
 def timed(fn,repeats=5):
@@ -308,12 +323,20 @@ def main():
         ('growth',128,0,256,1),('growth',512,0,1024,1),('growth',512,0,1024,32),
         ('growth',2048,0,1024,64),('open',256,100,256,1),('open',4096,100,256,1),
         ('clear',2048,500,256,1),('clear_offline',2048,100,256,1),('delete_offline',2048,2,16384,1),('duplicates',1,1000,4096,1),
-        ('offline',512,2000,256,1),('loss',128,20,1024,1)]
+        ('offline',512,2000,256,1),('loss',128,20,1024,1),('clear_regrow',256,32,64,1)]
     workloads=[]
     for name,m,q,size,batch in cases:
-        row=experiment(name,m,q,size,batch,loss=name=='loss');workloads.append(row)
+        row=experiment(name,m,q,size,batch,loss=name=='loss')
+        revised=experiment(name,m,q,size,batch,loss=name=='loss',bulk_reset=True)
+        assert row['semantic_history_sha256']==revised['semantic_history_sha256']
+        for phase in ('initial','before_reconnect','final'):
+            if row[phase] is not None:row[phase].update(revised[phase])
+        row['C2_C3_same_semantic_history']=True
+        workloads.append(row)
         print(json.dumps({'completed':name,'M':m,'q':q,'C0_wire':row['final']['C0']['wire_bytes'],
-                          'C1_wire':row['final']['C1']['wire_bytes'],'C2_wire':row['final']['C2']['wire_bytes']}),flush=True)
+                          'C2_wire':row['final']['C2']['wire_bytes'],'C3_wire':row['final']['C3']['wire_bytes'],
+                          'clear_nodes_C2':row['final']['C2']['source_clear_target_nodes_allocated'],
+                          'clear_nodes_C3':row['final']['C3']['source_clear_target_nodes_allocated']}),flush=True)
     inputs=[Path(__file__),HERE.parent/'stage_3'/'avl_checks.py']+[HERE.parent/'stage_2'/x for x in ['candidate_designs.md','algorithm_specification.md','pseudocode.md']]
     result={'method':'Executed serialized-cost/reference experiments and Python query microbenchmarks; not production throughput.',
             'environment':{'python':sys.version,'executable':sys.executable,'platform':platform.platform(),

@@ -49,9 +49,9 @@ def main():
     for path in identified:
         assert digest(path) in report, ("published hash", str(path))
     index = json.loads((HERE / "evidence_index.json").read_text(encoding="utf-8"))
-    assert index["counts"] == {"completed_formal_checks": 22,
-                               "negative_controls": 16,
-                               "reachability_witnesses": 23}
+    assert index["counts"] == {"completed_formal_checks": 23,
+                               "negative_controls": 19,
+                               "reachability_witnesses": 24}
     assert index["current_model_config_and_design_hashes_verified"]
     avl = index["python_supplement"]
     assert avl["result"] == "pass" and avl["negative_control"]["detected"]

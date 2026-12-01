@@ -1,0 +1,525 @@
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed 20261201 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 2024] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_3\Retention.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{b03d374c-16f3-469e-8846-f244a3ffd0de}\AC\Temp\tlc-14546843646805787188\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{b03d374c-16f3-469e-8846-f244a3ffd0de}\AC\Temp\tlc-14546843646805787188\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{b03d374c-16f3-469e-8846-f244a3ffd0de}\AC\Temp\tlc-14546843646805787188\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{b03d374c-16f3-469e-8846-f244a3ffd0de}\AC\Temp\tlc-14546843646805787188\_TLCTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{b03d374c-16f3-469e-8846-f244a3ffd0de}\AC\Temp\tlc-14546843646805787188\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{b03d374c-16f3-469e-8846-f244a3ffd0de}\AC\Temp\tlc-14546843646805787188\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{b03d374c-16f3-469e-8846-f244a3ffd0de}\AC\Temp\tlc-14546843646805787188\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Retention
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Retention
+Starting... (2026-12-01 16:03:44)
+Implied-temporal checking--satisfiability problem has 4 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-01 16:03:44.
+Error: Invariant NoEarlyWitness is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ out1 = {}
+/\ out2 = FALSE
+/\ ack1 = <<0, 0, 0>>
+/\ ack2 = <<0, 0, 0>>
+/\ again = {}
+/\ a = {}
+/\ d = {}
+/\ acceptedEvidence = {}
+/\ p = {}
+/\ cert = FALSE
+/\ created1 = 0
+/\ created2 = FALSE
+/\ v1 = <<0, 0, 0>>
+/\ v2 = <<0, 0, 0>>
+/\ certSeen = {}
+/\ everD = {}
+/\ safe = {}
+
+State 2: <AdmitOriginal line 13, col 3 to line 15, col 95 of module Retention>
+/\ out1 = {1}
+/\ out2 = FALSE
+/\ ack1 = <<0, 0, 0>>
+/\ ack2 = <<0, 0, 0>>
+/\ again = {}
+/\ a = {1}
+/\ d = {}
+/\ acceptedEvidence = {}
+/\ p = {1}
+/\ cert = FALSE
+/\ created1 = 1
+/\ created2 = FALSE
+/\ v1 = <<1, 0, 0>>
+/\ v2 = <<0, 0, 0>>
+/\ certSeen = {}
+/\ everD = {}
+/\ safe = {}
+
+State 3: <DeleteOriginal line 17, col 3 to line 19, col 91 of module Retention>
+/\ out1 = {1, 2}
+/\ out2 = FALSE
+/\ ack1 = <<0, 0, 0>>
+/\ ack2 = <<0, 0, 0>>
+/\ again = {}
+/\ a = {1}
+/\ d = {1}
+/\ acceptedEvidence = {}
+/\ p = {1}
+/\ cert = FALSE
+/\ created1 = 2
+/\ created2 = FALSE
+/\ v1 = <<2, 0, 0>>
+/\ v2 = <<0, 0, 0>>
+/\ certSeen = {}
+/\ everD = {1}
+/\ safe = {}
+
+State 4: <ApplyOriginal(2) line 25, col 3 to line 28, col 109 of module Retention>
+/\ out1 = {1, 2}
+/\ out2 = FALSE
+/\ ack1 = <<0, 0, 0>>
+/\ ack2 = <<0, 0, 0>>
+/\ again = {}
+/\ a = {1, 2}
+/\ d = {1}
+/\ acceptedEvidence = {}
+/\ p = {1, 2}
+/\ cert = FALSE
+/\ created1 = 2
+/\ created2 = FALSE
+/\ v1 = <<2, 1, 0>>
+/\ v2 = <<0, 0, 0>>
+/\ certSeen = {}
+/\ everD = {1}
+/\ safe = {}
+
+State 5: <ApplyOriginal(3) line 25, col 3 to line 28, col 109 of module Retention>
+/\ out1 = {1, 2}
+/\ out2 = FALSE
+/\ ack1 = <<0, 0, 0>>
+/\ ack2 = <<0, 0, 0>>
+/\ again = {}
+/\ a = {1, 2, 3}
+/\ d = {1}
+/\ acceptedEvidence = {}
+/\ p = {1, 2, 3}
+/\ cert = FALSE
+/\ created1 = 2
+/\ created2 = FALSE
+/\ v1 = <<2, 1, 1>>
+/\ v2 = <<0, 0, 0>>
+/\ certSeen = {}
+/\ everD = {1}
+/\ safe = {}
+
+State 6: <Receipt1(2,1) line 39, col 3 to line 40, col 111 of module Retention>
+/\ out1 = {1, 2}
+/\ out2 = FALSE
+/\ ack1 = <<0, 1, 0>>
+/\ ack2 = <<0, 0, 0>>
+/\ again = {}
+/\ a = {1, 2, 3}
+/\ d = {1}
+/\ acceptedEvidence = {}
+/\ p = {1, 2, 3}
+/\ cert = FALSE
+/\ created1 = 2
+/\ created2 = FALSE
+/\ v1 = <<2, 1, 1>>
+/\ v2 = <<0, 0, 0>>
+/\ certSeen = {}
+/\ everD = {1}
+/\ safe = {}
+
+State 7: <Receipt1(3,1) line 39, col 3 to line 40, col 111 of module Retention>
+/\ out1 = {1, 2}
+/\ out2 = FALSE
+/\ ack1 = <<0, 1, 1>>
+/\ ack2 = <<0, 0, 0>>
+/\ again = {}
+/\ a = {1, 2, 3}
+/\ d = {1}
+/\ acceptedEvidence = {}
+/\ p = {1, 2, 3}
+/\ cert = FALSE
+/\ created1 = 2
+/\ created2 = FALSE
+/\ v1 = <<2, 1, 1>>
+/\ v2 = <<0, 0, 0>>
+/\ certSeen = {}
+/\ everD = {1}
+/\ safe = {}
+
+State 8: <EarlyRelease(1) line 69, col 3 to line 73, col 92 of module Retention>
+/\ out1 = {1, 2}
+/\ out2 = FALSE
+/\ ack1 = <<0, 1, 1>>
+/\ ack2 = <<0, 0, 0>>
+/\ again = {}
+/\ a = {1, 2, 3}
+/\ d = {1}
+/\ acceptedEvidence = {1}
+/\ p = {2, 3}
+/\ cert = FALSE
+/\ created1 = 2
+/\ created2 = FALSE
+/\ v1 = <<2, 1, 1>>
+/\ v2 = <<0, 0, 0>>
+/\ certSeen = {}
+/\ everD = {1}
+/\ safe = {1}
+
+The coverage statistics at 2026-12-01 16:03:45 (see https://explain.tlapl.us/module-coverage-statistics for how to interpret the following statistics).
+<out1 line 4, col 62 to line 4, col 65 of module Retention>: 3
+<out2 line 4, col 67 to line 4, col 70 of module Retention>: 2
+<ack1 line 4, col 52 to line 4, col 55 of module Retention>: 8
+<ack2 line 4, col 57 to line 4, col 60 of module Retention>: 4
+<again line 5, col 25 to line 5, col 29 of module Retention>: 6
+<a line 4, col 11 to line 4, col 11 of module Retention>: 6
+<d line 4, col 13 to line 4, col 13 of module Retention>: 5
+<acceptedEvidence line 5, col 31 to line 5, col 46 of module Retention>: 1
+<p line 4, col 15 to line 4, col 15 of module Retention>: 6
+<cert line 5, col 11 to line 5, col 14 of module Retention>: 1
+<created1 line 4, col 34 to line 4, col 41 of module Retention>: 3
+<created2 line 4, col 43 to line 4, col 50 of module Retention>: 2
+<v1 line 4, col 28 to line 4, col 29 of module Retention>: 14
+<v2 line 4, col 31 to line 4, col 32 of module Retention>: 5
+<certSeen line 5, col 16 to line 5, col 23 of module Retention>: 1
+<everD line 4, col 22 to line 4, col 26 of module Retention>: 5
+<safe line 4, col 17 to line 4, col 20 of module Retention>: 1
+<Init line 7, col 1 to line 7, col 4 of module Retention>: 3:3
+  line 7, col 12 to line 7, col 15 of module Retention: 3:2
+  line 7, col 20 to line 7, col 23 of module Retention: 3:71
+  line 7, col 28 to line 7, col 31 of module Retention: 3:1
+  line 7, col 36 to line 7, col 42 of module Retention: 3:590
+  line 7, col 47 to line 7, col 54 of module Retention: 3:71
+  line 8, col 15 to line 8, col 29 of module Retention: 3:9
+  |line 8, col 22 to line 8, col 22 of module Retention: 3
+  line 8, col 37 to line 8, col 51 of module Retention: 3:9
+  |line 8, col 44 to line 8, col 44 of module Retention: 3
+  line 9, col 17 to line 9, col 31 of module Retention: 3:9
+  |line 9, col 24 to line 9, col 24 of module Retention: 3
+  line 9, col 41 to line 9, col 55 of module Retention: 3:9
+  |line 9, col 48 to line 9, col 48 of module Retention: 3
+  line 10, col 12 to line 10, col 39 of module Retention: 3
+  line 10, col 44 to line 10, col 50 of module Retention: 3:11
+  line 10, col 55 to line 10, col 64 of module Retention: 3
+  line 11, col 12 to line 11, col 21 of module Retention: 3
+  line 11, col 26 to line 11, col 36 of module Retention: 3:296
+  line 11, col 41 to line 11, col 48 of module Retention: 3
+  line 11, col 53 to line 11, col 71 of module Retention: 3
+<AdmitOriginal line 12, col 1 to line 12, col 13 of module Retention>: 1:13
+  line 13, col 6 to line 13, col 15 of module Retention: 191
+  |line 13, col 6 to line 13, col 13 of module Retention: 178
+  line 13, col 20 to line 13, col 30 of module Retention: 13
+  line 13, col 35 to line 13, col 56 of module Retention: 13
+  line 14, col 6 to line 14, col 18 of module Retention: 13
+  |line 14, col 9 to line 14, col 18 of module Retention: 13
+  ||line 14, col 9 to line 14, col 9 of module Retention: 13
+  ||line 14, col 16 to line 14, col 18 of module Retention: 13:27
+  line 14, col 23 to line 14, col 35 of module Retention: 13
+  |line 14, col 26 to line 14, col 35 of module Retention: 13
+  ||line 14, col 26 to line 14, col 26 of module Retention: 13
+  ||line 14, col 33 to line 14, col 35 of module Retention: 13:26
+  line 14, col 40 to line 14, col 58 of module Retention: 13
+  |line 14, col 46 to line 14, col 58 of module Retention: 13
+  ||line 14, col 46 to line 14, col 49 of module Retention: 13
+  ||line 14, col 56 to line 14, col 58 of module Retention: 13:119
+  line 15, col 6 to line 15, col 95 of module Retention: 13
+<DeleteOriginal line 16, col 1 to line 16, col 14 of module Retention>: 1:43
+  line 17, col 6 to line 17, col 15 of module Retention: 219
+  |line 17, col 6 to line 17, col 13 of module Retention: 176
+  line 17, col 20 to line 17, col 30 of module Retention: 43
+  line 17, col 35 to line 17, col 56 of module Retention: 43
+  line 18, col 6 to line 18, col 18 of module Retention: 43
+  |line 18, col 9 to line 18, col 18 of module Retention: 43
+  ||line 18, col 9 to line 18, col 9 of module Retention: 43
+  ||line 18, col 16 to line 18, col 18 of module Retention: 43:200
+  line 18, col 23 to line 18, col 43 of module Retention: 43
+  |line 18, col 30 to line 18, col 43 of module Retention: 43
+  ||line 18, col 30 to line 18, col 34 of module Retention: 43
+  ||line 18, col 41 to line 18, col 43 of module Retention: 43:200
+  line 18, col 48 to line 18, col 66 of module Retention: 43
+  |line 18, col 54 to line 18, col 66 of module Retention: 43
+  ||line 18, col 54 to line 18, col 57 of module Retention: 43
+  ||line 18, col 64 to line 18, col 66 of module Retention: 43:86
+  line 19, col 6 to line 19, col 91 of module Retention: 43
+<AdmitDuplicate line 20, col 1 to line 20, col 14 of module Retention>: 3:71
+  line 21, col 6 to line 21, col 14 of module Retention: 245
+  |line 21, col 7 to line 21, col 14 of module Retention: 174
+  line 21, col 19 to line 21, col 32 of module Retention: 71
+  line 21, col 37 to line 21, col 58 of module Retention: 71
+  line 22, col 6 to line 22, col 18 of module Retention: 71
+  |line 22, col 9 to line 22, col 18 of module Retention: 71
+  ||line 22, col 9 to line 22, col 9 of module Retention: 71
+  ||line 22, col 16 to line 22, col 18 of module Retention: 71:144
+  line 22, col 23 to line 22, col 63 of module Retention: 71
+  |line 22, col 27 to line 22, col 62 of module Retention: 71
+  ||line 22, col 30 to line 22, col 39 of module Retention: 71
+  ||line 22, col 53 to line 22, col 62 of module Retention: 71
+  |||line 22, col 53 to line 22, col 53 of module Retention: 71
+  |||line 22, col 60 to line 22, col 62 of module Retention: 71:142
+  line 22, col 68 to line 22, col 77 of module Retention: 71
+  line 23, col 6 to line 23, col 95 of module Retention: 71
+<ApplyOriginal line 24, col 1 to line 24, col 16 of module Retention>: 43:222
+  line 25, col 6 to line 25, col 8 of module Retention: 662
+  |line 25, col 6 to line 25, col 6 of module Retention: 514
+  line 25, col 13 to line 25, col 23 of module Retention: 148
+  |line 25, col 13 to line 25, col 20 of module Retention: 340
+  line 25, col 28 to line 25, col 34 of module Retention: 466
+  |line 25, col 28 to line 25, col 32 of module Retention: 318
+  line 25, col 40 to line 25, col 46 of module Retention: 148
+  line 25, col 51 to line 25, col 57 of module Retention: 222
+  |line 25, col 51 to line 25, col 51 of module Retention: 148
+  |line 25, col 57 to line 25, col 57 of module Retention: 148
+  line 25, col 62 to line 25, col 68 of module Retention: 296
+  |line 25, col 68 to line 25, col 68 of module Retention: 148
+  line 26, col 6 to line 26, col 18 of module Retention: 222
+  |line 26, col 9 to line 26, col 18 of module Retention: 222
+  ||line 26, col 9 to line 26, col 9 of module Retention: 222
+  ||line 26, col 16 to line 26, col 18 of module Retention: 222:444
+  |||line 26, col 17 to line 26, col 17 of module Retention: 222
+  line 26, col 23 to line 26, col 60 of module Retention: 222
+  |line 26, col 27 to line 26, col 59 of module Retention: 222
+  ||line 26, col 30 to line 26, col 36 of module Retention: 222
+  ||line 26, col 50 to line 26, col 59 of module Retention: 222
+  |||line 26, col 50 to line 26, col 50 of module Retention: 222
+  |||line 26, col 57 to line 26, col 59 of module Retention: 222:444
+  ||||line 26, col 58 to line 26, col 58 of module Retention: 222
+  line 27, col 6 to line 27, col 27 of module Retention: 222
+  line 28, col 6 to line 28, col 109 of module Retention: 222
+<ApplyDelete line 29, col 1 to line 29, col 14 of module Retention>: 23:82
+  line 30, col 6 to line 30, col 8 of module Retention: 592
+  |line 30, col 6 to line 30, col 6 of module Retention: 510
+  line 30, col 13 to line 30, col 22 of module Retention: 418
+  |line 30, col 13 to line 30, col 20 of module Retention: 336
+  line 30, col 27 to line 30, col 33 of module Retention: 314
+  |line 30, col 27 to line 30, col 31 of module Retention: 232
+  line 31, col 6 to line 31, col 18 of module Retention: 82
+  |line 31, col 9 to line 31, col 18 of module Retention: 82
+  ||line 31, col 9 to line 31, col 9 of module Retention: 82
+  ||line 31, col 16 to line 31, col 18 of module Retention: 82:164
+  |||line 31, col 17 to line 31, col 17 of module Retention: 82
+  line 31, col 23 to line 31, col 43 of module Retention: 82
+  |line 31, col 30 to line 31, col 43 of module Retention: 82
+  ||line 31, col 30 to line 31, col 34 of module Retention: 82
+  ||line 31, col 41 to line 31, col 43 of module Retention: 82:164
+  |||line 31, col 42 to line 31, col 42 of module Retention: 82
+  line 31, col 48 to line 31, col 69 of module Retention: 82
+  line 32, col 6 to line 32, col 105 of module Retention: 82
+<ApplyDuplicate line 33, col 1 to line 33, col 17 of module Retention>: 45:260
+  line 34, col 6 to line 34, col 8 of module Retention: 634
+  |line 34, col 6 to line 34, col 6 of module Retention: 510
+  line 34, col 13 to line 34, col 20 of module Retention: 124
+  line 34, col 25 to line 34, col 31 of module Retention: 330
+  |line 34, col 25 to line 34, col 29 of module Retention: 206
+  line 34, col 37 to line 34, col 43 of module Retention: 172
+  |line 34, col 37 to line 34, col 37 of module Retention: 124
+  |line 34, col 43 to line 34, col 43 of module Retention: 124
+  line 34, col 48 to line 34, col 54 of module Retention: 212
+  |line 34, col 48 to line 34, col 48 of module Retention: 124
+  |line 34, col 54 to line 34, col 54 of module Retention: 124
+  line 34, col 59 to line 34, col 65 of module Retention: 248
+  |line 34, col 65 to line 34, col 65 of module Retention: 124
+  line 35, col 6 to line 35, col 18 of module Retention: 260
+  |line 35, col 9 to line 35, col 18 of module Retention: 260
+  ||line 35, col 9 to line 35, col 9 of module Retention: 260
+  ||line 35, col 16 to line 35, col 18 of module Retention: 260:520
+  |||line 35, col 17 to line 35, col 17 of module Retention: 260
+  line 35, col 23 to line 35, col 60 of module Retention: 260
+  |line 35, col 27 to line 35, col 59 of module Retention: 260
+  ||line 35, col 30 to line 35, col 36 of module Retention: 260
+  ||line 35, col 43 to line 35, col 43 of module Retention: 144
+  ||line 35, col 50 to line 35, col 59 of module Retention: 116
+  |||line 35, col 50 to line 35, col 50 of module Retention: 116
+  |||line 35, col 57 to line 35, col 59 of module Retention: 116:232
+  ||||line 35, col 58 to line 35, col 58 of module Retention: 116
+  line 36, col 6 to line 36, col 27 of module Retention: 260
+  line 37, col 6 to line 37, col 109 of module Retention: 260
+<Receipt1 line 38, col 1 to line 38, col 13 of module Retention>: 129:151
+  line 39, col 6 to line 39, col 8 of module Retention: 1139
+  |line 39, col 6 to line 39, col 6 of module Retention: 988
+  line 39, col 13 to line 39, col 26 of module Retention: 809
+  |line 39, col 13 to line 39, col 13 of module Retention: 658
+  |line 39, col 19 to line 39, col 26 of module Retention: 658
+  line 39, col 31 to line 39, col 39 of module Retention: 151
+  |line 39, col 31 to line 39, col 31 of module Retention: 214
+  |line 39, col 33 to line 39, col 39 of module Retention: 214
+  line 39, col 44 to line 39, col 69 of module Retention: 151
+  line 40, col 6 to line 40, col 111 of module Retention: 151
+<Receipt2 line 41, col 1 to line 41, col 11 of module Retention>: 28:58
+  line 42, col 6 to line 42, col 8 of module Retention: 568
+  |line 42, col 6 to line 42, col 6 of module Retention: 510
+  line 42, col 13 to line 42, col 19 of module Retention: 399
+  |line 42, col 13 to line 42, col 17 of module Retention: 341
+  line 42, col 24 to line 42, col 32 of module Retention: 140
+  |line 42, col 24 to line 42, col 30 of module Retention: 82
+  line 42, col 37 to line 42, col 62 of module Retention: 58
+  line 43, col 6 to line 43, col 111 of module Retention: 58
+<MakeCertificate line 44, col 1 to line 44, col 15 of module Retention>: 0:0
+  line 45, col 6 to line 45, col 15 of module Retention: 174
+  line 45, col 20 to line 45, col 24 of module Retention: 122
+  line 46, col 27 to line 46, col 35 of module Retention: 127
+  line 46, col 17 to line 46, col 23 of module Retention: 122
+  line 46, col 41 to line 46, col 55 of module Retention: 122
+  line 47, col 6 to line 47, col 15 of module Retention: 0
+  line 47, col 20 to line 47, col 46 of module Retention: 0
+  line 48, col 6 to line 48, col 24 of module Retention: 0
+  line 48, col 29 to line 48, col 38 of module Retention: 0
+  line 49, col 6 to line 49, col 95 of module Retention: 0
+<ApplyCertificate line 50, col 1 to line 50, col 19 of module Retention>: 0:0
+  line 52, col 6 to line 52, col 32 of module Retention: 0
+  line 52, col 37 to line 52, col 55 of module Retention: 0
+  line 52, col 60 to line 52, col 69 of module Retention: 0
+  line 53, col 6 to line 53, col 100 of module Retention: 0
+<TrimOriginal line 54, col 1 to line 54, col 15 of module Retention>: 1:1
+  line 55, col 6 to line 55, col 15 of module Retention: 327
+  |line 55, col 6 to line 55, col 6 of module Retention: 326
+  |line 55, col 12 to line 55, col 15 of module Retention: 326
+  line 55, col 40 to line 55, col 49 of module Retention: 2
+  |line 55, col 40 to line 55, col 46 of module Retention: 295
+  |line 55, col 49 to line 55, col 49 of module Retention: 295
+  line 55, col 30 to line 55, col 36 of module Retention: 263
+  line 56, col 7 to line 56, col 9 of module Retention: 2
+  |line 56, col 7 to line 56, col 7 of module Retention: 1
+  line 56, col 23 to line 56, col 38 of module Retention: 1
+  line 57, col 6 to line 57, col 111 of module Retention: 1
+<TrimDuplicate line 58, col 1 to line 58, col 13 of module Retention>: 1:1
+  line 59, col 6 to line 59, col 9 of module Retention: 1
+  line 59, col 34 to line 59, col 42 of module Retention: 117
+  |line 59, col 34 to line 59, col 40 of module Retention: 115
+  line 59, col 24 to line 59, col 30 of module Retention: 103
+  line 59, col 48 to line 59, col 58 of module Retention: 1
+  line 60, col 6 to line 60, col 111 of module Retention: 1
+<ExternalAgain line 61, col 1 to line 61, col 16 of module Retention>: 19:125
+  line 62, col 6 to line 62, col 16 of module Retention: 635
+  |line 62, col 6 to line 62, col 6 of module Retention: 510
+  |line 62, col 12 to line 62, col 16 of module Retention: 510
+  line 62, col 21 to line 62, col 34 of module Retention: 295
+  |line 62, col 21 to line 62, col 21 of module Retention: 170
+  |line 62, col 30 to line 62, col 34 of module Retention: 170
+  line 62, col 39 to line 62, col 59 of module Retention: 125
+  |line 62, col 46 to line 62, col 59 of module Retention: 125
+  ||line 62, col 46 to line 62, col 50 of module Retention: 125
+  ||line 62, col 57 to line 62, col 59 of module Retention: 125:36
+  |||line 62, col 58 to line 62, col 58 of module Retention: 125
+  line 63, col 6 to line 63, col 18 of module Retention: 125
+  |line 63, col 9 to line 63, col 18 of module Retention: 125
+  ||line 63, col 9 to line 63, col 9 of module Retention: 125
+  ||line 63, col 16 to line 63, col 18 of module Retention: 125:250
+  |||line 63, col 17 to line 63, col 17 of module Retention: 125
+  line 63, col 23 to line 63, col 63 of module Retention: 125
+  |line 63, col 27 to line 63, col 62 of module Retention: 125
+  ||line 63, col 30 to line 63, col 39 of module Retention: 125
+  ||line 63, col 53 to line 63, col 62 of module Retention: 125
+  |||line 63, col 53 to line 63, col 53 of module Retention: 125
+  |||line 63, col 60 to line 63, col 62 of module Retention: 125:250
+  ||||line 63, col 61 to line 63, col 61 of module Retention: 125
+  line 64, col 6 to line 64, col 106 of module Retention: 125
+<Forget line 65, col 1 to line 65, col 9 of module Retention>: 0:0
+  line 66, col 6 to line 66, col 46 of module Retention: 510
+  line 66, col 51 to line 66, col 60 of module Retention: 0
+  line 67, col 6 to line 67, col 114 of module Retention: 0
+<EarlyRelease line 68, col 1 to line 68, col 15 of module Retention>: 1:3
+  line 69, col 6 to line 69, col 16 of module Retention: 512
+  |line 69, col 6 to line 69, col 6 of module Retention: 510
+  |line 69, col 12 to line 69, col 16 of module Retention: 510
+  line 69, col 21 to line 69, col 27 of module Retention: 345
+  |line 69, col 21 to line 69, col 21 of module Retention: 343
+  |line 69, col 27 to line 69, col 27 of module Retention: 343
+  line 69, col 32 to line 69, col 38 of module Retention: 149
+  |line 69, col 32 to line 69, col 32 of module Retention: 147
+  |line 69, col 38 to line 69, col 38 of module Retention: 147
+  line 70, col 8 to line 70, col 10 of module Retention: 149
+  |line 70, col 8 to line 70, col 8 of module Retention: 147
+  line 70, col 15 to line 70, col 25 of module Retention: 2
+  |line 70, col 15 to line 70, col 22 of module Retention: 122
+  line 70, col 50 to line 70, col 59 of module Retention: 4
+  |line 70, col 50 to line 70, col 56 of module Retention: 147
+  line 70, col 40 to line 70, col 46 of module Retention: 122
+  line 71, col 9 to line 71, col 23 of module Retention: 146
+  line 71, col 29 to line 71, col 56 of module Retention: 8
+  line 71, col 63 to line 71, col 83 of module Retention: 146
+  line 72, col 6 to line 72, col 15 of module Retention: 2
+  |line 72, col 9 to line 72, col 15 of module Retention: 3
+  line 72, col 20 to line 72, col 38 of module Retention: 2
+  |line 72, col 26 to line 72, col 38 of module Retention: 3
+  ||line 72, col 26 to line 72, col 29 of module Retention: 3
+  ||line 72, col 36 to line 72, col 38 of module Retention: 3:4
+  |||line 72, col 37 to line 72, col 37 of module Retention: 3
+  line 72, col 43 to line 72, col 85 of module Retention: 2
+  |line 72, col 61 to line 72, col 85 of module Retention: 3
+  line 73, col 6 to line 73, col 92 of module Retention: 2
+<TypeOK line 84, col 1 to line 84, col 6 of module Retention>
+  line 84, col 11 to line 86, col 57 of module Retention: 296
+<VisiblePayload line 87, col 1 to line 87, col 14 of module Retention>
+  line 87, col 19 to line 87, col 35 of module Retention: 296
+<PermanentDeletion line 88, col 1 to line 88, col 17 of module Retention>
+  line 88, col 22 to line 88, col 38 of module Retention: 296
+<CertificateTruth line 89, col 1 to line 89, col 16 of module Retention>
+  line 89, col 21 to line 89, col 31 of module Retention: 296
+<ReceiptTruth line 90, col 1 to line 90, col 12 of module Retention>
+  line 90, col 17 to line 90, col 61 of module Retention: 296
+  |line 90, col 30 to line 90, col 61 of module Retention: 888
+  |line 90, col 26 to line 90, col 26 of module Retention: 296
+<HeaderResponsibility line 91, col 1 to line 91, col 20 of module Retention>
+  line 92, col 3 to line 93, col 51 of module Retention: 296
+  |line 92, col 7 to line 92, col 65 of module Retention: 296
+  ||line 92, col 30 to line 92, col 65 of module Retention: 510
+  |||line 92, col 31 to line 92, col 50 of module Retention: 510
+  ||||line 92, col 44 to line 92, col 50 of module Retention: 1265
+  ||||line 92, col 40 to line 92, col 40 of module Retention: 510
+  |||line 92, col 56 to line 92, col 65 of module Retention: 401
+  ||line 92, col 16 to line 92, col 26 of module Retention: 296
+  |line 93, col 7 to line 93, col 50 of module Retention: 296
+  ||line 93, col 8 to line 93, col 41 of module Retention: 296
+  |||line 93, col 8 to line 93, col 15 of module Retention: 296
+  |||line 93, col 21 to line 93, col 40 of module Retention: 204
+  ||||line 93, col 34 to line 93, col 40 of module Retention: 386
+  ||||line 93, col 30 to line 93, col 30 of module Retention: 204
+  ||line 93, col 47 to line 93, col 50 of module Retention: 166
+<PayloadResponsibility line 94, col 1 to line 94, col 21 of module Retention>
+  line 95, col 3 to line 96, col 75 of module Retention: 296
+  |line 95, col 7 to line 95, col 77 of module Retention: 296
+  ||line 95, col 8 to line 95, col 65 of module Retention: 296
+  |||line 95, col 8 to line 95, col 18 of module Retention: 296
+  |||line 95, col 24 to line 95, col 64 of module Retention: 285
+  ||||line 95, col 37 to line 95, col 64 of module Retention: 834
+  |||||line 95, col 37 to line 95, col 43 of module Retention: 834
+  |||||line 95, col 48 to line 95, col 64 of module Retention: 211
+  ||||line 95, col 33 to line 95, col 33 of module Retention: 285
+  ||line 95, col 71 to line 95, col 77 of module Retention: 81
+  |line 96, col 7 to line 96, col 74 of module Retention: 296
+  ||line 96, col 8 to line 96, col 62 of module Retention: 296
+  |||line 96, col 8 to line 96, col 15 of module Retention: 296
+  |||line 96, col 21 to line 96, col 61 of module Retention: 204
+  ||||line 96, col 34 to line 96, col 61 of module Retention: 606
+  |||||line 96, col 34 to line 96, col 40 of module Retention: 606
+  |||||line 96, col 45 to line 96, col 61 of module Retention: 225
+  ||||line 96, col 30 to line 96, col 30 of module Retention: 204
+  ||line 96, col 68 to line 96, col 74 of module Retention: 47
+<SafeOmission line 97, col 1 to line 97, col 12 of module Retention>
+  line 97, col 17 to line 97, col 50 of module Retention: 296
+<AcceptedEvidenceTruth line 98, col 1 to line 98, col 21 of module Retention>
+  line 98, col 26 to line 98, col 51 of module Retention: 296
+  |line 98, col 26 to line 98, col 44 of module Retention: 296
+  |line 98, col 49 to line 98, col 51 of module Retention: 1
+<NoEarlyWitness line 99, col 1 to line 99, col 14 of module Retention>
+  line 99, col 19 to line 99, col 47 of module Retention: 296
+  |line 99, col 21 to line 99, col 46 of module Retention: 296
+  ||line 99, col 21 to line 99, col 39 of module Retention: 296
+  ||line 99, col 44 to line 99, col 46 of module Retention: 1
+End of statistics.
+972 states generated, 296 distinct states found, 135 states left on queue.
+The depth of the complete state graph search is 8.
+Finished in 01s at (2026-12-01 16:03:45)
+Trace exploration spec path: C:\Users\23359\Desktop\CRDT\workspace\stage_3\Retention_TTrace_1796112224.tla

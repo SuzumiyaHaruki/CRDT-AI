@@ -1,0 +1,77 @@
+{
+  "result": "pass",
+  "checked_utc": "2026-12-01T05:48:47.176874+00:00",
+  "candidate": "C2",
+  "formal_evidence_counts": {
+    "completed_formal_checks": 22,
+    "negative_controls": 16,
+    "reachability_witnesses": 23
+  },
+  "historical_runs": 129,
+  "matrix_rows": 84,
+  "matrix_columns": [
+    "Requirement ID",
+    "Formal Property or Proof Obligation",
+    "Algorithm Component",
+    "Verification Method",
+    "Evidence Reference",
+    "Verification Status"
+  ],
+  "numbered_Part_I_requirements": 39,
+  "relative_document_links": 328,
+  "required_files": 13,
+  "deliverables": "D-01 through D-10",
+  "workloads": 12,
+  "query_cases": 15,
+  "mutation_cases": 4,
+  "unfinished_mandatory_work": [],
+  "blockers": [],
+  "remaining_review_obligations": [
+    "Independent human acceptance under Section 18."
+  ],
+  "evidence_limits": [
+    "Finite compositional TLC models, with written general proofs; no unbounded machine-checked refinement theorem.",
+    "Serialized-cost and Python kernel measurements; no production implementation/performance claim."
+  ],
+  "experiments": {
+    "costs_v2": {
+      "sha256": "0b3569425b091ca241c3958843edeb0781e7b0eb88b72ec4e7a06141263cf5ed",
+      "command": [
+        "C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\cost_experiments.py",
+        "--name",
+        "costs_v2"
+      ],
+      "seconds": 166.657
+    },
+    "queries_v2": {
+      "sha256": "e29f4232e534fe7a08833fe40eacc2b2d56a434dcff98e3313aa603c54ea97b4",
+      "command": [
+        "C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\query_experiments.py",
+        "queries_v2"
+      ],
+      "seconds": 2.5188606000010623
+    }
+  },
+  "sha256": {
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_1\\requirements_analysis.md": "9662490b4a886b89f79af594104071f04458c4ff43501cf42d1ba5578c099181",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_1\\formal_properties.md": "8075b7269c22191761f5d224e8fba2a58a3e47105ce448e0e97be12c69e6c658",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\candidate_designs.md": "adeb78ee4db2ae842669b5133850318bfc6a6aebcaeae011814498a83689a388",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\algorithm_specification.md": "3892afec220dfe01e9a46fcd443f132bfe4501fe5d63fa50eb354cfe5e965b08",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\pseudocode.md": "0674a75019925f5ec139b92a61e07c717e7067141cc5a1d3810e9f4c7db8f2a0",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\correctness_proof.md": "1e278eb165a30a0f3c8c7452031f25f29371219fdfc348317a820c976f3ff89f",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\counterexample_analysis.md": "98acc3e4ebc1657b8b0de83c4d92d0a2719d03ac2a1ed8a52e700d9149400060",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ChatHistory.tla": "09719c02dac5d5d5c1b269ce1ec99b0ba7ab5acc231543d450d064951d63cd6d",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ChatHistory.cfg": "6ac3130f2b8941897618d104899dbd91d05a3b813597b9855942cbc5295116cb",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\verification_report.md": "55e16cf1b59332393f0bd95521d20c6912e60e9f8544bf44addfbcc7a1e70860",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\complexity_analysis.md": "1a17558951f44e45b0b7e46ccc37fded57105dcec63f37f0eaad2f41807578d7",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\limitations.md": "fc847c639e245fedd028fd100102e557dfd6643eecc7005418d622a2d2270e70",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\traceability_matrix.md": "3ce3793fa3b7ad9f91df36ee9d84d1328d4eefde1e6313634169bdeb9f505358",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_1\\input.md": "afe2030782a86c2c6b266a182a51196f85a0fb0f6b707ff8e5a2681fe7591395",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\input.md": "9a641ef0e0fba2ebceb77b07c7fcb7a221ace5fd538b4cd935daf000f56bd9f7",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\input.md": "964c6f8cf80c7c293be2bb7f570396925eecd130386d9da4ceb47556c1ebcc87",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\input.md": "a67d883b985e121108ae8ac5a58a2aa1a2e62209348e6d948d3a41cb5dbae0c8"
+  },
+  "evidence_index_sha256": "7877ba8520ba5bf0377d6f45c3d92c821a910be5cb2db35707920f9a62ecdbea"
+}

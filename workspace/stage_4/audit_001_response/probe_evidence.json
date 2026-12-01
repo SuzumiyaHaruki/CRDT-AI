@@ -1,0 +1,43 @@
+{
+  "result": "pass",
+  "candidate": "C3",
+  "checked_utc": "2026-12-01T07:43:27.053938+00:00",
+  "seconds": 45.82446949998848,
+  "environment": {
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "runs": [
+    {
+      "command": [
+        "C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\audit_001_response\\map_cost_probe.py"
+      ],
+      "returncode": 0,
+      "output": "map_cost_probe.out"
+    },
+    {
+      "command": [
+        "C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\audit_001_response\\clear_cost_probe.py"
+      ],
+      "returncode": 0,
+      "output": "clear_cost_probe.out"
+    }
+  ],
+  "sha256": {
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\audit_001_response\\run_probes.py": "eef704c4e83951580c1f4489fb1364fec62f46855780f5d34d7eab92259bae39",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\audit_001_response\\avl_reference.py": "4dbbd858387fa56fccf1d52e21bfb9378fed4cb05407d2c8ec307a06e1b2b35f",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\audit_001_response\\map_cost_probe.py": "1dc74fb51a6a6e84ea41557e0c9156b9dff82d2cdfd984c291c60a83c463574e",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\audit_001_response\\clear_cost_probe.py": "fa750a1d89c3d5bbd77187ff94d5d8c4ef586f32a8d9f5d8174d0d41ba8dc4eb",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\candidate_designs.md": "6c648d859004e02eaec7f74d4805813167035ea20c093178443f1d7c30f6955e",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\algorithm_specification.md": "65b50588e62d0aaa2fec3834690e2f3882f25e20a93209f0cad530edb57f1d45",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\pseudocode.md": "86fb1d677b13000182808bd637612683c2145a60ecd7169bc76498d487870f24"
+  },
+  "limitations": [
+    "Finite kernel equivalence/allocation and map-comparison counts, not full protocol or latency/RSS.",
+    "Map probe excludes closure/extrema registration and the second index; analytical bounds account for them.",
+    "Tree shape/IDs may differ after reset; fixed target values and observable continuations agree."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["decision", "summary", "scope", "findings", "limitations"],
+  "properties": {
+    "decision": {"type": "string", "enum": ["revise", "ready", "blocked"]},
+    "summary": {"type": "string"},
+    "scope": {"type": "array", "items": {"type": "string"}},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "claim", "evidence", "impact", "action"],
+        "properties": {
+          "id": {"type": "string"},
+          "kind": {"type": "string", "enum": ["correctness", "compliance", "verification", "performance"]},
+          "claim": {"type": "string"},
+          "evidence": {"type": "array", "items": {"type": "string"}},
+          "impact": {"type": "string"},
+          "action": {"type": "string"}
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "description": "Evidence limitations. For blocked, include the unavailable resource, missing information or decision needed to continue.",
+      "items": {"type": "string"}
+    }
+  }
+}

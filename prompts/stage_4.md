@@ -21,3 +21,11 @@ Produce under workspace/stage_4/:
 Submit the final candidate for human review when Section 16.3's completion conditions
 are met. If work is interrupted, report the remaining work and its impact under Section 20.
 Feedback continues from the current files.
+
+When audit feedback is supplied, evaluate each finding against the requirements
+and current evidence. Address it through repair, additional verification,
+cost comparison, or an evidence-backed rebuttal. Record substantive reasoning
+in the relevant existing deliverables and summarize each finding's disposition
+by ID in your report. After algorithm changes, update affected arguments and
+checks and run the required regressions. Incorporate useful audit tests into
+your verification artifacts.

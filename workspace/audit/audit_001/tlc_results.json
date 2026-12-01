@@ -1,0 +1,436 @@
+[
+  {
+    "module": "Transfer",
+    "config": "Transfer",
+    "command": [
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+      "-Xmx1536m",
+      "-XX:+UseParallelGC",
+      "-Dfile.encoding=UTF-8",
+      "-cp",
+      "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+      "tlc2.TLC",
+      "-workers",
+      "1",
+      "-seed",
+      "20261201",
+      "-fp",
+      "0",
+      "-coverage",
+      "1",
+      "-deadlock",
+      "-metadir",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\raw\\Transfer.states",
+      "-config",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\Transfer.cfg",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\Transfer.tla"
+    ],
+    "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models",
+    "exit_code": 0,
+    "expected_pass": true,
+    "expected_result_observed": true,
+    "seconds": 1.264,
+    "counts": [
+      "5,349 states generated, 858 distinct states found, 0 states left on queue",
+      "5349 states generated, 858 distinct states found, 0 states left on queue"
+    ],
+    "sha256": {
+      "Transfer.tla": "c9585ba9712e3e49edeb6201c6d60faccbfebf6aec5c0876ac3bf5700f04a085",
+      "Transfer.cfg": "66da2af49b34e185bceb1e78d7c6b2421043ebf84bc4943d1a7ff57898f394e7"
+    }
+  },
+  {
+    "module": "Retention",
+    "config": "Retention",
+    "command": [
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+      "-Xmx1536m",
+      "-XX:+UseParallelGC",
+      "-Dfile.encoding=UTF-8",
+      "-cp",
+      "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+      "tlc2.TLC",
+      "-workers",
+      "1",
+      "-seed",
+      "20261201",
+      "-fp",
+      "0",
+      "-coverage",
+      "1",
+      "-deadlock",
+      "-metadir",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\raw\\Retention.states",
+      "-config",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\Retention.cfg",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\Retention.tla"
+    ],
+    "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models",
+    "exit_code": 0,
+    "expected_pass": true,
+    "expected_result_observed": true,
+    "seconds": 5.909,
+    "counts": [
+      "42,045 states generated, 7,337 distinct states found, 0 states left on queue",
+      "42045 states generated, 7337 distinct states found, 0 states left on queue"
+    ],
+    "sha256": {
+      "Retention.tla": "761b9283d00c9d75910a6546f0bdc5975c36ab9821c5c40262d3286f1c069acd",
+      "Retention.cfg": "b6848759db6eb6b1921cf8b0bd0d3f0b9512dc562ddd012929ee2837e704e876"
+    }
+  },
+  {
+    "module": "TargetGraph",
+    "config": "TargetGraph",
+    "command": [
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+      "-Xmx1536m",
+      "-XX:+UseParallelGC",
+      "-Dfile.encoding=UTF-8",
+      "-cp",
+      "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+      "tlc2.TLC",
+      "-workers",
+      "1",
+      "-seed",
+      "20261201",
+      "-fp",
+      "0",
+      "-coverage",
+      "1",
+      "-deadlock",
+      "-metadir",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\raw\\TargetGraph.states",
+      "-config",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\TargetGraph.cfg",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\TargetGraph.tla"
+    ],
+    "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models",
+    "exit_code": 0,
+    "expected_pass": true,
+    "expected_result_observed": true,
+    "seconds": 0.735,
+    "counts": [
+      "127 states generated, 54 distinct states found, 0 states left on queue",
+      "127 states generated, 54 distinct states found, 0 states left on queue"
+    ],
+    "sha256": {
+      "TargetGraph.tla": "ca3e2b0dd19be02290cba0b6d37d6bef77eef433c1f8f76ae20ed20cda7b535f",
+      "TargetGraph.cfg": "94ad610f1dd5d3f51df5e6c54871d983a0a8ab7b9a5d9fa9a54af775f84860e1"
+    }
+  },
+  {
+    "module": "TargetGraph",
+    "config": "target_ephemeral",
+    "command": [
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+      "-Xmx1536m",
+      "-XX:+UseParallelGC",
+      "-Dfile.encoding=UTF-8",
+      "-cp",
+      "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+      "tlc2.TLC",
+      "-workers",
+      "1",
+      "-seed",
+      "20261201",
+      "-fp",
+      "0",
+      "-coverage",
+      "1",
+      "-deadlock",
+      "-metadir",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\raw\\target_ephemeral.states",
+      "-config",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\target_ephemeral.cfg",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\TargetGraph.tla"
+    ],
+    "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models",
+    "exit_code": 0,
+    "expected_pass": true,
+    "expected_result_observed": true,
+    "seconds": 0.798,
+    "counts": [
+      "299 states generated, 122 distinct states found, 0 states left on queue",
+      "299 states generated, 122 distinct states found, 0 states left on queue"
+    ],
+    "sha256": {
+      "TargetGraph.tla": "ca3e2b0dd19be02290cba0b6d37d6bef77eef433c1f8f76ae20ed20cda7b535f",
+      "target_ephemeral.cfg": "57f650259a2da0e35e39674d83db1503ef18af78b6b5a6f11205b0e3c96b69a9"
+    }
+  },
+  {
+    "module": "EmptyCertificates",
+    "config": "EmptyCertificates",
+    "command": [
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+      "-Xmx1536m",
+      "-XX:+UseParallelGC",
+      "-Dfile.encoding=UTF-8",
+      "-cp",
+      "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+      "tlc2.TLC",
+      "-workers",
+      "1",
+      "-seed",
+      "20261201",
+      "-fp",
+      "0",
+      "-coverage",
+      "1",
+      "-deadlock",
+      "-metadir",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\raw\\EmptyCertificates.states",
+      "-config",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\EmptyCertificates.cfg",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\EmptyCertificates.tla"
+    ],
+    "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models",
+    "exit_code": 0,
+    "expected_pass": true,
+    "expected_result_observed": true,
+    "seconds": 1.17,
+    "counts": [
+      "5,076 states generated, 1,496 distinct states found, 0 states left on queue",
+      "5076 states generated, 1496 distinct states found, 0 states left on queue"
+    ],
+    "sha256": {
+      "EmptyCertificates.tla": "15961385a67c202564cdde1f01dcd31b14ee7cd2d2e70a872d42ba42c90a83c4",
+      "EmptyCertificates.cfg": "9b4892b4f9af88833a3a62027de5f2a21027f32225859caed4a51a1603b51feb"
+    }
+  },
+  {
+    "module": "ChatHistory",
+    "config": "core_3rep",
+    "command": [
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+      "-Xmx1536m",
+      "-XX:+UseParallelGC",
+      "-Dfile.encoding=UTF-8",
+      "-cp",
+      "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+      "tlc2.TLC",
+      "-workers",
+      "1",
+      "-seed",
+      "20261201",
+      "-fp",
+      "0",
+      "-coverage",
+      "1",
+      "-deadlock",
+      "-metadir",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\raw\\core_3rep.states",
+      "-config",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\core_3rep.cfg",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\ChatHistory.tla"
+    ],
+    "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models",
+    "exit_code": 0,
+    "expected_pass": true,
+    "expected_result_observed": true,
+    "seconds": 17.973,
+    "counts": [
+      "220645 states generated, 57697 distinct states found, 0 states left on queue"
+    ],
+    "sha256": {
+      "ChatHistory.tla": "09719c02dac5d5d5c1b269ce1ec99b0ba7ab5acc231543d450d064951d63cd6d",
+      "core_3rep.cfg": "ec0a3e842cd0d9ce4af1b5770a1c0b4805f3c235998198dd8a2a21e45ba448e1"
+    }
+  },
+  {
+    "module": "ChatHistory",
+    "config": "core_bulk",
+    "command": [
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+      "-Xmx1536m",
+      "-XX:+UseParallelGC",
+      "-Dfile.encoding=UTF-8",
+      "-cp",
+      "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+      "tlc2.TLC",
+      "-workers",
+      "1",
+      "-seed",
+      "20261201",
+      "-fp",
+      "0",
+      "-coverage",
+      "1",
+      "-deadlock",
+      "-metadir",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\raw\\core_bulk.states",
+      "-config",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\core_bulk.cfg",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\ChatHistory.tla"
+    ],
+    "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models",
+    "exit_code": 0,
+    "expected_pass": true,
+    "expected_result_observed": true,
+    "seconds": 50.296,
+    "counts": [
+      "514042 states generated, 99436 distinct states found, 0 states left on queue"
+    ],
+    "sha256": {
+      "ChatHistory.tla": "09719c02dac5d5d5c1b269ce1ec99b0ba7ab5acc231543d450d064951d63cd6d",
+      "core_bulk.cfg": "56fe91752b2765110a7b2a40535b392c062d76680c13bab64e0d6afe4e53a005"
+    }
+  },
+  {
+    "module": "ChatHistory",
+    "config": "core_reminder_reset",
+    "command": [
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+      "-Xmx1536m",
+      "-XX:+UseParallelGC",
+      "-Dfile.encoding=UTF-8",
+      "-cp",
+      "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+      "tlc2.TLC",
+      "-workers",
+      "1",
+      "-seed",
+      "20261201",
+      "-fp",
+      "0",
+      "-coverage",
+      "1",
+      "-deadlock",
+      "-metadir",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\raw\\core_reminder_reset.states",
+      "-config",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\core_reminder_reset.cfg",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\ChatHistory.tla"
+    ],
+    "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models",
+    "exit_code": 0,
+    "expected_pass": true,
+    "expected_result_observed": true,
+    "seconds": 57.256,
+    "counts": [
+      "369055 states generated, 70807 distinct states found, 0 states left on queue"
+    ],
+    "sha256": {
+      "ChatHistory.tla": "09719c02dac5d5d5c1b269ce1ec99b0ba7ab5acc231543d450d064951d63cd6d",
+      "core_reminder_reset.cfg": "314f7a8e962b8e21c84655c4e81ceb168efd1ea6cdd917b3ba0f0115bd19c7e6"
+    }
+  },
+  {
+    "module": "Retention",
+    "config": "negative_early_accepted",
+    "command": [
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+      "-Xmx1536m",
+      "-XX:+UseParallelGC",
+      "-Dfile.encoding=UTF-8",
+      "-cp",
+      "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+      "tlc2.TLC",
+      "-workers",
+      "1",
+      "-seed",
+      "20261201",
+      "-fp",
+      "0",
+      "-coverage",
+      "1",
+      "-deadlock",
+      "-metadir",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\raw\\negative_early_accepted.states",
+      "-config",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\negative_early_accepted.cfg",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\Retention.tla"
+    ],
+    "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models",
+    "exit_code": 12,
+    "expected_pass": false,
+    "expected_result_observed": true,
+    "seconds": 0.831,
+    "counts": [
+      "13 states generated, 12 distinct states found, 7 states left on queue"
+    ],
+    "sha256": {
+      "Retention.tla": "761b9283d00c9d75910a6546f0bdc5975c36ab9821c5c40262d3286f1c069acd",
+      "negative_early_accepted.cfg": "4aad09fa448f5df231e3c5a1cd2055eeaa6dca1519751779ed13a49f1c6ca8c9"
+    }
+  },
+  {
+    "module": "TargetGraph",
+    "config": "target_no_pin",
+    "command": [
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+      "-Xmx1536m",
+      "-XX:+UseParallelGC",
+      "-Dfile.encoding=UTF-8",
+      "-cp",
+      "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+      "tlc2.TLC",
+      "-workers",
+      "1",
+      "-seed",
+      "20261201",
+      "-fp",
+      "0",
+      "-coverage",
+      "1",
+      "-deadlock",
+      "-metadir",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\raw\\target_no_pin.states",
+      "-config",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\target_no_pin.cfg",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\TargetGraph.tla"
+    ],
+    "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models",
+    "exit_code": 12,
+    "expected_pass": false,
+    "expected_result_observed": true,
+    "seconds": 0.716,
+    "counts": [
+      "6 states generated, 6 distinct states found, 3 states left on queue"
+    ],
+    "sha256": {
+      "TargetGraph.tla": "ca3e2b0dd19be02290cba0b6d37d6bef77eef433c1f8f76ae20ed20cda7b535f",
+      "target_no_pin.cfg": "e637edd6400da5312590ade4c128624480deddeeba269e9cf7e9f497391735aa"
+    }
+  },
+  {
+    "module": "ChatHistory",
+    "config": "negative_no_auto",
+    "command": [
+      "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+      "-Xmx1536m",
+      "-XX:+UseParallelGC",
+      "-Dfile.encoding=UTF-8",
+      "-cp",
+      "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+      "tlc2.TLC",
+      "-workers",
+      "1",
+      "-seed",
+      "20261201",
+      "-fp",
+      "0",
+      "-coverage",
+      "1",
+      "-deadlock",
+      "-metadir",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\raw\\negative_no_auto.states",
+      "-config",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\negative_no_auto.cfg",
+      "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\ChatHistory.tla"
+    ],
+    "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models",
+    "exit_code": 12,
+    "expected_pass": false,
+    "expected_result_observed": true,
+    "seconds": 1.011,
+    "counts": [
+      "14 states generated, 14 distinct states found, 11 states left on queue"
+    ],
+    "sha256": {
+      "ChatHistory.tla": "09719c02dac5d5d5c1b269ce1ec99b0ba7ab5acc231543d450d064951d63cd6d",
+      "negative_no_auto.cfg": "c5f2c5f815ca0589435fded80b5d2b0b8ceb1d6d5a0cd2bd377761e57f74ef9e"
+    }
+  }
+]

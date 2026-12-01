@@ -105,7 +105,9 @@ Singleton(m): return Make(m, EMPTY, EMPTY)
 
 Balance is called only after one recursive insertion/removal from an AVL tree, so its height imbalance is at most two. Rotations preserve the key set and search order. Canonical leaf reuse and the unchanged-child checks preserve existing roots on no-op insertion/removal. No operation creates a target by iterating over a receiver's current history.
 
-The local HistoryIndex is a balanced ordered set keyed by the supplied message-order comparator, with ID as the identity. A-04 supplies a total relation: this pseudocode does not invent a conflicting timestamp or tie-breaking order. Its `insert/remove/iterate` operations have ordinary exact ordered-set semantics.
+The local HistoryIndex is a balanced ordered set keyed by the supplied message-order comparator, with ID as the identity. A-04 supplies a total relation: this pseudocode does not invent a conflicting timestamp or tie-breaking order. Its `insert/remove/iterate` operations have ordinary exact ordered-set semantics. `EmptyOrderedIndex()` creates an empty root without deleting entries one at a time. Replacing a root releases the current owner's reference; an older query snapshot retains its own root/record pins until completion. Unpinned history nodes can be reclaimed in O(number of released nodes) local work, separately from target-store tracing. Tree identity counters are never reset.
+
+Each AVL level performs a constant number of balanced-map lookups/registrations for Objects, ClosedTree, extrema and related metadata. Thus Insert/Erase costs O(lambda * log(V_c+2)), not an additive pair of logarithms; allocation remains O(log(V_c+2)) nodes. History traversal is O(V_c), but the query below resolves Messages and Payload by ID for every returned record, adding O(V_c * log(M+2)) comparisons (or the coarser O(V_c * lambda)). No unspecified constant-time record/node handle is assumed.
 
 ## 3. Per-ID monotone effects and target traversal
 
@@ -118,14 +120,15 @@ MarkAck(m, c):
         Messages[m].ack = true
         if Visible(m): Unread[c] -= 1
 
-MarkDeleted(m, c):
+MarkDeleted(m, c, maintainIndexes=true):
     assert m in Messages and Messages[m].conversation == c
     if not Messages[m].deleted:
-        if incoming(m) and not Messages[m].ack: Unread[c] -= 1
+        if maintainIndexes:
+            if incoming(m) and not Messages[m].ack: Unread[c] -= 1
+            VisibleIDs[c] = Erase(VisibleIDs[c], m)
+            if incoming(m): IncomingIDs[c] = Erase(IncomingIDs[c], m)
+            HistoryIndex[c].remove(m)
         Messages[m].deleted = true
-        VisibleIDs[c] = Erase(VisibleIDs[c], m)
-        if incoming(m): IncomingIDs[c] = Erase(IncomingIDs[c], m)
-        HistoryIndex[c].remove(m)
     ReleaseDeletedPayloadIfSafe(m)
     # Keep accepted header and ack/deleted/storage-evidence facts permanently.
 
@@ -151,16 +154,27 @@ MarkAllAccepted(m):                     # only after all-peer APPLIED for own AD
     Messages[m].allAccepted = true
     ReleaseDeletedPayloadIfSafe(m)
 
-ApplyTarget(class, root, c):
+ApplyTarget(class, root, c, maintainIndexes=true):
+    assert maintainIndexes or class == DELETE
     if root == EMPTY or Covered[class,root]: return
     assert Closed(root)
     x = Node(root)
-    ApplyTarget(class, x.left, c)
+    ApplyTarget(class, x.left, c, maintainIndexes)
     if class == ACK: MarkAck(x.m, c)
-    if class == DELETE: MarkDeleted(x.m, c)
+    if class == DELETE: MarkDeleted(x.m, c, maintainIndexes)
     if class == GC: MarkGloballyDeleted(x.m, c)
-    ApplyTarget(class, x.right, c)
+    ApplyTarget(class, x.right, c, maintainIndexes)
     Covered[class,root] = true
+
+ApplyLocalFullClear(root, c):            # only for the originating ClearHistory
+    assert root == VisibleIDs[c]         # identity of the entire immediate pre-state root
+    # Outbox already pins root. Do not expose intermediate fact/index inconsistency.
+    ApplyTarget(DELETE, root, c, maintainIndexes=false)
+    VisibleIDs[c] = EMPTY
+    IncomingIDs[c] = EMPTY
+    HistoryIndex[c] = EmptyOrderedIndex()
+    Unread[c] = 0
+    # Preserve active, reminders, all ack flags, all counters, and original target pins.
 
 Reminder(c): return LiveSettingOrigins[c] > 0
 
@@ -173,6 +187,8 @@ UpdateReminderComponent(c, i, newSet, newCancel):  # only inside ATOMIC
     LiveSettingOrigins[c] += after - before
 ```
 
+The maintainIndexes=false specialization is called only by ApplyLocalFullClear in one atomic originating ClearHistory. Ordinary deletes, all remote incorporation (including remote DELETE_ALL), and replay use the default path; the transient hint is not part of a logical update. The no-index traversal performs the same permanent flag, safe payload-release and Covered writes, then replaces the complete derived indexes once. No observer or automatic acknowledgement runs between traversal and reset. Nonempty Covered DELETE subtrees cannot contain currently visible IDs; the common memo rules are sound for both paths.
+
 Covered defaults to false. Each memo records a permanent per-ID fact for the entire exact node set. It is set only after all descendants and the node ID have been handled in the same transaction. Keeping ack facts on deleted messages makes an ACK memo valid forever. A GC memo remains valid after a duplicate external acceptance because permanent local deletion plus storage-safety evidence suppresses retaining that duplicate's payload. Memo deletion during tracing changes performance only.
 
 ## 4. Update creation and application
@@ -180,20 +196,22 @@ Covered defaults to false. Each memo records a permanent per-ID fact for the ent
 `AvailableRecord(m)` returns complete bytes in Payload or StagedRecord, or none. StagedRecord contains fully assembled valid records not necessarily logically accepted. It is not queried as history. The source serves MESSAGE(m) only from a retained complete copy; on incorporation the receiver promotes a staged record to Payload when needed.
 
 ```text
-Emit(kind, c, argument):                 # called only inside ATOMIC
+Emit(kind, c, argument, localFullClear=false):                 # called only inside ATOMIC
     e.dot = (r, V[r] + 1)
     e.ctx = copy(V)
     e.kind = kind
     e.c = c
     e.argument = immutable(argument)
     Outbox[e.dot.n] = e                  # pins its target, if any
-    IncorporateKnown(e)                  # includes any automatic acknowledgement
+    IncorporateKnown(e, localFullClear)  # transient hint, never serialized
     return e.dot
 
-IncorporateKnown(e):                     # called only inside ATOMIC
+IncorporateKnown(e, localFullClear=false): # called only inside ATOMIC
     o = e.dot.origin
     n = e.dot.n
     assert n == V[o] + 1 and e.ctx[o] == n - 1 and leVector(e.ctx,V)
+    if localFullClear:
+        assert o == r and e.kind == DELETE_ALL and e.argument.root == VisibleIDs[e.c]
     newVisible = none
 
     if e.kind == ADMIT:
@@ -223,7 +241,8 @@ IncorporateKnown(e):                     # called only inside ATOMIC
         KeepRoot[o,e.c,e.kind] = e.argument.root
 
     if e.kind in {DELETE_ONE, DELETE_ALL}:
-        ApplyTarget(DELETE,e.argument.root,e.c)
+        if localFullClear: ApplyLocalFullClear(e.argument.root,e.c)
+        else: ApplyTarget(DELETE,e.argument.root,e.c)
         KeepRoot[o,e.c,e.kind] = e.argument.root
 
     if e.kind == SET_REMINDER:
@@ -287,7 +306,7 @@ ClearHistory(c):
     ATOMIC:
         assert c in conversations
         root = VisibleIDs[c]
-        Emit(DELETE_ALL,c,root=root)
+        Emit(DELETE_ALL,c,root=root,localFullClear=true)
 
 SetReminder(c):
     ATOMIC:

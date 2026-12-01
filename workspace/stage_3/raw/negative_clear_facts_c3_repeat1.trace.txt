@@ -1,0 +1,64 @@
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ frameOK = TRUE
+/\ impl = [ a |-> {1},
+  d |-> {},
+  h |-> {},
+  safe |-> {},
+  rem |-> <<FALSE, FALSE>>,
+  p |-> {1},
+  vis |-> <<{1}, {}>>,
+  inc |-> <<{1}, {}>>,
+  hist |-> <<{1}, {}>>,
+  unread |-> <<1, 0>>,
+  act |-> 0,
+  seq |-> 0 ]
+/\ target = {}
+/\ ref = [ a |-> {1},
+  d |-> {},
+  h |-> {},
+  safe |-> {},
+  rem |-> <<FALSE, FALSE>>,
+  p |-> {1},
+  vis |-> <<{1}, {}>>,
+  inc |-> <<{1}, {}>>,
+  hist |-> <<{1}, {}>>,
+  unread |-> <<1, 0>>,
+  act |-> 0,
+  seq |-> 0 ]
+/\ step = 0
+/\ continued = FALSE
+/\ pins = {}
+/\ cleared = FALSE
+
+State 2: <LocalClear(1) line 51, col 3 to line 58, col 57 of module ClearRefinement>
+/\ frameOK = TRUE
+/\ impl = [ a |-> {1},
+  d |-> {},
+  h |-> {},
+  safe |-> {},
+  rem |-> <<FALSE, FALSE>>,
+  p |-> {1},
+  vis |-> <<{}, {}>>,
+  inc |-> <<{}, {}>>,
+  hist |-> <<{}, {}>>,
+  unread |-> <<0, 0>>,
+  act |-> 0,
+  seq |-> 1 ]
+/\ target = {1}
+/\ ref = [ a |-> {1},
+  d |-> {1},
+  h |-> {},
+  safe |-> {},
+  rem |-> <<FALSE, FALSE>>,
+  p |-> {1},
+  vis |-> <<{}, {}>>,
+  inc |-> <<{}, {}>>,
+  hist |-> <<{}, {}>>,
+  unread |-> <<0, 0>>,
+  act |-> 0,
+  seq |-> 1 ]
+/\ step = 1
+/\ continued = FALSE
+/\ pins = {1}
+/\ cleared = TRUE

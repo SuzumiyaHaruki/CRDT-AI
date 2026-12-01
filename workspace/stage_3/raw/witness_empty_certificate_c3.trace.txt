@@ -1,0 +1,66 @@
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ certLog = <<>>
+/\ certOut = {}
+/\ deleted = <<{1, 2}, {}, {}>>
+/\ out = 1..5
+/\ v = <<5, 0, 0>>
+/\ cv = <<0, 0, 0>>
+/\ ack = <<5, 0, 0>>
+/\ payload = <<{1, 2}, {1, 2}, {1, 2}>>
+/\ retired = 0
+
+State 2: <ApplyUpdate(2) line 18, col 3 to line 21, col 61 of module EmptyCertificates>
+/\ certLog = <<>>
+/\ certOut = {}
+/\ deleted = <<{1, 2}, {}, {}>>
+/\ out = 1..5
+/\ v = <<5, 1, 0>>
+/\ cv = <<0, 0, 0>>
+/\ ack = <<5, 0, 0>>
+/\ payload = <<{1, 2}, {1, 2}, {1, 2}>>
+/\ retired = 0
+
+State 3: <Receipt(2) line 23, col 3 to line 24, col 67 of module EmptyCertificates>
+/\ certLog = <<>>
+/\ certOut = {}
+/\ deleted = <<{1, 2}, {}, {}>>
+/\ out = 1..5
+/\ v = <<5, 1, 0>>
+/\ cv = <<0, 0, 0>>
+/\ ack = <<5, 1, 0>>
+/\ payload = <<{1, 2}, {1, 2}, {1, 2}>>
+/\ retired = 0
+
+State 4: <ApplyUpdate(3) line 18, col 3 to line 21, col 61 of module EmptyCertificates>
+/\ certLog = <<>>
+/\ certOut = {}
+/\ deleted = <<{1, 2}, {}, {}>>
+/\ out = 1..5
+/\ v = <<5, 1, 1>>
+/\ cv = <<0, 0, 0>>
+/\ ack = <<5, 1, 0>>
+/\ payload = <<{1, 2}, {1, 2}, {1, 2}>>
+/\ retired = 0
+
+State 5: <Receipt(3) line 23, col 3 to line 24, col 67 of module EmptyCertificates>
+/\ certLog = <<>>
+/\ certOut = {}
+/\ deleted = <<{1, 2}, {}, {}>>
+/\ out = 1..5
+/\ v = <<5, 1, 1>>
+/\ cv = <<0, 0, 0>>
+/\ ack = <<5, 1, 1>>
+/\ payload = <<{1, 2}, {1, 2}, {1, 2}>>
+/\ retired = 0
+
+State 6: <Retire line 26, col 3 to line 37, col 32 of module EmptyCertificates>
+/\ certLog = <<>>
+/\ certOut = {}
+/\ deleted = <<{1, 2}, {}, {}>>
+/\ out = {2, 3, 4, 5}
+/\ v = <<5, 1, 1>>
+/\ cv = <<0, 0, 0>>
+/\ ack = <<5, 1, 1>>
+/\ payload = <<{1, 2}, {1, 2}, {1, 2}>>
+/\ retired = 1

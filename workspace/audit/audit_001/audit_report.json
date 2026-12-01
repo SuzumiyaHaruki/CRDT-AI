@@ -1,0 +1,42 @@
+{
+  "decision": "revise",
+  "summary": "Two material performance findings remain: the computational bounds omit nested balanced-map costs, and local history clearing performs avoidable index rebuilding. No functional counterexample was found. Eight independent TLC checks passed and three fault controls were detected; current hashes and raw outcomes were verified for all 61 selected runs.",
+  "scope": [
+    "All four stage input packs and prompts, D-01 through D-10, and the current Stage 4 report, including the authorized Section 20 amendment.",
+    "Causal incorporation, exact targets, automatic acknowledgement, reminder cancellation, replay, payload retention, source retirement, fixed-packet progress, and target collection.",
+    "Independent copied-model TLC runs: Transfer, Retention, TargetGraph, target_ephemeral, EmptyCertificates, core_3rep, core_bulk, core_reminder_reset; three negative controls. Results: workspace/audit/audit_001/tlc_results.json.",
+    "Computation, communication and storage analyses and representative workload comparisons; independent balanced-map operation counts and local-clear refinement/allocation experiments. Detailed arguments: workspace/audit/audit_001/audit_notes.md."
+  ],
+  "findings": [
+    {
+      "id": "AUD-001",
+      "kind": "performance",
+      "claim": "The stated worst-case computation bounds omit balanced-map operations performed at every target-tree level and for every queried record.",
+      "evidence": [
+        "workspace/stage_2/pseudocode.md:9 specifies balanced search trees for Maps. Node (:22), Make (:24), PutImmutableNode (:36) and RecordClosed (:42) access those maps at each Insert/Erase level (:68 and :87). QueryConversation (:308) looks up Messages and Payload for each returned ID.",
+        "workspace/stage_4/complexity_analysis.md:36 and :42 state additive O(lambda + log(V_c+2)) index-mutation costs; :45 states O(lambda + V_c + output bytes) queries. The written implementation instead incurs O(lambda * log(V_c+2)) index work and O(V_c log(M+2)) query dictionary work, before output costs. Its eager clear bound correspondingly becomes O(N + d * lambda * log(V_c+2)).",
+        "From workspace/audit/audit_001, run & 'C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe' '.\\map_cost_probe.py'. With 4,096 visible IDs, one insertion into one target index performs 118 dictionary operations/1,930 key comparisons; querying the records performs 12,288 operations/135,210 comparisons. Results are in map_cost_results.json; these are operation counts, not latency measurements.",
+        "The candidate's AVL supplement uses Python dictionaries, and its cost/query experiments do not measure these balanced-map paths. No constant-time local-handle representation supporting the published bounds is specified."
+      ],
+      "impact": "The mandatory ER-01 analysis understates computation for growing short-record histories, individual deletion and large clears. Current cost comparisons and traceability do not establish the advertised worst-case bounds.",
+      "action": "Correct the affected D-03/D-04/D-08 bounds and traceability, or specify and verify a representation that supports them. Reassess the affected workloads; account for node registration, lookup, collection and snapshot ownership, and distinguish expected/amortized guarantees from worst-case guarantees."
+    },
+    {
+      "id": "AUD-002",
+      "kind": "performance",
+      "claim": "Local ClearHistory unnecessarily rebuilds persistent indexes that finish empty; the retained-cost justification overlooks an eager, semantics-preserving bulk reset.",
+      "evidence": [
+        "workspace/stage_2/pseudocode.md:286 captures the entire local visible target, then ApplyTarget (:154) invokes MarkDeleted (:121), individually erasing every target from both persistent indexes and HistoryIndex. Intermediate path copies are unobservable and finish at EMPTY.",
+        "workspace/stage_4/complexity_analysis.md:137 justifies eager clearing against lazy overlays that increase query work. Resetting the source's now-empty indexes after the same eager flag/cleanup traversal requires no lazy overlay, extra query work or remote protocol change.",
+        "From workspace/audit/audit_001, run & 'C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe' '.\\clear_cost_probe.py'. All 70,240 local-state/continuation comparisons agree. A 4,096-message mixed-direction clear allocates 53,058 new target nodes with per-ID erasure versus zero with reset; at 16,384 messages, 253,246 versus zero. Results: clear_cost_results.json.",
+        "workspace/audit/audit_001/audit_notes.md gives the refinement argument: retain the original target/dot/context and pins; apply identical permanent flags, payload cleanup and Covered memos; atomically empty the three local indexes and zero unread. Active, acknowledgements, reminders and other conversations remain unchanged. Remote subset deletion keeps its existing path."
+      ],
+      "impact": "Large local clears incur avoidable O(d log V_c) transient node allocation and associated map/collection work. The alternative reduces local processing to O(N + d * lambda) with the current maps. Sections 15.1 and 16.3 require addressing this major clear-workload cost or justifying its retention against the applicable alternative.",
+      "action": "Adopt the local bulk-reset specialization supported by the refinement and allocation evidence, update the specification/proofs/costs, and rerun affected regressions; alternatively, document a concrete correctness or cost trade-off justifying per-ID rebuilding. Preserve exact target ownership and restrict reset to a complete local clear."
+    }
+  ],
+  "limitations": [
+    "The audit reran eight positive configurations and three controls, not all 61 selected runs. All selected current hashes and raw outcomes were independently checked; finite TLC results are not an unbounded machine-checked refinement proof.",
+    "The performance probes measure restricted kernels and deterministic operation/allocation counts, not production latency, throughput or RSS. The clear optimization has a written general local-refinement argument and finite continuation checks; integration and affected regression execution remain the designer's responsibility."
+  ]
+}

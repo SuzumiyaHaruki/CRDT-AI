@@ -1,0 +1,448 @@
+{
+  "selected_runs": [
+    {
+      "name": "ChatHistory_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "core_2rep_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "core_3rep_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "core_partition_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "core_bulk_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "core_late_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "core_admit3_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "core_reminder_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "core_reminder_reset_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "core_both_conversations_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "sequential_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "CoreLiveness_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "CoreLiveness_auto_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "Transfer_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "Retention_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "TargetGraph_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "scenario_open7_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "scenario_close7_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "scenario_clear_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "scenario_reminder_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "target_ephemeral_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "EmptyCertificates_c2",
+      "expected": "pass",
+      "result": "pass",
+      "category": "completed_formal_checks"
+    },
+    {
+      "name": "negative_no_auto_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "negative_controls"
+    },
+    {
+      "name": "negative_duplicate_count_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "negative_controls"
+    },
+    {
+      "name": "negative_retarget_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "negative_controls"
+    },
+    {
+      "name": "negative_partial_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "negative_controls"
+    },
+    {
+      "name": "negative_resurrection_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "negative_controls"
+    },
+    {
+      "name": "negative_reminder_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "negative_controls"
+    },
+    {
+      "name": "negative_causal_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "negative_controls"
+    },
+    {
+      "name": "transfer_no_retry_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "negative_controls"
+    },
+    {
+      "name": "transfer_early_retire_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "negative_controls"
+    },
+    {
+      "name": "retention_early_gc_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "negative_controls"
+    },
+    {
+      "name": "retention_forget_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "negative_controls"
+    },
+    {
+      "name": "target_no_pin_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "negative_controls"
+    },
+    {
+      "name": "target_bad_memo_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "negative_controls"
+    },
+    {
+      "name": "negative_reminder_cache_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "negative_controls"
+    },
+    {
+      "name": "negative_certificate_gap_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "negative_controls"
+    },
+    {
+      "name": "negative_early_accepted_c2_repeat1",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "negative_controls"
+    },
+    {
+      "name": "witness_switch_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "witness_autoLocal_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "witness_autoSync_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "witness_duplicateAdmission_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "witness_concurrentSettings_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "witness_twoConversations_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "witness_close_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "witness_delete_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "witness_clearReminder_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "witness_bulk_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "witness_offline_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "witness_reordering_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "witness_duplicateDelivery_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "witness_lateClosed_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "target_witness_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "coverage_threeOrigins_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "coverage_ackDelete_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "coverage_duplicateDelete_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "coverage_cleanup_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "coverage_afterReconnect_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "coverage_crossCausalBuffer_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "witness_empty_certificate_c2",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    },
+    {
+      "name": "witness_early_payload_c2_repeat1",
+      "expected": "counterexample",
+      "result": "counterexample",
+      "category": "reachability_witnesses"
+    }
+  ],
+  "unique_current_hashes_verified": 75,
+  "sha256": {
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ChatHistory.tla": "09719c02dac5d5d5c1b269ce1ec99b0ba7ab5acc231543d450d064951d63cd6d",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ChatHistory.cfg": "6ac3130f2b8941897618d104899dbd91d05a3b813597b9855942cbc5295116cb",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\run_tlc.py": "fb932f879ddea70b8897b160c43c45b394346a624b8c1e9abdfcfb32c441b5af",
+    "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar": "df7cef5d37bcca879817424c001696e07fd094d68a72690449af3045fd972469",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\candidate_designs.md": "adeb78ee4db2ae842669b5133850318bfc6a6aebcaeae011814498a83689a388",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\algorithm_specification.md": "3892afec220dfe01e9a46fcd443f132bfe4501fe5d63fa50eb354cfe5e965b08",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\pseudocode.md": "0674a75019925f5ec139b92a61e07c717e7067141cc5a1d3810e9f4c7db8f2a0",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\core_2rep.cfg": "4e4e1d651e2516ce4c8a64496fc3a7e31cfe42d6159ab5a6c403f5976516f1df",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\core_3rep.cfg": "ec0a3e842cd0d9ce4af1b5770a1c0b4805f3c235998198dd8a2a21e45ba448e1",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\core_partition.cfg": "71f945db75e3f98b7419c8c38e375b3068a43378e544c91b848d79029dbf8a97",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\core_bulk.cfg": "56fe91752b2765110a7b2a40535b392c062d76680c13bab64e0d6afe4e53a005",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\core_late.cfg": "c4f517c0cc3bbf5fb21d178edc933eaa499ccf311a06a0560004353788df6d13",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\core_admit3.cfg": "3989784838b8e4ce0661c70f3e62e7160fc8113fcdebe2a87f792e64717f9778",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\core_reminder.cfg": "799bb115b73960f1bf5a1376bd72601119962c53183a8a992fd1a72ec514fef8",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\core_reminder_reset.cfg": "314f7a8e962b8e21c84655c4e81ceb168efd1ea6cdd917b3ba0f0115bd19c7e6",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\core_both_conversations.cfg": "caa6034132924b04fbd62ffa9a0da256832e654023a805ab985dcaf28257cee0",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\Sequential.tla": "a957e73f4f3d6ff304b6657246ba4fffea86f1ce49f996c2edfa0d190c48006f",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\sequential.cfg": "8a50e43e2050ea0d3a9a81d5d2ce62be5b81e29179b18b3e11139592f3c56205",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\CoreLiveness.tla": "b4c4a4423f5e2b901c8ce2e21ebd586f24b865845ee760b032ef90ac295eef8a",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\CoreLiveness.cfg": "803c3466395de7652e1e9286e39d49f1beb92d04de1911666545e637a6891bc8",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\CoreLiveness_auto.cfg": "8c6d54643a5a044462a00128f1df8ee0cae99637c2af59decfb5048eab57bf74",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\Transfer.tla": "c9585ba9712e3e49edeb6201c6d60faccbfebf6aec5c0876ac3bf5700f04a085",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\Transfer.cfg": "66da2af49b34e185bceb1e78d7c6b2421043ebf84bc4943d1a7ff57898f394e7",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\Retention.tla": "761b9283d00c9d75910a6546f0bdc5975c36ab9821c5c40262d3286f1c069acd",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\Retention.cfg": "b6848759db6eb6b1921cf8b0bd0d3f0b9512dc562ddd012929ee2837e704e876",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\TargetGraph.tla": "ca3e2b0dd19be02290cba0b6d37d6bef77eef433c1f8f76ae20ed20cda7b535f",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\TargetGraph.cfg": "94ad610f1dd5d3f51df5e6c54871d983a0a8ab7b9a5d9fa9a54af775f84860e1",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ScenarioRegression.tla": "565e0a139fb583b724e837086e87c1d75e25d26e288c08147dcc1b53de4c8cc3",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\scenario_open7.cfg": "8ea36f462feece67e14e33f132635ac21ca91d27ab3cd285ec36ab25ea91c192",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\scenario_close7.cfg": "477402c6c827f698334a73468cc750ccddd9f7ea5e33998b8b72e770d7e93524",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\scenario_clear.cfg": "409a0efdfb426882c3c199004f405da801e89109e8f2da75f59a64bab99ffc9c",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\scenario_reminder.cfg": "f35749eadd9fc0216dba5ebedec9ff3ff88762778b5b040cb3b97b26d1cb0c77",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\target_ephemeral.cfg": "57f650259a2da0e35e39674d83db1503ef18af78b6b5a6f11205b0e3c96b69a9",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\EmptyCertificates.tla": "15961385a67c202564cdde1f01dcd31b14ee7cd2d2e70a872d42ba42c90a83c4",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\EmptyCertificates.cfg": "9b4892b4f9af88833a3a62027de5f2a21027f32225859caed4a51a1603b51feb",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\negative_no_auto.cfg": "c5f2c5f815ca0589435fded80b5d2b0b8ceb1d6d5a0cd2bd377761e57f74ef9e",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\negative_duplicate_count.cfg": "b337f0897fc243697f83e8a04daf28c93de8b8dc0aff058aba5cff422eaac8bc",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\negative_retarget.cfg": "c3be06b008576f9409f1083f6b6c3372a59e405bcc51aa98dc1ee99747339f7b",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\negative_partial.cfg": "39c58d0679df450a702c541756c2c5657a4baf2d4f1c97a73b44f448ad6cb1a4",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\negative_resurrection.cfg": "dd487ab837715a0cc528c15f5246edaf976164f30768ebfdd3b8f061a1941f5f",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\negative_reminder.cfg": "378b541b8bea84e2d5dd9241a481d77bdb0f6ac3d9bf3e871c01a1b99ab91d48",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\negative_causal.cfg": "891207f19fc1dbb6b18844b7a1df888980aaf7540e898aa7f37dc7399447f90f",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\transfer_no_retry.cfg": "cd45b3a963569005c6a7cbec301da248796843cedb630b43153c7c380a8101df",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\transfer_early_retire.cfg": "ffb7449b4db3e4160cfc9fef150cab965491bbef3c02b4224bc7ca6d69da6126",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\retention_early_gc.cfg": "4199a60298aa1322629f82ef99470c68bf4dc7f2c3f2c5fe4a8f7f082f254af4",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\retention_forget.cfg": "6a88585ea843740ffcfebd152a9fd9657445110166e81195e742464645c5bcdf",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\target_no_pin.cfg": "e637edd6400da5312590ade4c128624480deddeeba269e9cf7e9f497391735aa",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\target_bad_memo.cfg": "f02f5b11c5fe1a7fcde05ef65170e7c29dfb8a07e30c13f66ef8a23365acb48e",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\negative_reminder_cache.cfg": "4b7927406604f640d159b89764dd1b75d4f380fd19d22b7154d8c2e01b5e9256",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\negative_certificate_gap.cfg": "4bdbf185aa79a2196a04fe379c7b609b02389a85d5f031b0bb7aae1fea5027ba",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\negative_early_accepted.cfg": "4aad09fa448f5df231e3c5a1cd2055eeaa6dca1519751779ed13a49f1c6ca8c9",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_switch.cfg": "495d9dc08f7e8145d3ee1b70da3bc2811cfbb0687afe314471dbbb5213615623",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_autoLocal.cfg": "c76617a00faafc8f30aa6b2db69a9ab7952b660e7a25c599c72ae4fd75d2650c",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_autoSync.cfg": "6808c356f621a061f2f83ac828201bd5cfb7b471f5a81fa3e6a256c3cac0021e",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_duplicateAdmission.cfg": "58971dee0e6df1a38c13587b60d196b607c559b2cf0ce74ba4e4e90acb79415c",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_concurrentSettings.cfg": "0e49a17776d512a394834b5b7670d313163b77d8c43b30856428c9f98a1ef1fc",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_twoConversations.cfg": "249d69e4d9c20e986082942588bf0d9ff2063269ac2fff5ab1b0a12c8c12b20a",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_close.cfg": "9dbe1293e1daf40d9b7a17fb8f148e74d0eb71767bbc00d4631355dbf24d557e",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_delete.cfg": "f5ec31f9a4868d0b16d8b50b2d7ad2a57116860f88cf7901871222e741af63fd",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_clearReminder.cfg": "7217882209cf8688fdde3a95fdce80eba8c8744248ac0ae781e42c8c748f090f",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_bulk.cfg": "472903df9a88166241b41c0ecd4345a35bbc3d0bcd4fd3446e1ea970b41b9577",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_offline.cfg": "974dbf950d5a525277055ac89f6c7eca84a67bba6aec40a100963e1a4e6792f1",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_reordering.cfg": "e8c40edfe0a7fb965822a73d174c1080289c5102fee81047043aa1c52ebd259f",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_duplicateDelivery.cfg": "e73e4c4ac15e8bb389798b8d334cbad94c7a032132d83d8b206ffb3fede4341d",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_lateClosed.cfg": "f0504c84b154d945b636ed02d8a2455344cf5e9856dda409408fbbfa6186086c",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\target_witness.cfg": "a98a82a80540f8a571f63159f1730c5e76f2466796d4f421a212736588969d06",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\VerificationCoverage.tla": "49fa279946bd942d24a3f1d0d53d3ed6e7498f307d38b39b66d4087fee1937d5",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\coverage_threeOrigins.cfg": "f03363eb67556a1bf6826613d7965aaf45e1c0cbcda8b546c1673a931ab5188d",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\coverage_ackDelete.cfg": "42b507d767e147e5de3730f599941ca90291b24d5604a5f8abf4e240222076e6",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\coverage_duplicateDelete.cfg": "f1504c477be04823a281d8d4c7077bde89f537bbb42af6941507c949218d90bc",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\coverage_cleanup.cfg": "bf412663fa2002b78394f4a513ef57b6cf3ff5ff2fd6538d1236a3a80f64f2c0",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\coverage_afterReconnect.cfg": "2173693275ea597e042447a75d3028901deac28930b472dc4020973021d3efbc",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\coverage_crossCausalBuffer.cfg": "d614609afd021d893798acd935e7906c1aeec182e80d4925a62b3260ca195b09",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_empty_certificate.cfg": "710af8bbdeb61526be79506b0943cee21853dbaa39ffa31df3fb768b226b2328",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\witness_early_payload.cfg": "44d1db45cd27deb68f3588288863e4bf45244bdad7daa68bd5736ed5d887ab45"
+  }
+}

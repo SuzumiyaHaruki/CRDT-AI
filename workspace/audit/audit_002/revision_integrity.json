@@ -1,0 +1,34 @@
+{
+  "current_document_hashes": {
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_1\\requirements_analysis.md": "9662490b4a886b89f79af594104071f04458c4ff43501cf42d1ba5578c099181",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_1\\formal_properties.md": "8075b7269c22191761f5d224e8fba2a58a3e47105ce448e0e97be12c69e6c658",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\candidate_designs.md": "6c648d859004e02eaec7f74d4805813167035ea20c093178443f1d7c30f6955e",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\algorithm_specification.md": "65b50588e62d0aaa2fec3834690e2f3882f25e20a93209f0cad530edb57f1d45",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\pseudocode.md": "86fb1d677b13000182808bd637612683c2145a60ecd7169bc76498d487870f24",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\correctness_proof.md": "73e43b445cf6336d7065f4bd14348e3b01d53f84b73c54986a3b4b56dbcb1960",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\counterexample_analysis.md": "9997db5f66739e9c50db8cd85e7e9fcdb6ca068772450252b1b8f059ffaf5de4",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ChatHistory.tla": "09719c02dac5d5d5c1b269ce1ec99b0ba7ab5acc231543d450d064951d63cd6d",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ChatHistory.cfg": "6ac3130f2b8941897618d104899dbd91d05a3b813597b9855942cbc5295116cb",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\verification_report.md": "44276d5cd3f863a98e36f21665e987e3313cf43a37b24eac0f0c1f5485bf1c1c",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\complexity_analysis.md": "6cbfc6033f09cd9a5a5ca878cd78fb8306c85fb5987e261baa814132e9d7228e",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\limitations.md": "3340f13103b0041761e4db3c6cccfceb8df578b69da24af97d9de731a0dee749",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\traceability_matrix.md": "c7b837ac123c061586a9721ca9afa853e2fae3ff7ba4835fec2bdb33bbda6321",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_1\\input.md": "afe2030782a86c2c6b266a182a51196f85a0fb0f6b707ff8e5a2681fe7591395",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\input.md": "9a641ef0e0fba2ebceb77b07c7fcb7a221ace5fd538b4cd935daf000f56bd9f7",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\input.md": "964c6f8cf80c7c293be2bb7f570396925eecd130386d9da4ceb47556c1ebcc87",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\input.md": "a67d883b985e121108ae8ac5a58a2aa1a2e62209348e6d948d3a41cb5dbae0c8"
+  },
+  "unchanged_requirement_packs": [
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_1\\input.md",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\input.md",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\input.md",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\input.md"
+  ],
+  "current_experiment_hashes_verified": [
+    "costs_v3",
+    "queries_v3"
+  ],
+  "selected_run_archived_input_files_verified": 409,
+  "reviewed_C2_matches_prior_audit": true,
+  "designer_preserved_original_audit_probes": true
+}

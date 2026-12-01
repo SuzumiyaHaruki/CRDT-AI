@@ -37,7 +37,10 @@ class PipelineTests(unittest.TestCase):
         self.skipped_outputs = set()
         self.prompts = []
         self.obligations_by_stage = {}
+        self.blockers_by_stage = {}
         self.revisions_by_stage = {}
+        self.audit_reports = []
+        self.exit_by_role = {}
 
     def cleanup(self):
         assert self.root.resolve().is_relative_to((PROJECT / "logs/checks/test_tmp").resolve())
@@ -53,21 +56,36 @@ class PipelineTests(unittest.TestCase):
             return run.subprocess.CompletedProcess(args, 1)
         text = input.decode("utf-8")
         self.prompts.append(text)
-        stage = int(re.search(r"Stage (\d)", text)[1])
-        for name in run.OUTPUTS[stage]:
-            if name not in self.skipped_outputs:
-                (run.stage_dir(self.root, stage) / name).write_text("Offline test fixture only.", encoding="utf-8")
-        for relative, content in self.revisions_by_stage.get(stage, {}).items():
-            (self.root / relative).write_text(content, encoding="utf-8")
-        report = {"stage": stage, "summary": "Offline test.", "blockers": [],
-                  "unresolved_obligations": self.obligations_by_stage.get(stage, self.obligations)}
-        run.write_json(Path(args[args.index("--output-last-message") + 1]), report)
-        events = [{"type": "thread.started", "thread_id": "test-session"},
-                  {"type": "turn.completed" if self.exit_code == 0 else "turn.failed"}]
+        audit = Path(args[args.index("--output-schema") + 1]).name == "audit_report.schema.json"
+        report_path = Path(args[args.index("--output-last-message") + 1])
+        if audit:
+            report = self.audit_reports.pop(0) if self.audit_reports else self.audit_report("ready")
+            scratch = self.root / "workspace/audit" / report_path.name.split(".")[0]
+            (scratch / "probe.txt").write_text("Audit evidence", encoding="utf-8")
+        else:
+            stage = int(re.search(r"Stage (\d)", text)[1])
+            for name in run.OUTPUTS[stage]:
+                if name not in self.skipped_outputs:
+                    (run.stage_dir(self.root, stage) / name).write_text("Offline test fixture only.", encoding="utf-8")
+            for relative, content in self.revisions_by_stage.get(stage, {}).items():
+                (self.root / relative).write_text(content, encoding="utf-8")
+            report = {"stage": stage, "summary": "Offline test.", "blockers": self.blockers_by_stage.get(stage, []),
+                      "unresolved_obligations": self.obligations_by_stage.get(stage, self.obligations)}
+        run.write_json(report_path, report)
+        code = self.exit_by_role.get("audit" if audit else "design", self.exit_code)
+        events = [{"type": "thread.started", "thread_id": "audit-session" if audit else "test-session"},
+                  {"type": "turn.completed" if code == 0 else "turn.failed"}]
         for event in events:
             stdout.write((json.dumps(event) + "\n").encode("utf-8"))
         stdout.flush()
-        return run.subprocess.CompletedProcess(args, self.exit_code)
+        return run.subprocess.CompletedProcess(args, code)
+
+    def audit_report(self, decision):
+        finding = {"id": "A-01", "kind": "verification", "claim": "Missing interaction check",
+                   "evidence": ["model.tla:10"], "impact": "Concurrent behavior is untested", "action": "Check it"}
+        return {"decision": decision, "summary": "Offline audit", "scope": ["Requirements and artifacts"],
+                "findings": [finding] if decision == "revise" else [],
+                "limitations": ["External resource unavailable"] if decision == "blocked" else []}
 
     def invoke(self, args=None, answers=None, codex="fake-codex.exe"):
         self.output = io.StringIO()
@@ -159,7 +177,8 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue((self.logs / "stage_1_002.jsonl").exists())
 
     def test_interrupted_start_recovers_session_or_retries(self):
-        self.state.update(run.read_json(self.root / "orchestrator/config.json"))
+        config = run.read_json(self.root / "orchestrator/config.json")
+        self.state.update({key: config[key] for key in ("model", "reasoning_effort")})
         self.state.update(status="running", requirements_version=build_inputs.version(build_inputs.read_requirements(self.root)))
         self.state["attempts"]["1"] = 1
         self.logs.mkdir(parents=True)
@@ -360,7 +379,10 @@ class PipelineTests(unittest.TestCase):
 
     def test_final_status_uses_consolidated_obligations(self):
         self.obligations_by_stage = {1: ["Future proof"], 3: ["To be completed in final package"]}
-        self.assertEqual(self.invoke(), 0)
+        self.assertEqual(self.invoke(["--mode", "auto"]), 0)
+        self.assertEqual(self.saved()["status"], "awaiting_review")
+        self.assertEqual(run.read_json(run.stage_dir(self.root, 4) / "stage_report.json")["unresolved_obligations"], [])
+        self.assertEqual(self.invoke(answers=["Y"]), 0)
         self.assertEqual(self.saved()["status"], "completed")
         self.obligations_by_stage[4] = ["Actual remaining obligation"]
         self.assertEqual(self.invoke(["--feedback", "Recheck final obligations"], ["Y"]), 0)
@@ -410,6 +432,178 @@ class PipelineTests(unittest.TestCase):
             result.stderr = "    java.home = relative/path\n"
             with self.assertRaisesRegex(ValueError, "Cannot determine java.home"):
                 runtime.tool_paths()
+
+    def test_audit_continues_existing_design_with_separate_session_and_permissions(self):
+        self.assertEqual(self.invoke(["--mode", "auto"]), 0)
+        before = self.saved()
+        self.assertEqual(self.invoke(["--audit", "--dry-run"]), 0)
+        self.assertEqual(self.saved(), before)
+        preview = (self.logs / "preview.md").read_text(encoding="utf-8")
+        self.assertNotIn("requirements_EN.md", preview)
+        self.assertTrue(all(f"workspace/stage_{n}/input.md" in preview for n in range(1, 5)))
+        self.audit_reports = [self.audit_report("revise"), self.audit_report("ready")]
+        self.assertEqual(self.invoke(["--audit", "--mode", "auto"], [AssertionError("Unexpected prompt")]), 0)
+        first, design, second = self.calls[4:]
+        self.assertNotIn("resume", first)
+        self.assertEqual(design[-2], before["session_id"])
+        self.assertEqual(second[-2], "audit-session")
+        current = self.saved()
+        self.assertEqual(current["session_id"], before["session_id"])
+        self.assertEqual(current["attempts"], {"1": 1, "2": 1, "3": 1, "4": 2})
+        self.assertEqual((current["audit"]["next_actor"], current["status"]), ("done", "awaiting_review"))
+        self.assertIn("audit_001.report.json", self.prompts[-2])
+        self.assertIn("stage_4/stage_report.json", self.prompts[-1])
+        for args, permission in ((first, "read"), (design, "write"), (second, "read")):
+            rules = next(x for x in args if x.startswith("permissions.crdt_stage.filesystem="))
+            self.assertIn(f'"{self.root.as_posix()}"="deny"', rules)
+            for n in range(1, 5):
+                self.assertIn(f'"{run.stage_dir(self.root, n).as_posix()}"="{permission}"', rules)
+            self.assertIn(f'"{(self.root / "workspace/audit").as_posix()}"="read"', rules)
+            self.assertNotIn(f'"{self.logs.as_posix()}"=', rules)
+            self.assertNotIn("requirements_EN.md", rules)
+        rules = next(x for x in second if x.startswith("permissions.crdt_stage.filesystem="))
+        self.assertIn(f'"{(self.root / "workspace/audit/audit_002").as_posix()}"="write"', rules)
+        self.assertNotIn(f'"{(self.root / "workspace/audit/audit_001").as_posix()}"="write"', rules)
+        self.assertEqual(self.invoke(["--mode", "auto"]), 0)
+        self.assertEqual(len(self.calls), 7)
+
+    def test_audit_and_design_failures_resume_the_correct_actor(self):
+        for role in ("audit", "design"):
+            with self.subTest(role=role):
+                self.assertEqual(self.invoke(["--new-run", "--mode", "auto"]), 0)
+                self.audit_reports = [self.audit_report("revise")]
+                self.exit_by_role = {role: 1}
+                self.assertEqual(self.invoke(["--audit", "--mode", "auto"]), 1)
+                state = self.saved()
+                self.assertEqual(state["session_id"], "test-session")
+                self.assertEqual(state["audit"]["session_id"], "audit-session")
+                self.assertEqual(state["audit"]["next_actor"], role)
+                count = len(self.calls)
+                self.exit_by_role.clear()
+                self.assertEqual(self.invoke(["--mode", "auto"]), 0)
+                self.assertEqual(self.calls[count][-2], "audit-session" if role == "audit" else "test-session")
+                self.assertEqual(self.saved()["audit"]["next_actor"], "done")
+
+    def test_audit_report_validation_and_blocked_resume(self):
+        for change in ({"findings": []}, {"decision": "ready"}, {"scope": []},
+                       {"findings": [{"id": "A-01"}]}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                run.validate_audit_report(dict(self.audit_report("revise"), **change))
+        with self.assertRaises(ValueError):
+            run.validate_audit_report(dict(self.audit_report("blocked"), limitations=[]))
+        self.audit_reports = [self.audit_report("blocked")]
+        self.assertEqual(self.invoke(["--audit", "--mode", "auto"]), 0)
+        self.assertEqual(self.saved()["audit"]["status"], "blocked")
+        self.assertEqual(len(self.calls), 5)
+        self.assertEqual(self.invoke(["--mode", "auto"]), 0)
+        self.assertEqual(self.calls[-1][-2], "audit-session")
+        self.assertEqual(self.saved()["audit"]["next_actor"], "done")
+
+    def test_interrupted_audit_report_is_validated_before_routing(self):
+        self.assertEqual(self.invoke(["--mode", "auto"]), 0)
+        self.audit_reports = [dict(self.audit_report("ready"), scope=[])]
+        self.assertEqual(self.invoke(["--audit", "--mode", "auto"]), 1)
+        self.assertEqual(self.saved()["audit"]["report_attempt"], 0)
+        save = run.save
+
+        def interrupt_after_report(root, state):
+            save(root, state)
+            if state.get("audit", {}).get("status") == "awaiting_review":
+                raise KeyboardInterrupt
+
+        with patch.object(run, "save", side_effect=interrupt_after_report):
+            self.assertEqual(self.invoke(["--mode", "auto"]), 130)
+        state = self.saved()
+        self.assertEqual(state["audit"]["next_actor"], "audit")
+        self.assertEqual(self.invoke(["--dry-run"]), 0)
+        self.assertIn("Next action: report", (self.logs / "preview.md").read_text(encoding="utf-8"))
+        self.assertEqual(self.saved(), state)
+        report_path = run.log_prefix(self.root, state, True).with_suffix(".report.json")
+        report = run.read_json(report_path)
+        run.write_json(report_path, dict(report, run_id="audit_000"))
+        count = len(self.calls)
+        self.assertEqual(self.invoke(["--mode", "auto"]), 1)
+        self.assertEqual(self.saved(), state)
+        run.write_json(report_path, report)
+        self.assertEqual(self.invoke(["--mode", "auto"]), 0)
+        self.assertEqual(len(self.calls), count)
+        self.assertEqual(self.saved()["audit"]["next_actor"], "done")
+
+    def test_human_feedback_after_audit_rechecks_the_revision(self):
+        self.assertEqual(self.invoke(["--mode", "auto"]), 0)
+        self.assertEqual(self.invoke(["--audit"], ["N", "Revise final candidate", "Y"]), 0)
+        self.assertEqual(self.saved()["status"], "completed")
+        self.assertEqual(self.saved()["audit"]["attempt"], 2)
+        self.assertEqual(self.calls[-2][-2], "test-session")
+        self.assertIn("Revise final candidate", self.prompts[-2])
+        self.assertNotIn("Revise final candidate", self.prompts[-1])
+
+    def test_feedback_is_consumed_only_when_design_hands_off_to_audit(self):
+        self.assertEqual(self.invoke(["--mode", "auto"]), 0)
+        feedback = "Please investigate a specific interaction"
+        self.exit_by_role = {"design": 1}
+        self.assertEqual(self.invoke(["--audit", "--feedback", feedback, "--mode", "auto"]), 1)
+        self.assertEqual(self.saved()["feedback"], feedback)
+        self.exit_by_role.clear()
+        self.blockers_by_stage[4] = ["Required check unavailable"]
+        self.assertEqual(self.invoke(["--mode", "auto"]), 0)
+        self.assertEqual(self.saved()["feedback"], feedback)
+        self.assertEqual(self.invoke(["--dry-run"]), 0)
+        self.assertIn("Next action: blocked", (self.logs / "preview.md").read_text(encoding="utf-8"))
+        self.blockers_by_stage.clear()
+        self.audit_reports = [self.audit_report("revise"), self.audit_report("ready")]
+        count = len(self.prompts)
+        self.assertEqual(self.invoke(["--feedback", feedback, "--mode", "auto"]), 0)
+        self.assertIn(feedback, self.prompts[count])
+        self.assertEqual(len(self.prompts[count:]), 4)
+        for text in self.prompts[count + 1:]:
+            self.assertNotIn(feedback, text)
+        self.assertEqual(self.saved()["feedback"], "")
+
+    def test_handoff_preview_matches_execution_after_design_report_interrupt(self):
+        self.assertEqual(self.invoke(["--mode", "auto"]), 0)
+        save = run.save
+
+        def interrupt_after_design(root, state):
+            save(root, state)
+            if state["status"] == "awaiting_review" and state.get("audit", {}).get("next_actor") == "design":
+                raise KeyboardInterrupt
+
+        with patch.object(run, "save", side_effect=interrupt_after_design):
+            self.assertEqual(self.invoke(["--audit", "--feedback", "Revise", "--mode", "auto"]), 130)
+        state, count = self.saved(), len(self.calls)
+        pending = dict(state, pending_decisions=["Business decision needed"])
+        run.save(self.root, pending)
+        self.assertEqual(self.invoke(["--dry-run"]), 0)
+        self.assertIn("Next action: blocked", (self.logs / "preview.md").read_text(encoding="utf-8"))
+        self.assertEqual(self.invoke(["--mode", "auto"]), 0)
+        self.assertEqual(len(self.calls), count)
+        run.save(self.root, state)
+        self.assertEqual(self.invoke(["--dry-run"]), 0)
+        preview = (self.logs / "preview.md").read_text(encoding="utf-8")
+        self.assertTrue(preview.startswith("Independently audit"))
+        self.assertEqual(self.saved(), state)
+        self.assertEqual(self.invoke(["--mode", "auto"]), 0)
+        self.assertEqual(len(self.calls), count + 1)
+        self.assertEqual(self.prompts[-1], preview)
+
+    def test_audit_settings_persist_and_new_run_archives_audit(self):
+        config_path = self.root / "orchestrator/config.json"
+        config = run.read_json(config_path)
+        config["audit"] = {"model": "audit-model", "reasoning_effort": "high"}
+        run.write_json(config_path, config)
+        self.assertEqual(self.invoke(["--audit", "--mode", "auto"]), 0)
+        before = self.saved()
+        self.assertEqual(self.calls[-1][self.calls[-1].index("--model") + 1], "audit-model")
+        config["audit"]["model"] = "next-audit-model"
+        run.write_json(config_path, config)
+        self.assertEqual(self.invoke(["--feedback", "Check another case", "--mode", "auto"]), 0)
+        self.assertEqual(self.saved()["audit"]["model"], "audit-model")
+        self.assertEqual(self.invoke(["--new-run", "--dry-run"]), 0)
+        self.assertNotIn("audit", self.saved())
+        self.assertFalse((self.root / "workspace/audit").exists())
+        archive = run.experiment_dir(self.root, before)
+        self.assertTrue((archive / "workspace/audit/audit_001/probe.txt").exists())
 
 
 if __name__ == "__main__":

@@ -1,4 +1,8 @@
 {
   "model": "gpt-6-astra",
-  "reasoning_effort": "xhigh"
+  "reasoning_effort": "xhigh",
+  "audit": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "xhigh"
+  }
 }

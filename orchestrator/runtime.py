@@ -28,17 +28,25 @@ def tool_paths():
     return {"python": str(Path(sys.executable).absolute()), "java": java}
 
 
-def config_args(root, stage):
+def config_args(root, stage, audit_dir=None, reports=()):
     root = root.resolve()
     paths = {":minimal": "read", ":tmpdir": "write", ":slash_tmp": "write",
              root.as_posix(): "deny"}
     for n in range(1, stage + 1):
         directory = root / "workspace" / f"stage_{n}"
-        paths[directory.as_posix()] = "write"
+        paths[directory.as_posix()] = "read" if audit_dir else "write"
         paths[(directory / "input.md").as_posix()] = "read"
         paths[(directory / "stage_report.json").as_posix()] = "deny"
         paths[(root / "prompts" / f"stage_{n}.md").as_posix()] = "read"
-    paths[(root / "orchestrator/stage_report.schema.json").as_posix()] = "read"
+    if stage == 4 and (root / "workspace/audit").exists():
+        paths[(root / "workspace/audit").as_posix()] = "read"
+    if audit_dir:
+        paths[audit_dir.as_posix()] = "write"
+        paths[(root / "prompts/audit.md").as_posix()] = "read"
+    for path in reports:
+        paths[path.as_posix()] = "read"
+    schema = "audit" if audit_dir else "stage"
+    paths[(root / f"orchestrator/{schema}_report.schema.json").as_posix()] = "read"
     tools = tool_paths()
     for directory in (Path(tools["python"]).parent, Path(sys.prefix), Path(sys.base_prefix)):
         paths[directory.resolve().as_posix()] = "read"
