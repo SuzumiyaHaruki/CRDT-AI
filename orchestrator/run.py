@@ -211,9 +211,19 @@ def validate_audit_report(report, metadata=None):
 
     if (not isinstance(report, dict) or report.get("decision") not in ("revise", "ready", "blocked")
             or not isinstance(report.get("summary"), str) or not report["summary"].strip()
-            or not strings(report.get("scope")) or not report["scope"]
+            or not isinstance(report.get("scope"), list)
             or not strings(report.get("limitations")) or not isinstance(report.get("findings"), list)):
         raise ValueError("Invalid audit report.")
+    areas = set()
+    for item in report["scope"]:
+        if (not isinstance(item, dict) or item.get("area") not in ("semantics", "verification", "efficiency")
+                or item["area"] in areas
+                or not isinstance(item.get("conclusion"), str) or not item["conclusion"].strip()
+                or not strings(item.get("evidence")) or not strings(item.get("unfinished"))):
+            raise ValueError("Invalid or duplicate audit scope area.")
+        areas.add(item["area"])
+    if areas != {"semantics", "verification", "efficiency"}:
+        raise ValueError("Audit scope must cover semantics, verification and efficiency.")
     ids = set()
     for finding in report["findings"]:
         if (not isinstance(finding, dict)
@@ -225,9 +235,10 @@ def validate_audit_report(report, metadata=None):
             raise ValueError("Invalid or duplicate audit finding.")
         ids.add(finding["id"])
     decision = report["decision"]
-    if ((decision == "ready" and ids) or (decision == "revise" and not ids)
+    if ((decision == "ready" and (ids or any(item["unfinished"] or not item["evidence"] for item in report["scope"])))
+            or (decision == "revise" and not ids)
             or (decision == "blocked" and not report["limitations"])):
-        raise ValueError("Audit decision is inconsistent with findings or limitations.")
+        raise ValueError("Audit decision is inconsistent with scope, findings or limitations.")
     if metadata and any(report.get(key) != value for key, value in metadata.items()):
         raise ValueError("Audit report belongs to a different run or version.")
 

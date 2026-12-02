@@ -1,7 +1,7 @@
 # Stage 1 — Abstract Semantics and Verification Targets
 
-Read the supplied input.md. Complete the semantic analysis in Section 14 using the
-acceptance criteria in Section 18 and the execution protocol in Sections 20–21.
+Read the supplied input.md. Complete the semantic analysis in Section 13 using the
+acceptance criteria in Section 17 and the execution protocol in Sections 19–20.
 
 Produce under workspace/stage_1/:
 

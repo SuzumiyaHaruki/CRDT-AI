@@ -7,8 +7,18 @@
     "summary": {"type": "string"},
     "scope": {
       "type": "array",
-      "description": "Conclusions, evidence and unfinished examination for semantics/correctness, verification coverage and efficiency. Carry unfinished examination into follow-up reviews.",
-      "items": {"type": "string"}
+      "description": "One entry per review area. Carry unfinished examination into follow-up reviews.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["area", "conclusion", "evidence", "unfinished"],
+        "properties": {
+          "area": {"type": "string", "enum": ["semantics", "verification", "efficiency"]},
+          "conclusion": {"type": "string"},
+          "evidence": {"type": "array", "items": {"type": "string"}},
+          "unfinished": {"type": "array", "items": {"type": "string"}}
+        }
+      }
     },
     "findings": {
       "type": "array",

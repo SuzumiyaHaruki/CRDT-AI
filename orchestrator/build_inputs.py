@@ -49,15 +49,15 @@ def section(text, number, level=2):
 def render(text, stage):
     header = f"# Stage {stage} — {TITLES[stage - 1]}\n\n"
     selections = {
-        1: [(str(n), 2) for n in [*range(1, 15), 18, 20, 21]],
-        2: [("15", 2)],
-        3: [("16.1", 3), ("16.2", 3), ("19.1", 3), ("19.2", 3)],
-        4: [("16.3", 3), ("19.3", 3)],
+        1: [(str(n), 2) for n in [*range(1, 14), 17, 19, 20]],
+        2: [("14", 2)],
+        3: [("15.1", 3), ("15.2", 3), ("18.1", 3), ("18.2", 3)],
+        4: [("15.3", 3), ("18.3", 3)],
     }
     chunks = [section(text, n, level)[level - 2:] for n, level in selections[stage]]
-    rows = [line for line in section(text, "17").splitlines()
+    rows = [line for line in section(text, "16").splitlines()
             if any(line.startswith(f"| D-{n:02d} ") for n in DELIVERABLES[stage - 1])]
-    chunks += ["## Assigned deliverables (Section 17)\n\n"
+    chunks += ["## Assigned deliverables (Section 16)\n\n"
                "| Deliverable | Required content |\n|---|---|\n" + "\n".join(rows) + "\n"]
     return header + "\n---\n\n".join(chunks)
 

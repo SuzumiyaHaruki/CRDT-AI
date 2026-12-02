@@ -78,8 +78,8 @@ class PipelineTests(unittest.TestCase):
         finding = {"id": "A-01", "kind": "verification", "claim": "Missing interaction check",
                    "evidence": ["model.tla:10"], "impact": "Concurrent behavior is untested", "action": "Check it"}
         return {"decision": decision, "summary": "Offline audit",
-                "scope": ["Semantics checked against operations", "Coverage examined against configurations",
-                          "Efficiency compared across workloads"],
+                "scope": [{"area": area, "conclusion": "Reviewed", "evidence": ["audit_notes.md"], "unfinished": []}
+                          for area in ("semantics", "verification", "efficiency")],
                 "findings": [finding] if decision == "revise" else [],
                 "limitations": ["External resource unavailable"] if decision == "blocked" else []}
 
@@ -230,7 +230,7 @@ class PipelineTests(unittest.TestCase):
             actual = (run.stage_dir(self.root, stage) / "input.md").read_text(encoding="utf-8")
             self.assertEqual(actual, build_inputs.render(text, stage))
             combined += actual
-        for number, level in (("10", 2), ("18", 2), ("20", 2), ("19.1", 3), ("19.2", 3)):
+        for number, level in (("10", 2), ("17", 2), ("19", 2), ("18.1", 3), ("18.2", 3)):
             self.assertEqual(combined.count(build_inputs.section(text, number, level)[level - 2:]), 1)
         for stage in run.OUTPUTS:
             path = run.stage_dir(self.root, stage) / "input.md"
@@ -417,10 +417,27 @@ class PipelineTests(unittest.TestCase):
                 run.validate_audit_report(dict(self.audit_report("revise"), **change))
         with self.assertRaises(ValueError):
             run.validate_audit_report(dict(self.audit_report("blocked"), limitations=[]))
+        scope = self.audit_report("ready")["scope"]
+        for invalid in (scope[:2], scope + [scope[0]], ["Unstructured scope"],
+                        [dict(scope[0], conclusion=""), *scope[1:]]):
+            with self.subTest(scope=invalid), self.assertRaises(ValueError):
+                run.validate_audit_report(dict(self.audit_report("ready"), scope=invalid))
+        for change in ({"unfinished": ["Check concurrent histories"]}, {"evidence": []}):
+            report = self.audit_report("revise")
+            report["scope"][1].update(change)
+            run.validate_audit_report(report)
+            with self.assertRaises(ValueError):
+                run.validate_audit_report(dict(report, decision="ready", findings=[]))
+        unfinished = self.audit_report("ready")
+        unfinished["scope"][1]["unfinished"] = ["Check concurrent histories"]
+        self.audit_reports = [unfinished]
+        self.assertEqual(self.invoke(), 1)
+        self.assertNotEqual(self.saved()["status"], "ready")
+        self.assertEqual(self.saved()["audit"]["report_attempt"], 0)
         self.audit_reports = [self.audit_report("blocked")]
         self.assertEqual(self.invoke(), 0)
         self.assertEqual(self.saved()["audit"]["status"], "blocked")
-        self.assertEqual(len(self.calls), 5)
+        self.assertEqual(len(self.calls), 6)
         self.assertEqual(self.invoke(), 0)
         self.assertEqual(self.calls[-1][-2], "audit-session")
         self.assertEqual(self.saved()["status"], "ready")

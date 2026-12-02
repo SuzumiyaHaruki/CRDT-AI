@@ -1,6 +1,6 @@
 # Stage 2 — Algorithm Construction
 
-Complete Section 15 in the supplied input.md, using the existing analysis artifacts.
+Complete Section 14 in the supplied input.md, using the existing analysis artifacts.
 The business requirements, efficiency objectives (Section 10), acceptance criteria and
 execution protocol are in workspace/stage_1/input.md.
 

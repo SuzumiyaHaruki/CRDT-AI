@@ -37,16 +37,16 @@ candidate's files remain available for reading.
 
 On follow-up, continue unfinished review areas and verify the designer's responses,
 affected changes and relevant regressions. Assess each finding against the applicable
-requirements and the trade-off and resource criteria in Sections 15.1, 16.3 and 20.
+requirements and the trade-off and resource criteria in Sections 14.1, 15.3 and 19.
 Close findings when the evidence satisfies those criteria, including justified
 retention of a design choice. Keep stable finding IDs and record the evidence and
 reason for each disposition.
 
 Return the structured audit report. List material open findings in impact order,
 using file locations, reproduction commands and observed results as evidence.
-In scope, give a conclusion, supporting evidence and any unfinished examination
-for each of the three review areas above. A revise report may leave examination
-for follow-up; carry it forward. Distinguish that work from disclosed limits of
+In scope, give one structured entry for each area: semantics, verification and
+efficiency, with its conclusion, evidence and unfinished examination. A revise
+report may leave examination for follow-up; carry it forward. Distinguish that work from disclosed limits of
 completed checks. A review may return no findings.
 
 - revise: material findings require further design work or verification.
@@ -56,4 +56,4 @@ completed checks. A review may return no findings.
   or a decision outside the agreed requirements; explain what is needed in limitations.
 
 The ready decision completes automated review and submits the candidate for
-the final human acceptance specified in Section 18.
+the final human acceptance specified in Section 17.

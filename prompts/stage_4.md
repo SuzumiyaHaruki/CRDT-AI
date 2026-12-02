@@ -3,14 +3,14 @@
 All four input packs are now available. Continue design, verification, repair and optimization
 in the same session, revising existing artifacts as needed.
 
-Use Section 16.3 and the final traceability requirements in the supplied input.md. Earlier
+Use Section 15.3 and the final traceability requirements in the supplied input.md. Earlier
 material remains available at:
 
 - workspace/stage_1/input.md: business requirements, efficiency objectives (Section 10),
-  acceptance criteria (Section 18) and execution protocol (Sections 20–21).
-- workspace/stage_2/input.md: candidate comparison and algorithm definition (Section 15).
+  acceptance criteria (Section 17) and execution protocol (Sections 19–20).
+- workspace/stage_2/input.md: candidate comparison and algorithm definition (Section 14).
 - workspace/stage_3/input.md: correctness, TLC checks and evidence reporting (Sections
-  16.1–16.2 and 19.1–19.2).
+  15.1–15.2 and 18.1–18.2).
 
 Produce under workspace/stage_4/:
 
@@ -18,8 +18,8 @@ Produce under workspace/stage_4/:
 - limitations.md (D-09).
 - traceability_matrix.md (D-10).
 
-Submit the final candidate for independent audit when Section 16.3's completion conditions
-are met. If work is interrupted, report the remaining work and its impact under Section 20.
+Submit the final candidate for independent audit when Section 15.3's completion conditions
+are met. If work is interrupted, report the remaining work and its impact under Section 19.
 Feedback continues from the current files.
 
 When audit feedback is supplied, evaluate each finding against the requirements

@@ -1,6 +1,6 @@
 # Stage 3 — Requirements Compliance, Verification and Repair
 
-Verify and repair the current algorithm under Sections 16.1–16.2 and 19.1–19.2 in the
+Verify and repair the current algorithm under Sections 15.1–15.2 and 18.1–18.2 in the
 supplied input.md. Refer to workspace/stage_1/input.md for requirements and acceptance
 criteria, and workspace/stage_2/input.md for the algorithm specification requirements.
 
