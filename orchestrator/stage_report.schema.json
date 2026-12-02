@@ -5,7 +5,11 @@
   "properties": {
     "stage": {"type": "integer", "enum": [1, 2, 3, 4]},
     "summary": {"type": "string"},
-    "blockers": {"type": "array", "items": {"type": "string"}},
+    "blockers": {
+      "type": "array",
+      "description": "Outside information, resources, access or business decisions needed to continue.",
+      "items": {"type": "string"}
+    },
     "unresolved_obligations": {
       "type": "array",
       "description": "Unfinished substantive analysis, design, verification or optimization work. Pending human acceptance is tracked separately by the controller.",

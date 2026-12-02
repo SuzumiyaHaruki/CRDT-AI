@@ -10,7 +10,7 @@ material remains available at:
   acceptance criteria (Section 18) and execution protocol (Sections 20–21).
 - workspace/stage_2/input.md: candidate comparison and algorithm definition (Section 15).
 - workspace/stage_3/input.md: correctness, TLC checks and evidence reporting (Sections
-  16.1–16.2 and 19.1–19.2). TLC is available at .tools/tla2tools.jar.
+  16.1–16.2 and 19.1–19.2).
 
 Produce under workspace/stage_4/:
 
@@ -18,7 +18,7 @@ Produce under workspace/stage_4/:
 - limitations.md (D-09).
 - traceability_matrix.md (D-10).
 
-Submit the final candidate for human review when Section 16.3's completion conditions
+Submit the final candidate for independent audit when Section 16.3's completion conditions
 are met. If work is interrupted, report the remaining work and its impact under Section 20.
 Feedback continues from the current files.
 

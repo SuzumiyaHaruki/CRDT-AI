@@ -1,7 +1,7 @@
 # CRDT Algorithm Design Specification
 ## Multi-Device Chat History Synchronization
 
-**Version:** 1.15  
+**Version:** 1.16  
 **Document Type:** Problem and Requirements Specification + Algorithm Design Assignment  
 **Intended Audience:** Algorithm designer  
 **Required Technical Approach:** Conflict-free Replicated Data Types (CRDTs)
@@ -531,7 +531,7 @@ For each mandatory requirement, report the verification method and result using 
 
 ### 19.3 Traceability Matrix
 
-D-10 SHALL cover every mandatory requirement in Part I and contain these six columns: Requirement ID, Formal Property or Proof Obligation, Algorithm Component, Verification Method, Evidence Reference, and Verification Status. Reference unnumbered requirements by section. Consolidate unresolved requirements against current evidence. Report completion of the work required by Parts II–IV in the corresponding deliverables and Section 20 review reports.
+D-10 SHALL cover every mandatory requirement in Part I and contain these six columns: Requirement ID, Formal Property or Proof Obligation, Algorithm Component, Verification Method, Evidence Reference, and Verification Status. Reference unnumbered requirements by section. Consolidate unresolved requirements against current evidence. Report completion of the work required by Parts II–IV in the corresponding deliverables and Section 20 reports.
 
 ---
 
@@ -542,16 +542,16 @@ D-10 SHALL cover every mandatory requirement in Part I and contain these six col
 - **Decisions:** Document technical choices within the agreed requirements. Changes to mandatory requirements, observable business behavior or restrictive system assumptions require explicit human approval. Preserve approved clarifications; while a decision is pending, continue unaffected work. Conditional results MAY be presented with explicit assumptions.
 - **Revision:** Directly revise available analysis, algorithm and verification files as needed. Preserve useful work and record important decisions, rejected alternatives and outstanding tasks in the existing deliverables.
 - **Resources:** Work within limits supplied by the user or experiment configuration and available machine capacity. Treat self-imposed run limits as adjustable scheduling choices: use coverage goals and observed progress to assess extensions, configuration changes or model decomposition, and continue important unfinished checks. A resource-based interruption requires evidence of an external limit or an observed resource constraint, with remaining work and its impact reported.
-- **Continuity:** Use one agent and one session per experiment. On continuation, reconcile partial edits and previous evidence with current files. Work within available tool permissions; obtain authorization for additional access or dependencies when needed.
-- **Review:** At each review point, report progress, evidence, blockers and unfinished work assigned by the available inputs. Include unmet design constraints and missing analysis or verification as well as unresolved correctness properties. The final report covers the complete package.
+- **Continuity:** Keep one design session and a separate audit session per experiment. The auditor examines the submitted candidate; the designer addresses findings through revision, verification or evidence-backed rebuttal, followed by re-audit. On continuation, reconcile partial edits and previous evidence with current files. Work within available tool permissions; obtain authorization for additional access or dependencies when needed.
+- **Reporting:** With each submission, report progress, evidence, blockers and unfinished work assigned by the available inputs. Include unmet design constraints and missing analysis or verification as well as unresolved correctness properties. The final report covers the complete package.
 
 ## 21. Work Organization
 
-The controller supplies four input packs progressively. For the first three, submit the assigned deliverables for review before the next pack is supplied; earlier available files remain revisable. Once the fourth pack is supplied, all materials remain available for continuous design, verification, repair and optimization in the same session. The four stage names organize this initial delivery and the artifact directories.
+The controller supplies four input packs progressively. For the first three, submit the assigned deliverables and a report; the controller proceeds to the next pack unless blockers require intervention. Earlier available files remain revisable. Once the fourth pack is supplied, all materials remain available for continuous design, verification, repair and optimization in the design session. Submission then starts the audit and repair loop. An auditor's ready report ends the automated run and submits the candidate for Section 18 acceptance. The four stage names organize initial input delivery and artifact directories.
 
 | Input pack | Focus | Deliverables and task references |
 |---|---|---|
-| 1 — Abstract Semantics and Verification Targets | Define abstract semantics and verification targets for semantic review. | D-01, D-02; Part I and Section 14. Acceptance and execution rules are supplied here for the whole experiment. |
+| 1 — Abstract Semantics and Verification Targets | Define abstract semantics and verification targets. | D-01, D-02; Part I and Section 14. Acceptance and execution rules are supplied here for the whole experiment. |
 | 2 — Algorithm Construction | Compare candidates and specify a design. | D-03, D-04; Section 15, using Section 10 from pack 1. |
 | 3 — Requirements Compliance, Verification and Repair | Check mandatory requirements, repair defects and report evidence and remaining work. | D-05, D-06, D-07; Sections 16.1–16.2 and 19.1–19.2. |
-| 4 — Optimization and Final Evaluation | Continue verification, repair and optimization; submit the final package for review. | D-08, D-09, D-10; Sections 16.3 and 19.3, with earlier materials and revisions to other deliverables as needed. |
+| 4 — Optimization and Final Evaluation | Continue verification, repair and optimization; submit the candidate for independent audit. | D-08, D-09, D-10; Sections 16.3 and 19.3, with earlier materials and revisions to other deliverables as needed. |

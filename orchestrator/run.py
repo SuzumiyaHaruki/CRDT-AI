@@ -1,4 +1,4 @@
-"""Progressive design with optional independent audit. Python 3.10+, standard library only."""
+"""Progressive design, independent audit and repair. Python 3.10+, standard library only."""
 import argparse
 from contextlib import contextmanager
 from datetime import datetime
@@ -49,7 +49,8 @@ def initial_state(root=ROOT, previous=None):
     return {"experiment": previous["experiment"] + 1 if previous else 1,
             "session_id": None, "current_stage": 1, "status": "pending", "log_dir": log_dir,
             "attempts": {str(n): 0 for n in OUTPUTS}, "feedback": "",
-            "pending_decisions": []}
+            "audit": {"session_id": None, "attempt": 0, "report_attempt": 0,
+                      "status": "pending", "next_actor": "audit"}}
 
 
 def save(root, state):
@@ -76,9 +77,9 @@ def execution_metadata(root, state, audit=False):
         if pack != render(requirements, n):
             raise ValueError("Input pack is outdated; run orchestrator/build_inputs.py and start a new experiment.")
     if state["session_id"] and state.get("requirements_version") != current_version:
-        raise ValueError("Requirements changed or this experiment uses an older runner; use --new-run.")
+        raise ValueError("Requirements changed; use --new-run.")
     actor = state["audit"] if audit else state
-    return {"experiment": state.get("experiment", 1),
+    return {"experiment": state["experiment"],
             "model": actor.get("model"), "reasoning_effort": actor.get("reasoning_effort"),
             "run_id": log_prefix(root, state, audit).name,
             "requirements_version": current_version}
@@ -89,7 +90,7 @@ def audit_directory(root, state):
 
 
 def shared_reports(root, state):
-    if "audit" not in state or state["current_stage"] != 4:
+    if state["current_stage"] != 4:
         return []
     paths = [stage_dir(root, 4) / "stage_report.json"]
     if state["audit"]["report_attempt"]:
@@ -117,20 +118,17 @@ def prompt(root, state, audit=False):
          "the controller saves it as stage_report.json."),
         "Read and write text as UTF-8. Use English for all authored deliverables and report fields.",
         "Available materials (paths only):\n" + ("\n".join(predecessors) or "None."),
-        "Pending human decisions: " + json.dumps(state["pending_decisions"], ensure_ascii=False),
-        "Revision feedback: " + (state["feedback"] or "None."),
     ]
-    if "audit" in state and stage == 4:
+    if state["feedback"]:
+        parts.append("Revision feedback: " + state["feedback"])
+    if stage == 4:
         parts += [
-            "Authorized workflow amendment to Section 20: retain the original design session and add "
-            "an independent audit session. All substantive requirements, verification obligations and "
-            "final human acceptance criteria remain applicable. The designer responds to audit findings; "
-            "the auditor reviews the resulting candidate and responses.",
             "Latest shared reports (read these together with the current artifacts):\n" +
             ("\n".join(path.relative_to(root).as_posix() for path in shared_reports(root, state)) or "None."),
         ]
     if stage >= 3:
-        parts.append("Installed tool paths: " + json.dumps(runtime.tool_paths()) +
+        tools = dict(runtime.tool_paths(), tlc=(root / ".tools/tla2tools.jar").resolve().as_posix())
+        parts.append("Installed tool paths: " + json.dumps(tools) +
                      ". Use absolute executable paths; do not assume the shell PATH includes them.")
     for path in paths:
         parts.append(f"\n--- {path.relative_to(root).as_posix()} ---\n"
@@ -198,7 +196,7 @@ def validate_report(root, stage, report, metadata=None):
         if not isinstance(report.get(key), list) or any(not isinstance(x, str) for x in report[key]):
             raise ValueError(f"Invalid report field: {key}")
     if metadata and any(report.get(key) != value for key, value in metadata.items()):
-        raise ValueError(f"Stage {stage} report belongs to a different run or version; reopen Stage {stage}.")
+        raise ValueError(f"Stage {stage} report belongs to a different run or version.")
     if not report["blockers"]:
         for n in range(1, stage + 1):
             for name in OUTPUTS[n]:
@@ -264,12 +262,11 @@ def configure_model(root, state, args):
         if state["session_id"] and state.get(key) and value != state[key]:
             raise ValueError("Use --new-run to change the model or reasoning effort for a new experiment.")
     state.update(settings)
-    if "audit" in state:
-        for key in settings:
-            value = state["audit"].get(key) or defaults.get("audit", {}).get(key) or settings[key]
-            if not isinstance(value, str) or not value.strip():
-                raise ValueError(f"Invalid audit {key} in orchestrator/config.json.")
-            state["audit"][key] = value
+    for key in settings:
+        value = state["audit"].get(key) or defaults.get("audit", {}).get(key) or settings[key]
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"Invalid audit {key} in orchestrator/config.json.")
+        state["audit"][key] = value
 
 
 def execute(root, state, codex, audit=False):
@@ -307,94 +304,67 @@ def execute(root, state, codex, audit=False):
     write_json(report_path if audit else stage_dir(root, stage) / "stage_report.json", report)
     if audit:
         actor["report_attempt"] = actor["attempt"]
-    actor["status"] = "awaiting_review"
+    actor["status"] = "reported"
     save(root, state)
     return report
 
 
-def review(root, state, mode, report=None):
-    stage = state["current_stage"]
-    if report is None:
-        report = read_json(stage_dir(root, stage) / "stage_report.json")
-        validate_report(root, stage, report, execution_metadata(root, state))
-    blockers = report["blockers"] + state["pending_decisions"]
-    print(f"\nStage {stage}: {report['summary']}")
-    for label, items in (("Blockers", report["blockers"]), ("Pending human decisions", state["pending_decisions"]),
-                         ("Unfinished work", report["unresolved_obligations"])):
+def print_stage_report(report):
+    print(f"\nStage {report['stage']}: {report['summary']}")
+    for label, items in (("Blockers", report["blockers"]), ("Unfinished work", report["unresolved_obligations"])):
         if items:
             print(label + ":")
             for item in items:
                 print("- " + item)
-    automatic = mode == "auto"
-    if automatic and (stage == 4 or blockers):
+
+
+def advance(root, state, report):
+    print_stage_report(report)
+    if report["blockers"]:
         return False
-    if automatic:
-        choice = "Y"
-    elif not sys.stdin.isatty():
-        print("Review requires an interactive terminal. Run the same command to resume.")
-        return False
-    else:
-        print("Y/YES: approve and continue; N/NO: revise; Q/QUIT: pause.")
-        print("Stage 1 approval confirms business semantics; Stage 4 approval is final human review.")
-        choice = input("[Y/N/Q]: ").strip().upper()
-    if choice in ("N", "NO"):
-        feedback = input("Revision feedback: ").strip()
-        if not feedback:
-            return False
-        state.update(status="pending", feedback=feedback)
-    elif choice in ("Y", "YES"):
-        if blockers:
-            print("Resolve blockers and pending human decisions before approval.")
-            return False
-        state.update(current_stage=stage + 1, status="pending", feedback="")
-        if stage == 4:
-            state["status"] = "provisional" if report["unresolved_obligations"] else "completed"
-    else:
-        return False
+    state.update(current_stage=state["current_stage"] + 1, status="pending", feedback="")
     save(root, state)
     return True
 
 
-def audit_action(root, state):
+def next_action(root, state):
     metadata = execution_metadata(root, state)
-    if state["pending_decisions"]:
-        return "blocked", {"pending_decisions": state["pending_decisions"]}
-    if state["status"] != "awaiting_review":
+    if state["status"] not in ("reported", "ready"):
         return "design", None
-    report = read_json(stage_dir(root, 4) / "stage_report.json")
-    validate_report(root, 4, report, metadata)
-    audit = state["audit"]
+    stage = state["current_stage"]
+    report = read_json(stage_dir(root, stage) / "stage_report.json")
+    validate_report(root, stage, report, metadata)
     if report["blockers"]:
         return "blocked", report
+    if stage < 4:
+        return "advance", report
+    audit = state["audit"]
     if audit["next_actor"] == "done":
-        return "review", report
-    if audit["next_actor"] != "design" and audit["status"] == "awaiting_review":
+        return "ready", report
+    if audit["next_actor"] != "design" and audit["status"] == "reported":
         report = read_json(log_prefix(root, state, True).with_suffix(".report.json"))
         validate_audit_report(report, execution_metadata(root, state, True))
         return "report", report
     return "audit", report
 
 
-def audit_loop(root, state, codex, mode):
+def audit_loop(root, state, codex):
     while True:
-        action, report = audit_action(root, state)
+        action, report = next_action(root, state)
         audit = state["audit"]
         if action == "blocked":
-            print(json.dumps(report, ensure_ascii=False, indent=2))
+            print_stage_report(report)
             return 0
         if action == "design":
             audit["next_actor"] = "design"
             execute(root, state, codex)
             continue
-        if action == "review":
+        if action == "ready":
             print("Audit ready; final candidate awaits human acceptance.")
-            if mode == "guided" and review(root, state, mode, report) and state["current_stage"] == 4:
-                continue
             return 0
         state["feedback"] = ""
         if action == "audit":
-            if audit["next_actor"] == "design":
-                review(root, state, "auto", report)
+            print_stage_report(report)
             audit.update(next_actor="audit", status="pending")
             save(root, state)
             report = execute(root, state, codex, audit=True)
@@ -407,21 +377,13 @@ def audit_loop(root, state, codex, mode):
             print("\n".join(report["limitations"]))
         elif report["decision"] == "ready":
             audit["next_actor"] = "done"
+            state["status"] = "ready"
         else:
             audit["next_actor"] = "design"
             state["status"] = "pending"
         save(root, state)
         if report["decision"] == "blocked":
             return 0
-
-
-def reopen(state, stage, feedback):
-    if stage > min(state["current_stage"], 4):
-        raise ValueError("Cannot skip unapproved stages.")
-    if state["attempts"]["4"]:
-        feedback = f"Revisit the work described by input pack {stage}. {feedback}".strip()
-        stage = 4  # Once all materials are available, keep the complete working scope.
-    state.update(current_stage=stage, status="pending", feedback=feedback)
 
 
 @contextmanager
@@ -448,18 +410,12 @@ def run_pipeline(root, state, args):
         raise ValueError("Workspace has artifacts but no experiment state; restore state/pipeline_state.json "
                          "or move the old artifacts out of workspace before starting.")
     codex = None if args.dry_run else shutil.which(args.codex)
-    if not args.dry_run and not codex and (args.new_run or args.reopen or args.feedback or args.audit
-                                          or state["current_stage"] <= 4):
+    if not args.dry_run and not codex:
         raise ValueError("Codex not found. Add it to PATH or use --codex.")
     if state["status"] == "running":
         recover_session(root, state)
         state["status"] = "pending"
-    if args.audit and "audit" not in state:
-        state["audit"] = {"session_id": None, "attempt": 0, "report_attempt": 0,
-                          "status": "pending", "next_actor": "audit"}
-        if state["current_stage"] > 4:
-            state.update(current_stage=4, status="awaiting_review")
-    if state.get("audit", {}).get("status") == "running":
+    if state["audit"]["status"] == "running":
         recover_session(root, state, audit=True)
         state["audit"]["status"] = "pending"
     configure_model(root, state, args)
@@ -468,19 +424,11 @@ def run_pipeline(root, state, args):
         if previous is not None:
             archive_experiment(root, previous)
         save(root, state)
-    if args.reopen:
-        reopen(state, args.reopen, args.feedback)
-    elif args.feedback:
-        state.update(current_stage=min(state["current_stage"], 4), status="pending", feedback=args.feedback)
-    if state["current_stage"] > 4:
-        print(state["status"])
-        return 0
+    if args.feedback:
+        state.update(status="pending", feedback=args.feedback)
+        state["audit"]["next_actor"] = "design"
     if args.dry_run:
-        if state["current_stage"] == 4 and "audit" in state:
-            action, report = audit_action(root, state)
-        else:
-            execution_metadata(root, state)
-            action, report = "design", None
+        action, report = next_action(root, state)
         audit = action == "audit"
         if audit:
             state["feedback"] = ""
@@ -492,26 +440,21 @@ def run_pipeline(root, state, args):
         path.write_text(text, encoding="utf-8")
         print(f"Preview only; no Codex invocation: {path}")
         return 0
-    while state["current_stage"] <= 4:
-        if state["current_stage"] == 4 and "audit" in state:
-            return audit_loop(root, state, codex, args.mode)
-        report = execute(root, state, codex) if state["status"] != "awaiting_review" else None
-        if not review(root, state, args.mode, report):
+    while state["current_stage"] < 4:
+        action, report = next_action(root, state)
+        if action == "design":
+            report = execute(root, state, codex)
+        if not advance(root, state, report):
             return 0
-    print("Final package: " + state["status"])
-    return 0
+    return audit_loop(root, state, codex)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("guided", "auto"), default="guided")
     parser.add_argument("--status", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--check-env", action="store_true")
-    parser.add_argument("--audit", action="store_true", help="Add independent audit after Stage 4; retain the design session")
-    restart = parser.add_mutually_exclusive_group()
-    restart.add_argument("--reopen", type=int, choices=range(1, 5))
-    restart.add_argument("--new-run", action="store_true", help="Archive this experiment and start a fresh Stage 1 session")
+    parser.add_argument("--new-run", action="store_true", help="Archive this experiment and start a fresh Stage 1 session")
     parser.add_argument("--model", help="Override orchestrator/config.json for a new experiment")
     parser.add_argument("--reasoning-effort", help="Reasoning level supported by the selected model, e.g. high or xhigh")
     parser.add_argument("--feedback", default="")
@@ -530,7 +473,7 @@ def main(argv=None):
         with lock(root):
             state = read_json(state_path) if state_path.exists() else None
             return run_pipeline(root, state, args)
-    except (KeyboardInterrupt, EOFError):
+    except KeyboardInterrupt:
         print("Paused. Run the same command to resume.")
         return 130
     except (OSError, ValueError, KeyError) as error:

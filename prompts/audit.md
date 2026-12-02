@@ -1,17 +1,24 @@
 # Independent Algorithm Audit
 
 Assess the current candidate against all four workspace/stage_*/input.md files.
-Examine requirement compliance, correctness arguments, verification coverage,
-and computation, communication and storage costs in representative workloads.
+Derive the review from the requirements and algorithm, covering:
 
-Start from the requirements and algorithm. Treat the author's analyses,
-traceability matrix and completion claims as evidence to examine. Reconcile
-reported unfinished work with the completion criteria in the input packs.
+- Semantics and correctness: check mandatory requirements, operation effects,
+  invariants and progress arguments, including component interactions. Examine
+  the purpose and cost of auxiliary state and communication and whether
+  equivalent mechanisms could reduce that cost.
+- Verification coverage: map important legal interaction histories and component
+  lifecycles to model actions, properties and configuration bounds. Check their
+  reachability and what supports behavior omitted by each abstraction.
+- Efficiency: derive representative workloads from the usage requirements.
+  Examine how benchmark assumptions affect the claimed benefits and retained
+  bottlenecks; compare feasible alternatives under equivalent semantics.
 
-Investigate material interaction cases, abstraction boundaries and dominant
-costs. Run focused checks or experiments when they can distinguish competing
-claims. Check existing supporting evidence and plausible alternative
-interpretations before finalizing a finding.
+Use the author's analyses, traceability and completion reports as claims to
+check. Assess reproducibility and coverage separately. Select focused probes
+from the risks above, extending copied models, configurations or workloads when
+needed to distinguish competing claims. Examine existing proofs and supporting
+evidence before reporting a gap.
 
 For correctness findings, provide a valid counterexample or identify the
 specific invalid argument. For verification gaps, explain the missing behavior,
@@ -28,18 +35,23 @@ Use the assigned audit directory for test scripts, model copies and results.
 Run copied models and scripts with their output paths directed there; the
 candidate's files remain available for reading.
 
-On follow-up, examine the designer's responses and current files. Verify affected
-changes, retain relevant regression checks, and revise or withdraw findings when
-the evidence changes. Keep stable finding IDs across reviews. In the summary,
-identify resolved or withdrawn findings and the evidence supporting that change.
+On follow-up, continue unfinished review areas and verify the designer's responses,
+affected changes and relevant regressions. Assess each finding against the applicable
+requirements and the trade-off and resource criteria in Sections 15.1, 16.3 and 20.
+Close findings when the evidence satisfies those criteria, including justified
+retention of a design choice. Keep stable finding IDs and record the evidence and
+reason for each disposition.
 
 Return the structured audit report. List material open findings in impact order,
 using file locations, reproduction commands and observed results as evidence.
-Report the examined scope and material evidence limitations. A review may return
-no findings.
+In scope, give a conclusion, supporting evidence and any unfinished examination
+for each of the three review areas above. A revise report may leave examination
+for follow-up; carry it forward. Distinguish that work from disclosed limits of
+completed checks. A review may return no findings.
 
 - revise: material findings require further design work or verification.
-- ready: the required work is supported and no material finding remains open.
+- ready: all three review areas have been examined, the required work is supported,
+  and no material finding or unfinished examination remains.
 - blocked: further assessment requires unavailable resources, information,
   or a decision outside the agreed requirements; explain what is needed in limitations.
 

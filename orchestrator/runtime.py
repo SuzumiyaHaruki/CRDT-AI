@@ -41,10 +41,10 @@ def config_args(root, stage, audit_dir=None, reports=()):
     if stage == 4 and (root / "workspace/audit").exists():
         paths[(root / "workspace/audit").as_posix()] = "read"
     if audit_dir:
-        paths[audit_dir.as_posix()] = "write"
+        paths[audit_dir.resolve().as_posix()] = "write"
         paths[(root / "prompts/audit.md").as_posix()] = "read"
     for path in reports:
-        paths[path.as_posix()] = "read"
+        paths[path.resolve().as_posix()] = "read"
     schema = "audit" if audit_dir else "stage"
     paths[(root / f"orchestrator/{schema}_report.schema.json").as_posix()] = "read"
     tools = tool_paths()

@@ -9,7 +9,7 @@ Produce under workspace/stage_3/:
 - correctness_proof.md (D-05).
 - counterexample_analysis.md (D-06).
 - ChatHistory.tla, ChatHistory.cfg and verification_report.md (D-07), with additional
-  configurations and raw outputs as needed. TLC is available at .tools/tla2tools.jar.
+  configurations and raw outputs as needed.
 
 Update earlier artifacts when repairs require it. Report the verification results and
-remaining work for review.
+remaining work.

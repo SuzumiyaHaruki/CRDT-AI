@@ -8,4 +8,4 @@ Produce under workspace/stage_1/:
 - requirements_analysis.md (D-01).
 - formal_properties.md (D-02).
 
-Submit the initial analysis and report any material questions for semantic review.
+Submit the initial analysis and report any material questions requiring a business decision.
