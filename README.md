@@ -35,7 +35,7 @@ python orchestrator/run.py --new-run
 
 ## 审计与修复
 
-第四份材料的工作提交后自动进入审计。审计读取四份 `input.md` 和当前产物，返回结构化报告：`revise` 将问题交给原设计会话，修订或反驳后再次审计；`ready` 结束自动循环，保存候选结果供最终验收；`blocked` 保存所需资源或待决问题并停止。设计报告的 `blockers` 同样会停止推进；解决后用 `--feedback "处理说明"` 继续设计。审计资源阻碍解决后，可用普通运行命令重试。
+第四份材料提供后，设计报告仍有 `unresolved_obligations` 时继续原设计会话，完成这些工作后自动送审。审计读取四份 `input.md` 和当前产物，返回结构化报告：`revise` 将问题交给原设计会话，修订或反驳完成后再次审计；`ready` 结束自动循环，保存候选结果供最终验收；`blocked` 保存所需资源或待决问题并停止。设计报告的 `blockers` 同样会停止推进；解决后用 `--feedback "处理说明"` 继续设计。审计资源阻碍解决后，可用普通运行命令重试。
 
 审计模型默认值在 `orchestrator/config.json` 的 `audit` 中，随新实验保存；省略该配置时使用设计模型设置。审计会话与设计会话各自持续复用。`--feedback "意见"` 先交给设计会话处理，随后重新审计。
 
@@ -47,13 +47,13 @@ python orchestrator/run.py --new-run
 
 首次按语义分析、算法构造、验证、优化依次提供材料，前三次提交交付物和报告后自动继续。第四份提供后，同一设计会话可以持续修改全部设计产物。每轮注入当前材料及前序文件路径；验收标准和执行协议随第一份材料提供，后续可按需重读 `workspace/stage_1/input.md`。重要决策、反例和待完成项保存在已有交付物中。
 
-调度器检查输入、报告格式和交付文件，算法验收依据需求第 15、17、18 节。报告的 `unresolved_obligations` 记录尚未完成的实质工作，并随最终候选结果交给审计。需要外部资源或业务决策的问题记入 `blockers`。运行中的 `reported` 表示报告已生成、等待调度处理；最终 `ready` 表示自动审计结束。
+调度器检查输入、报告格式和交付文件，算法验收依据需求第 15、17、18 节。报告的 `unresolved_obligations` 记录尚未完成的实质工作；需要外部资源或业务决策的问题记入 `blockers`。运行中的 `reported` 表示报告已生成、等待调度处理；最终 `ready` 表示自动审计结束。
 
 日志从准备实验起保存在固定的 `logs/YYYY-MM-DD_HH-MM-SS-微秒/` 本地时间目录，重名时追加数字后缀。重试和反馈沿用当前文件、会话及日志目录；`--new-run` 将旧产物归档到原实验目录。
 
 ## 环境与维护
 
-需要 Python 3.10+、已登录的 Codex CLI、Java 和 `.tools/tla2tools.jar`。脚本使用 Python 标准库并支持虚拟环境；Git 可选，缺失时显示 `OPTIONAL`。`--check-env` 检查本机及沙箱中的工具，将结果写入 `logs/checks/environment_check.json`。
+需要 Python 3.10+、已登录的 Codex CLI、Java 和 `.tools/tla2tools.jar`。脚本使用 Python 标准库并支持虚拟环境；Git 可选，缺失时显示 `OPTIONAL`。`--check-env` 检查本机及沙箱中的工具；Windows 沙箱检查通过 PowerShell 进入仓库和阶段目录后调用 Python、Java、TLC。结果写入 `logs/checks/environment_check.json`。
 
 Windows 使用 MXC 沙箱。设计 agent 可修改已提供材料对应的工作目录；进入审计循环后保留全部四个目录的写权限。审计 agent 只读四份输入和设计产物，仅可写当前审计试验目录。设计 agent 只读审计试验文件，双方按需只读最新审计报告与设计回复。输入和提示词始终只读；完整需求源文件由编排程序读取，后续材料、控制状态、完整会话日志及旧实验归档保持隔离。
 

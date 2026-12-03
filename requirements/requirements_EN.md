@@ -1,7 +1,7 @@
 # CRDT Algorithm Design Specification
 ## Multi-Device Chat History Synchronization
 
-**Version:** 1.25  
+**Version:** 1.30
 
 ## Contents
 
@@ -40,7 +40,7 @@ User A uses the same account on one or more devices for independent two-particip
 
 When another user sends a message to A, the external messaging system delivers it to at least one of A's devices. When A sends a message, the external system accepts it for delivery and provides the complete record to the sending device; it may also deliver the message to other devices.
 
-Once a device first accepts a message, the CRDT algorithm to be designed is responsible for subsequent synchronization between devices. It must support offline and concurrent operations, handle device joins, prolonged absence and return, achieve eventual consistency of account state under the stated conditions, and safely reclaim redundant data.
+Once a device first accepts a message, the CRDT algorithm synchronizes its account-wide effects and supplies its content when requested. An external service provides device discovery and online status. The algorithm must support offline and concurrent operations and safely reclaim redundant data. Devices must be usable after initialization or recovery without first downloading the entire message history.
 
 ## 2. Objective and Scope
 
@@ -54,13 +54,14 @@ Design a CRDT-based algorithm for multi-device chat history synchronization suit
 - Local acceptance and synchronization of immutable messages sent by either participant.
 - Conversation management and queries (FR-03–FR-09): opening and closing, acknowledgement and unread state, deletion and clearing, reminders, and history and summary queries.
 - Asynchronous replica synchronization and safe management of retained information.
-- New-device initialization, automatic inactivity-based removal from synchronization membership, and return with retained state and offline operations.
+- New-device initialization, on-demand history retrieval, and recovery of retained state and offline operations, using the external device service (A-13).
 
 ### 2.3 Out of Scope
 
 - Other accounts' states, inter-account message transmission, and the mechanism that ensures initial delivery or successful external sending.
 - Modification of message records and deletion affecting other accounts.
-- Device-local deletion, product policies for cache sizes and storage quotas, and physical or cryptographic erasure.
+- Default values for configurable cache capacity, initial download counts and byte limits, and physical or cryptographic erasure.
+- Implementation of device registration, discovery and online-status detection; these are supplied under A-13.
 - Changes to the set of conversations or their participants, and cross-conversation transactions.
 - Recovery of information whose only copies are permanently inaccessible, crash recovery after local storage loss, malicious replicas, and account security mechanisms.
 - User-interface design.
@@ -95,55 +96,51 @@ Instructions in Parts II–IV specify required work; MAY marks optional work.
 | Term | Definition |
 |---|---|
 | **Replica** | A device that maintains the local state of A's specified conversations. |
-| **Participating Replica** | An initialized replica currently included in synchronization membership. Being offline does not by itself remove membership. |
-| **Replica Removal** | Ending the obligations to send further updates to a device and await its receipts under its current membership. |
-| **Rejoin** | Restoring participation after removal, reconciling retained local state and operations with the account's current state. |
+| **Device Availability** | Whether a device can run synchronization for the account and exchange data under A-07. The service's online-status reports may temporarily differ from actual availability. |
 | **Conversation** | A chat between A and another user, identified by a stable conversation identifier. |
 | **Active Conversation** | The conversation currently open on a device. A device has at most one active conversation, or none. This state belongs to the device and is not synchronized. |
 | **Message** | An immutable record containing a unique message identifier, conversation identifier, sender account identifier, content, and stable ordering key within its conversation. |
 | **Incoming / Outgoing Message** | A message sent by the other participant to A / a message sent by A to the other participant. |
 | **Admitted Message** | A message that at least one of A's replicas has accepted in full and stored durably. |
 | **Message Acceptance** | A replica recording a message in its logical state through external delivery or synchronization. Retention of the complete record follows CR-04. |
-| **Visible Message** | A message that the replica has accepted into its logical state, directly or through synchronization, and has not deleted. |
+| **Known History** | The messages accepted into a replica's logical state and not deleted there, represented explicitly or by sufficient summary information. Message content need not be downloaded. |
 | **Logical Update** | The replicated effect of an accepted state-changing event, including its identity, target or arguments, and causal relations. Retransmission preserves the identity and effect. |
 | **Incorporated Update** | A logical update that the replica has applied to its state, either explicitly or through equivalent summary information. Receiving a network packet alone does not apply the update. |
-| **Observable State** | The logical account state returned by a replica's queries between state transitions. The local active conversation is not part of this account state. |
+| **Observable State** | The known history, acknowledgement and reminder states between transitions. The local active conversation, downloaded content and retrieval status are device-local information. |
 | **Target Set** | The message identifiers affected by an operation, determined under Section 3.2. |
 | **Effective Deletion** | Permanent logical deletion of a message targeted by an accepted DeleteMessage or ClearHistory operation. |
 | **Conversation Acknowledgement** | An account-wide effect that acknowledges specified incoming messages, produced by opening a conversation or by automatic acknowledgement while the conversation is active (FR-03). |
-| **Unacknowledged Incoming Message** | A visible incoming message that has not been acknowledged by any acknowledgement update applied at the replica. |
-| **Unread Count** | The number of unacknowledged incoming messages in a specified conversation at a replica. |
+| **Unread Count** | The number of incoming messages in a specified conversation's known history that have not been acknowledged by any acknowledgement update applied at the replica. |
 | **Conversation Reminder** | A user-controlled, account-wide flag for a conversation, with two states: active and inactive. It marks a conversation for later attention independently of its unread count. |
-| **Account-wide Logical Deletion** | Exclusion of target messages from A's logical history, with the effect propagated to participating replicas under CR-02. |
 | **Causal Precedence** | An update causally precedes another if they are distinct local updates accepted in that order at the same replica, or if a replica incorporates the first update before accepting the second as a local update. This relation is closed under transitivity. |
 | **Concurrent Operations** | Operations for which neither causally precedes the other. |
 | **Valid Execution History** | A sequence or partial order of events and communication steps permitted by the system model and operation preconditions. |
-| **Convergence** | Replicas that have incorporated the same logical updates expose the same observable account state, including all conversation states; their internal representations need not be byte-for-byte identical. |
+| **Convergence** | Replicas that have incorporated the same logical updates have the same known histories, acknowledgements and reminders; downloaded content and internal representations may differ. |
 
-An update that makes a message visible causally precedes any automatic acknowledgement it triggers, including when both effects become observable in the same transition.
+An update that adds a message to the known history causally precedes any automatic acknowledgement it triggers, including when both effects become observable in the same transition. Downloading already-known content or evicting a local cached copy SHALL leave the known history, acknowledgements and reminders unchanged.
 
 ## 5. System Model and Assumptions
 
 | ID | Assumption |
 |---|---|
-| A-01 | The replica set may change during execution. Each finite execution prefix contains finitely many replicas and membership changes. Replica identifiers are unique and stable, and never reused for a different replica. After removal or rejoin, operation identifiers still distinguish different operations and identify repeated transmissions of the same operation. The system starts with at least one initialized replica. |
+| A-01 | New devices may join during use; existing devices may disconnect and later reconnect with retained local state. This reconnection is what subsequent references to a device's return mean. Each finite execution prefix contains finitely many devices and events. Replica identifiers are unique and stable, and never reused for another replica. Operation identities remain distinguishable across reconnections, including duplicate transmissions. The system starts with at least one initialized replica. |
 | A-02 | All replicas belong to A and maintain the same fixed set of K conversations, where K ≥ 2. Every conversation has a unique stable identifier and a distinct other participant. A message belongs to exactly one conversation and its sender is one of that conversation's two participants. The participant mapping is fixed and supplied during initialization. |
 | A-03 | Message identifiers are globally unique and never reused. A given identifier always refers to the same immutable message record. |
 | A-04 | The external messaging system supplies complete valid immutable message records as described in Section 1 and a stable total order within each conversation. Deliveries may be repeated or out of order. Ordering keys need not be consecutive integers; gaps in numeric keys do not imply missing messages. The external system need not deliver a message to every replica or retain it after admission. |
-| A-05 | Initialized replicas may independently accept externally provided records and perform locally valid management operations, including while offline and unaware of their removal. |
+| A-05 | Once an initialized device receives a complete message record, it may process it locally without waiting for other devices to acknowledge it. While disconnected, it may still perform valid management operations on its known chat state. |
 | A-06 | Communication may experience arbitrary finite delay, duplication, reordering, temporary loss, and temporary network partitions. No fixed upper bound on delay or disconnection duration is assumed. |
 | A-07 | Liveness guarantees, such as eventual update delivery and completion of device joins, assume the execution conditions listed below the table. |
 | A-08 | Replicas are trusted and execute the specified algorithm. |
-| A-09 | A returning device is assumed to retain enough information to recover the effects of operations it previously accepted and determine their causal relations with other operations. Recovery of information requires eventual access to stored data or sufficient equivalent information. Initialization requires eventual access under A-07 to a participant retaining account state. Information held solely on a permanently inaccessible device is outside recovery guarantees. |
+| A-09 | Returning devices retain the information needed to recover accepted operations and their causal relations. Initialization, recovery and history retrieval require eventual access under A-07 to replicas holding the needed state or content. Information held solely on permanently inaccessible devices is outside recovery guarantees. |
 | A-10 | Physical clocks are not assumed to be synchronized. |
 | A-11 | At account creation, initialized replicas have empty histories, no acknowledgement or deletion effects, inactive reminders, and no active conversation. |
 | A-12 | Every functioning replica can perform local computation and access its retained state. Sufficient local resources are assumed for the finite executions under consideration. |
+| A-13 | A trusted external service registers account devices and provides identifiers, online status, and communication addresses or relay channels. Reports may be delayed or wrong. Each device continuously available under A-07 eventually receives responses. For each other device, the reports eventually consistently mark it as online if it remains available, or offline if it remains unavailable. Online reports describe connectivity, not registration changes. The service may temporarily buffer relayed data; persistent chat and synchronization state resides on device replicas. Online reports provide no evidence of update delivery. |
 
 **A-07 execution conditions:**
 
-- After a finite time, device availability no longer changes for external reasons, and no new explicit membership-management requests occur. Explicit requests here exclude automatic policy triggers.
-- Thereafter, devices remaining available for participation stay mutually reachable, directly or through relays. Absent devices need never return.
-- These functioning devices continue local computation and communication. Every continuously enabled task is eventually executed.
+- Guarantees apply to devices that remain available and eventually stay reachable through the supplied service and synchronization channels. Other devices may continue to disconnect or return; absent devices need never return.
+- These devices continue local computation and communication. Every continuously enabled task is eventually executed.
 - If a fixed packet is transmitted infinitely often between reachable endpoints, infinitely many transmissions are eventually delivered.
 - Ordinary updates may continue throughout.
 
@@ -161,23 +158,23 @@ After the external messaging system accepts a message from A to the other partic
 
 ### FR-03 — Opening and Closing a Conversation
 
-**OpenConversation(c):** When the user opens conversation `c`, the originating replica SHALL make `c` its active conversation and acknowledge all incoming messages visible in `c` immediately before the operation takes effect. The local unread count of `c` becomes zero without changing its message history. Switching conversations automatically ends the active status of the previous conversation.
+**OpenConversation(c):** The replica SHALL make `c` active and acknowledge all incoming messages in its known history of `c` immediately before the operation, including messages whose content has not been downloaded. Its unread count becomes zero without changing that history. Switching conversations ends the previous conversation's active status.
 
 **CloseConversation(c):** **Precondition:** `c` is the originating replica's active conversation. The operation SHALL end its active status. Closing the conversation SHALL NOT reverse any acknowledgement or change the conversation's history, unread count or reminder by itself.
 
-**Automatic acknowledgement:** While a conversation is active on a replica, each incoming message that becomes visible in that conversation, whether through external delivery or synchronization, SHALL be acknowledged in the same observable state transition. If an existing acknowledgement or one applied in that transition already covers the message, no additional acknowledgement is required. Otherwise, the replica SHALL produce a new local acknowledgement effect. If the conversation is no longer active when a message becomes visible, the message SHALL NOT be automatically acknowledged on that basis.
+**Automatic acknowledgement:** While a conversation is active, each incoming message added to its known history through external delivery or synchronization SHALL be acknowledged in the same observable transition. If neither a prior acknowledgement nor one applied in that transition covers it, the replica SHALL produce a new local acknowledgement effect. This rule applies regardless of content download, and only while the conversation is active.
 
 Disconnection or reconnection alone does not change the local active conversation.
 
 ### FR-04 — DeleteMessage(c, m): Delete a Single Message
 
-**Precondition:** Message `m` belongs to conversation `c` and is locally visible immediately before the operation takes effect.
+**Precondition:** Immediately before the operation, `c` is the originating replica's active conversation, `m` belongs to its known history of `c`, and the complete record of `m` is available locally.
 
-The replica SHALL remove message `m` from the visible history of the conversation without deleting other messages or changing their acknowledgement states.
+The replica SHALL delete `m` from that history without deleting other messages or changing their acknowledgement states.
 
-### FR-05 — ClearHistory(c): Clear the Current Visible History of a Conversation
+### FR-05 — ClearHistory(c): Clear the Known History of a Conversation
 
-The operation SHALL delete exactly the messages visible in `c` immediately before it takes effect, including messages sent by A and acknowledged messages.
+The operation SHALL delete exactly the messages in the replica's known history of `c` immediately before it takes effect, including outgoing, acknowledged and not-yet-downloaded messages.
 
 ### FR-06 — SetReminder(c): Set a Conversation Reminder
 
@@ -193,13 +190,15 @@ The replica SHALL clear the reminder by cancelling the setting effects for `c` t
 
 ### FR-08 — Conversation Queries
 
-`QueryConversation(c)` SHALL return the complete records of the visible messages of `c` in stable message order, the unread count, and the conversation reminder state.
+`QueryConversation(c)` SHALL return a bounded page of locally available records from the known history in stable message order, the unread count for the whole known history of `c`, and its reminder state. Results SHALL identify the covered range and any missing content, distinguish missing content from the end of history, and support requesting missing or subsequent content. Define page boundaries and continuation behavior under concurrent updates.
 
 `QueryConversationList()` SHALL return one summary per specified conversation, consisting of its identifier, unread count, and reminder state, including conversations with empty histories. The result is an unordered set of summaries. At the same observable state, each summary SHALL agree with the corresponding conversation query. Both queries SHALL leave the logical state unchanged.
 
+History retrieval SHALL support downloading requested pages without fetching the entire history. It MAY wait for a source and SHALL expose pending or temporarily unavailable status. Under A-07, A-09 and A-13, a pending request SHALL eventually resolve with available records or an explicit result such as deletion or end of history. Apply accompanying logical updates atomically under FR-09; downloading already-known content leaves account state unchanged.
+
 ### FR-09 — Local Operation Completion and Validity
 
-On initialized replicas, every locally valid management operation (FR-03–FR-07) and query (FR-08) SHALL complete after finite local processing without remote acknowledgement. Once a complete valid message record is supplied locally, its acceptance and the corresponding state changes required by FR-01–FR-02 SHALL also complete after finite local processing without remote acknowledgement.
+On initialized replicas, locally valid management operations (FR-03–FR-07) and local queries (FR-08) SHALL complete after finite local processing without remote acknowledgement; queries report missing content instead of waiting for its retrieval. The same completion requirement applies to acceptance and state changes under FR-01–FR-02 once a complete valid message record is supplied locally.
 
 Each local state-changing event (FR-01–FR-07) SHALL be a logical atomic transition over the replica's observable account state and device-local active conversation state, including any automatic acknowledgement required by FR-03. Preconditions SHALL be evaluated against the state immediately preceding the logical transition; target sets follow Section 3.2. A local logical update is accepted and applied in this transition, fixing its causal predecessors. The complete effect SHALL be observable before successful completion.
 
@@ -209,45 +208,37 @@ Local user operations SHALL satisfy their specified preconditions. Remote synchr
 
 ### FR-10 — New-Device Initialization
 
-A new device SHALL recover the account's retained message, acknowledgement, deletion and reminder state, with complete records for messages visible at initialization completion. Define that completion condition and how updates concurrent with initialization are incorporated under CR-02 without missing or duplicating business effects. A new device starts with no active conversation, and initialization alone generates no acknowledgement.
+A new device SHALL obtain the conversation summaries and sufficient history, acknowledgement, deletion, reminder and causal information to execute FR-03–FR-09 correctly. Initial content download SHALL select recent messages under configurable per-conversation count and total byte limits; older content is retrieved under FR-08. Initialization SHALL NOT require downloading every message body. Define when initialization completes, what state has been synchronized by then, and how concurrent updates continue under CR-02. A new device starts with no active conversation and initialization alone acknowledges nothing.
 
-### FR-11 — Replica Removal
+### FR-11 — Device Discovery and Synchronization
 
-The algorithm SHALL automatically initiate removal processing for persistent inactivity, without manual intervention or notification or cooperation from the target device. Define the observations, triggering conditions and policy parameters, the conditions for removal to take effect, and the handling of conflicting concurrent requests. Explicit removal requests MAY supplement this policy.
+Use A-13 to discover synchronization peers and adapt delivery attempts to their reported availability. Temporary errors or differences in reports SHALL preserve safety; eventual discovery SHALL enable CR-02 dissemination. A service report may contain no online devices. Retention follows CR-04 and CR-14.
 
-Local timeouts, lack of responses or synchronization backlog MAY trigger the policy under DC-04; they do not establish that a device will never return. Safety SHALL hold even when the device is merely slow or partitioned.
+### FR-12 — Recovery after Disconnection
 
-Membership changes, including concurrent removals, SHALL preserve at least one participating replica. Requests that would leave no participating replica SHALL be rejected.
+A returning device SHALL resume local operations from retained state without waiting for absent peers, discover available sources under FR-11, and reconcile updates while preserving offline operations under CR-12. Recovery itself does not change the active conversation. Historical content remains subject to FR-08's on-demand policy.
 
-### FR-12 — Return and Rejoin
-
-A returning device still in membership SHALL resume synchronization from its retained state. A removed device SHALL rejoin before resuming membership-dependent synchronization, reconciling retained state with current account state under CR-12. Rejoin alone does not change the device's existing active conversation.
-
-### Shared Requirements for Membership Changes
-
-Under A-07 and A-09, pending initialization, removal and rejoin requests SHALL eventually receive a definitive outcome even while ordinary updates continue: requests meeting the specified conditions for taking effect SHALL complete; other requests SHALL be rejected with reasons.
-
-Under A-07 and A-09, each new or returning device of the account SHALL eventually complete initialization or recovery if it remains available. Establish how automatic triggers and membership processing avoid indefinitely restarting or starving this work and CR-02 dissemination.
+Define recovery completion. Under A-07, A-09 and A-13, continuously available new or returning devices SHALL eventually complete initialization or recovery despite ongoing ordinary updates, with subsequent reconciliation continuing under CR-02.
 
 ## 7. Operation Semantics
 
 ### SR-01 — Account-wide Scope
 
-Conversation acknowledgement, logical deletion, and reminder effects SHALL propagate to participating replicas of A under CR-02, subject to conversation isolation (CR-13).
+Conversation acknowledgement, logical deletion, and reminder effects SHALL propagate across A's devices under CR-02, subject to conversation isolation (CR-13).
 
 ### SR-02 — Observed-State Semantics
 
-The acknowledgement effect of OpenConversation and the deletion effect of ClearHistory SHALL affect only the original target sets defined by FR-03 and FR-05. A receiving replica SHALL NOT recompute a target set from its own visible history.
+The acknowledgement effect of OpenConversation and the deletion effect of ClearHistory SHALL affect only the original target sets defined by FR-03 and FR-05. A receiving replica SHALL NOT recompute a target set from its own known history.
 
 A message outside the original target set SHALL NOT be acknowledged or deleted by that operation, even if its ordering key precedes a targeted message or it was created before the operation. Automatic acknowledgements produced under FR-03 are new local effects and do not extend the target set of an earlier opening operation or alter the original effect of a remote update.
 
 ### SR-03 — Equivalence of Clear and Individual Deletions
 
-For the same fixed target set in one conversation, ClearHistory SHALL have the same final message-visibility effect as individually deleting those messages. The equivalence concerns only final visibility; ClearHistory remains atomic under FR-09.
+For the same fixed target set in one conversation, ClearHistory SHALL leave the same final known history as individually deleting those messages. ClearHistory remains atomic under FR-09.
 
 ### SR-04 — Independence of the Conversation Reminder
 
-Setting or clearing a reminder SHALL NOT change message visibility, acknowledgement effects, or unread count. Message acceptance, conversation opening or closing, automatic acknowledgement, deletion, and history clearing SHALL NOT change the reminder.
+Setting or clearing a reminder SHALL NOT change known history, acknowledgement effects, or unread count. Message acceptance, conversation opening or closing, automatic acknowledgement, deletion, and history clearing SHALL NOT change the reminder.
 
 ### SR-05 — Concurrent Reminder Semantics
 
@@ -257,39 +248,41 @@ At a replica, an incorporated reminder-clearing operation SHALL cancel the setti
 
 External message acceptance events (FR-01, FR-02 and additional deliveries of outgoing messages) SHALL preserve the message identifier. Acceptance events may have different identities and causal histories, but SHALL NOT create multiple instances of the same message or count it as unread more than once.
 
-Once a message enters the replicated system, the synchronization mechanism SHALL propagate the information needed for participating replicas to accept the message and apply the relevant management updates under CR-02. It SHALL NOT depend on the external messaging system delivering the message to every device or supplying it again later.
+Once a message enters the replicated system, the synchronization mechanism SHALL propagate the information needed to accept the message and apply the relevant management updates under CR-02. It SHALL NOT depend on the external messaging system delivering the message to every device or supplying it again later.
 
-A replica MAY record a message as accepted without its complete record only if the message has already been deleted at that replica or is deleted in the same observable state transition.
+A replica MAY incorporate a message's acceptance through sufficient metadata or an equivalent summary without downloading its content. This SHALL preserve exact operation targets, unread counts and causal relations. Complete-record retention follows CR-04.
 
 ## 8. Correctness Requirements
 
-Dissemination and convergence obligations refer to participating replicas under CR-02, including new and returning replicas; removed devices remain subject to the local safety and operation-preservation requirements while retaining state.
+Local safety and operation preservation apply to initialized replicas retaining state, including offline devices. Eventual dissemination and convergence follow CR-02's availability conditions.
 
 ### CR-01 — Strong Convergence
 
-Any two replicas that have incorporated the same set of valid logical updates, including their identities and abstract causal relations, SHALL expose the same observable account state, including all conversation queries and the conversation list. This comparison includes locally produced automatic acknowledgement updates and excludes the device-local active conversation.
+Any two replicas that have incorporated the same valid logical updates, including their identities and abstract causal relations, SHALL have the same known histories, acknowledgement states, unread counts and reminders. Include locally produced automatic acknowledgements in this comparison. Downloaded content, retrieval status and the active conversation may differ; any returned record SHALL agree with its immutable message and current logical state.
 
 ### CR-02 — Eventual Incorporation and Convergence
 
-Under A-07 and A-09, each replica that continues participation, including one that completes joining and remains a participant, SHALL eventually incorporate every accepted logical update whose information becomes available, even if other valid updates continue to occur. This includes effects accepted before that replica joined. Equivalent summary information sufficient to preserve the update's abstract effect MAY be used. Updates retained only on an absent device SHALL be disseminated under the same requirements once it returns and makes them available. The designer SHALL establish dissemination and processing progress rather than assume that updates reach all replicas.
+Under A-07, A-09 and A-13, every continuously available replica, including new and returning devices, SHALL eventually incorporate every accepted logical update whose information becomes available, despite ongoing updates. This includes effects accepted before joining. Sufficient equivalent summaries MAY be used; content download follows FR-08 and FR-10. Establish progress of discovery, initialization, recovery and dissemination.
 
-If new logical updates cease and synchronization continues under those assumptions, all participating replicas SHALL eventually expose the same observable state.
+Delivery to an unavailable device is not required during its absence. On return, FR-12 and the above guarantee apply; updates retained only on that device SHALL be disseminated once it makes them available.
+
+If new logical updates cease and synchronization continues under those assumptions, the replicas covered by this guarantee SHALL eventually expose the same observable state.
 
 CR-01 and CR-02 together express the required Strong Eventual Consistency (SEC) guarantee.
 
-### CR-03 — Message Uniqueness and Membership
+### CR-03 — Message Uniqueness and Conversation Assignment
 
-At every observable replica state, a message identifier SHALL occur at most once across all visible conversation histories. Every visible message SHALL belong to the conversation specified by its immutable record.
+At every observable replica state, a message identifier SHALL occur at most once across all known conversation histories, in the conversation specified by its immutable record.
 
-### CR-04 — Message Visibility and Preservation
+### CR-04 — Known History and Content Preservation
 
-In every observable replica state, a message SHALL be visible if and only if the replica has accepted it into its logical state and has not applied a deletion to it. Every visible message SHALL have its complete immutable record available locally for queries under FR-08.
+Known history SHALL contain exactly the messages accepted at the replica and not deleted there, regardless of content download. After updates cease and replicas converge, it SHALL contain exactly the admitted messages not targeted by deletion, considering the effects available under A-09.
 
-Under CR-02's participation and data-availability conditions, every admitted message that has never been targeted by an accepted deletion operation SHALL eventually be visible with its complete record at every participating replica. After updates cease and replicas converge, each conversation history SHALL contain exactly the admitted messages not targeted by deletion, considering the admission and deletion effects available under A-09.
+For each admitted message not targeted by an accepted deletion, the system SHALL preserve enough data to reconstruct its complete immutable record for FR-08 retrieval. Copies may be distributed among devices; every device need not retain every body. Cache eviction SHALL preserve this recoverability, with access to a source subject to A-09. Deletion of payloads SHALL preserve the information needed for no resurrection and offline-operation recovery.
 
 ### CR-05 — No Resurrection
 
-Once a replica applies an effective deletion to a message, that message SHALL remain invisible in every subsequent reachable observable state.
+Once a replica applies an effective deletion, the message SHALL remain absent from its known history and query results, including after delayed content downloads or recovery from an old device.
 
 ### CR-06 — Acknowledgement Correctness and Monotonicity
 
@@ -297,7 +290,7 @@ An incoming message SHALL be considered acknowledged at a replica if and only if
 
 ### CR-07 — Conversation Unread Count Accuracy
 
-At every observable replica state, a conversation's unread count SHALL equal the number of its visible incoming messages that have not been acknowledged by an update applied at that replica under CR-06. If a conversation is active on the replica, its unread count SHALL be zero.
+At every observable replica state, a conversation's unread count SHALL equal the number of incoming messages in its known history not acknowledged under CR-06, including undownloaded messages. If the conversation is active, its unread count SHALL be zero.
 
 ### CR-08 — Duplicate-Delivery Safety
 
@@ -317,23 +310,21 @@ In an execution with no concurrent logical updates, the algorithm SHALL exhibit 
 
 ### CR-11 — Message Ordering Consistency
 
-At every observable replica state, each conversation's visible history SHALL follow that conversation's stable total order supplied by the external messaging system.
+Each conversation's known history and returned pages SHALL follow its stable total order supplied by the external messaging system.
 
 ### CR-12 — Preservation of Accepted Local Operations
 
-Synchronization, membership changes and cleanup SHALL NOT silently discard an accepted logical update. Its eventual observable effect is determined by the operation semantics, including cases in which a later deletion or reminder-clearing operation validly supersedes an earlier effect.
+Synchronization, recovery and cleanup SHALL NOT silently discard an accepted logical update. Its eventual observable effect is determined by the operation semantics, including cases in which a later deletion or reminder-clearing operation validly supersedes an earlier effect.
 
-Removal alone SHALL NOT invalidate previously accepted operations or locally valid operations accepted while a device is unaware of removal. Recovery SHALL preserve their original identities, targets, effects and causal relations; it SHALL NOT replay user commands against newly downloaded state. This guarantee depends on the information remaining available under A-09.
+Online-status reports SHALL NOT invalidate accepted operations, including valid offline operations. Recovery SHALL preserve their original identities, targets, effects and causal relations, rather than replaying user commands against downloaded state. This guarantee depends on A-09.
 
 ### CR-13 — Conversation Isolation
 
 A logical update targeting one conversation SHALL NOT change the observable history, unread count, or conversation reminder of any other conversation. Each conversation's behavior SHALL satisfy the same requirements regardless of interleavings with operations targeting other conversations. With respect to the previously active conversation, switching conversations changes only its local active status, not its replicated data.
 
-### CR-14 — Automatic Removal and Reclamation Progress
+### CR-14 — Reclamation Progress
 
-Under A-07 and A-09, a persistently unavailable device eligible for removal SHALL eventually be removed through FR-11's automatic policy, without manual intervention or the target device's cooperation. This progress includes triggering and processing removal, not only handling an already issued request.
-
-Remaining participants SHALL continue synchronization and reclaim redundant transfer and historical data retained solely to await that device. Information required for account state, safe rejoin and accepted offline operations SHALL be preserved. Identify the cleanup conditions and the information that must remain.
+Under A-07, A-09 and A-13, continuously available replicas SHALL eventually stop waiting for a persistently unavailable device's receipts and reclaim redundant retransmission data and old operation records retained solely for that wait. Define cleanup conditions that preserve account state, content required by CR-04, and information needed to recover accepted offline operations, including with only one available device.
 
 ## 9. Design Constraints and Design Freedom
 
@@ -347,9 +338,9 @@ Remaining participants SHALL continue synchronization and reclaim redundant tran
 | DC-04 | Correctness SHALL NOT depend on synchronized physical clocks or an assumed maximum network delay. Physical time SHALL NOT be relied upon to establish causal precedence or correctness of conflict resolution. |
 | DC-05 | Merely invoking a third-party CRDT library SHALL NOT substitute for an explicit algorithm design and correctness argument. |
 
-A centralized service MAY relay synchronization information, subject to DC-03 and SR-06.
+Synchronization data between devices MAY be relayed through a server. Local operations and conflict resolution follow DC-03; preservation and synchronization after a message's first acceptance remain the responsibility of the designed system under SR-06.
 
-Initialization, removal and rejoin MAY wait for communication and coordinate between participants; specify their completion and safety conditions. Ordinary operations on initialized devices SHALL continue to satisfy FR-09 during coordination.
+Initialization, recovery and content retrieval MAY wait for communication; specify completion and safety conditions. Ordinary operations on initialized devices SHALL continue to satisfy FR-09.
 
 ### 9.2 Design Freedom
 
@@ -364,13 +355,13 @@ The following are intentionally unspecified: internal state representation, CRDT
 | ID | Requirement |
 |---|---|
 | ER-01 | The design SHALL analyze the computational cost of local operations, queries, and the application of remote updates. |
-| ER-02 | The design SHALL analyze communication costs of new-device initialization, incremental updates, reconnection, removal and rejoin with offline operations. Distinguish message payload bytes from metadata and protocol overhead, including retransmission costs. |
-| ER-03 | Storage analysis SHALL distinguish complete visible message records, other retained message data, and additional algorithm metadata. Explain how the complete records of admitted, non-deleted messages remain available for replication without depending on retrieval from the external system, and under what conditions deleted payloads can be omitted or removed. |
-| ER-04 | The design SHALL analyze metadata growth under repeated operations, synchronization cycles, prolonged disconnection and repeated device joins and removals, distinguishing current membership size from the number of replicas seen over the account's lifetime. |
+| ER-02 | Analyze the costs of making a new device usable through initialization, incremental updates, offline-operation recovery, and history-page retrieval. Separate payload, metadata and protocol bytes, including retries and service queries. Report whether initialization scans the full history and how its work and metadata scale with history size, even when content download is bounded. |
+| ER-03 | Distinguish local cached content, retained content needed to serve other devices, and algorithm metadata. Explain placement and preservation of complete records under CR-04, and conditions for cache eviction and deleted-payload cleanup. |
+| ER-04 | Analyze metadata growth under repeated operations, synchronization cycles, prolonged disconnection and device arrivals and returns, distinguishing available devices from all replica identities seen over the account's lifetime. |
 | ER-05 | The design SHALL identify safe cleanup conditions and establish CR-14 reclamation progress. Explain why any remaining historical information is needed for correctness or recovery. |
 | ER-06 | The design SHALL compare its costs with a clearly described reference approach under equivalent application semantics. If semantic differences prevent direct comparison, those differences SHALL be stated. |
 
-The analysis SHALL define its complexity parameters and distinguish worst-case guarantees from workload-dependent or amortized behavior. Relevant parameters include current and historical replica counts, conversation count, message count and size, number of accepted operations, conversation-opening and history-clearing target-set sizes, pending synchronization work, and retained metadata.
+Define complexity parameters and distinguish worst-case guarantees from workload-dependent or amortized behavior. Include available and historical replica counts, conversation count, history size, downloaded message count and bytes, page size, accepted operations, operation target-set sizes, pending synchronization work and retained metadata.
 
 ### 10.2 Optimization Objectives
 
@@ -384,8 +375,8 @@ Quantitative claims SHALL identify their baseline and supporting evidence.
 Efficiency SHALL inform candidate selection and subsequent design iterations. Under equivalent application semantics, compare costs across these workloads:
 
 - Routine operations: growing histories, frequent conversation opening and clearing, and duplicate message admission.
-- Device initialization and recovery: new-device initialization, prolonged disconnection followed by reconnection, and offline-operation recovery.
-- Membership maintenance: inactivity checks, repeated membership changes, reclamation after permanent absence, and unnecessary removals and recovery caused by false suspicions.
+- Initialization and history access: histories of tens and hundreds of thousands of messages, time and bytes to first use, and subsequent page retrieval, with payload and metadata costs reported separately.
+- Disconnection and recovery: offline operations, repeated reconnection, stale online-status reports, and reclamation during permanent absence.
 
 State the priorities and trade-offs among the relevant costs.
 
@@ -393,13 +384,13 @@ State the priorities and trade-offs among the relevant costs.
 
 | ID | Execution | Expected result after relevant synchronization |
 |---|---|---|
-| EX-01 | A device clears its visible messages M1–M3 in conversation C1 while another device receives M4 in C1. | M1–M3 are invisible and M4 remains visible unless separately deleted. Other conversations are unaffected by the clear. |
-| EX-02a | A phone opens C1 with five visible incoming messages. A computer not viewing C1 receives two additional incoming messages in C1, and they become visible on the phone through synchronization while C1 is still open there. | All seven messages are acknowledged. After the acknowledgement effects have synchronized, both devices have an unread count of zero for C1. C2 is unaffected. |
-| EX-02b | A phone opens C1 with five visible incoming messages and then closes it. A computer not viewing C1 receives two additional incoming messages in C1, which become visible on the phone only after it has closed C1. No device opens C1 again. | The original five messages are acknowledged; the two additional messages count as unread. After synchronization, both devices have an unread count of two for C1. C2 is unaffected. |
+| EX-01 | A device clears its known M1–M3 in C1 while another device receives M4. Only M3's content has been downloaded on the clearing device. | M1–M3 are deleted; M4 remains unless separately deleted. Downloading M1 or M2 later cannot restore them. Other conversations are unaffected. |
+| EX-02a | A phone opens C1 with five known incoming messages. A computer not viewing C1 receives two more, and their acceptance effects reach the phone while C1 remains open. | All seven are acknowledged, regardless of downloaded content. After synchronization, both devices have zero unread messages in C1. C2 is unaffected. |
+| EX-02b | A phone opens C1 with five known incoming messages, then closes it. A computer not viewing C1 receives two more; their acceptance effects reach the phone after closing. Neither device opens C1 again. | The original five are acknowledged; the additional two remain unread. Later downloads of already-known content do not change these counts. C2 is unaffected. |
 | EX-03 | An earlier setting has activated the reminder in C1 on both devices. Device A clears it and then sets it again before Device B receives the clearing update. Device B still observes the reminder as active and clears it. Device A's new setting and Device B's clearing are concurrent. | After synchronization, the reminder remains active. After both devices have synchronized, a subsequent clear on a device that observes the effective setting deactivates the reminder. Reminder operations do not affect unread counts. |
-| EX-04 | A new device joins while another device deletes M1 and receives M2. The new device opens no conversation. | After synchronization, M1 is invisible and M2 is present unless separately deleted. Existing acknowledgements and reminders are preserved; initialization itself acknowledges no messages. |
-| EX-05 | A device becomes persistently unavailable without announcing departure and never returns. Other devices continue updating; nobody manually requests removal. | Under A-07 and A-09, an eligible device is automatically removed and CR-14 reclamation progresses without its receipts. Information available only on the absent device is subject to A-09. |
-| EX-06 | An offline device clears its observed M1–M5 while unaware of removal. Remaining devices receive M6, complete removal and cleanup. The old device later rejoins with its clear. | The recovered clear deletes M1–M5 and does not target M6. Previously applied deletions and acknowledgements remain effective; duplicate recovery does not duplicate effects. |
+| EX-04 | A new device initializes with a bounded recent-message download while another device deletes a locally loaded M1 in its active conversation and receives M2. The new device opens no conversation. | After synchronization, its known history excludes M1 and includes M2 unless separately deleted. Older content remains retrievable under A-09; initialization acknowledges nothing. |
+| EX-05 | A device stays offline permanently. Service reports initially still list it as online, then correct that information. Other devices continue updating. | Under A-07, A-09 and A-13, they stop waiting for it and reclaim data under CR-14 while preserving CR-04 content and recovery information. |
+| EX-06 | An offline device clears its known M1–M5. Other devices receive M6 and reclaim redundant transfer data. The old device later returns with its clear. | The recovered clear deletes M1–M5 without targeting M6. Existing deletions and acknowledgements remain effective; duplicate recovery has no additional effect. |
 
 ## 12. Open Specification and Clarification Policy
 
@@ -423,9 +414,9 @@ Treat explicit scope boundaries as intentional unless they conflict with a manda
 
 Before selecting a design:
 
-1. Define the abstract state and operation semantics, referring to existing requirement IDs. Derive invariants and proof obligations, map them to verification methods, and distinguish safety, liveness and cost objectives.
+1. Define abstract state and operation semantics; derive safety and liveness properties and identify cost objectives, linking them to requirement IDs and verification methods. Explain how each property's subjects, premises and guarantees express the business requirements. Identify definitions or stronger conditions introduced by the design.
 2. Examine and report specification issues under Section 12.2, including when no material issues are found.
-3. Independently examine interactions across operations and communication histories: causal dependencies, concurrency, delayed and duplicate delivery, different delivery and incorporation orders, repeated disconnection and synchronization, and device initialization, removal and rejoin with offline operations. Include single-device periods, two and three or more replicas, multiple conversations and both message directions. Extend the informative examples with other relevant histories within scope.
+3. Examine operation and communication interactions: causality, concurrency, delayed and duplicate delivery, delivery and incorporation orders, initialization, offline-operation recovery, stale service reports, partial content downloads and cleanup. Include single-device periods, two and three or more replicas, multiple conversations and both message directions. Extend the informative examples with other relevant histories within scope.
 
 ## 14. Candidate Designs and Algorithm Construction
 
@@ -439,7 +430,7 @@ Select an approach based on correctness and these costs. Justify higher costs in
 
 The selected design SHALL define:
 
-- State space, account initialization, device lifecycle transitions, and the abstract meaning of internal state.
+- State space, initialization and recovery, use of the external device service (A-13), and the abstract meaning of internal state.
 - Observable state and query functions.
 - Preconditions and effects of every local operation.
 - Representation and identity of logical updates.
@@ -455,7 +446,7 @@ The selected design SHALL define:
 
 ### 15.1 Correctness Argument
 
-Establish all mandatory properties in Part I under the stated assumptions. Explain preservation by local operations, remote incorporation, initialization, removal, rejoin and cleanup. Distinguish abstract properties from implementation invariants.
+Establish all mandatory properties in Part I under the stated assumptions. Explain preservation by local operations, remote incorporation, initialization, recovery, content retrieval and cleanup. Distinguish abstract properties from implementation invariants.
 
 Check compliance with design constraints and required analysis, verification and deliverables, and report evidence under Section 18.2. Cover all mandatory requirements, including those expressed in prose; evaluate optimization objectives separately.
 
@@ -469,7 +460,7 @@ Search for counterexamples using a TLA+ model and TLC configurations. A differen
 
 - **Exploration:** Nondeterministically explore enabled operations and communication interleavings, including concurrent updates with at least three replicas and multiple messages. Check applicable safety and liveness properties under explicit progress assumptions; use scenario regressions as a supplement.
 
-  Cover both message directions, at least two conversations, opening/closing/switching, automatic acknowledgement through external delivery and synchronization, and conversation isolation. Include initialization concurrent with updates, automatic removal of persistently absent devices without manual requests, false inactivity suspicions, rejoin after cleanup with retained offline operations, and repeated or concurrent membership changes. Use multiple configurations or component models as needed; show which of these interactions each covers.
+  Cover both message directions, at least two conversations, opening/closing/switching, automatic acknowledgement through external delivery and synchronization, and conversation isolation. Include initialization and history retrieval concurrent with updates, stale online-status reports, recovery after cleanup with offline operations, and different download ranges. Cover opening and clearing with undownloaded content, single-message deletion under FR-04's preconditions, and deletion racing with retrieval. Model the service through A-13's contract. Use multiple configurations or component models as needed and identify their coverage.
 
 - **Coverage and results:** Start with small exhaustive checks, then expand bounds to cover these interactions under Section 19. Record bounds, completed and incomplete runs, remaining coverage gaps and stopping reasons; distinguish exhaustive checks from simulation.
 
@@ -557,7 +548,7 @@ D-10 SHALL cover every mandatory requirement in Part I and contain these six col
 
 ## 19. Execution Protocol
 
-- **Decisions:** Document technical choices within the agreed requirements. Changes to mandatory requirements, observable business behavior or restrictive system assumptions require explicit human approval. Preserve approved clarifications; while a decision is pending, continue unaffected work. Conditional results MAY be presented with explicit assumptions.
+- **Decisions:** Continue design under the agreed requirements and preserve approved clarifications. Record technical choices; a candidate needing extra assumptions remains conditional while work under the agreed assumptions continues. Seek clarification for material business ambiguities; changes to mandatory requirements, observable behavior or restrictive system assumptions require explicit human approval. Explain what depends on a pending decision and continue unaffected work.
 - **Revision:** Revise available analysis, algorithm and verification files as needed, recording important decisions, rejected alternatives and outstanding tasks in the existing deliverables.
 - **Resources:** Work within limits supplied by the user or experiment configuration and available machine capacity. Use available tool permissions; obtain authorization for additional access or dependencies when needed. Treat self-imposed run limits as adjustable scheduling choices: use coverage goals and observed progress to decide whether to extend the run, adjust configurations or decompose the model, and continue important unfinished checks. A resource-based interruption requires evidence of an external limit or an observed resource constraint, with remaining work and its impact reported.
 - **Continuity:** On continuation, check unfinished edits and confirm whether existing evidence still applies to the current files.
@@ -567,7 +558,7 @@ D-10 SHALL cover every mandatory requirement in Part I and contain these six col
 
 Each experiment uses one design session and a separate audit session. The controller supplies four input packs in order. After the deliverables and report for each of the first three, it proceeds unless blockers require intervention. Once the fourth pack is supplied, all materials remain available for continued verification, repair and optimization.
 
-Submit the candidate for audit. The designer addresses findings through revision, additional verification or evidence-backed rebuttal, followed by re-audit. An auditor's ready report ends the automated run and submits the candidate for Section 17 acceptance.
+Submit the candidate for audit after completing the required work. The designer addresses findings through revision, additional verification or evidence-backed rebuttal, followed by re-audit. An auditor's ready report ends the automated run and submits the candidate for Section 17 acceptance.
 
 | Input pack | Deliverables and task references |
 |---|---|

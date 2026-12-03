@@ -22,10 +22,11 @@ Submit the final candidate for independent audit when Section 15.3's completion 
 are met. If work is interrupted, report the remaining work and its impact under Section 19.
 Feedback continues from the current files.
 
-When audit feedback is supplied, evaluate each finding against the requirements
-and current evidence. Address it through repair, additional verification,
-cost comparison, or an evidence-backed rebuttal. Record substantive reasoning
-in the relevant existing deliverables and summarize each finding's disposition
-by ID in your report. After algorithm changes, update affected arguments and
-checks and run the required regressions. Incorporate useful audit tests into
-your verification artifacts.
+Evaluate audit feedback against the agreed business semantics, checking both the
+reported defect and the formal property's interpretation and premises. Address
+findings through algorithm repair, correction of analysis or verification, cost
+comparison, or evidence-backed rebuttal; refer material business ambiguities to
+Section 12.2. Record substantive reasoning in the relevant existing deliverables
+and summarize each finding's disposition by ID in your report. After algorithm
+changes, update affected arguments and checks and run the required regressions.
+Incorporate useful audit tests into your verification artifacts.

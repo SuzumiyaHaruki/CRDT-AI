@@ -14,6 +14,7 @@ PROJECT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT / "orchestrator"))
 import run
 import build_inputs
+import check_env
 
 
 class PipelineTests(unittest.TestCase):
@@ -32,6 +33,7 @@ class PipelineTests(unittest.TestCase):
         self.logs = run.experiment_dir(self.root, self.state)
         run.save(self.root, self.state)
         self.calls, self.prompts, self.audit_reports = [], [], []
+        self.stage4_reports = []
         self.startup_failure = False
         self.skipped_outputs = set()
         self.obligations_by_stage, self.blockers_by_stage, self.revisions_by_stage = {}, {}, {}
@@ -66,6 +68,8 @@ class PipelineTests(unittest.TestCase):
                 (self.root / relative).write_text(content, encoding="utf-8")
             report = {"stage": stage, "summary": "Offline test.", "blockers": self.blockers_by_stage.get(stage, []),
                       "unresolved_obligations": self.obligations_by_stage.get(stage, [])}
+            if stage == 4 and self.stage4_reports:
+                report.update(self.stage4_reports.pop(0))
         run.write_json(report_path, report)
         code = self.exit_by_role.get("audit" if audit else "design", 0)
         for event in ({"type": "thread.started", "thread_id": "audit-session" if audit else "test-session"},
@@ -97,23 +101,28 @@ class PipelineTests(unittest.TestCase):
     def test_full_design_audit_repair_loop_uses_two_continuous_sessions(self):
         self.audit_reports = [self.audit_report("revise"), self.audit_report("ready")]
         self.obligations_by_stage = {1: ["Later proof"], 3: ["Later optimization"]}
+        self.stage4_reports = [{"unresolved_obligations": ["Finish verification"]}, {},
+                               {"unresolved_obligations": ["Repair in progress"]}, {}]
         self.assertEqual(self.invoke(["--model", "test-model", "--reasoning-effort", "high"]), 0)
         state = self.saved()
         self.assertEqual((state["current_stage"], state["status"], state["audit"]["next_actor"]), (4, "ready", "done"))
-        self.assertEqual(state["attempts"], {"1": 1, "2": 1, "3": 1, "4": 2})
-        self.assertEqual(len(self.calls), 7)
+        self.assertEqual(state["attempts"], {"1": 1, "2": 1, "3": 1, "4": 4})
+        self.assertEqual(len(self.calls), 9)
         for index, args in enumerate(self.calls):
-            audit = index in (4, 6)
-            self.assertEqual("resume" in args, index not in (0, 4))
+            audit = index in (5, 8)
+            self.assertEqual(Path(args[args.index("--output-schema") + 1]).name,
+                             "audit_report.schema.json" if audit else "stage_report.schema.json")
+            self.assertEqual("resume" in args, index not in (0, 5))
             if "resume" in args:
                 self.assertEqual(args[-2], "audit-session" if audit else "test-session")
             if not audit:
                 self.assertEqual(args[args.index("--model") + 1], "test-model")
                 self.assertIn('model_reasoning_effort="high"', args)
-        self.assertIn("audit_001.report.json", self.prompts[5])
-        self.assertIn("stage_4/stage_report.json", self.prompts[6])
+        self.assertIn("audit_001.report.json", self.prompts[6])
+        self.assertIn("audit_001.report.json", self.prompts[7])
+        self.assertIn("stage_4/stage_report.json", self.prompts[8])
         self.assertEqual(self.invoke(), 0)
-        self.assertEqual(len(self.calls), 7)
+        self.assertEqual(len(self.calls), 9)
 
     def test_missing_state_with_artifacts_requires_explicit_recovery(self):
         path = self.root / "state/pipeline_state.json"
@@ -145,6 +154,7 @@ class PipelineTests(unittest.TestCase):
                 self.assertIn("Blockers:\n- Business decision needed", self.output.getvalue())
                 self.assertIn("Unfinished work:\n- Unfinished verification", self.output.getvalue())
                 self.blockers_by_stage.clear()
+                self.obligations_by_stage.clear()
                 self.assertEqual(self.invoke(["--feedback", "Decision supplied"]), 0)
                 self.assertIn("Decision supplied", self.prompts[count])
                 self.assertEqual(self.saved()["status"], "ready")
@@ -364,7 +374,8 @@ class PipelineTests(unittest.TestCase):
             audit = index in (4, 6)
             stage = min(index + 1, 4)
             rules = next(x for x in args if x.startswith("permissions.crdt_stage.filesystem="))
-            self.assertIn(f'"{self.root.as_posix()}"="deny"', rules)
+            self.assertNotIn(f'"{self.root.as_posix()}"=', rules)
+            self.assertIn('":minimal"="read"', rules)
             self.assertIn("--ignore-user-config", args)
             self.assertIn("project_doc_max_bytes=0", args)
             self.assertIn("plugins._default.enabled=false", args)
@@ -497,17 +508,34 @@ class PipelineTests(unittest.TestCase):
             if state["current_stage"] == 4 and state["status"] == "reported":
                 raise KeyboardInterrupt
 
-        with patch.object(run, "save", side_effect=interrupt_after_design):
-            self.assertEqual(self.invoke(), 130)
-        state, count = self.saved(), len(self.calls)
-        self.assertEqual(count, 4)
-        self.assertEqual(self.invoke(["--dry-run"]), 0)
-        preview = (self.logs / "preview.md").read_text(encoding="utf-8")
-        self.assertTrue(preview.startswith("Independently audit"))
-        self.assertEqual(self.saved(), state)
-        self.assertEqual(self.invoke(), 0)
-        self.assertEqual(len(self.calls), count + 1)
-        self.assertEqual(self.prompts[-1], preview)
+        for unfinished in (False, True):
+            with self.subTest(unfinished=unfinished):
+                self.stage4_reports = [{"unresolved_obligations": ["Finish repair"] if unfinished else []}]
+                with patch.object(run, "save", side_effect=interrupt_after_design):
+                    self.assertEqual(self.invoke(["--new-run"]), 130)
+                state, count = self.saved(), len(self.calls)
+                self.assertEqual(self.invoke(["--dry-run"]), 0)
+                preview = (run.experiment_dir(self.root, state) / "preview.md").read_text(encoding="utf-8")
+                self.assertTrue(preview.startswith("Current input pack" if unfinished else "Independently audit"))
+                self.assertEqual(self.saved(), state)
+                self.assertEqual(self.invoke(), 0)
+                self.assertEqual(len(self.calls), count + (2 if unfinished else 1))
+                self.assertEqual(self.prompts[count], preview)
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows PowerShell probe")
+    def test_environment_probe_checks_directory_access_and_native_exit(self):
+        root = self.root / "space ' $(unused)"
+        stage = root / "workspace/stage_3"
+        stage.mkdir(parents=True)
+        argument = "literal ' $(Write-Output unexpected)"
+        for code in (0, 7):
+            argv = [sys.executable, "-c", f"import os, sys; print(os.getcwd()); print(sys.argv[1]); sys.exit({code})", argument]
+            result = check_env.check(check_env.shell_command(argv, root))
+            self.assertEqual(result["ok"], code == 0)
+            self.assertIn(str(stage), result["output"])
+            self.assertIn(argument, result["output"])
+        stage.rmdir()
+        self.assertFalse(check_env.check(check_env.shell_command([sys.executable, "--version"], root))["ok"])
 
 
 if __name__ == "__main__":

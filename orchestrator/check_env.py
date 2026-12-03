@@ -9,6 +9,20 @@ import runtime
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def shell_command(argv, root):
+    if sys.platform != "win32":
+        return argv
+    def quote(value):
+        return "'" + str(value).replace("'", "''") + "'"
+    script = ("$ErrorActionPreference = 'Stop'\n"
+              "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()\n"
+              f"Set-Location -LiteralPath {quote(root)}\n"
+              f"Set-Location -LiteralPath {quote(root / 'workspace/stage_3')}\n"
+              "& " + " ".join(map(quote, argv)) + "\nexit $LASTEXITCODE")
+    return [shutil.which("powershell.exe") or "powershell.exe", "-NoLogo", "-NoProfile",
+            "-NonInteractive", "-Command", script]
+
+
 def check(argv, tlc=False):
     if not argv[0]:
         return {"ok": False, "output": "Not found on PATH"}
@@ -42,7 +56,8 @@ def main(codex_name="codex"):
         results["codex_login"] = check([results["codex"]["path"], "login", "status"])
         for name in ("python", "java", "tlc"):
             if results[name]["ok"]:
-                results["sandbox_" + name] = check(runtime.sandbox_command(results["codex"]["path"], ROOT, 3, commands[name]),
+                argv = shell_command(commands[name], ROOT)
+                results["sandbox_" + name] = check(runtime.sandbox_command(results["codex"]["path"], ROOT, 3, argv),
                                                    tlc=name == "tlc")
     for name, result in results.items():
         status = "OK" if result["ok"] else "OPTIONAL" if name == "git" else "FAILED"

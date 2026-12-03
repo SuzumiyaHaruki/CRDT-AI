@@ -349,6 +349,8 @@ def next_action(root, state):
         return "blocked", report
     if stage < 4:
         return "advance", report
+    if report["unresolved_obligations"]:
+        return "design", report
     audit = state["audit"]
     if audit["next_actor"] == "done":
         return "ready", report
@@ -367,6 +369,8 @@ def audit_loop(root, state, codex):
             print_stage_report(report)
             return 0
         if action == "design":
+            if report:
+                print_stage_report(report)
             audit["next_actor"] = "design"
             execute(root, state, codex)
             continue

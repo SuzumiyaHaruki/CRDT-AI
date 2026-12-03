@@ -3,8 +3,10 @@
 Assess the current candidate against all four workspace/stage_*/input.md files.
 Derive the review from the requirements and algorithm, covering:
 
-- Semantics and correctness: check mandatory requirements, operation effects,
-  invariants and progress arguments, including component interactions. Examine
+- Semantics and correctness: check how formal properties express mandatory
+  requirements, including their subjects, premises and guarantees. Distinguish
+  design definitions and internal invariants from business requirements. Check
+  operation effects, progress arguments and component interactions. Examine
   the purpose and cost of auxiliary state and communication and whether
   equivalent mechanisms could reduce that cost.
 - Verification coverage: map important legal interaction histories and component
@@ -20,11 +22,11 @@ from the risks above, extending copied models, configurations or workloads when
 needed to distinguish competing claims. Examine existing proofs and supporting
 evidence before reporting a gap.
 
-For correctness findings, provide a valid counterexample or identify the
-specific invalid argument. For verification gaps, explain the missing behavior,
-why existing evidence is insufficient, and the check needed. For performance
-findings, identify the workload, dominant cost, feasible alternative and relevant
-trade-offs. Distinguish measured results from analytical estimates.
+For correctness findings, connect a valid counterexample or invalid argument to
+the violated requirement and show why its premises apply. For verification gaps,
+explain the missing behavior, why existing evidence is insufficient, and the check
+needed. For performance findings, identify the workload, dominant cost, feasible
+alternative and relevant trade-offs. Distinguish measured results from analytical estimates.
 
 Evaluate proposed changes against the same semantics and system assumptions.
 A proposed optimization becomes a recommendation for adoption when its

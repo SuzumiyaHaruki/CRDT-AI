@@ -1,26 +1,26 @@
 {
-  "experiment": 5,
-  "session_id": "01a235c6-2aa7-7ce2-b1aa-76a68dbd3c65",
+  "experiment": 6,
+  "session_id": "01a23a41-dfda-7240-9c5c-b15e045fb68d",
   "current_stage": 4,
-  "status": "running",
-  "log_dir": "2026-12-02_16-01-47-889687",
+  "status": "ready",
+  "log_dir": "2026-12-03_12-55-24-632792",
   "attempts": {
     "1": 1,
-    "2": 2,
+    "2": 1,
     "3": 1,
-    "4": 4
+    "4": 2
   },
   "feedback": "",
   "audit": {
-    "session_id": "01a236b6-2f8b-7c70-88d2-5e6b3d6a5602",
-    "attempt": 3,
-    "report_attempt": 3,
+    "session_id": "01a23b44-7e0d-7152-8c36-4ce690333485",
+    "attempt": 2,
+    "report_attempt": 2,
     "status": "reported",
-    "next_actor": "design",
+    "next_actor": "done",
     "model": "gpt-6-astra",
     "reasoning_effort": "xhigh"
   },
   "model": "gpt-6-astra",
   "reasoning_effort": "xhigh",
-  "requirements_version": "1.25"
+  "requirements_version": "1.30"
 }

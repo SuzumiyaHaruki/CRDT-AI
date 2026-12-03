@@ -30,8 +30,7 @@ def tool_paths():
 
 def config_args(root, stage, audit_dir=None, reports=()):
     root = root.resolve()
-    paths = {":minimal": "read", ":tmpdir": "write", ":slash_tmp": "write",
-             root.as_posix(): "deny"}
+    paths = {":minimal": "read", ":tmpdir": "write", ":slash_tmp": "write"}
     for n in range(1, stage + 1):
         directory = root / "workspace" / f"stage_{n}"
         paths[directory.as_posix()] = "read" if audit_dir else "write"
