@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "utf8_artifacts": 689,
+  "normalized_console_logs": [
+    "stage_4\\results\\aud001_cache_runs.log",
+    "stage_4\\results\\aud001_journal_01.log",
+    "stage_4\\results\\aud001_regression_group_0.log",
+    "stage_4\\results\\aud001_regression_group_1.log",
+    "stage_4\\results\\aud001_tradeoffs_01.log",
+    "stage_4\\results\\aud001_tradeoffs_02.log"
+  ],
+  "current_document_links": 156,
+  "matrix_rows": 107,
+  "numbered_requirements_and_assumptions": 56,
+  "final_tlc": {
+    "total_tlc": 64,
+    "positive_exhaustive": 29,
+    "simulation": 1,
+    "witnesses": 13,
+    "detected_faults": 21,
+    "unfinished": 0
+  },
+  "command": [
+    "C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\validate_package.py",
+    "--normalize-logs"
+  ]
+}

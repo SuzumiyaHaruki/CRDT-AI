@@ -1,0 +1,91 @@
+{"label": "aud001_JournalCacheSmall_01", "returncode": 150, "seconds": 0.692, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_JournalCacheSmall_01.log"}
+
+The operator > requires 2 arguments.
+
+
+line 29, col 77 to line 29, col 77 of module JournalCache
+
+The operator > requires 2 arguments.
+
+
+Starting... (2026-12-03 18:06:39)
+Error: Parsing or semantic analysis failed.
+Finished in 00s at (2026-12-03 18:06:39)
+{"label": "aud001_JournalCacheSmall_02", "returncode": 0, "seconds": 0.854, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_JournalCacheSmall_02.log"}
+  |||||||line 46, col 11 to line 46, col 20 of module JournalCache: 16
+  |||||||line 46, col 25 to line 46, col 68 of module JournalCache: 16
+  ||||||||line 46, col 50 to line 46, col 68 of module JournalCache: 32
+  ||||||||line 46, col 34 to line 46, col 48 of module JournalCache: 16
+  ||||||line 47, col 11 to line 47, col 74 of module JournalCache: 16
+  |||line 50, col 45 to line 50, col 54 of module JournalCache: 372
+  ||line 50, col 23 to line 50, col 37 of module JournalCache: 312
+End of statistics.
+722 states generated, 312 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 4.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 11 and the 95th percentile is 7).
+Finished in 00s at (2026-12-03 18:07:17)
+{"label": "aud001_JournalCache_02", "returncode": 0, "seconds": 0.987, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_JournalCache_02.log"}
+  |||||||line 46, col 11 to line 46, col 20 of module JournalCache: 102
+  |||||||line 46, col 25 to line 46, col 68 of module JournalCache: 102
+  ||||||||line 46, col 50 to line 46, col 68 of module JournalCache: 204
+  ||||||||line 46, col 34 to line 46, col 48 of module JournalCache: 102
+  ||||||line 47, col 11 to line 47, col 74 of module JournalCache: 102
+  |||line 50, col 45 to line 50, col 54 of module JournalCache: 1498
+  ||line 50, col 23 to line 50, col 37 of module JournalCache: 1062
+End of statistics.
+3249 states generated, 1062 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 5.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 11 and the 95th percentile is 7).
+Finished in 00s at (2026-12-03 18:07:18)
+{"label": "aud001_JournalCacheBudgetFault_02", "returncode": 12, "seconds": 0.733, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_JournalCacheBudgetFault_02.log"}
+  |||||||||||line 10, col 46 to line 10, col 53 of module JournalCache: 1
+  ||||||||line 10, col 58 to line 10, col 77 of module JournalCache: 1
+  |||||||line 12, col 42 to line 12, col 48 of module JournalCache: 1
+  ||||||line 12, col 51 to line 12, col 62 of module JournalCache: 1
+  ||||line 48, col 26 to line 48, col 32 of module JournalCache: 5
+  ||line 48, col 38 to line 48, col 51 of module JournalCache: 5
+  |line 49, col 14 to line 49, col 37 of module JournalCache: 4
+  |line 50, col 14 to line 50, col 55 of module JournalCache: 4
+End of statistics.
+5 states generated, 5 distinct states found, 3 states left on queue.
+The depth of the complete state graph search is 2.
+Finished in 00s at (2026-12-03 18:07:19)
+{"label": "aud001_JournalCacheCaptureFault_02", "returncode": 12, "seconds": 0.889, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_JournalCacheCaptureFault_02.log"}
+  ||||||line 46, col 11 to line 46, col 68 of module JournalCache: 4
+  |||||||line 46, col 11 to line 46, col 20 of module JournalCache: 4
+  |||||||line 46, col 25 to line 46, col 68 of module JournalCache: 4
+  ||||||||line 46, col 50 to line 46, col 68 of module JournalCache: 8
+  ||||||||line 46, col 34 to line 46, col 48 of module JournalCache: 4
+  ||||||line 47, col 11 to line 47, col 74 of module JournalCache: 4
+  |||line 50, col 45 to line 50, col 54 of module JournalCache: 117
+  ||line 50, col 23 to line 50, col 37 of module JournalCache: 116
+End of statistics.
+358 states generated, 117 distinct states found, 83 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 00s at (2026-12-03 18:07:20)
+{"label": "aud001_JournalCacheAdjacencyFault_02", "returncode": 12, "seconds": 0.827, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_JournalCacheAdjacencyFault_02.log"}
+  ||||||line 46, col 11 to line 46, col 68 of module JournalCache: 1
+  |||||||line 46, col 11 to line 46, col 20 of module JournalCache: 1
+  |||||||line 46, col 25 to line 46, col 68 of module JournalCache: 1
+  ||||||||line 46, col 50 to line 46, col 68 of module JournalCache: 2
+  ||||||||line 46, col 34 to line 46, col 48 of module JournalCache: 1
+  ||||||line 47, col 11 to line 47, col 74 of module JournalCache: 1
+  |||line 50, col 45 to line 50, col 54 of module JournalCache: 18
+  ||line 50, col 23 to line 50, col 37 of module JournalCache: 31
+End of statistics.
+70 states generated, 31 distinct states found, 23 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 00s at (2026-12-03 18:07:21)
+{"label": "aud001_JournalCacheWitness_02", "returncode": 12, "seconds": 0.832, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_JournalCacheWitness_02.log"}
+  |||||||line 46, col 25 to line 46, col 68 of module JournalCache: 1
+  ||||||||line 46, col 50 to line 46, col 68 of module JournalCache: 2
+  ||||||||line 46, col 34 to line 46, col 48 of module JournalCache: 1
+  ||||||line 47, col 11 to line 47, col 74 of module JournalCache: 1
+  |||line 50, col 45 to line 50, col 54 of module JournalCache: 29
+  ||line 50, col 23 to line 50, col 37 of module JournalCache: 44
+<NoBenefit line 51, col 1 to line 51, col 9 of module JournalCache>
+  line 51, col 14 to line 51, col 21 of module JournalCache: 44
+End of statistics.
+119 states generated, 44 distinct states found, 32 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 00s at (2026-12-03 18:07:22)

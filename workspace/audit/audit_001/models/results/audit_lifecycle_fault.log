@@ -1,0 +1,2396 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed 9007752013999357808 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 26240] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\audit\audit_001\models\AuditLifecycle.tla
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\audit\audit_001\models\Scenarios.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{d38dae05-fa33-4c9a-9ed2-d837402655ee}\AC\Temp\tlc-3060300069855574730\_JsonTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\audit\audit_001\models\ChatHistory.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{d38dae05-fa33-4c9a-9ed2-d837402655ee}\AC\Temp\tlc-3060300069855574730\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{d38dae05-fa33-4c9a-9ed2-d837402655ee}\AC\Temp\tlc-3060300069855574730\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{d38dae05-fa33-4c9a-9ed2-d837402655ee}\AC\Temp\tlc-3060300069855574730\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{d38dae05-fa33-4c9a-9ed2-d837402655ee}\AC\Temp\tlc-3060300069855574730\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{d38dae05-fa33-4c9a-9ed2-d837402655ee}\AC\Temp\tlc-3060300069855574730\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{d38dae05-fa33-4c9a-9ed2-d837402655ee}\AC\Temp\tlc-3060300069855574730\Json.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{d38dae05-fa33-4c9a-9ed2-d837402655ee}\AC\Temp\tlc-3060300069855574730\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module ChatHistory
+Semantic processing of module Scenarios
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module AuditLifecycle
+Linting of module ChatHistory
+Linting of module Scenarios
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module AuditLifecycle
+Starting... (2026-12-03 17:46:10)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-03 17:46:10.
+Error: Invariant AuditSafety is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pc = 0
+/\ dl = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pins = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ ev = <<>>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 0
+/\ online = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> FALSE @@ r2 :> FALSE @@ r3 :> FALSE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 0
+/\ requested = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ kn = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ seen = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 2: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pc = 1
+/\ dl = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pins = (r1 :> {1} @@ r2 :> {} @@ r3 :> {})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 0
+/\ online = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> TRUE @@ r2 :> FALSE @@ r3 :> FALSE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 1
+/\ requested = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ kn = (r1 :> {1} @@ r2 :> {} @@ r3 :> {})
+/\ seen = (r1 :> {1} @@ r2 :> {} @@ r3 :> {})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 3: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pc = 2
+/\ dl = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pins = (r1 :> {1} @@ r2 :> {} @@ r3 :> {2})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 0
+/\ online = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> TRUE @@ r2 :> FALSE @@ r3 :> TRUE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 2
+/\ requested = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ kn = (r1 :> {1} @@ r2 :> {} @@ r3 :> {2})
+/\ seen = (r1 :> {1} @@ r2 :> {} @@ r3 :> {2})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 4: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pc = 3
+/\ dl = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 0
+/\ online = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> TRUE @@ r2 :> FALSE @@ r3 :> TRUE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 3
+/\ requested = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 5: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pc = 4
+/\ dl = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 0
+/\ online = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 3
+/\ requested = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 3} @@ r3 :> {2})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {1, 3} @@ r3 :> {2})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 6: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pc = 5
+/\ dl = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 0
+/\ online = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 3
+/\ requested = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {2})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {2})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 7: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pc = 6
+/\ dl = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 0
+/\ online = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 3
+/\ requested = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {2})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {2})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 8: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ pc = 7
+/\ dl = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 0
+/\ online = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 3
+/\ requested = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {2})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {2})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 9: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 1 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ pc = 8
+/\ dl = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {1},
+     del |-> {},
+     context |-> {1, 2, 3},
+     dot |-> 1 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 0
+/\ online = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 4
+/\ requested = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {2})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {1, 2, 3, 4} @@ r3 :> {2})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 10: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 1 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ pc = 9
+/\ dl = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {1},
+     del |-> {},
+     context |-> {1, 2, 3},
+     dot |-> 1 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 1
+/\ online = (r1 :> TRUE @@ r2 :> FALSE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 4
+/\ requested = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {2})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {1, 2, 3, 4} @@ r3 :> {2})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 11: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 1 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ pc = 10
+/\ dl = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {1},
+     del |-> {},
+     context |-> {1, 2, 3},
+     dot |-> 1 ],
+   [ origin |-> r2,
+     kind |-> "clear",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {},
+     del |-> {1, 2},
+     context |-> {1, 2, 3, 4},
+     dot |-> 2 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 1
+/\ online = (r1 :> TRUE @@ r2 :> FALSE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 5
+/\ requested = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {2})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {1, 2, 3, 4, 5} @@ r3 :> {2})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 12: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 1 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ pc = 11
+/\ dl = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {1},
+     del |-> {},
+     context |-> {1, 2, 3},
+     dot |-> 1 ],
+   [ origin |-> r2,
+     kind |-> "clear",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {},
+     del |-> {1, 2},
+     context |-> {1, 2, 3, 4},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "set",
+     conv |-> 2,
+     add |-> {},
+     ack |-> {},
+     del |-> {},
+     context |-> {1, 2, 3, 4, 5},
+     dot |-> 3 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 3 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 1
+/\ online = (r1 :> TRUE @@ r2 :> FALSE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 6
+/\ requested = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {2})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {1, 2, 3, 4, 5, 6} @@ r3 :> {2})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 13: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 1 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ pc = 12
+/\ dl = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {1},
+     del |-> {},
+     context |-> {1, 2, 3},
+     dot |-> 1 ],
+   [ origin |-> r2,
+     kind |-> "clear",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {},
+     del |-> {1, 2},
+     context |-> {1, 2, 3, 4},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "set",
+     conv |-> 2,
+     add |-> {},
+     ack |-> {},
+     del |-> {},
+     context |-> {1, 2, 3, 4, 5},
+     dot |-> 3 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 3 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 1
+/\ online = (r1 :> TRUE @@ r2 :> FALSE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> FALSE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 6
+/\ requested = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {2})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {1, 2, 3, 4, 5, 6} @@ r3 :> {2})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 14: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 1 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ pc = 13
+/\ dl = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2, 4})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {1},
+     del |-> {},
+     context |-> {1, 2, 3},
+     dot |-> 1 ],
+   [ origin |-> r2,
+     kind |-> "clear",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {},
+     del |-> {1, 2},
+     context |-> {1, 2, 3, 4},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "set",
+     conv |-> 2,
+     add |-> {},
+     ack |-> {},
+     del |-> {},
+     context |-> {1, 2, 3, 4, 5},
+     dot |-> 3 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {4},
+     ack |-> {},
+     del |-> {},
+     context |-> {2},
+     dot |-> 2 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 3 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 1
+/\ online = (r1 :> TRUE @@ r2 :> FALSE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> FALSE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 7
+/\ requested = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {2, 4})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {1, 2, 3, 4, 5, 6} @@ r3 :> {2, 7})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 15: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 1 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ pc = 14
+/\ dl = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2, 4})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {1},
+     del |-> {},
+     context |-> {1, 2, 3},
+     dot |-> 1 ],
+   [ origin |-> r2,
+     kind |-> "clear",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {},
+     del |-> {1, 2},
+     context |-> {1, 2, 3, 4},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "set",
+     conv |-> 2,
+     add |-> {},
+     ack |-> {},
+     del |-> {},
+     context |-> {1, 2, 3, 4, 5},
+     dot |-> 3 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {4},
+     ack |-> {},
+     del |-> {},
+     context |-> {2},
+     dot |-> 2 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 3 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 2
+/\ online = (r1 :> TRUE @@ r2 :> FALSE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> FALSE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> FALSE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 7
+/\ requested = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {2, 4})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {1, 2, 3, 4, 5, 6} @@ r3 :> {2, 7})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 16: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 1 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ pc = 15
+/\ dl = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2, 4})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {1},
+     del |-> {},
+     context |-> {1, 2, 3},
+     dot |-> 1 ],
+   [ origin |-> r2,
+     kind |-> "clear",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {},
+     del |-> {1, 2},
+     context |-> {1, 2, 3, 4},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "set",
+     conv |-> 2,
+     add |-> {},
+     ack |-> {},
+     del |-> {},
+     context |-> {1, 2, 3, 4, 5},
+     dot |-> 3 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {4},
+     ack |-> {},
+     del |-> {},
+     context |-> {2},
+     dot |-> 2 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 3 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 3
+/\ online = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> FALSE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> FALSE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 7
+/\ requested = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {2, 4})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {1, 2, 3, 4, 5, 6} @@ r3 :> {2, 7})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 17: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 1 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ pc = 16
+/\ dl = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2, 4})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {1},
+     del |-> {},
+     context |-> {1, 2, 3},
+     dot |-> 1 ],
+   [ origin |-> r2,
+     kind |-> "clear",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {},
+     del |-> {1, 2},
+     context |-> {1, 2, 3, 4},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "set",
+     conv |-> 2,
+     add |-> {},
+     ack |-> {},
+     del |-> {},
+     context |-> {1, 2, 3, 4, 5},
+     dot |-> 3 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {4},
+     ack |-> {},
+     del |-> {},
+     context |-> {2},
+     dot |-> 2 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 3 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ env = 4
+/\ online = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> FALSE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 7
+/\ requested = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {2, 4})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {1, 2, 3, 4, 5, 6} @@ r3 :> {2, 7})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 18: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 1 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {1} @@ r3 :> {1})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ pc = 17
+/\ dl = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {1, 2})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {2, 4})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {1},
+     del |-> {},
+     context |-> {1, 2, 3},
+     dot |-> 1 ],
+   [ origin |-> r2,
+     kind |-> "clear",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {},
+     del |-> {1, 2},
+     context |-> {1, 2, 3, 4},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "set",
+     conv |-> 2,
+     add |-> {},
+     ack |-> {},
+     del |-> {},
+     context |-> {1, 2, 3, 4, 5},
+     dot |-> 3 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {4},
+     ack |-> {},
+     del |-> {},
+     context |-> {2},
+     dot |-> 2 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 3 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 3 @@ r3 :> 0)>> )
+/\ env = 4
+/\ online = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> FALSE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 7
+/\ requested = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {1, 2, 3, 4})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {1, 2, 3, 4, 5, 6} @@ r3 :> {1, 2, 3, 4, 5, 6, 7})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 19: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 1 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {1} @@ r3 :> {1})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ pc = 18
+/\ dl = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {1, 2})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {4})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {1},
+     del |-> {},
+     context |-> {1, 2, 3},
+     dot |-> 1 ],
+   [ origin |-> r2,
+     kind |-> "clear",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {},
+     del |-> {1, 2},
+     context |-> {1, 2, 3, 4},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "set",
+     conv |-> 2,
+     add |-> {},
+     ack |-> {},
+     del |-> {},
+     context |-> {1, 2, 3, 4, 5},
+     dot |-> 3 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {4},
+     ack |-> {},
+     del |-> {},
+     context |-> {2},
+     dot |-> 2 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 3 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 3 @@ r3 :> 0)>> )
+/\ env = 4
+/\ online = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> FALSE @@ r2 :> TRUE @@ r3 :> FALSE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 7
+/\ requested = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {1, 2, 3, 4})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {1, 2, 3, 4, 5, 6} @@ r3 :> {1, 2, 3, 4, 5, 6, 7})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 20: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 2 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {1} @@ r3 :> {1})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ pc = 19
+/\ dl = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {1, 2})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {4})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {1},
+     del |-> {},
+     context |-> {1, 2, 3},
+     dot |-> 1 ],
+   [ origin |-> r2,
+     kind |-> "clear",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {},
+     del |-> {1, 2},
+     context |-> {1, 2, 3, 4},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "set",
+     conv |-> 2,
+     add |-> {},
+     ack |-> {},
+     del |-> {},
+     context |-> {1, 2, 3, 4, 5},
+     dot |-> 3 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {4},
+     ack |-> {},
+     del |-> {},
+     context |-> {2},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 2,
+     add |-> {},
+     ack |-> {},
+     del |-> {},
+     context |-> {1, 2, 3, 4, 5, 6},
+     dot |-> 4 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 3 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 3 @@ r3 :> 0)>> )
+/\ env = 4
+/\ online = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> FALSE @@ r2 :> TRUE @@ r3 :> FALSE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 8
+/\ requested = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3} @@ r3 :> {1, 2, 3, 4})
+/\ seen = (r1 :> {1, 3} @@ r2 :> {1, 2, 3, 4, 5, 6, 8} @@ r3 :> {1, 2, 3, 4, 5, 6, 7})
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 21: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 2 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {1, 4} @@ r3 :> {1})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+/\ pc = 20
+/\ dl = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {1, 2})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {4})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {1},
+     del |-> {},
+     context |-> {1, 2, 3},
+     dot |-> 1 ],
+   [ origin |-> r2,
+     kind |-> "clear",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {},
+     del |-> {1, 2},
+     context |-> {1, 2, 3, 4},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "set",
+     conv |-> 2,
+     add |-> {},
+     ack |-> {},
+     del |-> {},
+     context |-> {1, 2, 3, 4, 5},
+     dot |-> 3 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {4},
+     ack |-> {},
+     del |-> {},
+     context |-> {2},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 2,
+     add |-> {},
+     ack |-> {},
+     del |-> {},
+     context |-> {1, 2, 3, 4, 5, 6},
+     dot |-> 4 ],
+   [ origin |-> r2,
+     kind |-> "auto",
+     conv |-> 2,
+     add |-> {},
+     ack |-> {4},
+     del |-> {},
+     context |-> {1, 2, 3, 4, 5, 6, 7, 8},
+     dot |-> 5 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 3 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 3 @@ r3 :> 0)>> )
+/\ env = 4
+/\ online = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> FALSE @@ r2 :> TRUE @@ r3 :> FALSE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 8
+/\ requested = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3, 4} @@ r3 :> {1, 2, 3, 4})
+/\ seen = ( r1 :> {1, 3} @@
+  r2 :> {1, 2, 3, 4, 5, 6, 7, 8, 9} @@
+  r3 :> {1, 2, 3, 4, 5, 6, 7} )
+/\ cache = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+
+State 22: <AuditStep line 14, col 14 to line 16, col 26 of module AuditLifecycle>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 2 @@ r3 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {1, 4} @@ r3 :> {1})
+/\ wire = {}
+/\ ok = FALSE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ pc = 21
+/\ dl = (r1 :> {} @@ r2 :> {1, 2} @@ r3 :> {1, 2})
+/\ pins = (r1 :> {1, 3} @@ r2 :> {} @@ r3 :> {4})
+/\ ev = << [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {2},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {3},
+     ack |-> {},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {1},
+     del |-> {},
+     context |-> {1, 2, 3},
+     dot |-> 1 ],
+   [ origin |-> r2,
+     kind |-> "clear",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {},
+     del |-> {1, 2},
+     context |-> {1, 2, 3, 4},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "set",
+     conv |-> 2,
+     add |-> {},
+     ack |-> {},
+     del |-> {},
+     context |-> {1, 2, 3, 4, 5},
+     dot |-> 3 ],
+   [ origin |-> r3,
+     kind |-> "add",
+     conv |-> 2,
+     add |-> {4},
+     ack |-> {},
+     del |-> {},
+     context |-> {2},
+     dot |-> 2 ],
+   [ origin |-> r2,
+     kind |-> "open",
+     conv |-> 2,
+     add |-> {},
+     ack |-> {},
+     del |-> {},
+     context |-> {1, 2, 3, 4, 5, 6},
+     dot |-> 4 ],
+   [ origin |-> r2,
+     kind |-> "auto",
+     conv |-> 2,
+     add |-> {},
+     ack |-> {4},
+     del |-> {},
+     context |-> {1, 2, 3, 4, 5, 6, 7, 8},
+     dot |-> 5 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 0 @@ r3 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 3 @@ r3 :> 0)>> @@
+  r3 :> <<(r1 :> 0 @@ r2 :> 0 @@ r3 :> 0), (r1 :> 0 @@ r2 :> 3 @@ r3 :> 0)>> )
+/\ env = 4
+/\ online = (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE)
+/\ logHeld = (r1 :> FALSE @@ r2 :> TRUE @@ r3 :> FALSE)
+/\ report = ( r1 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r2 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) @@
+  r3 :> (r1 :> TRUE @@ r2 :> TRUE @@ r3 :> TRUE) )
+/\ ops = 8
+/\ requested = (r1 :> {} @@ r2 :> {} @@ r3 :> {})
+/\ kn = (r1 :> {1, 3} @@ r2 :> {1, 2, 3, 4} @@ r3 :> {1, 2, 3, 4})
+/\ seen = ( r1 :> {1, 3} @@
+  r2 :> {1, 2, 3, 4, 5, 6, 7, 8, 9} @@
+  r3 :> {1, 2, 3, 4, 5, 6, 7} )
+/\ cache = (r1 :> {} @@ r2 :> {1} @@ r3 :> {})
+
+"CounterExample written: C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\results\\audit_lifecycle_fault_trace.json"
+The coverage statistics at 2026-12-03 17:46:11 (see https://explain.tlapl.us/module-coverage-statistics for how to interpret the following statistics).
+<ready line 13, col 62 to line 13, col 66 of module ChatHistory>: 1
+<active line 13, col 41 to line 13, col 46 of module ChatHistory>: 3
+<ak line 13, col 25 to line 13, col 26 of module ChatHistory>: 4
+<wire line 14, col 27 to line 14, col 30 of module ChatHistory>: 1
+<ok line 14, col 77 to line 14, col 78 of module ChatHistory>: 1
+<cm line 13, col 37 to line 13, col 38 of module ChatHistory>: 1
+<bodies line 14, col 50 to line 14, col 55 of module ChatHistory>: 2
+<pc line 4, col 10 to line 4, col 11 of module Scenarios>: 20
+<dl line 13, col 29 to line 13, col 30 of module ChatHistory>: 3
+<pins line 13, col 49 to line 13, col 52 of module ChatHistory>: 5
+<ev line 13, col 11 to line 13, col 12 of module ChatHistory>: 9
+<mail line 14, col 33 to line 14, col 36 of module ChatHistory>: 1
+<sm line 13, col 33 to line 13, col 34 of module ChatHistory>: 3
+<env line 14, col 72 to line 14, col 74 of module ChatHistory>: 5
+<online line 14, col 11 to line 14, col 16 of module ChatHistory>: 2
+<logHeld line 14, col 58 to line 14, col 64 of module ChatHistory>: 5
+<report line 14, col 19 to line 14, col 24 of module ChatHistory>: 2
+<ops line 14, col 67 to line 14, col 69 of module ChatHistory>: 8
+<requested line 14, col 39 to line 14, col 47 of module ChatHistory>: 2
+<kn line 13, col 21 to line 13, col 22 of module ChatHistory>: 8
+<seen line 13, col 15 to line 13, col 18 of module ChatHistory>: 11
+<cache line 13, col 55 to line 13, col 59 of module ChatHistory>: 1
+<SInit line 50, col 1 to line 50, col 5 of module Scenarios>: 3:3
+  line 37, col 5 to line 37, col 13 of module ChatHistory: 3
+  line 38, col 12 to line 38, col 27 of module ChatHistory: 3:9
+  |line 38, col 25 to line 38, col 26 of module ChatHistory: 9:221
+  |line 38, col 19 to line 38, col 19 of module ChatHistory: 3
+  line 39, col 10 to line 39, col 25 of module ChatHistory: 3:9
+  |line 39, col 23 to line 39, col 24 of module ChatHistory: 9:137
+  |line 39, col 17 to line 39, col 17 of module ChatHistory: 3
+  line 39, col 30 to line 39, col 36 of module ChatHistory: 3
+  line 39, col 41 to line 39, col 47 of module ChatHistory: 3
+  line 40, col 10 to line 40, col 27 of module ChatHistory: 3:9
+  |line 40, col 23 to line 40, col 26 of module ChatHistory: 9
+  |line 40, col 17 to line 40, col 17 of module ChatHistory: 3
+  line 40, col 32 to line 40, col 38 of module ChatHistory: 3
+  line 41, col 14 to line 41, col 31 of module ChatHistory: 3:9
+  |line 41, col 27 to line 41, col 30 of module ChatHistory: 9
+  |line 41, col 21 to line 41, col 21 of module ChatHistory: 3
+  line 42, col 5 to line 42, col 27 of module ChatHistory: 3
+  line 43, col 13 to line 43, col 40 of module ChatHistory: 3:9
+  |line 43, col 26 to line 43, col 39 of module ChatHistory: 9
+  |line 43, col 20 to line 43, col 20 of module ChatHistory: 3
+  line 44, col 14 to line 44, col 31 of module ChatHistory: 3:9
+  |line 44, col 27 to line 44, col 30 of module ChatHistory: 9
+  |line 44, col 21 to line 44, col 21 of module ChatHistory: 3
+  line 45, col 14 to line 45, col 45 of module ChatHistory: 3:9
+  |line 45, col 27 to line 45, col 44 of module ChatHistory: 9:27
+  ||line 45, col 40 to line 45, col 43 of module ChatHistory: 27
+  ||line 45, col 34 to line 45, col 34 of module ChatHistory: 9
+  |line 45, col 21 to line 45, col 21 of module ChatHistory: 3
+  line 46, col 5 to line 46, col 59 of module ChatHistory: 3
+  line 47, col 15 to line 47, col 33 of module ChatHistory: 3:9
+  |line 47, col 28 to line 47, col 32 of module ChatHistory: 9
+  |line 47, col 22 to line 47, col 22 of module ChatHistory: 3
+  line 48, col 5 to line 48, col 35 of module ChatHistory: 3
+  line 50, col 18 to line 50, col 21 of module Scenarios: 3
+<AuditStep line 14, col 1 to line 14, col 9 of module AuditLifecycle>: 21:78
+  line 14, col 17 to line 14, col 37 of module AuditLifecycle: 62
+  |line 14, col 17 to line 14, col 18 of module AuditLifecycle: 63
+  |line 14, col 22 to line 14, col 37 of module AuditLifecycle: 63
+  line 38, col 2 to line 38, col 12 of module Scenarios: 63
+  line 133, col 16 to line 133, col 18 of module ChatHistory: 24
+  |line 133, col 16 to line 133, col 16 of module ChatHistory: 12
+  |line 133, col 18 to line 133, col 18 of module ChatHistory: 12
+  line 133, col 23 to line 133, col 30 of module ChatHistory: 12
+  line 133, col 35 to line 133, col 43 of module ChatHistory: 12
+  line 120, col 5 to line 120, col 13 of module ChatHistory: 12
+  line 121, col 5 to line 121, col 46 of module ChatHistory: 12
+  |line 121, col 11 to line 121, col 46 of module ChatHistory: 12
+  ||line 121, col 14 to line 121, col 20 of module ChatHistory: 12
+  |||line 121, col 14 to line 121, col 17 of module ChatHistory: 12
+  ||||line 107, col 14 to line 108, col 62 of module ChatHistory: 12
+  |||||line 107, col 14 to line 108, col 57 of module ChatHistory: 12
+  ||||||line 108, col 22 to line 108, col 56 of module ChatHistory: 15
+  |||||||line 108, col 22 to line 108, col 35 of module ChatHistory: 15
+  |||||||line 108, col 40 to line 108, col 56 of module ChatHistory: 6
+  ||||||line 107, col 21 to line 107, col 47 of module ChatHistory: 12
+  |||||line 108, col 61 to line 108, col 62 of module ChatHistory: 12
+  |||line 121, col 19 to line 121, col 20 of module ChatHistory: 12
+  ||line 121, col 27 to line 121, col 28 of module ChatHistory: 9
+  ||line 121, col 35 to line 121, col 46 of module ChatHistory: 3
+  |||line 121, col 42 to line 121, col 43 of module ChatHistory: 3
+  |||line 121, col 45 to line 121, col 45 of module ChatHistory: 3
+  ||||line 113, col 11 to line 113, col 49 of module ChatHistory: 3
+  |||||line 23, col 2 to line 24, col 49 of module ChatHistory: 3
+  ||||||line 23, col 3 to line 23, col 14 of module ChatHistory: 3
+  ||||||line 23, col 17 to line 23, col 26 of module ChatHistory: 3
+  ||||||line 23, col 29 to line 23, col 38 of module ChatHistory: 3
+  ||||||line 23, col 41 to line 23, col 49 of module ChatHistory: 3
+  ||||||line 23, col 52 to line 23, col 60 of module ChatHistory: 3
+  ||||||line 24, col 3 to line 24, col 11 of module ChatHistory: 3
+  ||||||line 24, col 14 to line 24, col 28 of module ChatHistory: 3
+  ||||||line 24, col 39 to line 24, col 48 of module ChatHistory: 3
+  |||||||line 21, col 15 to line 21, col 63 of module ChatHistory: 3
+  ||||||||line 21, col 19 to line 21, col 63 of module ChatHistory: 3
+  |||||||||line 21, col 31 to line 21, col 62 of module ChatHistory: 3
+  ||||||||||line 21, col 48 to line 21, col 61 of module ChatHistory: 24
+  ||||||||||line 21, col 38 to line 21, col 44 of module ChatHistory: 3
+  |||||||line 24, col 47 to line 24, col 47 of module ChatHistory: 3
+  |||||line 113, col 17 to line 113, col 17 of module ChatHistory: 3
+  |||||line 113, col 26 to line 113, col 34 of module ChatHistory: 3
+  |||||line 113, col 36 to line 113, col 37 of module ChatHistory: 3
+  |||||line 113, col 39 to line 113, col 42 of module ChatHistory: 3
+  |||||line 113, col 44 to line 113, col 45 of module ChatHistory: 3
+  |||||line 113, col 47 to line 113, col 48 of module ChatHistory: 3
+  line 122, col 5 to line 122, col 70 of module ChatHistory: 12
+  |line 122, col 13 to line 122, col 70 of module ChatHistory: 12
+  ||line 122, col 14 to line 122, col 17 of module ChatHistory: 12
+  ||line 122, col 26 to line 122, col 69 of module ChatHistory: 12
+  ||line 122, col 33 to line 122, col 69 of module ChatHistory: 12
+  |||line 122, col 33 to line 122, col 34 of module ChatHistory: 12
+  |||line 122, col 42 to line 122, col 68 of module ChatHistory: 12
+  ||||line 122, col 45 to line 122, col 51 of module ChatHistory: 12
+  |||||line 122, col 45 to line 122, col 48 of module ChatHistory: 12
+  ||||||line 107, col 14 to line 108, col 62 of module ChatHistory: 12
+  |||||||line 107, col 14 to line 108, col 57 of module ChatHistory: 12
+  ||||||||line 108, col 22 to line 108, col 56 of module ChatHistory: 15
+  |||||||||line 108, col 22 to line 108, col 35 of module ChatHistory: 15
+  |||||||||line 108, col 40 to line 108, col 56 of module ChatHistory: 6
+  ||||||||line 107, col 21 to line 107, col 47 of module ChatHistory: 12
+  |||||||line 108, col 61 to line 108, col 62 of module ChatHistory: 12
+  |||||line 122, col 50 to line 122, col 51 of module ChatHistory: 12
+  ||||line 122, col 58 to line 122, col 59 of module ChatHistory: 9:9
+  ||||line 122, col 66 to line 122, col 68 of module ChatHistory: 3:6
+  |||||line 122, col 67 to line 122, col 67 of module ChatHistory: 3
+  line 123, col 5 to line 123, col 31 of module ChatHistory: 12
+  line 124, col 5 to line 124, col 74 of module ChatHistory: 12
+  |line 124, col 11 to line 124, col 74 of module ChatHistory: 12
+  ||line 124, col 12 to line 124, col 13 of module ChatHistory: 12
+  ||line 124, col 22 to line 124, col 73 of module ChatHistory: 12
+  ||line 124, col 29 to line 124, col 73 of module ChatHistory: 12
+  |||line 124, col 29 to line 124, col 30 of module ChatHistory: 12
+  |||line 124, col 38 to line 124, col 72 of module ChatHistory: 12
+  ||||line 124, col 41 to line 124, col 54 of module ChatHistory: 12
+  ||||line 124, col 69 to line 124, col 72 of module ChatHistory: 12
+  |||||line 107, col 14 to line 108, col 62 of module ChatHistory: 12
+  ||||||line 107, col 14 to line 108, col 57 of module ChatHistory: 12:17
+  |||||||line 108, col 22 to line 108, col 56 of module ChatHistory: 15
+  ||||||||line 108, col 22 to line 108, col 35 of module ChatHistory: 15
+  ||||||||line 108, col 40 to line 108, col 56 of module ChatHistory: 6
+  |||||||line 107, col 21 to line 107, col 47 of module ChatHistory: 12
+  ||||||line 108, col 61 to line 108, col 62 of module ChatHistory: 12
+  line 125, col 5 to line 125, col 42 of module ChatHistory: 12
+  |line 125, col 11 to line 125, col 42 of module ChatHistory: 12
+  ||line 125, col 12 to line 125, col 13 of module ChatHistory: 12
+  ||line 125, col 22 to line 125, col 41 of module ChatHistory: 12
+  ||line 125, col 29 to line 125, col 41 of module ChatHistory: 12
+  |||line 125, col 29 to line 125, col 30 of module ChatHistory: 12
+  |||line 125, col 37 to line 125, col 41 of module ChatHistory: 12
+  ||||line 109, col 15 to line 111, col 17 of module ChatHistory: 12
+  |||||line 109, col 18 to line 109, col 33 of module ChatHistory: 12
+  |||||line 111, col 16 to line 111, col 17 of module ChatHistory: 12:14
+  line 126, col 5 to line 126, col 31 of module ChatHistory: 12
+  |line 126, col 11 to line 126, col 31 of module ChatHistory: 12
+  ||line 126, col 12 to line 126, col 13 of module ChatHistory: 12
+  ||line 126, col 22 to line 126, col 30 of module ChatHistory: 12
+  ||line 126, col 29 to line 126, col 30 of module ChatHistory: 12
+  |||line 114, col 12 to line 114, col 31 of module ChatHistory: 12
+  ||||line 11, col 16 to line 11, col 66 of module ChatHistory: 12:24
+  |||||line 11, col 29 to line 11, col 65 of module ChatHistory: 24:72
+  ||||||line 11, col 42 to line 11, col 64 of module ChatHistory: 72
+  |||||||line 9, col 12 to line 9, col 69 of module ChatHistory: 72
+  ||||||||line 9, col 15 to line 9, col 20 of module ChatHistory: 72
+  ||||||||line 9, col 34 to line 9, col 69 of module ChatHistory: 72
+  |||||||||line 9, col 51 to line 9, col 69 of module ChatHistory: 75
+  ||||||||||line 9, col 64 to line 9, col 69 of module ChatHistory: 81
+  ||||||||||line 9, col 60 to line 9, col 60 of module ChatHistory: 75
+  |||||||||line 9, col 47 to line 9, col 47 of module ChatHistory: 72
+  |||||||line 11, col 47 to line 11, col 63 of module ChatHistory: 72:231
+  ||||||||line 11, col 48 to line 11, col 54 of module ChatHistory: 72
+  ||||||||line 11, col 56 to line 11, col 62 of module ChatHistory: 72
+  ||||||line 11, col 36 to line 11, col 36 of module ChatHistory: 24
+  |||||line 11, col 23 to line 11, col 23 of module ChatHistory: 12
+  ||||line 114, col 19 to line 114, col 23 of module ChatHistory: 12
+  ||||line 114, col 25 to line 114, col 30 of module ChatHistory: 12
+  line 127, col 5 to line 127, col 34 of module ChatHistory: 12
+  |line 127, col 11 to line 127, col 34 of module ChatHistory: 12
+  ||line 127, col 12 to line 127, col 13 of module ChatHistory: 12
+  ||line 127, col 22 to line 127, col 33 of module ChatHistory: 12
+  ||line 127, col 29 to line 127, col 33 of module ChatHistory: 12
+  |||line 116, col 15 to line 118, col 32 of module ChatHistory: 12:24
+  ||||line 116, col 28 to line 118, col 31 of module ChatHistory: 24
+  |||||line 116, col 31 to line 117, col 63 of module ChatHistory: 24
+  |||||line 118, col 27 to line 118, col 31 of module ChatHistory: 24
+  ||||||line 118, col 27 to line 118, col 28 of module ChatHistory: 24
+  |||||||line 115, col 12 to line 115, col 34 of module ChatHistory: 24
+  ||||||||line 11, col 16 to line 11, col 66 of module ChatHistory: 24
+  |||||||||line 11, col 29 to line 11, col 65 of module ChatHistory: 24:72
+  ||||||||||line 11, col 42 to line 11, col 64 of module ChatHistory: 72
+  |||||||||||line 9, col 12 to line 9, col 69 of module ChatHistory: 72
+  |||||||||||line 11, col 47 to line 11, col 63 of module ChatHistory: 72:216
+  ||||||||||||line 11, col 48 to line 11, col 54 of module ChatHistory: 72
+  ||||||||||||line 11, col 56 to line 11, col 62 of module ChatHistory: 72
+  ||||||||||line 11, col 36 to line 11, col 36 of module ChatHistory: 24
+  |||||||||line 11, col 23 to line 11, col 23 of module ChatHistory: 24
+  ||||||||line 115, col 19 to line 115, col 23 of module ChatHistory: 24
+  ||||||||line 115, col 25 to line 115, col 33 of module ChatHistory: 24
+  ||||||line 118, col 30 to line 118, col 30 of module ChatHistory: 24
+  ||||line 116, col 22 to line 116, col 22 of module ChatHistory: 12
+  line 128, col 5 to line 128, col 39 of module ChatHistory: 12
+  line 129, col 5 to line 129, col 22 of module ChatHistory: 12
+  line 130, col 5 to line 130, col 43 of module ChatHistory: 12
+  line 131, col 5 to line 131, col 82 of module ChatHistory: 12
+  line 133, col 62 to line 133, col 74 of module ChatHistory: 12
+  line 38, col 24 to line 38, col 26 of module Scenarios: 12
+  line 38, col 28 to line 38, col 30 of module Scenarios: 12
+  line 39, col 5 to line 39, col 14 of module Scenarios: 51
+  line 88, col 5 to line 88, col 37 of module ChatHistory: 0
+  line 89, col 5 to line 90, col 66 of module ChatHistory: 0
+  line 40, col 5 to line 40, col 17 of module Scenarios: 51
+  line 93, col 5 to line 93, col 25 of module ChatHistory: 0
+  line 94, col 5 to line 95, col 66 of module ChatHistory: 0
+  line 41, col 5 to line 41, col 13 of module Scenarios: 51
+  line 121, col 5 to line 121, col 46 of module ChatHistory: 0
+  line 122, col 5 to line 122, col 70 of module ChatHistory: 0
+  line 123, col 5 to line 123, col 31 of module ChatHistory: 0
+  line 124, col 5 to line 124, col 74 of module ChatHistory: 0
+  line 125, col 5 to line 125, col 42 of module ChatHistory: 0
+  line 126, col 5 to line 126, col 31 of module ChatHistory: 0
+  line 127, col 5 to line 127, col 34 of module ChatHistory: 0
+  line 128, col 5 to line 128, col 39 of module ChatHistory: 0
+  line 129, col 5 to line 129, col 22 of module ChatHistory: 0
+  line 130, col 5 to line 130, col 43 of module ChatHistory: 0
+  line 131, col 5 to line 131, col 82 of module ChatHistory: 0
+  line 42, col 5 to line 42, col 14 of module Scenarios: 51
+  line 97, col 19 to line 97, col 36 of module ChatHistory: 0
+  line 98, col 5 to line 99, col 66 of module ChatHistory: 0
+  line 43, col 5 to line 43, col 15 of module Scenarios: 51
+  line 136, col 5 to line 136, col 12 of module ChatHistory: 3
+  line 136, col 17 to line 136, col 31 of module ChatHistory: 6
+  |line 136, col 17 to line 136, col 28 of module ChatHistory: 3
+  |line 136, col 30 to line 136, col 31 of module ChatHistory: 3
+  line 136, col 36 to line 136, col 43 of module ChatHistory: 6
+  |line 136, col 36 to line 136, col 38 of module ChatHistory: 3
+  |line 136, col 42 to line 136, col 43 of module ChatHistory: 3
+  line 137, col 5 to line 137, col 60 of module ChatHistory: 6
+  |line 137, col 5 to line 137, col 7 of module ChatHistory: 3
+  |line 137, col 20 to line 137, col 59 of module ChatHistory: 3
+  line 138, col 5 to line 138, col 44 of module ChatHistory: 3
+  line 139, col 5 to line 140, col 61 of module ChatHistory: 3
+  line 43, col 31 to line 43, col 33 of module Scenarios: 3
+  line 43, col 35 to line 43, col 37 of module Scenarios: 3
+  line 44, col 5 to line 44, col 14 of module Scenarios: 48
+  line 142, col 5 to line 142, col 9 of module ChatHistory: 6
+  |line 142, col 5 to line 142, col 5 of module ChatHistory: 3
+  |line 142, col 9 to line 142, col 9 of module ChatHistory: 3
+  line 142, col 14 to line 142, col 22 of module ChatHistory: 3
+  line 142, col 27 to line 142, col 35 of module ChatHistory: 3
+  line 142, col 40 to line 142, col 51 of module ChatHistory: 3
+  line 143, col 5 to line 143, col 57 of module ChatHistory: 6
+  |line 143, col 5 to line 143, col 52 of module ChatHistory: 3
+  |line 143, col 56 to line 143, col 57 of module ChatHistory: 3
+  line 144, col 5 to line 144, col 90 of module ChatHistory: 3
+  line 145, col 5 to line 146, col 64 of module ChatHistory: 3
+  line 44, col 30 to line 44, col 32 of module Scenarios: 3
+  line 44, col 34 to line 44, col 36 of module Scenarios: 3
+  line 45, col 5 to line 45, col 16 of module Scenarios: 45
+  line 151, col 5 to line 151, col 13 of module ChatHistory: 2
+  |line 151, col 5 to line 151, col 10 of module ChatHistory: 3
+  |line 151, col 12 to line 151, col 12 of module ChatHistory: 3
+  line 151, col 18 to line 151, col 34 of module ChatHistory: 5
+  |line 151, col 18 to line 151, col 29 of module ChatHistory: 3
+  |line 151, col 33 to line 151, col 34 of module ChatHistory: 3
+  line 152, col 5 to line 152, col 43 of module ChatHistory: 5
+  |line 152, col 5 to line 152, col 16 of module ChatHistory: 3
+  |line 152, col 29 to line 152, col 42 of module ChatHistory: 3
+  line 153, col 5 to line 153, col 48 of module ChatHistory: 2
+  |line 153, col 14 to line 153, col 48 of module ChatHistory: 3
+  line 154, col 5 to line 154, col 43 of module ChatHistory: 2
+  |line 154, col 18 to line 154, col 43 of module ChatHistory: 3
+  line 155, col 5 to line 155, col 37 of module ChatHistory: 2
+  |line 155, col 15 to line 155, col 37 of module ChatHistory: 3
+  line 156, col 5 to line 156, col 52 of module ChatHistory: 2
+  |line 156, col 12 to line 156, col 51 of module ChatHistory: 3
+  line 157, col 5 to line 158, col 51 of module ChatHistory: 2
+  line 45, col 33 to line 45, col 35 of module Scenarios: 3
+  line 46, col 5 to line 46, col 12 of module Scenarios: 42
+  line 164, col 5 to line 164, col 14 of module ChatHistory: 6
+  line 164, col 20 to line 164, col 41 of module ChatHistory: 9
+  |line 164, col 20 to line 164, col 36 of module ChatHistory: 6
+  |line 164, col 40 to line 164, col 41 of module ChatHistory: 6
+  line 165, col 5 to line 165, col 42 of module ChatHistory: 9
+  line 166, col 5 to line 166, col 72 of module ChatHistory: 9
+  line 167, col 5 to line 167, col 68 of module ChatHistory: 9
+  line 168, col 5 to line 169, col 56 of module ChatHistory: 9
+  line 46, col 25 to line 46, col 27 of module Scenarios: 6
+  line 47, col 5 to line 47, col 22 of module Scenarios: 36
+  line 171, col 5 to line 171, col 65 of module ChatHistory: 6
+  line 172, col 5 to line 173, col 60 of module ChatHistory: 6
+  line 47, col 40 to line 47, col 42 of module Scenarios: 6
+  line 48, col 5 to line 48, col 16 of module Scenarios: 30
+  line 175, col 5 to line 175, col 68 of module ChatHistory: 6
+  line 176, col 5 to line 177, col 60 of module ChatHistory: 6
+  line 48, col 29 to line 48, col 31 of module Scenarios: 6
+  line 48, col 33 to line 48, col 35 of module Scenarios: 6
+  line 60, col 5 to line 60, col 16 of module ChatHistory: 24
+  line 61, col 6 to line 61, col 12 of module ChatHistory: 36
+  |line 61, col 6 to line 61, col 6 of module ChatHistory: 24
+  line 61, col 17 to line 61, col 24 of module ChatHistory: 24
+  line 62, col 10 to line 62, col 16 of module ChatHistory: 36
+  line 62, col 21 to line 62, col 39 of module ChatHistory: 48
+  |line 62, col 21 to line 62, col 21 of module ChatHistory: 24
+  |line 62, col 27 to line 62, col 39 of module ChatHistory: 24
+  ||line 62, col 28 to line 62, col 30 of module ChatHistory: 96
+  ||line 62, col 38 to line 62, col 38 of module ChatHistory: 24
+  line 62, col 57 to line 62, col 65 of module ChatHistory: 48
+  |line 62, col 57 to line 62, col 63 of module ChatHistory: 24
+  |line 62, col 65 to line 62, col 65 of module ChatHistory: 24
+  line 62, col 53 to line 62, col 53 of module ChatHistory: 24
+  line 63, col 10 to line 63, col 17 of module ChatHistory: 12
+  line 63, col 22 to line 63, col 25 of module ChatHistory: 6
+  line 64, col 10 to line 64, col 33 of module ChatHistory: 6
+  line 65, col 10 to line 65, col 18 of module ChatHistory: 6
+  line 65, col 23 to line 65, col 26 of module ChatHistory: 3
+  line 66, col 10 to line 66, col 85 of module ChatHistory: 3
+  line 67, col 10 to line 67, col 16 of module ChatHistory: 3
+  line 67, col 21 to line 67, col 30 of module ChatHistory: 6
+  |line 67, col 22 to line 67, col 30 of module ChatHistory: 3
+  ||line 20, col 14 to line 20, col 51 of module ChatHistory: 3
+  |||line 20, col 27 to line 20, col 51 of module ChatHistory: 9
+  |||line 20, col 23 to line 20, col 23 of module ChatHistory: 3
+  ||line 67, col 27 to line 67, col 27 of module ChatHistory: 3
+  ||line 67, col 29 to line 67, col 29 of module ChatHistory: 3
+  line 69, col 5 to line 69, col 22 of module ChatHistory: 36
+  |line 69, col 11 to line 69, col 22 of module ChatHistory: 36
+  ||line 69, col 18 to line 69, col 19 of module ChatHistory: 36
+  ||line 69, col 21 to line 69, col 21 of module ChatHistory: 36
+  |||line 56, col 11 to line 56, col 62 of module ChatHistory: 36
+  ||||line 23, col 2 to line 24, col 49 of module ChatHistory: 36
+  |||||line 23, col 3 to line 23, col 14 of module ChatHistory: 36
+  |||||line 23, col 17 to line 23, col 26 of module ChatHistory: 36
+  |||||line 23, col 29 to line 23, col 38 of module ChatHistory: 36
+  |||||line 23, col 41 to line 23, col 49 of module ChatHistory: 36
+  |||||line 23, col 52 to line 23, col 60 of module ChatHistory: 36
+  |||||line 24, col 3 to line 24, col 11 of module ChatHistory: 36
+  |||||line 24, col 14 to line 24, col 28 of module ChatHistory: 36
+  |||||line 24, col 39 to line 24, col 48 of module ChatHistory: 36
+  ||||||line 21, col 15 to line 21, col 63 of module ChatHistory: 36
+  |||||||line 21, col 19 to line 21, col 63 of module ChatHistory: 36
+  ||||||||line 21, col 31 to line 21, col 62 of module ChatHistory: 36
+  |||||||||line 21, col 48 to line 21, col 61 of module ChatHistory: 111
+  |||||||||line 21, col 38 to line 21, col 44 of module ChatHistory: 36
+  ||||||line 24, col 47 to line 24, col 47 of module ChatHistory: 30
+  ||||line 56, col 17 to line 56, col 17 of module ChatHistory: 36
+  ||||line 56, col 19 to line 56, col 19 of module ChatHistory: 36
+  ||||line 56, col 21 to line 56, col 21 of module ChatHistory: 36
+  ||||line 56, col 23 to line 56, col 47 of module ChatHistory: 36
+  |||||line 56, col 26 to line 56, col 32 of module ChatHistory: 36
+  |||||line 56, col 39 to line 56, col 39 of module ChatHistory: 24
+  |||||line 56, col 46 to line 56, col 47 of module ChatHistory: 12
+  ||||line 56, col 49 to line 56, col 50 of module ChatHistory: 36
+  |||||line 52, col 12 to line 54, col 56 of module ChatHistory: 36
+  ||||||line 52, col 15 to line 53, col 44 of module ChatHistory: 36
+  |||||||line 52, col 15 to line 52, col 60 of module ChatHistory: 36
+  ||||||||line 52, col 15 to line 52, col 45 of module ChatHistory: 36
+  |||||||||line 52, col 15 to line 52, col 21 of module ChatHistory: 36
+  |||||||||line 52, col 26 to line 52, col 45 of module ChatHistory: 24
+  ||||||||line 52, col 50 to line 52, col 60 of module ChatHistory: 12
+  ||||||line 54, col 17 to line 54, col 56 of module ChatHistory: 36
+  |||||||line 54, col 20 to line 54, col 27 of module ChatHistory: 36
+  |||||||line 54, col 34 to line 54, col 48 of module ChatHistory: 6
+  ||||||||line 54, col 34 to line 54, col 34 of module ChatHistory: 6
+  |||||||||line 51, col 11 to line 51, col 19 of module ChatHistory: 6
+  ||||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 6
+  |||||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 12
+  |||||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 6
+  ||||||||||line 51, col 16 to line 51, col 16 of module ChatHistory: 6
+  ||||||||||line 51, col 18 to line 51, col 18 of module ChatHistory: 6
+  ||||||||line 54, col 41 to line 54, col 48 of module ChatHistory: 6
+  |||||||line 54, col 55 to line 54, col 56 of module ChatHistory: 30
+  ||||line 56, col 52 to line 56, col 53 of module ChatHistory: 36
+  |||||line 55, col 12 to line 55, col 64 of module ChatHistory: 36
+  ||||||line 55, col 15 to line 55, col 23 of module ChatHistory: 36
+  ||||||line 55, col 30 to line 55, col 30 of module ChatHistory: 3
+  |||||||line 51, col 11 to line 51, col 19 of module ChatHistory: 3
+  ||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 3
+  |||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 9
+  |||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 3
+  ||||||||line 51, col 16 to line 51, col 16 of module ChatHistory: 3
+  ||||||||line 51, col 18 to line 51, col 18 of module ChatHistory: 3
+  ||||||line 55, col 37 to line 55, col 64 of module ChatHistory: 33
+  ||||line 56, col 55 to line 56, col 61 of module ChatHistory: 36
+  line 70, col 5 to line 70, col 43 of module ChatHistory: 36
+  |line 70, col 13 to line 70, col 43 of module ChatHistory: 36
+  ||line 70, col 14 to line 70, col 17 of module ChatHistory: 36
+  ||line 70, col 26 to line 70, col 42 of module ChatHistory: 36
+  ||line 70, col 33 to line 70, col 42 of module ChatHistory: 36
+  |||line 70, col 40 to line 70, col 42 of module ChatHistory: 36:686
+  ||||line 70, col 41 to line 70, col 41 of module ChatHistory: 36
+  line 71, col 5 to line 71, col 41 of module ChatHistory: 36
+  |line 71, col 11 to line 71, col 41 of module ChatHistory: 36
+  ||line 71, col 12 to line 71, col 13 of module ChatHistory: 36
+  ||line 71, col 22 to line 71, col 40 of module ChatHistory: 36
+  ||line 71, col 29 to line 71, col 40 of module ChatHistory: 36
+  |||line 71, col 36 to line 71, col 40 of module ChatHistory: 36
+  ||||line 71, col 36 to line 71, col 36 of module ChatHistory: 36
+  |||||line 56, col 11 to line 56, col 62 of module ChatHistory: 36
+  ||||||line 23, col 2 to line 24, col 49 of module ChatHistory: 36
+  |||||||line 23, col 3 to line 23, col 14 of module ChatHistory: 36
+  |||||||line 23, col 17 to line 23, col 26 of module ChatHistory: 36
+  |||||||line 23, col 29 to line 23, col 38 of module ChatHistory: 36
+  |||||||line 23, col 41 to line 23, col 49 of module ChatHistory: 36
+  |||||||line 23, col 52 to line 23, col 60 of module ChatHistory: 36
+  |||||||line 24, col 3 to line 24, col 11 of module ChatHistory: 36
+  |||||||line 24, col 14 to line 24, col 28 of module ChatHistory: 36
+  |||||||line 24, col 39 to line 24, col 48 of module ChatHistory: 36
+  ||||||||line 21, col 15 to line 21, col 63 of module ChatHistory: 36
+  |||||||||line 21, col 19 to line 21, col 63 of module ChatHistory: 36
+  ||||||||||line 21, col 31 to line 21, col 62 of module ChatHistory: 36
+  |||||||||||line 21, col 48 to line 21, col 61 of module ChatHistory: 111
+  |||||||||||line 21, col 38 to line 21, col 44 of module ChatHistory: 36
+  ||||||||line 24, col 47 to line 24, col 47 of module ChatHistory: 30
+  ||||||line 56, col 17 to line 56, col 17 of module ChatHistory: 36
+  ||||||line 56, col 19 to line 56, col 19 of module ChatHistory: 36
+  ||||||line 56, col 21 to line 56, col 21 of module ChatHistory: 36
+  ||||||line 56, col 23 to line 56, col 47 of module ChatHistory: 36
+  |||||||line 56, col 26 to line 56, col 32 of module ChatHistory: 36
+  |||||||line 56, col 39 to line 56, col 39 of module ChatHistory: 24
+  |||||||line 56, col 46 to line 56, col 47 of module ChatHistory: 12:12
+  ||||||line 56, col 49 to line 56, col 50 of module ChatHistory: 36
+  |||||||line 52, col 12 to line 54, col 56 of module ChatHistory: 36
+  ||||||||line 52, col 15 to line 53, col 44 of module ChatHistory: 36
+  |||||||||line 52, col 15 to line 52, col 60 of module ChatHistory: 36
+  ||||||||||line 52, col 15 to line 52, col 45 of module ChatHistory: 36
+  |||||||||||line 52, col 15 to line 52, col 21 of module ChatHistory: 36
+  |||||||||||line 52, col 26 to line 52, col 45 of module ChatHistory: 24
+  ||||||||||line 52, col 50 to line 52, col 60 of module ChatHistory: 12
+  ||||||||line 54, col 17 to line 54, col 56 of module ChatHistory: 36
+  |||||||||line 54, col 20 to line 54, col 27 of module ChatHistory: 36
+  |||||||||line 54, col 34 to line 54, col 48 of module ChatHistory: 6
+  ||||||||||line 54, col 34 to line 54, col 34 of module ChatHistory: 6
+  |||||||||||line 51, col 11 to line 51, col 19 of module ChatHistory: 6
+  ||||||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 6
+  |||||||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 12
+  |||||||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 6
+  ||||||||||||line 51, col 16 to line 51, col 16 of module ChatHistory: 6
+  ||||||||||||line 51, col 18 to line 51, col 18 of module ChatHistory: 6
+  ||||||||||line 54, col 41 to line 54, col 48 of module ChatHistory: 6
+  |||||||||line 54, col 55 to line 54, col 56 of module ChatHistory: 30
+  ||||||line 56, col 52 to line 56, col 53 of module ChatHistory: 36
+  |||||||line 55, col 12 to line 55, col 64 of module ChatHistory: 36
+  ||||||||line 55, col 15 to line 55, col 23 of module ChatHistory: 36
+  ||||||||line 55, col 30 to line 55, col 30 of module ChatHistory: 3
+  |||||||||line 51, col 11 to line 51, col 19 of module ChatHistory: 3
+  ||||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 3
+  |||||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 9
+  |||||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 3
+  ||||||||||line 51, col 16 to line 51, col 16 of module ChatHistory: 3
+  ||||||||||line 51, col 18 to line 51, col 18 of module ChatHistory: 3
+  ||||||||line 55, col 37 to line 55, col 64 of module ChatHistory: 33
+  ||||||line 56, col 55 to line 56, col 61 of module ChatHistory: 36
+  line 72, col 5 to line 72, col 38 of module ChatHistory: 36
+  |line 72, col 11 to line 72, col 38 of module ChatHistory: 36
+  ||line 72, col 12 to line 72, col 13 of module ChatHistory: 36
+  ||line 72, col 22 to line 72, col 37 of module ChatHistory: 36
+  ||line 72, col 29 to line 72, col 37 of module ChatHistory: 36
+  |||line 72, col 36 to line 72, col 37 of module ChatHistory: 36
+  ||||line 58, col 12 to line 58, col 55 of module ChatHistory: 36
+  |||||line 58, col 15 to line 58, col 39 of module ChatHistory: 36
+  |||||line 58, col 54 to line 58, col 55 of module ChatHistory: 36
+  ||||||line 52, col 12 to line 54, col 56 of module ChatHistory: 36
+  |||||||line 52, col 15 to line 53, col 44 of module ChatHistory: 36
+  ||||||||line 52, col 15 to line 52, col 60 of module ChatHistory: 36
+  |||||||||line 52, col 15 to line 52, col 45 of module ChatHistory: 36
+  ||||||||||line 52, col 15 to line 52, col 21 of module ChatHistory: 36
+  ||||||||||line 52, col 26 to line 52, col 45 of module ChatHistory: 24
+  |||||||||line 52, col 50 to line 52, col 60 of module ChatHistory: 12
+  |||||||line 54, col 17 to line 54, col 56 of module ChatHistory: 36
+  ||||||||line 54, col 20 to line 54, col 27 of module ChatHistory: 36
+  ||||||||line 54, col 34 to line 54, col 48 of module ChatHistory: 6
+  |||||||||line 54, col 34 to line 54, col 34 of module ChatHistory: 6
+  ||||||||||line 51, col 11 to line 51, col 19 of module ChatHistory: 6
+  |||||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 6:11
+  ||||||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 12
+  ||||||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 6
+  |||||||||||line 51, col 16 to line 51, col 16 of module ChatHistory: 6
+  |||||||||||line 51, col 18 to line 51, col 18 of module ChatHistory: 6
+  |||||||||line 54, col 41 to line 54, col 48 of module ChatHistory: 6
+  ||||||||line 54, col 55 to line 54, col 56 of module ChatHistory: 30:78
+  line 73, col 5 to line 73, col 38 of module ChatHistory: 36
+  |line 73, col 11 to line 73, col 38 of module ChatHistory: 36
+  ||line 73, col 12 to line 73, col 13 of module ChatHistory: 36
+  ||line 73, col 22 to line 73, col 37 of module ChatHistory: 36
+  ||line 73, col 29 to line 73, col 37 of module ChatHistory: 36
+  |||line 73, col 36 to line 73, col 37 of module ChatHistory: 36
+  ||||line 55, col 12 to line 55, col 64 of module ChatHistory: 36
+  |||||line 55, col 15 to line 55, col 23 of module ChatHistory: 36
+  |||||line 55, col 30 to line 55, col 30 of module ChatHistory: 3
+  ||||||line 51, col 11 to line 51, col 19 of module ChatHistory: 3
+  |||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 3:6
+  ||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 9
+  ||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 3
+  |||||||line 51, col 16 to line 51, col 16 of module ChatHistory: 3
+  |||||||line 51, col 18 to line 51, col 18 of module ChatHistory: 3
+  |||||line 55, col 37 to line 55, col 64 of module ChatHistory: 33
+  ||||||line 55, col 40 to line 55, col 49 of module ChatHistory: 33
+  ||||||line 55, col 63 to line 55, col 64 of module ChatHistory: 33:82
+  line 74, col 5 to line 74, col 64 of module ChatHistory: 36
+  |line 74, col 11 to line 74, col 64 of module ChatHistory: 36
+  ||line 74, col 14 to line 74, col 20 of module ChatHistory: 36
+  ||line 74, col 27 to line 74, col 56 of module ChatHistory: 3
+  |||line 74, col 28 to line 74, col 29 of module ChatHistory: 3
+  |||line 74, col 38 to line 74, col 55 of module ChatHistory: 3
+  |||line 74, col 51 to line 74, col 55 of module ChatHistory: 3
+  ||||line 74, col 51 to line 74, col 51 of module ChatHistory: 3
+  |||||line 56, col 11 to line 56, col 62 of module ChatHistory: 3
+  ||||||line 23, col 2 to line 24, col 49 of module ChatHistory: 3
+  |||||||line 23, col 3 to line 23, col 14 of module ChatHistory: 3
+  |||||||line 23, col 17 to line 23, col 26 of module ChatHistory: 3
+  |||||||line 23, col 29 to line 23, col 38 of module ChatHistory: 3
+  |||||||line 23, col 41 to line 23, col 49 of module ChatHistory: 3
+  |||||||line 23, col 52 to line 23, col 60 of module ChatHistory: 3
+  |||||||line 24, col 3 to line 24, col 11 of module ChatHistory: 3
+  |||||||line 24, col 14 to line 24, col 28 of module ChatHistory: 3
+  |||||||line 24, col 39 to line 24, col 48 of module ChatHistory: 3
+  ||||||||line 21, col 15 to line 21, col 63 of module ChatHistory: 3
+  |||||||||line 21, col 19 to line 21, col 63 of module ChatHistory: 3
+  ||||||||||line 21, col 31 to line 21, col 62 of module ChatHistory: 3
+  |||||||||||line 21, col 48 to line 21, col 61 of module ChatHistory: 15
+  |||||||||||line 21, col 38 to line 21, col 44 of module ChatHistory: 3
+  ||||||||line 24, col 47 to line 24, col 47 of module ChatHistory: 3
+  ||||||line 56, col 17 to line 56, col 17 of module ChatHistory: 3
+  ||||||line 56, col 19 to line 56, col 19 of module ChatHistory: 3
+  ||||||line 56, col 21 to line 56, col 21 of module ChatHistory: 3
+  ||||||line 56, col 23 to line 56, col 47 of module ChatHistory: 3
+  ||||||line 56, col 49 to line 56, col 50 of module ChatHistory: 3
+  ||||||line 56, col 52 to line 56, col 53 of module ChatHistory: 3
+  ||||||line 56, col 55 to line 56, col 61 of module ChatHistory: 3
+  ||line 74, col 63 to line 74, col 64 of module ChatHistory: 33
+  line 75, col 5 to line 75, col 69 of module ChatHistory: 36
+  line 76, col 5 to line 77, col 75 of module ChatHistory: 36
+  |line 76, col 15 to line 77, col 75 of module ChatHistory: 36
+  ||line 76, col 16 to line 76, col 21 of module ChatHistory: 36
+  ||line 76, col 30 to line 77, col 74 of module ChatHistory: 36
+  ||line 76, col 37 to line 77, col 74 of module ChatHistory: 36
+  |||line 76, col 40 to line 76, col 47 of module ChatHistory: 36
+  |||line 76, col 54 to line 76, col 54 of module ChatHistory: 6
+  |||line 77, col 46 to line 77, col 74 of module ChatHistory: 30
+  line 78, col 5 to line 78, col 45 of module ChatHistory: 36
+  |line 78, col 13 to line 78, col 45 of module ChatHistory: 36
+  ||line 78, col 14 to line 78, col 17 of module ChatHistory: 36
+  ||line 78, col 26 to line 78, col 44 of module ChatHistory: 36
+  ||line 78, col 33 to line 78, col 44 of module ChatHistory: 36
+  |||line 78, col 40 to line 78, col 44 of module ChatHistory: 36
+  ||||line 78, col 40 to line 78, col 40 of module ChatHistory: 36
+  |||||line 56, col 11 to line 56, col 62 of module ChatHistory: 36
+  ||||||line 23, col 2 to line 24, col 49 of module ChatHistory: 36
+  |||||||line 23, col 3 to line 23, col 14 of module ChatHistory: 36
+  |||||||line 23, col 17 to line 23, col 26 of module ChatHistory: 36
+  |||||||line 23, col 29 to line 23, col 38 of module ChatHistory: 36
+  |||||||line 23, col 41 to line 23, col 49 of module ChatHistory: 36
+  |||||||line 23, col 52 to line 23, col 60 of module ChatHistory: 36
+  |||||||line 24, col 3 to line 24, col 11 of module ChatHistory: 36
+  |||||||line 24, col 14 to line 24, col 28 of module ChatHistory: 36
+  |||||||line 24, col 39 to line 24, col 48 of module ChatHistory: 36
+  ||||||||line 21, col 15 to line 21, col 63 of module ChatHistory: 36
+  |||||||||line 21, col 19 to line 21, col 63 of module ChatHistory: 36
+  ||||||||||line 21, col 31 to line 21, col 62 of module ChatHistory: 36
+  |||||||||||line 21, col 48 to line 21, col 61 of module ChatHistory: 111
+  |||||||||||line 21, col 38 to line 21, col 44 of module ChatHistory: 36
+  ||||||||line 24, col 47 to line 24, col 47 of module ChatHistory: 30
+  ||||||line 56, col 17 to line 56, col 17 of module ChatHistory: 36
+  ||||||line 56, col 19 to line 56, col 19 of module ChatHistory: 36
+  ||||||line 56, col 21 to line 56, col 21 of module ChatHistory: 36
+  ||||||line 56, col 23 to line 56, col 47 of module ChatHistory: 36
+  |||||||line 56, col 26 to line 56, col 32 of module ChatHistory: 36
+  |||||||line 56, col 39 to line 56, col 39 of module ChatHistory: 24
+  |||||||line 56, col 46 to line 56, col 47 of module ChatHistory: 12:14
+  ||||||line 56, col 49 to line 56, col 50 of module ChatHistory: 36
+  |||||||line 52, col 12 to line 54, col 56 of module ChatHistory: 36
+  ||||||||line 52, col 15 to line 53, col 44 of module ChatHistory: 36
+  |||||||||line 52, col 15 to line 52, col 60 of module ChatHistory: 36
+  ||||||||||line 52, col 15 to line 52, col 45 of module ChatHistory: 36
+  |||||||||||line 52, col 15 to line 52, col 21 of module ChatHistory: 36
+  |||||||||||line 52, col 26 to line 52, col 45 of module ChatHistory: 24
+  ||||||||||line 52, col 50 to line 52, col 60 of module ChatHistory: 12
+  ||||||||line 54, col 17 to line 54, col 56 of module ChatHistory: 36
+  |||||||||line 54, col 20 to line 54, col 27 of module ChatHistory: 36
+  |||||||||line 54, col 34 to line 54, col 48 of module ChatHistory: 6
+  ||||||||||line 54, col 34 to line 54, col 34 of module ChatHistory: 6
+  |||||||||||line 51, col 11 to line 51, col 19 of module ChatHistory: 6
+  ||||||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 6
+  |||||||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 12
+  |||||||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 6
+  ||||||||||||line 51, col 16 to line 51, col 16 of module ChatHistory: 6
+  ||||||||||||line 51, col 18 to line 51, col 18 of module ChatHistory: 6
+  ||||||||||line 54, col 41 to line 54, col 48 of module ChatHistory: 6
+  |||||||||line 54, col 55 to line 54, col 56 of module ChatHistory: 30
+  ||||||line 56, col 52 to line 56, col 53 of module ChatHistory: 36
+  |||||||line 55, col 12 to line 55, col 64 of module ChatHistory: 36
+  ||||||||line 55, col 15 to line 55, col 23 of module ChatHistory: 36
+  ||||||||line 55, col 30 to line 55, col 30 of module ChatHistory: 3
+  |||||||||line 51, col 11 to line 51, col 19 of module ChatHistory: 3
+  ||||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 3
+  |||||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 9
+  |||||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 3
+  ||||||||||line 51, col 16 to line 51, col 16 of module ChatHistory: 3
+  ||||||||||line 51, col 18 to line 51, col 18 of module ChatHistory: 3
+  ||||||||line 55, col 37 to line 55, col 64 of module ChatHistory: 33
+  ||||||line 56, col 55 to line 56, col 61 of module ChatHistory: 36
+  line 79, col 5 to line 79, col 43 of module ChatHistory: 36
+  line 80, col 5 to line 80, col 16 of module ChatHistory: 36
+  line 81, col 5 to line 81, col 77 of module ChatHistory: 36
+  line 49, col 20 to line 49, col 22 of module Scenarios: 24
+  line 49, col 24 to line 49, col 26 of module Scenarios: 24
+  line 49, col 28 to line 49, col 30 of module Scenarios: 24
+  line 49, col 32 to line 49, col 34 of module Scenarios: 12
+  line 15, col 20 to line 15, col 36 of module AuditLifecycle: 63
+  line 16, col 17 to line 16, col 26 of module AuditLifecycle: 77
+  |line 16, col 23 to line 16, col 26 of module AuditLifecycle: 78
+<AuditSafety line 19, col 1 to line 19, col 11 of module AuditLifecycle>
+  line 19, col 16 to line 26, col 37 of module AuditLifecycle: 22
+  |line 19, col 16 to line 21, col 63 of module AuditLifecycle: 22
+  ||line 19, col 16 to line 20, col 64 of module AuditLifecycle: 22
+  |||line 19, col 16 to line 19, col 22 of module AuditLifecycle: 22
+  ||||line 224, col 12 to line 225, col 69 of module ChatHistory: 22
+  |||||line 224, col 12 to line 225, col 63 of module ChatHistory: 22
+  ||||||line 224, col 12 to line 225, col 45 of module ChatHistory: 22
+  |||||||line 224, col 12 to line 225, col 30 of module ChatHistory: 22
+  ||||||||line 224, col 12 to line 224, col 61 of module ChatHistory: 22
+  |||||||||line 224, col 12 to line 224, col 47 of module ChatHistory: 22
+  ||||||||||line 224, col 12 to line 224, col 31 of module ChatHistory: 22
+  |||||||||||line 224, col 12 to line 224, col 17 of module ChatHistory: 22
+  ||||||||||||line 204, col 11 to line 208, col 72 of module ChatHistory: 22
+  |||||||||||||line 204, col 14 to line 204, col 68 of module ChatHistory: 22
+  |||||||||||||line 205, col 14 to line 205, col 68 of module ChatHistory: 22
+  ||||||||||||||line 205, col 14 to line 205, col 35 of module ChatHistory: 22
+  ||||||||||||||line 205, col 40 to line 205, col 68 of module ChatHistory: 22
+  |||||||||||||||line 205, col 40 to line 205, col 45 of module ChatHistory: 22
+  |||||||||||||||line 205, col 51 to line 205, col 68 of module ChatHistory: 22
+  ||||||||||||||||line 205, col 52 to line 205, col 52 of module ChatHistory: 22
+  ||||||||||||||||line 205, col 57 to line 205, col 67 of module ChatHistory: 22
+  |||||||||||||||||line 205, col 57 to line 205, col 57 of module ChatHistory: 22
+  |||||||||||||||||line 205, col 62 to line 205, col 67 of module ChatHistory: 22:44
+  ||||||||||||||||||line 205, col 63 to line 205, col 66 of module ChatHistory: 22
+  |||||||||||||line 206, col 14 to line 206, col 43 of module ChatHistory: 22
+  |||||||||||||line 207, col 14 to line 207, col 66 of module ChatHistory: 22
+  |||||||||||||line 208, col 14 to line 208, col 72 of module ChatHistory: 22
+  ||||||||||||||line 208, col 27 to line 208, col 72 of module ChatHistory: 66
+  ||||||||||||||line 208, col 23 to line 208, col 23 of module ChatHistory: 22
+  |||||||||||line 224, col 22 to line 224, col 31 of module ChatHistory: 22
+  ||||||||||||line 209, col 15 to line 215, col 46 of module ChatHistory: 22
+  |||||||||||||line 210, col 2 to line 215, col 46 of module ChatHistory: 66
+  ||||||||||||||line 210, col 5 to line 210, col 35 of module ChatHistory: 66
+  |||||||||||||||line 210, col 5 to line 210, col 9 of module ChatHistory: 66
+  |||||||||||||||line 210, col 13 to line 210, col 35 of module ChatHistory: 66
+  ||||||||||||||||line 25, col 18 to line 25, col 43 of module ChatHistory: 66
+  |||||||||||||||||line 25, col 24 to line 25, col 43 of module ChatHistory: 66
+  ||||||||||||||||||line 25, col 25 to line 25, col 32 of module ChatHistory: 191
+  ||||||||||||||||||line 25, col 42 to line 25, col 42 of module ChatHistory: 66
+  ||||||||||||||||line 210, col 19 to line 210, col 20 of module ChatHistory: 59
+  ||||||||||||||||line 210, col 22 to line 210, col 28 of module ChatHistory: 66
+  ||||||||||||||line 211, col 5 to line 211, col 35 of module ChatHistory: 66
+  |||||||||||||||line 211, col 5 to line 211, col 9 of module ChatHistory: 66
+  |||||||||||||||line 211, col 13 to line 211, col 35 of module ChatHistory: 66
+  ||||||||||||||||line 25, col 18 to line 25, col 43 of module ChatHistory: 66
+  |||||||||||||||||line 25, col 24 to line 25, col 43 of module ChatHistory: 66
+  ||||||||||||||||||line 25, col 25 to line 25, col 32 of module ChatHistory: 191
+  ||||||||||||||||||line 25, col 42 to line 25, col 42 of module ChatHistory: 66
+  ||||||||||||||||line 211, col 19 to line 211, col 20 of module ChatHistory: 59
+  ||||||||||||||||line 211, col 22 to line 211, col 28 of module ChatHistory: 66
+  ||||||||||||||line 212, col 5 to line 212, col 35 of module ChatHistory: 66
+  |||||||||||||||line 212, col 5 to line 212, col 9 of module ChatHistory: 66
+  |||||||||||||||line 212, col 13 to line 212, col 35 of module ChatHistory: 66
+  ||||||||||||||||line 25, col 18 to line 25, col 43 of module ChatHistory: 66
+  |||||||||||||||||line 25, col 24 to line 25, col 43 of module ChatHistory: 66
+  ||||||||||||||||||line 25, col 25 to line 25, col 32 of module ChatHistory: 191
+  ||||||||||||||||||line 25, col 42 to line 25, col 42 of module ChatHistory: 66
+  ||||||||||||||||line 212, col 19 to line 212, col 20 of module ChatHistory: 59
+  ||||||||||||||||line 212, col 22 to line 212, col 28 of module ChatHistory: 66
+  ||||||||||||||line 213, col 5 to line 214, col 63 of module ChatHistory: 66
+  |||||||||||||||line 213, col 27 to line 214, col 63 of module ChatHistory: 396
+  ||||||||||||||||line 213, col 27 to line 213, col 56 of module ChatHistory: 396
+  |||||||||||||||||line 213, col 27 to line 213, col 37 of module ChatHistory: 396
+  |||||||||||||||||line 213, col 39 to line 213, col 56 of module ChatHistory: 396
+  ||||||||||||||||||line 26, col 17 to line 27, col 74 of module ChatHistory: 396
+  |||||||||||||||||||line 9, col 12 to line 9, col 69 of module ChatHistory: 396
+  ||||||||||||||||||||line 9, col 15 to line 9, col 20 of module ChatHistory: 396
+  ||||||||||||||||||||line 9, col 34 to line 9, col 69 of module ChatHistory: 16
+  |||||||||||||||||||line 26, col 22 to line 27, col 73 of module ChatHistory: 396:48
+  ||||||||||||||||||||line 26, col 23 to line 26, col 31 of module ChatHistory: 16
+  ||||||||||||||||||||line 26, col 41 to line 27, col 72 of module ChatHistory: 396:412
+  |||||||||||||||||||||line 26, col 52 to line 27, col 71 of module ChatHistory: 1146
+  ||||||||||||||||||||||line 26, col 52 to line 27, col 53 of module ChatHistory: 1146
+  |||||||||||||||||||||||line 26, col 52 to line 26, col 67 of module ChatHistory: 1146
+  |||||||||||||||||||||||line 27, col 42 to line 27, col 53 of module ChatHistory: 96
+  ||||||||||||||||||||||line 27, col 58 to line 27, col 71 of module ChatHistory: 48
+  |||||||||||||||||||||line 26, col 48 to line 26, col 48 of module ChatHistory: 396
+  ||||||||||||||||||line 213, col 42 to line 213, col 43 of module ChatHistory: 354
+  ||||||||||||||||||line 213, col 45 to line 213, col 51 of module ChatHistory: 396
+  ||||||||||||||||||line 213, col 53 to line 213, col 53 of module ChatHistory: 96
+  ||||||||||||||||||line 213, col 55 to line 213, col 55 of module ChatHistory: 48
+  ||||||||||||||||line 214, col 34 to line 214, col 63 of module ChatHistory: 396
+  |||||||||||||||||line 214, col 34 to line 214, col 44 of module ChatHistory: 396
+  |||||||||||||||||line 214, col 46 to line 214, col 63 of module ChatHistory: 396
+  ||||||||||||||||||line 28, col 17 to line 31, col 45 of module ChatHistory: 396
+  |||||||||||||||||||line 9, col 12 to line 9, col 69 of module ChatHistory: 396
+  |||||||||||||||||||line 28, col 22 to line 31, col 44 of module ChatHistory: 396
+  ||||||||||||||||||||line 28, col 41 to line 31, col 43 of module ChatHistory: 396:396
+  |||||||||||||||||||||line 28, col 52 to line 31, col 42 of module ChatHistory: 1146
+  ||||||||||||||||||||||line 28, col 52 to line 29, col 35 of module ChatHistory: 1146
+  |||||||||||||||||||||||line 28, col 52 to line 29, col 17 of module ChatHistory: 1146
+  ||||||||||||||||||||||||line 28, col 52 to line 28, col 67 of module ChatHistory: 1146
+  ||||||||||||||||||||||||line 29, col 6 to line 29, col 17 of module ChatHistory: 96
+  |||||||||||||||||||||||line 29, col 22 to line 29, col 35 of module ChatHistory: 48
+  ||||||||||||||||||||||line 30, col 6 to line 31, col 42 of module ChatHistory: 16
+  |||||||||||||||||||||||line 30, col 19 to line 31, col 42 of module ChatHistory: 108
+  |||||||||||||||||||||||line 30, col 15 to line 30, col 15 of module ChatHistory: 16
+  |||||||||||||||||||||line 28, col 48 to line 28, col 48 of module ChatHistory: 396
+  ||||||||||||||||||line 214, col 49 to line 214, col 50 of module ChatHistory: 354
+  ||||||||||||||||||line 214, col 52 to line 214, col 58 of module ChatHistory: 396
+  ||||||||||||||||||line 214, col 60 to line 214, col 60 of module ChatHistory: 96
+  ||||||||||||||||||line 214, col 62 to line 214, col 62 of module ChatHistory: 48
+  |||||||||||||||line 213, col 14 to line 213, col 14 of module ChatHistory: 66
+  |||||||||||||||line 213, col 23 to line 213, col 23 of module ChatHistory: 66
+  ||||||||||||||line 215, col 5 to line 215, col 46 of module ChatHistory: 66
+  |||||||||||||||line 215, col 18 to line 215, col 46 of module ChatHistory: 132
+  ||||||||||||||||line 215, col 18 to line 215, col 26 of module ChatHistory: 132
+  |||||||||||||||||line 20, col 14 to line 20, col 51 of module ChatHistory: 132
+  ||||||||||||||||||line 20, col 27 to line 20, col 51 of module ChatHistory: 380
+  ||||||||||||||||||line 20, col 23 to line 20, col 23 of module ChatHistory: 132
+  |||||||||||||||||line 215, col 23 to line 215, col 23 of module ChatHistory: 132
+  |||||||||||||||||line 215, col 25 to line 215, col 25 of module ChatHistory: 132
+  ||||||||||||||||line 215, col 28 to line 215, col 46 of module ChatHistory: 132
+  |||||||||||||||||line 32, col 18 to line 34, col 45 of module ChatHistory: 132
+  ||||||||||||||||||line 32, col 31 to line 34, col 45 of module ChatHistory: 370
+  |||||||||||||||||||line 32, col 31 to line 32, col 62 of module ChatHistory: 370
+  ||||||||||||||||||||line 32, col 31 to line 32, col 46 of module ChatHistory: 370
+  ||||||||||||||||||||line 32, col 51 to line 32, col 62 of module ChatHistory: 32
+  |||||||||||||||||||line 33, col 6 to line 34, col 45 of module ChatHistory: 16
+  ||||||||||||||||||||line 33, col 7 to line 34, col 45 of module ChatHistory: 16
+  |||||||||||||||||||||line 33, col 20 to line 34, col 45 of module ChatHistory: 108
+  |||||||||||||||||||||line 33, col 16 to line 33, col 16 of module ChatHistory: 16
+  ||||||||||||||||||line 32, col 27 to line 32, col 27 of module ChatHistory: 132
+  |||||||||||||||||line 215, col 34 to line 215, col 35 of module ChatHistory: 118
+  |||||||||||||||||line 215, col 37 to line 215, col 43 of module ChatHistory: 132
+  |||||||||||||||||line 215, col 45 to line 215, col 45 of module ChatHistory: 32
+  |||||||||||||||line 215, col 14 to line 215, col 14 of module ChatHistory: 66
+  |||||||||||||line 209, col 24 to line 209, col 24 of module ChatHistory: 22
+  ||||||||||line 224, col 36 to line 224, col 47 of module ChatHistory: 22
+  |||||||||||line 216, col 17 to line 216, col 79 of module ChatHistory: 22
+  ||||||||||||line 216, col 30 to line 216, col 79 of module ChatHistory: 66
+  |||||||||||||line 216, col 49 to line 216, col 79 of module ChatHistory: 191
+  |||||||||||||line 216, col 39 to line 216, col 45 of module ChatHistory: 66
+  ||||||||||||line 216, col 26 to line 216, col 26 of module ChatHistory: 22
+  |||||||||line 224, col 52 to line 224, col 61 of module ChatHistory: 22
+  ||||||||||line 217, col 15 to line 217, col 69 of module ChatHistory: 22
+  |||||||||||line 217, col 28 to line 217, col 69 of module ChatHistory: 66
+  ||||||||||||line 217, col 28 to line 217, col 43 of module ChatHistory: 66
+  ||||||||||||line 217, col 48 to line 217, col 69 of module ChatHistory: 14
+  |||||||||||||line 217, col 48 to line 217, col 66 of module ChatHistory: 14
+  ||||||||||||||line 19, col 16 to line 19, col 48 of module ChatHistory: 14
+  |||||||||||||||line 19, col 17 to line 19, col 39 of module ChatHistory: 14
+  ||||||||||||||||line 19, col 17 to line 19, col 25 of module ChatHistory: 14
+  |||||||||||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 14
+  ||||||||||||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 20
+  ||||||||||||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 14
+  |||||||||||||||||line 19, col 22 to line 19, col 22 of module ChatHistory: 14
+  |||||||||||||||||line 19, col 24 to line 19, col 24 of module ChatHistory: 14
+  ||||||||||||||||line 19, col 32 to line 19, col 39 of module ChatHistory: 14
+  |||||||||||||||line 19, col 44 to line 19, col 48 of module ChatHistory: 14
+  ||||||||||||||line 217, col 55 to line 217, col 55 of module ChatHistory: 14
+  ||||||||||||||line 217, col 57 to line 217, col 65 of module ChatHistory: 14
+  |||||||||||||line 217, col 68 to line 217, col 69 of module ChatHistory: 14
+  |||||||||||line 217, col 24 to line 217, col 24 of module ChatHistory: 22
+  ||||||||line 225, col 15 to line 225, col 30 of module ChatHistory: 22
+  |||||||||line 218, col 21 to line 219, col 58 of module ChatHistory: 22
+  ||||||||||line 218, col 22 to line 218, col 70 of module ChatHistory: 22
+  |||||||||||line 218, col 22 to line 218, col 44 of module ChatHistory: 22
+  ||||||||||||line 25, col 18 to line 25, col 43 of module ChatHistory: 22
+  |||||||||||||line 25, col 24 to line 25, col 43 of module ChatHistory: 22:67
+  ||||||||||||||line 25, col 25 to line 25, col 32 of module ChatHistory: 111
+  ||||||||||||||line 25, col 42 to line 25, col 42 of module ChatHistory: 22
+  ||||||||||||line 218, col 28 to line 218, col 29 of module ChatHistory: 21
+  ||||||||||||line 218, col 31 to line 218, col 37 of module ChatHistory: 22
+  |||||||||||line 218, col 48 to line 218, col 70 of module ChatHistory: 22
+  ||||||||||||line 25, col 18 to line 25, col 43 of module ChatHistory: 22
+  |||||||||||||line 25, col 24 to line 25, col 43 of module ChatHistory: 22
+  ||||||||||||||line 25, col 25 to line 25, col 32 of module ChatHistory: 111
+  ||||||||||||||line 25, col 42 to line 25, col 42 of module ChatHistory: 22
+  ||||||||||||line 218, col 54 to line 218, col 55 of module ChatHistory: 21
+  ||||||||||||line 218, col 57 to line 218, col 63 of module ChatHistory: 22
+  ||||||||||line 219, col 36 to line 219, col 58 of module ChatHistory: 22
+  |||||||||||line 219, col 42 to line 219, col 58 of module ChatHistory: 22
+  ||||||||||||line 219, col 43 to line 219, col 49 of module ChatHistory: 66
+  ||||||||||||line 219, col 57 to line 219, col 57 of module ChatHistory: 22
+  |||||||line 225, col 35 to line 225, col 45 of module ChatHistory: 22
+  ||||||||line 220, col 16 to line 221, col 83 of module ChatHistory: 22
+  |||||||||line 220, col 31 to line 221, col 83 of module ChatHistory: 198
+  ||||||||||line 220, col 31 to line 220, col 45 of module ChatHistory: 198
+  ||||||||||line 221, col 15 to line 221, col 83 of module ChatHistory: 76
+  |||||||||line 220, col 27 to line 220, col 27 of module ChatHistory: 22
+  ||||||line 225, col 50 to line 225, col 63 of module ChatHistory: 22
+  |||||||line 222, col 19 to line 223, col 71 of module ChatHistory: 22
+  ||||||||line 222, col 32 to line 223, col 71 of module ChatHistory: 66
+  |||||||||line 222, col 32 to line 223, col 66 of module ChatHistory: 66
+  ||||||||||line 222, col 33 to line 222, col 57 of module ChatHistory: 66
+  |||||||||||line 222, col 39 to line 222, col 57 of module ChatHistory: 66
+  ||||||||||||line 222, col 40 to line 222, col 48 of module ChatHistory: 132
+  |||||||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 132
+  ||||||||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 200
+  ||||||||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 132
+  |||||||||||||line 222, col 45 to line 222, col 45 of module ChatHistory: 132
+  |||||||||||||line 222, col 47 to line 222, col 47 of module ChatHistory: 118
+  ||||||||||||line 222, col 56 to line 222, col 56 of module ChatHistory: 66
+  ||||||||||line 223, col 44 to line 223, col 66 of module ChatHistory: 66
+  |||||||||||line 25, col 18 to line 25, col 43 of module ChatHistory: 66
+  ||||||||||||line 25, col 24 to line 25, col 43 of module ChatHistory: 66
+  |||||||||||||line 25, col 25 to line 25, col 32 of module ChatHistory: 191
+  |||||||||||||line 25, col 42 to line 25, col 42 of module ChatHistory: 66
+  |||||||||||line 223, col 50 to line 223, col 51 of module ChatHistory: 59
+  |||||||||||line 223, col 53 to line 223, col 59 of module ChatHistory: 66
+  |||||||||line 223, col 70 to line 223, col 71 of module ChatHistory: 66
+  ||||||||line 222, col 28 to line 222, col 28 of module ChatHistory: 22
+  |||||line 225, col 68 to line 225, col 69 of module ChatHistory: 22
+  |||line 20, col 6 to line 20, col 63 of module AuditLifecycle: 21
+  ||||line 20, col 6 to line 20, col 9 of module AuditLifecycle: 21
+  ||||line 20, col 14 to line 20, col 63 of module AuditLifecycle: 1
+  ||line 21, col 6 to line 21, col 62 of module AuditLifecycle: 21
+  |||line 21, col 6 to line 21, col 10 of module AuditLifecycle: 21
+  |||line 21, col 15 to line 21, col 62 of module AuditLifecycle: 1
+  |line 22, col 6 to line 26, col 36 of module AuditLifecycle: 21
+End of statistics.
+27 states generated, 22 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 22.
+Finished in 01s at (2026-12-03 17:46:11)

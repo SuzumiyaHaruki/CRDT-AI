@@ -1,0 +1,418 @@
+[
+  {
+    "label": "core_small_05",
+    "module": "ChatHistory.tla",
+    "config": "ChatHistory.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "core_three_02",
+    "module": "ChatHistory.tla",
+    "config": "ChatHistoryThree.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "2"
+    ]
+  },
+  {
+    "label": "single_replica_01",
+    "module": "ChatHistory.tla",
+    "config": "SingleReplica.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "reminder_compression_01",
+    "module": "ReminderCompression.tla",
+    "config": "ReminderCompression.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "2"
+    ]
+  },
+  {
+    "label": "patches_02",
+    "module": "PatchTransfer.tla",
+    "config": "PatchTransfer.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "sessions_03",
+    "module": "SessionSafety.tla",
+    "config": "SessionSafety.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "initialization_02",
+    "module": "Initialization.tla",
+    "config": "Initialization.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "initialization_zero_01",
+    "module": "Initialization.tla",
+    "config": "InitializationZero.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "transfer_live_02",
+    "module": "FixedTransfer.tla",
+    "config": "FixedTransfer.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "transfer_absent_01",
+    "module": "FixedTransfer.tla",
+    "config": "AbsentTransfer.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "transfer_four_01",
+    "module": "FixedTransfer.tla",
+    "config": "FourChunks.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "core_simulation_02",
+    "module": "ChatHistory.tla",
+    "config": "ChatHistorySimulation.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1",
+      "--simulate",
+      "1000",
+      "--depth",
+      "160",
+      "--seed",
+      "20261203"
+    ]
+  },
+  {
+    "label": "scenario_1_02",
+    "module": "Scenarios.tla",
+    "config": "Scenario1.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "scenario_2_02",
+    "module": "Scenarios.tla",
+    "config": "Scenario2.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "scenario_3_02",
+    "module": "Scenarios.tla",
+    "config": "Scenario3.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "scenario_4_02",
+    "module": "Scenarios.tla",
+    "config": "Scenario4.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "scenario_5_02",
+    "module": "Scenarios.tla",
+    "config": "Scenario5.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "scenario_6_02",
+    "module": "Scenarios.tla",
+    "config": "Scenario6.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "scenario_7_02",
+    "module": "Scenarios.tla",
+    "config": "Scenario7.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "scenario_8_02",
+    "module": "Scenarios.tla",
+    "config": "Scenario8.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "witness_scenario_1_02",
+    "module": "Scenarios.tla",
+    "config": "WitnessScenario1.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "witness_scenario_2_02",
+    "module": "Scenarios.tla",
+    "config": "WitnessScenario2.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "witness_scenario_3_02",
+    "module": "Scenarios.tla",
+    "config": "WitnessScenario3.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "witness_scenario_4_02",
+    "module": "Scenarios.tla",
+    "config": "WitnessScenario4.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "witness_scenario_5_02",
+    "module": "Scenarios.tla",
+    "config": "WitnessScenario5.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "witness_scenario_6_02",
+    "module": "Scenarios.tla",
+    "config": "WitnessScenario6.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "witness_scenario_7_02",
+    "module": "Scenarios.tla",
+    "config": "WitnessScenario7.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "witness_scenario_8_02",
+    "module": "Scenarios.tla",
+    "config": "WitnessScenario8.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "witness_Three_02",
+    "module": "Witnesses.tla",
+    "config": "WitnessThree.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "witness_ExternalAuto_02",
+    "module": "Witnesses.tla",
+    "config": "WitnessExternalAuto.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "witness_SyncAuto_02",
+    "module": "Witnesses.tla",
+    "config": "WitnessSyncAuto.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "control_NoAuto_final",
+    "module": "ChatHistory.tla",
+    "config": "FaultNoAuto.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "control_Retarget_final",
+    "module": "ChatHistory.tla",
+    "config": "FaultRetarget.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "control_ForgetDeletion_final",
+    "module": "ChatHistory.tla",
+    "config": "FaultForgetDeletion.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "control_EvictPin_final",
+    "module": "ChatHistory.tla",
+    "config": "FaultEvictPin.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "control_ClearWins_final",
+    "module": "ChatHistory.tla",
+    "config": "FaultClearWins.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "fault_NoGuard_01",
+    "module": "PatchTransfer.tla",
+    "config": "FaultNoGuard.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "fault_Partial_01",
+    "module": "PatchTransfer.tla",
+    "config": "FaultPartial.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "fault_moving_01",
+    "module": "FixedTransfer.tla",
+    "config": "FaultMoving.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "fault_stale_02",
+    "module": "SessionSafety.tla",
+    "config": "FaultStale.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "label": "fault_latebody_02",
+    "module": "Initialization.tla",
+    "config": "FaultLateBody.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  }
+]

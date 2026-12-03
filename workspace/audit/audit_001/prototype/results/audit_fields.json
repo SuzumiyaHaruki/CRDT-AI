@@ -1,0 +1,93 @@
+{
+  "result": "PASS",
+  "profiles": [
+    {
+      "n": 10000,
+      "random_ids": false,
+      "clear": {
+        "before": 155388,
+        "after": 66180,
+        "fields_mode": 1
+      },
+      "ack100": {
+        "before": 3487,
+        "after": 1403,
+        "fields_mode": 1
+      },
+      "noop": {
+        "before": 387,
+        "after": 42,
+        "fields_mode": 1
+      }
+    },
+    {
+      "n": 100000,
+      "random_ids": false,
+      "clear": {
+        "before": 1550401,
+        "after": 661180,
+        "fields_mode": 1
+      },
+      "ack100": {
+        "before": 3499,
+        "after": 1403,
+        "fields_mode": 1
+      },
+      "noop": {
+        "before": 399,
+        "after": 42,
+        "fields_mode": 1
+      }
+    },
+    {
+      "n": 200000,
+      "random_ids": false,
+      "clear": {
+        "before": 3100401,
+        "after": 1322291,
+        "fields_mode": 1
+      },
+      "ack100": {
+        "before": 3499,
+        "after": 1403,
+        "fields_mode": 1
+      },
+      "noop": {
+        "before": 399,
+        "after": 42,
+        "fields_mode": 1
+      }
+    },
+    {
+      "n": 100000,
+      "random_ids": true,
+      "clear": {
+        "before": 1700401,
+        "after": 1700095,
+        "fields_mode": 0
+      },
+      "ack100": {
+        "before": 3799,
+        "after": 3493,
+        "fields_mode": 0
+      },
+      "noop": {
+        "before": 399,
+        "after": 42,
+        "fields_mode": 1
+      }
+    }
+  ],
+  "command": [
+    "C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\prototype\\final_field_metrics.py",
+    "--label",
+    "audit_fields"
+  ],
+  "inputs_sha256": {
+    "final_field_metrics.py": "59807011d988db63beb2dec060b34845315b425a060f85ca7f45a0fb7ab90bb4",
+    "optimization_kernels.py": "f26b27caf3e810359b5a52ddd2d2e206339f253afa785b3823a0206cc30379c6",
+    "optimization_checks.py": "fdeee49edb4d2753e45cedc834bbb3a19166454f22d38740c6dc68819da74dfb"
+  }
+}

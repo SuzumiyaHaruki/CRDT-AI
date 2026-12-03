@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "history": "100 new independent externally accepted messages after a shared cut; requester already covers first 99",
+  "journal_limit": 65536,
+  "selected_entries": 100,
+  "selected_journal_bytes": 37603,
+  "general_journal_bytes": 15128,
+  "selected_patch_bytes": 133,
+  "general_patch_bytes": 7765,
+  "selected_fields": 1,
+  "general_fields": 100,
+  "selected_planner": {
+    "entries_selected": 1,
+    "guard_comparisons": 200,
+    "vector_coordinates": 800,
+    "fallback_reason": null
+  },
+  "general_planner": {
+    "entries_selected": 1,
+    "guard_comparisons": 2,
+    "vector_coordinates": 8,
+    "fallback_reason": null
+  },
+  "method": "Exact byte comparison using actual planner; no latency measurement. Broad composition is a compared alternative, not the selected cache rule.",
+  "command": [
+    "C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_002\\prototype\\journal_tradeoffs.py",
+    "--label",
+    "audit002_tradeoffs"
+  ],
+  "inputs_sha256": {
+    "journal_tradeoffs.py": "65f3cd84397100b3c1cb77d56eb7cd6967a11a29aad5c1b641f32dd909e1116e",
+    "journal_coalescing.py": "6a7cc3edf32b9a8cb267b10aeae53f9075e136615f5af61ff3fedc8bdb97ea82",
+    "verify_journal.py": "88b9df68aa50c3423df39eb357bd84b8aaee8ba8eeaf5fff3d7ec126d45db25d",
+    "optimization_kernels.py": "f26b27caf3e810359b5a52ddd2d2e206339f253afa785b3823a0206cc30379c6",
+    "optimization_checks.py": "fdeee49edb4d2753e45cedc834bbb3a19166454f22d38740c6dc68819da74dfb"
+  }
+}

@@ -1,0 +1,712 @@
+[
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_core_small_05",
+    "module": "ChatHistory.tla",
+    "config": "ChatHistory.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_core_three_02",
+    "module": "ChatHistory.tla",
+    "config": "ChatHistoryThree.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "2"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_single_replica_01",
+    "module": "ChatHistory.tla",
+    "config": "SingleReplica.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_reminder_compression_01",
+    "module": "ReminderCompression.tla",
+    "config": "ReminderCompression.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "2"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_patches_02",
+    "module": "PatchTransfer.tla",
+    "config": "PatchTransfer.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_sessions_03",
+    "module": "SessionSafety.tla",
+    "config": "SessionSafety.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_initialization_02",
+    "module": "Initialization.tla",
+    "config": "Initialization.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_initialization_zero_01",
+    "module": "Initialization.tla",
+    "config": "InitializationZero.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_transfer_live_02",
+    "module": "FixedTransfer.tla",
+    "config": "FixedTransfer.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_transfer_absent_01",
+    "module": "FixedTransfer.tla",
+    "config": "AbsentTransfer.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_transfer_four_01",
+    "module": "FixedTransfer.tla",
+    "config": "FourChunks.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_core_simulation_02",
+    "module": "ChatHistory.tla",
+    "config": "ChatHistorySimulation.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1",
+      "--simulate",
+      "1000",
+      "--depth",
+      "160",
+      "--seed",
+      "20261203"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_scenario_1_02",
+    "module": "Scenarios.tla",
+    "config": "Scenario1.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_scenario_2_02",
+    "module": "Scenarios.tla",
+    "config": "Scenario2.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_scenario_3_02",
+    "module": "Scenarios.tla",
+    "config": "Scenario3.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_scenario_4_02",
+    "module": "Scenarios.tla",
+    "config": "Scenario4.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_scenario_5_02",
+    "module": "Scenarios.tla",
+    "config": "Scenario5.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_scenario_6_02",
+    "module": "Scenarios.tla",
+    "config": "Scenario6.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_scenario_7_02",
+    "module": "Scenarios.tla",
+    "config": "Scenario7.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_scenario_8_02",
+    "module": "Scenarios.tla",
+    "config": "Scenario8.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_witness_scenario_1_02",
+    "module": "Scenarios.tla",
+    "config": "WitnessScenario1.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_witness_scenario_2_02",
+    "module": "Scenarios.tla",
+    "config": "WitnessScenario2.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_witness_scenario_3_02",
+    "module": "Scenarios.tla",
+    "config": "WitnessScenario3.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_witness_scenario_4_02",
+    "module": "Scenarios.tla",
+    "config": "WitnessScenario4.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_witness_scenario_5_02",
+    "module": "Scenarios.tla",
+    "config": "WitnessScenario5.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_witness_scenario_6_02",
+    "module": "Scenarios.tla",
+    "config": "WitnessScenario6.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_witness_scenario_7_02",
+    "module": "Scenarios.tla",
+    "config": "WitnessScenario7.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_witness_scenario_8_02",
+    "module": "Scenarios.tla",
+    "config": "WitnessScenario8.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_witness_Three_02",
+    "module": "Witnesses.tla",
+    "config": "WitnessThree.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_witness_ExternalAuto_02",
+    "module": "Witnesses.tla",
+    "config": "WitnessExternalAuto.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_witness_SyncAuto_02",
+    "module": "Witnesses.tla",
+    "config": "WitnessSyncAuto.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_control_NoAuto_final",
+    "module": "ChatHistory.tla",
+    "config": "FaultNoAuto.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_control_Retarget_final",
+    "module": "ChatHistory.tla",
+    "config": "FaultRetarget.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_control_ForgetDeletion_final",
+    "module": "ChatHistory.tla",
+    "config": "FaultForgetDeletion.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_control_EvictPin_final",
+    "module": "ChatHistory.tla",
+    "config": "FaultEvictPin.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_control_ClearWins_final",
+    "module": "ChatHistory.tla",
+    "config": "FaultClearWins.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_fault_NoGuard_01",
+    "module": "PatchTransfer.tla",
+    "config": "FaultNoGuard.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_fault_Partial_01",
+    "module": "PatchTransfer.tla",
+    "config": "FaultPartial.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_fault_moving_01",
+    "module": "FixedTransfer.tla",
+    "config": "FaultMoving.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_fault_stale_02",
+    "module": "SessionSafety.tla",
+    "config": "FaultStale.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_final4_fault_latebody_02",
+    "module": "Initialization.tla",
+    "config": "FaultLateBody.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_optimization_Vectors_04",
+    "module": "OptimizationRefinement.tla",
+    "config": "OptimizationVectors.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_optimization_Rows_04",
+    "module": "OptimizationRefinement.tla",
+    "config": "OptimizationRows.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_optimization_Bulk_04",
+    "module": "OptimizationRefinement.tla",
+    "config": "OptimizationBulk.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_optimization_Tombstones_04",
+    "module": "OptimizationRefinement.tla",
+    "config": "OptimizationTombstones.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_fault_DropBase_04",
+    "module": "OptimizationRefinement.tla",
+    "config": "FaultDropBase.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_fault_BadPrefix_04",
+    "module": "OptimizationRefinement.tla",
+    "config": "FaultBadPrefix.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_fault_DropUntouched_04",
+    "module": "OptimizationRefinement.tla",
+    "config": "FaultDropUntouched.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_fault_ReviveDead_04",
+    "module": "OptimizationRefinement.tla",
+    "config": "FaultReviveDead.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_notification_01",
+    "module": "NotificationProgress.tla",
+    "config": "NotificationProgress.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_fault_notification_01",
+    "module": "NotificationProgress.tla",
+    "config": "FaultTrustNotice.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_fault_no_sync_01",
+    "module": "NotificationProgress.tla",
+    "config": "FaultNoSync.cfg",
+    "expected_exit": 13,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_coalesce",
+    "module": "AuditCoalesce.tla",
+    "config": "AuditCoalesce.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_coalesce_seeded",
+    "module": "AuditCoalesceSeeded.tla",
+    "config": "AuditCoalesceSeeded.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_coalesce_fault",
+    "module": "AuditCoalesce.tla",
+    "config": "AuditCoalesceFault.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_coalesce_witness",
+    "module": "AuditCoalesceSeeded.tla",
+    "config": "AuditCoalesceWitness.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_lifecycle",
+    "module": "AuditLifecycle.tla",
+    "config": "AuditLifecycle.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_3",
+    "label": "aud001_lifecycle_fault",
+    "module": "AuditLifecycle.tla",
+    "config": "AuditLifecycleFault.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_JournalCacheSmall_02",
+    "module": "JournalCache.tla",
+    "config": "JournalCacheSmall.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_JournalCache_02",
+    "module": "JournalCache.tla",
+    "config": "JournalCache.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_JournalCacheBudgetFault_02",
+    "module": "JournalCache.tla",
+    "config": "JournalCacheBudgetFault.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_JournalCacheCaptureFault_02",
+    "module": "JournalCache.tla",
+    "config": "JournalCacheCaptureFault.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_JournalCacheAdjacencyFault_02",
+    "module": "JournalCache.tla",
+    "config": "JournalCacheAdjacencyFault.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_JournalCacheWitness_02",
+    "module": "JournalCache.tla",
+    "config": "JournalCacheWitness.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  }
+]

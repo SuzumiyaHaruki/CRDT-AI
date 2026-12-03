@@ -1,0 +1,37 @@
+{
+  "command": [
+    "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+    "-Xmx1536m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-fp",
+    "0",
+    "-fpmem",
+    "0.2",
+    "-coverage",
+    "1",
+    "-noGenerateSpecTE",
+    "-config",
+    "FaultDropBase.cfg",
+    "-metadir",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\fault_DropBase_04_states",
+    "-dumpTrace",
+    "json",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\fault_DropBase_04_trace.json",
+    "OptimizationRefinement.tla"
+  ],
+  "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4",
+  "inputs_sha256": {
+    "OptimizationRefinement.tla": "fb578902a2f7a29e25dcc455ccd1fb0b72aacb0a9e4b5fcc1ffe6200dfa71b1f",
+    "FaultDropBase.cfg": "bc3a5438e76886ed58ca8c54d5e90f8dfb6e7c3d1de7602d4be20a4c900ab15f"
+  },
+  "started_utc": "2026-12-03T08:34:29.429481+00:00",
+  "mode": "exhaustive",
+  "status": "finished",
+  "returncode": 12,
+  "elapsed_seconds": 0.776
+}

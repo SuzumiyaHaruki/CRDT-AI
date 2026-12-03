@@ -1,0 +1,377 @@
+{"label": "aud001_final4_core_three_02", "returncode": 0, "seconds": 128.86, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_core_three_02.log"}
+  ||line 199, col 31 to line 199, col 94 of module ChatHistory: 4111288
+  |||line 199, col 43 to line 199, col 93 of module ChatHistory: 4111288
+  ||||line 199, col 58 to line 199, col 92 of module ChatHistory: 13279156
+  |||||line 199, col 58 to line 199, col 71 of module ChatHistory: 13279156
+  |||||line 199, col 76 to line 199, col 92 of module ChatHistory: 4471996
+  ||||line 199, col 50 to line 199, col 56 of module ChatHistory: 4111288
+  |line 199, col 27 to line 199, col 27 of module ChatHistory: 1392970
+End of statistics.
+1392970 states generated, 147307 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 12.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 13 and the 95th percentile is 4).
+Finished in 02min 08s at (2026-12-03 18:05:56)
+{"label": "aud001_final4_reminder_compression_01", "returncode": 0, "seconds": 202.024, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_reminder_compression_01.log"}
+  |||||||line 41, col 54 to line 41, col 54 of module ReminderCompression: 5280895
+  |||||||line 41, col 56 to line 41, col 56 of module ReminderCompression: 5217469
+  |||||||line 41, col 58 to line 41, col 58 of module ReminderCompression: 4487965
+  |||||line 41, col 61 to line 41, col 62 of module ReminderCompression: 5280895
+  ||||line 41, col 26 to line 41, col 26 of module ReminderCompression: 2364846
+  ||line 40, col 22 to line 40, col 22 of module ReminderCompression: 394141
+  ||line 40, col 29 to line 40, col 29 of module ReminderCompression: 394141
+End of statistics.
+2521927 states generated, 394141 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 14.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 11 and the 95th percentile is 4).
+Finished in 03min 21s at (2026-12-03 18:09:18)
+{"label": "aud001_final4_sessions_03", "returncode": 0, "seconds": 1.531, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_sessions_03.log"}
+  |||line 74, col 37 to line 74, col 55 of module SessionSafety: 27280
+  ||||line 74, col 37 to line 74, col 41 of module SessionSafety: 27280
+  ||||line 74, col 46 to line 74, col 55 of module SessionSafety: 15608
+  ||line 75, col 15 to line 75, col 37 of module SessionSafety: 27280
+  |||line 75, col 15 to line 75, col 22 of module SessionSafety: 27280
+  |||line 75, col 27 to line 75, col 37 of module SessionSafety: 7856
+  |line 75, col 43 to line 75, col 60 of module SessionSafety: 27280
+End of statistics.
+326219 states generated, 27280 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 21.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 11 and the 95th percentile is 3).
+Finished in 01s at (2026-12-03 18:09:20)
+{"label": "aud001_final4_initialization_zero_01", "returncode": 0, "seconds": 49.299, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_initialization_zero_01.log"}
+  |line 90, col 14 to line 90, col 78 of module Initialization: 87506
+  ||line 90, col 24 to line 90, col 78 of module Initialization: 175012
+  ||line 90, col 22 to line 90, col 22 of module Initialization: 87506
+  |line 91, col 14 to line 91, col 78 of module Initialization: 87506
+  |line 92, col 15 to line 92, col 45 of module Initialization: 87506
+  ||line 92, col 15 to line 92, col 27 of module Initialization: 87506
+  ||line 92, col 32 to line 92, col 45 of module Initialization: 85666
+End of statistics.
+1063299 states generated, 87506 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 21.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 14 and the 95th percentile is 7).
+Finished in 49s at (2026-12-03 18:10:09)
+{"label": "aud001_final4_transfer_absent_01", "returncode": 0, "seconds": 0.711, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_transfer_absent_01.log"}
+  line 47, col 5 to line 47, col 19 of module FixedTransfer: 4
+  line 48, col 5 to line 49, col 61 of module FixedTransfer: 4
+<Noise line 50, col 1 to line 50, col 5 of module FixedTransfer>: 14:28
+  line 50, col 10 to line 51, col 99 of module FixedTransfer: 28
+  line 52, col 5 to line 53, col 43 of module FixedTransfer: 28
+<Safety line 59, col 1 to line 59, col 6 of module FixedTransfer>
+  line 59, col 11 to line 61, col 41 of module FixedTransfer: 28
+End of statistics.
+139 states generated, 28 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 5.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 4).
+Finished in 00s at (2026-12-03 18:10:10)
+{"label": "aud001_final4_core_simulation_02", "returncode": 0, "seconds": 97.823, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_core_simulation_02.log"}
+  ||||||||line 25, col 24 to line 25, col 43 of module ChatHistory: 610533
+  |||||||||line 25, col 25 to line 25, col 32 of module ChatHistory: 3619917
+  |||||||||line 25, col 42 to line 25, col 42 of module ChatHistory: 610533
+  |||||||line 223, col 50 to line 223, col 51 of module ChatHistory: 584388
+  |||||||line 223, col 53 to line 223, col 59 of module ChatHistory: 610533
+  |||||line 223, col 70 to line 223, col 71 of module ChatHistory: 610533
+  ||||line 222, col 28 to line 222, col 28 of module ChatHistory: 203511
+  |line 225, col 68 to line 225, col 69 of module ChatHistory: 203511
+End of statistics.
+The number of states generated: 203511
+Simulation using seed 20261203 and aril 0
+Finished in 01min 37s at (2026-12-03 18:11:48)
+{"label": "aud001_final4_scenario_2_02", "returncode": 0, "seconds": 0.933, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_scenario_2_02.log"}
+  |||||||line 56, col 5 to line 56, col 10 of module Scenarios: 1
+  |||||||line 56, col 15 to line 56, col 72 of module Scenarios: 1
+  ||||||||line 56, col 27 to line 56, col 72 of module Scenarios: 3
+  ||||||||line 56, col 23 to line 56, col 23 of module Scenarios: 1
+  |||line 67, col 6 to line 67, col 67 of module Scenarios: 12
+  ||line 68, col 6 to line 68, col 32 of module Scenarios: 12
+  |line 69, col 6 to line 69, col 50 of module Scenarios: 12
+End of statistics.
+16 states generated, 12 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 12.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).
+Finished in 00s at (2026-12-03 18:11:49)
+{"label": "aud001_final4_scenario_4_02", "returncode": 0, "seconds": 0.958, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_scenario_4_02.log"}
+  |||||||||||||line 19, col 44 to line 19, col 48 of module ChatHistory: 3
+  ||||||||||||line 60, col 61 to line 60, col 61 of module Scenarios: 3
+  |||||||||||line 60, col 66 to line 60, col 68 of module Scenarios: 3
+  |||||||||line 59, col 38 to line 59, col 38 of module Scenarios: 1
+  |||line 67, col 6 to line 67, col 67 of module Scenarios: 19
+  ||line 68, col 6 to line 68, col 32 of module Scenarios: 19
+  |line 69, col 6 to line 69, col 50 of module Scenarios: 19
+End of statistics.
+23 states generated, 19 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 19.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).
+Finished in 00s at (2026-12-03 18:11:50)
+{"label": "aud001_final4_scenario_6_02", "returncode": 0, "seconds": 0.91, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_scenario_6_02.log"}
+  |||||||||line 20, col 14 to line 20, col 51 of module ChatHistory: 1
+  ||||||||||line 20, col 27 to line 20, col 51 of module ChatHistory: 2
+  ||||||||||line 20, col 23 to line 20, col 23 of module ChatHistory: 1
+  |||||||||line 63, col 50 to line 63, col 50 of module Scenarios: 1
+  |||line 67, col 6 to line 67, col 67 of module Scenarios: 15
+  ||line 68, col 6 to line 68, col 32 of module Scenarios: 15
+  |line 69, col 6 to line 69, col 50 of module Scenarios: 15
+End of statistics.
+18 states generated, 15 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 15.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).
+Finished in 00s at (2026-12-03 18:11:51)
+{"label": "aud001_final4_scenario_8_02", "returncode": 0, "seconds": 0.957, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_scenario_8_02.log"}
+  ||||line 69, col 24 to line 69, col 32 of module Scenarios: 1
+  |||||line 18, col 14 to line 18, col 46 of module ChatHistory: 1
+  ||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 2
+  ||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 1
+  |||||line 69, col 29 to line 69, col 29 of module Scenarios: 1
+  ||||line 69, col 34 to line 69, col 38 of module Scenarios: 1
+  |||line 69, col 43 to line 69, col 50 of module Scenarios: 1
+End of statistics.
+15 states generated, 12 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 12.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).
+Finished in 00s at (2026-12-03 18:11:52)
+{"label": "aud001_final4_witness_scenario_2_02", "returncode": 12, "seconds": 0.954, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_witness_scenario_2_02.log"}
+  |||||||line 56, col 15 to line 56, col 72 of module Scenarios: 1
+  ||||||||line 56, col 27 to line 56, col 72 of module Scenarios: 3
+  ||||||||line 56, col 23 to line 56, col 23 of module Scenarios: 1
+  |||line 67, col 6 to line 67, col 67 of module Scenarios: 12
+  ||line 68, col 6 to line 68, col 32 of module Scenarios: 12
+  |line 69, col 6 to line 69, col 50 of module Scenarios: 12
+<NotFinished line 71, col 1 to line 71, col 11 of module Scenarios>
+  line 71, col 16 to line 71, col 29 of module Scenarios: 12
+End of statistics.
+15 states generated, 12 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 12.
+Finished in 00s at (2026-12-03 18:11:53)
+{"label": "aud001_final4_witness_scenario_4_02", "returncode": 12, "seconds": 1.021, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_witness_scenario_4_02.log"}
+  ||||||||||||line 60, col 61 to line 60, col 61 of module Scenarios: 3
+  |||||||||||line 60, col 66 to line 60, col 68 of module Scenarios: 3
+  |||||||||line 59, col 38 to line 59, col 38 of module Scenarios: 1
+  |||line 67, col 6 to line 67, col 67 of module Scenarios: 19
+  ||line 68, col 6 to line 68, col 32 of module Scenarios: 19
+  |line 69, col 6 to line 69, col 50 of module Scenarios: 19
+<NotFinished line 71, col 1 to line 71, col 11 of module Scenarios>
+  line 71, col 16 to line 71, col 29 of module Scenarios: 19
+End of statistics.
+23 states generated, 19 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 19.
+Finished in 00s at (2026-12-03 18:11:54)
+{"label": "aud001_final4_witness_scenario_6_02", "returncode": 12, "seconds": 0.938, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_witness_scenario_6_02.log"}
+  ||||||||||line 20, col 27 to line 20, col 51 of module ChatHistory: 2
+  ||||||||||line 20, col 23 to line 20, col 23 of module ChatHistory: 1
+  |||||||||line 63, col 50 to line 63, col 50 of module Scenarios: 1
+  |||line 67, col 6 to line 67, col 67 of module Scenarios: 15
+  ||line 68, col 6 to line 68, col 32 of module Scenarios: 15
+  |line 69, col 6 to line 69, col 50 of module Scenarios: 15
+<NotFinished line 71, col 1 to line 71, col 11 of module Scenarios>
+  line 71, col 16 to line 71, col 29 of module Scenarios: 15
+End of statistics.
+18 states generated, 15 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 15.
+Finished in 00s at (2026-12-03 18:11:55)
+{"label": "aud001_final4_witness_scenario_8_02", "returncode": 12, "seconds": 0.977, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_witness_scenario_8_02.log"}
+  |||||line 18, col 14 to line 18, col 46 of module ChatHistory: 1
+  ||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 2
+  ||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 1
+  |||||line 69, col 29 to line 69, col 29 of module Scenarios: 1
+  ||||line 69, col 34 to line 69, col 38 of module Scenarios: 1
+  |||line 69, col 43 to line 69, col 50 of module Scenarios: 1
+<NotFinished line 71, col 1 to line 71, col 11 of module Scenarios>
+  line 71, col 16 to line 71, col 29 of module Scenarios: 12
+End of statistics.
+15 states generated, 12 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 12.
+Finished in 00s at (2026-12-03 18:11:57)
+{"label": "aud001_final4_witness_ExternalAuto_02", "returncode": 12, "seconds": 0.939, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_witness_ExternalAuto_02.log"}
+  |line 225, col 68 to line 225, col 69 of module ChatHistory: 172
+<NeverExternalAuto line 8, col 1 to line 8, col 17 of module Witnesses>
+  line 8, col 22 to line 8, col 70 of module Witnesses: 172
+  |line 8, col 23 to line 8, col 70 of module Witnesses: 172
+  ||line 8, col 39 to line 8, col 70 of module Witnesses: 298
+  |||line 8, col 39 to line 8, col 54 of module Witnesses: 298
+  |||line 8, col 59 to line 8, col 70 of module Witnesses: 113
+  ||line 8, col 31 to line 8, col 37 of module Witnesses: 172
+End of statistics.
+208 states generated, 172 distinct states found, 161 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 00s at (2026-12-03 18:11:58)
+{"label": "aud001_final4_control_NoAuto_final", "returncode": 12, "seconds": 0.946, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_control_NoAuto_final.log"}
+  ||||||||line 25, col 24 to line 25, col 43 of module ChatHistory: 326
+  |||||||||line 25, col 25 to line 25, col 32 of module ChatHistory: 296
+  |||||||||line 25, col 42 to line 25, col 42 of module ChatHistory: 326
+  |||||||line 223, col 50 to line 223, col 51 of module ChatHistory: 232
+  |||||||line 223, col 53 to line 223, col 59 of module ChatHistory: 326
+  |||||line 223, col 70 to line 223, col 71 of module ChatHistory: 326
+  ||||line 222, col 28 to line 222, col 28 of module ChatHistory: 163
+  |line 225, col 68 to line 225, col 69 of module ChatHistory: 163
+End of statistics.
+208 states generated, 164 distinct states found, 153 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 00s at (2026-12-03 18:11:59)
+{"label": "aud001_final4_control_ForgetDeletion_final", "returncode": 12, "seconds": 0.949, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_control_ForgetDeletion_final.log"}
+  ||||||||line 25, col 24 to line 25, col 43 of module ChatHistory: 730
+  |||||||||line 25, col 25 to line 25, col 32 of module ChatHistory: 701
+  |||||||||line 25, col 42 to line 25, col 42 of module ChatHistory: 730
+  |||||||line 223, col 50 to line 223, col 51 of module ChatHistory: 536
+  |||||||line 223, col 53 to line 223, col 59 of module ChatHistory: 730
+  |||||line 223, col 70 to line 223, col 71 of module ChatHistory: 730
+  ||||line 222, col 28 to line 222, col 28 of module ChatHistory: 365
+  |line 225, col 68 to line 225, col 69 of module ChatHistory: 365
+End of statistics.
+486 states generated, 366 distinct states found, 333 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 00s at (2026-12-03 18:12:00)
+{"label": "aud001_final4_control_ClearWins_final", "returncode": 12, "seconds": 1.466, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_control_ClearWins_final.log"}
+  ||||||||line 25, col 24 to line 25, col 43 of module ChatHistory: 5544
+  |||||||||line 25, col 25 to line 25, col 32 of module ChatHistory: 7810
+  |||||||||line 25, col 42 to line 25, col 42 of module ChatHistory: 5544
+  |||||||line 223, col 50 to line 223, col 51 of module ChatHistory: 4764
+  |||||||line 223, col 53 to line 223, col 59 of module ChatHistory: 5544
+  |||||line 223, col 70 to line 223, col 71 of module ChatHistory: 5544
+  ||||line 222, col 28 to line 222, col 28 of module ChatHistory: 2772
+  |line 225, col 68 to line 225, col 69 of module ChatHistory: 2772
+End of statistics.
+3198 states generated, 2773 distinct states found, 2569 states left on queue.
+The depth of the complete state graph search is 5.
+Finished in 01s at (2026-12-03 18:12:01)
+{"label": "aud001_final4_fault_Partial_01", "returncode": 12, "seconds": 0.784, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_fault_Partial_01.log"}
+  |||||line 78, col 17 to line 78, col 35 of module PatchTransfer: 14
+  ||||||line 10, col 16 to line 10, col 87 of module PatchTransfer: 14
+  |||||||line 10, col 22 to line 10, col 87 of module PatchTransfer: 14
+  ||||||||line 10, col 23 to line 10, col 36 of module PatchTransfer: 6
+  ||||||||line 10, col 46 to line 10, col 86 of module PatchTransfer: 14:20
+  |||||||||line 10, col 59 to line 10, col 85 of module PatchTransfer: 12
+  |||||||||line 10, col 53 to line 10, col 55 of module PatchTransfer: 14
+  ||||||line 78, col 26 to line 78, col 34 of module PatchTransfer: 12
+End of statistics.
+108 states generated, 99 distinct states found, 90 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 00s at (2026-12-03 18:12:02)
+{"label": "aud001_final4_fault_stale_02", "returncode": 12, "seconds": 0.937, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_fault_stale_02.log"}
+  ||||line 74, col 20 to line 74, col 31 of module SessionSafety: 4626
+  |||line 74, col 37 to line 74, col 55 of module SessionSafety: 4626
+  ||||line 74, col 37 to line 74, col 41 of module SessionSafety: 4626
+  ||||line 74, col 46 to line 74, col 55 of module SessionSafety: 2892
+  ||line 75, col 15 to line 75, col 37 of module SessionSafety: 4626
+  |||line 75, col 15 to line 75, col 22 of module SessionSafety: 4626
+  |||line 75, col 27 to line 75, col 37 of module SessionSafety: 2316
+  |line 75, col 43 to line 75, col 60 of module SessionSafety: 4626
+End of statistics.
+30699 states generated, 4627 distinct states found, 2152 states left on queue.
+The depth of the complete state graph search is 10.
+Finished in 00s at (2026-12-03 18:12:03)
+{"label": "aud001_optimization_Vectors_04", "returncode": 0, "seconds": 0.804, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_optimization_Vectors_04.log"}
+  ||||||||||line 41, col 25 to line 41, col 35 of module OptimizationRefinement: 196
+  |||||||||||line 33, col 12 to line 33, col 84 of module OptimizationRefinement: 196
+  ||||||||||||line 33, col 22 to line 33, col 57 of module OptimizationRefinement: 196:588
+  |||||||||||||line 33, col 37 to line 33, col 56 of module OptimizationRefinement: 588
+  |||||||||||||line 33, col 28 to line 33, col 31 of module OptimizationRefinement: 196
+  |||||||||||line 41, col 30 to line 41, col 34 of module OptimizationRefinement: 196
+  |line 86, col 64 to line 86, col 82 of module OptimizationRefinement: 196
+End of statistics.
+392 states generated, 196 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 1.
+The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
+Finished in 00s at (2026-12-03 18:12:04)
+{"label": "aud001_optimization_Bulk_04", "returncode": 0, "seconds": 2.575, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_optimization_Bulk_04.log"}
+  ||||||||||line 41, col 25 to line 41, col 35 of module OptimizationRefinement: 15625
+  |||||||||||line 33, col 12 to line 33, col 84 of module OptimizationRefinement: 15625
+  ||||||||||||line 33, col 22 to line 33, col 57 of module OptimizationRefinement: 15625:46875
+  |||||||||||||line 33, col 37 to line 33, col 56 of module OptimizationRefinement: 46875
+  |||||||||||||line 33, col 28 to line 33, col 31 of module OptimizationRefinement: 15625
+  |||||||||||line 41, col 30 to line 41, col 34 of module OptimizationRefinement: 15625
+  |line 86, col 64 to line 86, col 82 of module OptimizationRefinement: 15625
+End of statistics.
+31250 states generated, 15625 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 1.
+The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
+Finished in 02s at (2026-12-03 18:12:07)
+{"label": "aud001_fault_DropBase_04", "returncode": 12, "seconds": 0.754, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_fault_DropBase_04.log"}
+/\ old = <<4, 4, 4>>
+/\ source = <<0, 0>>
+/\ base = <<0, 1>>
+/\ chosen = {}
+/\ entryA = 0
+/\ entryB = 0
+/\ entryC = 0
+/\ edits = <<4, 4, 4>>
+/\ ending = <<0, 1>>
+
+"CounterExample written: C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_fault_DropBase_04_trace.json"
+Finished in 00s at (2026-12-03 18:12:08)
+{"label": "aud001_fault_DropUntouched_04", "returncode": 12, "seconds": 0.835, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_fault_DropUntouched_04.log"}
+/\ old = <<0, 0, 0>>
+/\ source = <<0, 0>>
+/\ base = <<0, 0>>
+/\ chosen = {}
+/\ entryA = 0
+/\ entryB = 0
+/\ entryC = 0
+/\ edits = <<0, 0, 4>>
+/\ ending = <<0, 0>>
+
+"CounterExample written: C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_fault_DropUntouched_04_trace.json"
+Finished in 00s at (2026-12-03 18:12:09)
+{"label": "aud001_notification_01", "returncode": 0, "seconds": 0.624, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_notification_01.log"}
+  ||line 19, col 20 to line 19, col 53 of module NotificationProgress: 12
+  |||line 19, col 23 to line 19, col 34 of module NotificationProgress: 12
+  |||line 19, col 41 to line 19, col 45 of module NotificationProgress: 8
+  |||line 19, col 52 to line 19, col 53 of module NotificationProgress: 4
+  |line 19, col 60 to line 19, col 83 of module NotificationProgress: 12
+  ||line 19, col 60 to line 19, col 67 of module NotificationProgress: 12
+  ||line 19, col 72 to line 19, col 83 of module NotificationProgress: 4
+End of statistics.
+27 states generated, 12 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 5.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile is 3).
+Finished in 00s at (2026-12-03 18:12:09)
+{"label": "aud001_fault_no_sync_01", "returncode": 13, "seconds": 0.658, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_fault_no_sync_01.log"}
+  line 14, col 15 to line 14, col 37 of module NotificationProgress: 7
+  line 14, col 42 to line 14, col 55 of module NotificationProgress: 0
+  line 15, col 15 to line 15, col 63 of module NotificationProgress: 0
+<Noise line 16, col 1 to line 16, col 5 of module NotificationProgress>: 2:7
+  line 16, col 13 to line 16, col 25 of module NotificationProgress: 7
+  line 16, col 30 to line 16, col 80 of module NotificationProgress: 7
+<Safety line 19, col 1 to line 19, col 6 of module NotificationProgress>
+  line 19, col 11 to line 19, col 84 of module NotificationProgress: 4
+End of statistics.
+7 states generated, 4 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 00s at (2026-12-03 18:12:10)
+{"label": "aud001_coalesce_seeded", "returncode": 0, "seconds": 139.593, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_coalesce_seeded.log"}
+  ||||||line 10, col 16 to line 10, col 87 of module AuditCoalesce: 168788
+  |||||||line 10, col 22 to line 10, col 87 of module AuditCoalesce: 168788
+  ||||||||line 10, col 23 to line 10, col 36 of module AuditCoalesce: 401908
+  ||||||||line 10, col 46 to line 10, col 86 of module AuditCoalesce: 168788:570696
+  |||||||||line 10, col 59 to line 10, col 85 of module AuditCoalesce: 505588
+  |||||||||line 10, col 53 to line 10, col 55 of module AuditCoalesce: 168788
+  ||||||line 88, col 26 to line 88, col 34 of module AuditCoalesce: 168788
+End of statistics.
+3343619 states generated, 302842 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 16.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 14 and the 95th percentile is 3).
+Finished in 02min 19s at (2026-12-03 18:14:30)
+{"label": "aud001_coalesce_witness", "returncode": 12, "seconds": 0.787, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_coalesce_witness.log"}
+<NoCoalescedEntry line 14, col 1 to line 14, col 16 of module AuditCoalesceSeeded>
+  line 14, col 21 to line 15, col 56 of module AuditCoalesceSeeded: 151
+  |line 14, col 34 to line 15, col 56 of module AuditCoalesceSeeded: 301
+  ||line 15, col 20 to line 15, col 56 of module AuditCoalesceSeeded: 212
+  |||line 15, col 33 to line 15, col 56 of module AuditCoalesceSeeded: 423
+  |||line 15, col 29 to line 15, col 29 of module AuditCoalesceSeeded: 212
+  ||line 14, col 43 to line 14, col 52 of module AuditCoalesceSeeded: 301
+  |line 14, col 30 to line 14, col 30 of module AuditCoalesceSeeded: 151
+End of statistics.
+191 states generated, 151 distinct states found, 137 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 00s at (2026-12-03 18:14:31)
+{"label": "aud001_lifecycle_fault", "returncode": 12, "seconds": 0.96, "raw": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_lifecycle_fault.log"}
+  |||||line 225, col 68 to line 225, col 69 of module ChatHistory: 22
+  |||line 20, col 6 to line 20, col 63 of module AuditLifecycle: 21
+  ||||line 20, col 6 to line 20, col 9 of module AuditLifecycle: 21
+  ||||line 20, col 14 to line 20, col 63 of module AuditLifecycle: 1
+  ||line 21, col 6 to line 21, col 62 of module AuditLifecycle: 21
+  |||line 21, col 6 to line 21, col 10 of module AuditLifecycle: 21
+  |||line 21, col 15 to line 21, col 62 of module AuditLifecycle: 1
+  |line 22, col 6 to line 26, col 36 of module AuditLifecycle: 21
+End of statistics.
+27 states generated, 22 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 22.
+Finished in 00s at (2026-12-03 18:14:32)

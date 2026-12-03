@@ -1,0 +1,31 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed 3230767117409446736 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 25188] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_3\ChatHistory.tla
+***Parse Error***
+
+  Precedence conflict between ops \ in block line 135, col 25 to line 135, col 25 of module ChatHistory and \.
+
+Residual stack trace follows:
+ExtendableExpr starting at line 135, column 27.
+ExtendableExpr starting at line 135, column 19.
+ExtendableExpr starting at line 135, column 5.
+Expression starting at line 135, column 5.
+Junction Item starting at line 135, column 2.
+
+
+Fatal errors while parsing TLA+ spec in file ChatHistory
+
+In module ChatHistory
+
+Could not parse module ChatHistory from file ChatHistory.tla
+*** Errors: 1
+
+In module ChatHistory
+
+Could not parse module ChatHistory from file ChatHistory.tla
+
+
+
+Starting... (2026-12-03 14:38:10)
+Error: Parsing or semantic analysis failed.
+Finished in 00s at (2026-12-03 14:38:10)

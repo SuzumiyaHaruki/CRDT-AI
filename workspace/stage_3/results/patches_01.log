@@ -1,0 +1,32 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed -5921472995735587155 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 24992] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_3\PatchTransfer.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{492c9cf8-bc9e-4574-a037-f9f335b7d9f5}\AC\Temp\tlc-5417589511012857758\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{492c9cf8-bc9e-4574-a037-f9f335b7d9f5}\AC\Temp\tlc-5417589511012857758\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{492c9cf8-bc9e-4574-a037-f9f335b7d9f5}\AC\Temp\tlc-5417589511012857758\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{492c9cf8-bc9e-4574-a037-f9f335b7d9f5}\AC\Temp\tlc-5417589511012857758\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{492c9cf8-bc9e-4574-a037-f9f335b7d9f5}\AC\Temp\tlc-5417589511012857758\_JsonTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{492c9cf8-bc9e-4574-a037-f9f335b7d9f5}\AC\Temp\tlc-5417589511012857758\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{492c9cf8-bc9e-4574-a037-f9f335b7d9f5}\AC\Temp\tlc-5417589511012857758\Json.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{492c9cf8-bc9e-4574-a037-f9f335b7d9f5}\AC\Temp\tlc-5417589511012857758\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module PatchTransfer
+Semantic errors:
+
+*** Errors: 1
+
+line 15, col 15 to line 15, col 15 of module PatchTransfer
+
+The operator > requires 2 arguments.
+
+
+Starting... (2026-12-03 14:41:49)
+Error: Parsing or semantic analysis failed.
+Finished in 00s at (2026-12-03 14:41:49)

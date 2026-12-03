@@ -1,0 +1,848 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed -2197816296801084815 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 23500] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_3\ChatHistory.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1345f161-3515-4a5b-b7e4-ae453f481f0f}\AC\Temp\tlc-9147597588117983640\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1345f161-3515-4a5b-b7e4-ae453f481f0f}\AC\Temp\tlc-9147597588117983640\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1345f161-3515-4a5b-b7e4-ae453f481f0f}\AC\Temp\tlc-9147597588117983640\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1345f161-3515-4a5b-b7e4-ae453f481f0f}\AC\Temp\tlc-9147597588117983640\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1345f161-3515-4a5b-b7e4-ae453f481f0f}\AC\Temp\tlc-9147597588117983640\_JsonTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1345f161-3515-4a5b-b7e4-ae453f481f0f}\AC\Temp\tlc-9147597588117983640\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1345f161-3515-4a5b-b7e4-ae453f481f0f}\AC\Temp\tlc-9147597588117983640\Json.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1345f161-3515-4a5b-b7e4-ae453f481f0f}\AC\Temp\tlc-9147597588117983640\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module ChatHistory
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module ChatHistory
+Starting... (2026-12-03 16:53:59)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-03 16:54:00.
+Error: Invariant StateOK is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE)
+/\ active = (r1 :> 0 @@ r2 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0), (r1 :> 0 @@ r2 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0), (r1 :> 0 @@ r2 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {})
+/\ dl = (r1 :> {} @@ r2 :> {})
+/\ pins = (r1 :> {} @@ r2 :> {})
+/\ ev = <<>>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0), (r1 :> 0 @@ r2 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0), (r1 :> 0 @@ r2 :> 0)>> )
+/\ env = 0
+/\ online = (r1 :> TRUE @@ r2 :> TRUE)
+/\ logHeld = (r1 :> FALSE @@ r2 :> FALSE)
+/\ report = (r1 :> (r1 :> TRUE @@ r2 :> TRUE) @@ r2 :> (r1 :> TRUE @@ r2 :> TRUE))
+/\ ops = 0
+/\ requested = (r1 :> {} @@ r2 :> {})
+/\ kn = (r1 :> {} @@ r2 :> {})
+/\ seen = (r1 :> {} @@ r2 :> {})
+/\ cache = (r1 :> {} @@ r2 :> {})
+
+State 2: <Local(r1,"open",1,{}) line 60, col 2 to line 81, col 77 of module ChatHistory>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE)
+/\ active = (r1 :> 1 @@ r2 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0), (r1 :> 0 @@ r2 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0), (r1 :> 0 @@ r2 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {})
+/\ dl = (r1 :> {} @@ r2 :> {})
+/\ pins = (r1 :> {} @@ r2 :> {})
+/\ ev = << [ origin |-> r1,
+     kind |-> "open",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0), (r1 :> 0 @@ r2 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0), (r1 :> 0 @@ r2 :> 0)>> )
+/\ env = 0
+/\ online = (r1 :> TRUE @@ r2 :> TRUE)
+/\ logHeld = (r1 :> TRUE @@ r2 :> FALSE)
+/\ report = (r1 :> (r1 :> TRUE @@ r2 :> TRUE) @@ r2 :> (r1 :> TRUE @@ r2 :> TRUE))
+/\ ops = 1
+/\ requested = (r1 :> {} @@ r2 :> {})
+/\ kn = (r1 :> {} @@ r2 :> {})
+/\ seen = (r1 :> {1} @@ r2 :> {})
+/\ cache = (r1 :> {} @@ r2 :> {})
+
+State 3: <Local(r1,"add",1,{1}) line 60, col 2 to line 81, col 77 of module ChatHistory>
+/\ ready = (r1 :> TRUE @@ r2 :> TRUE)
+/\ active = (r1 :> 1 @@ r2 :> 0)
+/\ ak = (r1 :> {} @@ r2 :> {})
+/\ wire = {}
+/\ ok = TRUE
+/\ cm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0), (r1 :> 0 @@ r2 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0), (r1 :> 0 @@ r2 :> 0)>> )
+/\ bodies = (r1 :> {} @@ r2 :> {})
+/\ dl = (r1 :> {} @@ r2 :> {})
+/\ pins = (r1 :> {1} @@ r2 :> {})
+/\ ev = << [ origin |-> r1,
+     kind |-> "open",
+     conv |-> 1,
+     add |-> {},
+     ack |-> {},
+     del |-> {},
+     context |-> {},
+     dot |-> 1 ],
+   [ origin |-> r1,
+     kind |-> "add",
+     conv |-> 1,
+     add |-> {1},
+     ack |-> {1},
+     del |-> {},
+     context |-> {1},
+     dot |-> 2 ] >>
+/\ mail = {}
+/\ sm = ( r1 :> <<(r1 :> 0 @@ r2 :> 0), (r1 :> 0 @@ r2 :> 0)>> @@
+  r2 :> <<(r1 :> 0 @@ r2 :> 0), (r1 :> 0 @@ r2 :> 0)>> )
+/\ env = 0
+/\ online = (r1 :> TRUE @@ r2 :> TRUE)
+/\ logHeld = (r1 :> TRUE @@ r2 :> FALSE)
+/\ report = (r1 :> (r1 :> TRUE @@ r2 :> TRUE) @@ r2 :> (r1 :> TRUE @@ r2 :> TRUE))
+/\ ops = 2
+/\ requested = (r1 :> {} @@ r2 :> {})
+/\ kn = (r1 :> {1} @@ r2 :> {})
+/\ seen = (r1 :> {1, 2} @@ r2 :> {})
+/\ cache = (r1 :> {} @@ r2 :> {})
+
+"CounterExample written: C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\final4_control_NoAuto_final_trace.json"
+The coverage statistics at 2026-12-03 16:54:00 (see https://explain.tlapl.us/module-coverage-statistics for how to interpret the following statistics).
+<ready line 13, col 62 to line 13, col 66 of module ChatHistory>: 1
+<active line 13, col 41 to line 13, col 46 of module ChatHistory>: 5
+<ak line 13, col 25 to line 13, col 26 of module ChatHistory>: 3
+<wire line 14, col 27 to line 14, col 30 of module ChatHistory>: 1
+<ok line 14, col 77 to line 14, col 78 of module ChatHistory>: 1
+<cm line 13, col 37 to line 13, col 38 of module ChatHistory>: 5
+<bodies line 14, col 50 to line 14, col 55 of module ChatHistory>: 1
+<dl line 13, col 29 to line 13, col 30 of module ChatHistory>: 5
+<pins line 13, col 49 to line 13, col 52 of module ChatHistory>: 11
+<ev line 13, col 11 to line 13, col 12 of module ChatHistory>: 142
+<mail line 14, col 33 to line 14, col 36 of module ChatHistory>: 1
+<sm line 13, col 33 to line 13, col 34 of module ChatHistory>: 21
+<env line 14, col 72 to line 14, col 74 of module ChatHistory>: 1
+<online line 14, col 11 to line 14, col 16 of module ChatHistory>: 1
+<logHeld line 14, col 58 to line 14, col 64 of module ChatHistory>: 4
+<report line 14, col 19 to line 14, col 24 of module ChatHistory>: 1
+<ops line 14, col 67 to line 14, col 69 of module ChatHistory>: 3
+<requested line 14, col 39 to line 14, col 47 of module ChatHistory>: 1
+<kn line 13, col 21 to line 13, col 22 of module ChatHistory>: 11
+<seen line 13, col 15 to line 13, col 18 of module ChatHistory>: 8
+<cache line 13, col 55 to line 13, col 59 of module ChatHistory>: 1
+<Init line 36, col 1 to line 36, col 4 of module ChatHistory>: 3:3
+  line 37, col 5 to line 37, col 13 of module ChatHistory: 3
+  line 38, col 12 to line 38, col 27 of module ChatHistory: 3:6
+  |line 38, col 25 to line 38, col 26 of module ChatHistory: 6:1713
+  |line 38, col 19 to line 38, col 19 of module ChatHistory: 3
+  line 39, col 10 to line 39, col 25 of module ChatHistory: 3:6
+  |line 39, col 23 to line 39, col 24 of module ChatHistory: 6:1278
+  |line 39, col 17 to line 39, col 17 of module ChatHistory: 3
+  line 39, col 30 to line 39, col 36 of module ChatHistory: 3
+  line 39, col 41 to line 39, col 47 of module ChatHistory: 3
+  line 40, col 10 to line 40, col 27 of module ChatHistory: 3:6
+  |line 40, col 23 to line 40, col 26 of module ChatHistory: 6
+  |line 40, col 17 to line 40, col 17 of module ChatHistory: 3
+  line 40, col 32 to line 40, col 38 of module ChatHistory: 3
+  line 41, col 14 to line 41, col 31 of module ChatHistory: 3:6
+  |line 41, col 27 to line 41, col 30 of module ChatHistory: 6
+  |line 41, col 21 to line 41, col 21 of module ChatHistory: 3
+  line 42, col 5 to line 42, col 27 of module ChatHistory: 3
+  line 43, col 13 to line 43, col 40 of module ChatHistory: 3:6
+  |line 43, col 26 to line 43, col 39 of module ChatHistory: 6
+  |line 43, col 20 to line 43, col 20 of module ChatHistory: 3
+  line 44, col 14 to line 44, col 31 of module ChatHistory: 3:6
+  |line 44, col 27 to line 44, col 30 of module ChatHistory: 6
+  |line 44, col 21 to line 44, col 21 of module ChatHistory: 3
+  line 45, col 14 to line 45, col 45 of module ChatHistory: 3:6
+  |line 45, col 27 to line 45, col 44 of module ChatHistory: 6:12
+  ||line 45, col 40 to line 45, col 43 of module ChatHistory: 12
+  ||line 45, col 34 to line 45, col 34 of module ChatHistory: 6
+  |line 45, col 21 to line 45, col 21 of module ChatHistory: 3
+  line 46, col 5 to line 46, col 59 of module ChatHistory: 3
+  line 47, col 15 to line 47, col 33 of module ChatHistory: 3:6
+  |line 47, col 28 to line 47, col 32 of module ChatHistory: 6
+  |line 47, col 22 to line 47, col 22 of module ChatHistory: 3
+  line 48, col 5 to line 48, col 35 of module ChatHistory: 3
+<Local line 50, col 1 to line 50, col 14 of module ChatHistory (60 2 81 77)>: 145:211
+  line 60, col 5 to line 60, col 16 of module ChatHistory: 164
+  |line 60, col 5 to line 60, col 7 of module ChatHistory: 281
+  |line 60, col 11 to line 60, col 16 of module ChatHistory: 281
+  line 61, col 6 to line 61, col 12 of module ChatHistory: 327
+  |line 61, col 6 to line 61, col 6 of module ChatHistory: 281
+  line 61, col 17 to line 61, col 24 of module ChatHistory: 164
+  |line 61, col 17 to line 61, col 21 of module ChatHistory: 280
+  |line 61, col 23 to line 61, col 23 of module ChatHistory: 280
+  line 62, col 10 to line 62, col 16 of module ChatHistory: 327
+  line 62, col 21 to line 62, col 39 of module ChatHistory: 185
+  |line 62, col 21 to line 62, col 21 of module ChatHistory: 93
+  |line 62, col 27 to line 62, col 39 of module ChatHistory: 93
+  ||line 62, col 28 to line 62, col 30 of module ChatHistory: 186
+  ||line 62, col 38 to line 62, col 38 of module ChatHistory: 93
+  line 62, col 57 to line 62, col 65 of module ChatHistory: 185
+  |line 62, col 57 to line 62, col 63 of module ChatHistory: 93
+  |line 62, col 65 to line 62, col 65 of module ChatHistory: 93
+  line 62, col 53 to line 62, col 53 of module ChatHistory: 93
+  line 63, col 10 to line 63, col 17 of module ChatHistory: 234
+  line 63, col 22 to line 63, col 25 of module ChatHistory: 38
+  line 64, col 10 to line 64, col 18 of module ChatHistory: 196
+  line 64, col 23 to line 64, col 33 of module ChatHistory: 36
+  line 65, col 10 to line 65, col 18 of module ChatHistory: 160
+  line 65, col 23 to line 65, col 26 of module ChatHistory: 36
+  line 66, col 10 to line 66, col 19 of module ChatHistory: 124
+  line 66, col 24 to line 66, col 85 of module ChatHistory: 36
+  line 67, col 10 to line 67, col 16 of module ChatHistory: 88
+  line 67, col 21 to line 67, col 30 of module ChatHistory: 84
+  |line 67, col 22 to line 67, col 30 of module ChatHistory: 44
+  ||line 20, col 14 to line 20, col 51 of module ChatHistory: 44
+  |||line 20, col 27 to line 20, col 51 of module ChatHistory: 86
+  |||line 20, col 23 to line 20, col 23 of module ChatHistory: 44
+  ||line 67, col 27 to line 67, col 27 of module ChatHistory: 44
+  ||line 67, col 29 to line 67, col 29 of module ChatHistory: 44
+  line 68, col 10 to line 68, col 21 of module ChatHistory: 44
+  line 20, col 27 to line 20, col 51 of module ChatHistory: 4
+  |line 20, col 27 to line 20, col 37 of module ChatHistory: 88
+  |line 20, col 41 to line 20, col 51 of module ChatHistory: 88
+  line 20, col 23 to line 20, col 23 of module ChatHistory: 44
+  line 68, col 31 to line 68, col 31 of module ChatHistory: 44
+  line 68, col 33 to line 68, col 33 of module ChatHistory: 44
+  line 69, col 5 to line 69, col 22 of module ChatHistory: 210
+  |line 69, col 11 to line 69, col 22 of module ChatHistory: 211
+  ||line 69, col 18 to line 69, col 19 of module ChatHistory: 211
+  ||line 69, col 21 to line 69, col 21 of module ChatHistory: 211
+  |||line 56, col 11 to line 56, col 62 of module ChatHistory: 211
+  ||||line 23, col 2 to line 24, col 49 of module ChatHistory: 211
+  |||||line 23, col 3 to line 23, col 14 of module ChatHistory: 211
+  |||||line 23, col 17 to line 23, col 26 of module ChatHistory: 211
+  |||||line 23, col 29 to line 23, col 38 of module ChatHistory: 211
+  |||||line 23, col 41 to line 23, col 49 of module ChatHistory: 211
+  |||||line 23, col 52 to line 23, col 60 of module ChatHistory: 211
+  |||||line 24, col 3 to line 24, col 11 of module ChatHistory: 211
+  |||||line 24, col 14 to line 24, col 28 of module ChatHistory: 211
+  |||||line 24, col 39 to line 24, col 48 of module ChatHistory: 211
+  ||||||line 21, col 15 to line 21, col 63 of module ChatHistory: 211
+  |||||||line 21, col 19 to line 21, col 63 of module ChatHistory: 211
+  ||||||||line 21, col 31 to line 21, col 62 of module ChatHistory: 211
+  |||||||||line 21, col 48 to line 21, col 61 of module ChatHistory: 165
+  |||||||||line 21, col 38 to line 21, col 44 of module ChatHistory: 211
+  ||||||line 24, col 47 to line 24, col 47 of module ChatHistory: 165
+  ||||line 56, col 17 to line 56, col 17 of module ChatHistory: 211
+  ||||line 56, col 19 to line 56, col 19 of module ChatHistory: 211
+  ||||line 56, col 21 to line 56, col 21 of module ChatHistory: 211
+  ||||line 56, col 23 to line 56, col 47 of module ChatHistory: 211
+  |||||line 56, col 26 to line 56, col 32 of module ChatHistory: 211
+  |||||line 56, col 39 to line 56, col 39 of module ChatHistory: 93
+  |||||line 56, col 46 to line 56, col 47 of module ChatHistory: 118
+  ||||line 56, col 49 to line 56, col 50 of module ChatHistory: 211
+  |||||line 52, col 12 to line 54, col 56 of module ChatHistory: 211
+  ||||||line 52, col 15 to line 53, col 44 of module ChatHistory: 211
+  |||||||line 52, col 15 to line 52, col 60 of module ChatHistory: 211
+  ||||||||line 52, col 15 to line 52, col 45 of module ChatHistory: 211
+  |||||||||line 52, col 15 to line 52, col 21 of module ChatHistory: 211
+  |||||||||line 52, col 26 to line 52, col 45 of module ChatHistory: 93
+  ||||||||line 52, col 50 to line 52, col 60 of module ChatHistory: 49
+  |||||||line 53, col 22 to line 53, col 44 of module ChatHistory: 5
+  ||||||line 53, col 51 to line 53, col 51 of module ChatHistory: 5
+  ||||||line 54, col 17 to line 54, col 56 of module ChatHistory: 206
+  |||||||line 54, col 20 to line 54, col 27 of module ChatHistory: 206
+  |||||||line 54, col 34 to line 54, col 48 of module ChatHistory: 38
+  ||||||||line 54, col 34 to line 54, col 34 of module ChatHistory: 38
+  |||||||||line 51, col 11 to line 51, col 19 of module ChatHistory: 38
+  ||||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 38
+  |||||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 8
+  |||||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 38
+  ||||||||||line 51, col 16 to line 51, col 16 of module ChatHistory: 38
+  ||||||||||line 51, col 18 to line 51, col 18 of module ChatHistory: 8
+  ||||||||line 54, col 41 to line 54, col 48 of module ChatHistory: 38
+  |||||||line 54, col 55 to line 54, col 56 of module ChatHistory: 168
+  ||||line 56, col 52 to line 56, col 53 of module ChatHistory: 211
+  |||||line 55, col 12 to line 55, col 64 of module ChatHistory: 211
+  ||||||line 55, col 15 to line 55, col 23 of module ChatHistory: 211
+  ||||||line 55, col 30 to line 55, col 30 of module ChatHistory: 36
+  |||||||line 51, col 11 to line 51, col 19 of module ChatHistory: 36
+  ||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 36
+  |||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 8
+  |||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 36
+  ||||||||line 51, col 16 to line 51, col 16 of module ChatHistory: 36
+  ||||||||line 51, col 18 to line 51, col 18 of module ChatHistory: 8
+  ||||||line 55, col 37 to line 55, col 64 of module ChatHistory: 175
+  ||||line 56, col 55 to line 56, col 61 of module ChatHistory: 211
+  line 70, col 5 to line 70, col 43 of module ChatHistory: 210
+  |line 70, col 13 to line 70, col 43 of module ChatHistory: 211
+  ||line 70, col 14 to line 70, col 17 of module ChatHistory: 211
+  ||line 70, col 26 to line 70, col 42 of module ChatHistory: 211
+  ||line 70, col 33 to line 70, col 42 of module ChatHistory: 211
+  |||line 70, col 40 to line 70, col 42 of module ChatHistory: 211:5658
+  ||||line 70, col 41 to line 70, col 41 of module ChatHistory: 211
+  line 71, col 5 to line 71, col 41 of module ChatHistory: 210
+  |line 71, col 11 to line 71, col 41 of module ChatHistory: 211
+  ||line 71, col 12 to line 71, col 13 of module ChatHistory: 211
+  ||line 71, col 22 to line 71, col 40 of module ChatHistory: 211
+  ||line 71, col 29 to line 71, col 40 of module ChatHistory: 211
+  |||line 71, col 36 to line 71, col 40 of module ChatHistory: 211
+  ||||line 71, col 36 to line 71, col 36 of module ChatHistory: 211
+  |||||line 56, col 11 to line 56, col 62 of module ChatHistory: 211
+  ||||||line 23, col 2 to line 24, col 49 of module ChatHistory: 211
+  |||||||line 23, col 3 to line 23, col 14 of module ChatHistory: 211
+  |||||||line 23, col 17 to line 23, col 26 of module ChatHistory: 211
+  |||||||line 23, col 29 to line 23, col 38 of module ChatHistory: 211
+  |||||||line 23, col 41 to line 23, col 49 of module ChatHistory: 211
+  |||||||line 23, col 52 to line 23, col 60 of module ChatHistory: 211
+  |||||||line 24, col 3 to line 24, col 11 of module ChatHistory: 211
+  |||||||line 24, col 14 to line 24, col 28 of module ChatHistory: 211
+  |||||||line 24, col 39 to line 24, col 48 of module ChatHistory: 211
+  ||||||||line 21, col 15 to line 21, col 63 of module ChatHistory: 211
+  |||||||||line 21, col 19 to line 21, col 63 of module ChatHistory: 211
+  ||||||||||line 21, col 31 to line 21, col 62 of module ChatHistory: 211
+  |||||||||||line 21, col 48 to line 21, col 61 of module ChatHistory: 165
+  |||||||||||line 21, col 38 to line 21, col 44 of module ChatHistory: 211
+  ||||||||line 24, col 47 to line 24, col 47 of module ChatHistory: 165
+  ||||||line 56, col 17 to line 56, col 17 of module ChatHistory: 211
+  ||||||line 56, col 19 to line 56, col 19 of module ChatHistory: 211
+  ||||||line 56, col 21 to line 56, col 21 of module ChatHistory: 211
+  ||||||line 56, col 23 to line 56, col 47 of module ChatHistory: 211
+  |||||||line 56, col 26 to line 56, col 32 of module ChatHistory: 211
+  |||||||line 56, col 39 to line 56, col 39 of module ChatHistory: 93
+  |||||||line 56, col 46 to line 56, col 47 of module ChatHistory: 118:508
+  ||||||line 56, col 49 to line 56, col 50 of module ChatHistory: 211
+  |||||||line 52, col 12 to line 54, col 56 of module ChatHistory: 211
+  ||||||||line 52, col 15 to line 53, col 44 of module ChatHistory: 211
+  |||||||||line 52, col 15 to line 52, col 60 of module ChatHistory: 211
+  ||||||||||line 52, col 15 to line 52, col 45 of module ChatHistory: 211
+  |||||||||||line 52, col 15 to line 52, col 21 of module ChatHistory: 211
+  |||||||||||line 52, col 26 to line 52, col 45 of module ChatHistory: 93
+  ||||||||||line 52, col 50 to line 52, col 60 of module ChatHistory: 49
+  |||||||||line 53, col 22 to line 53, col 44 of module ChatHistory: 5
+  ||||||||line 53, col 51 to line 53, col 51 of module ChatHistory: 5
+  ||||||||line 54, col 17 to line 54, col 56 of module ChatHistory: 206
+  |||||||||line 54, col 20 to line 54, col 27 of module ChatHistory: 206
+  |||||||||line 54, col 34 to line 54, col 48 of module ChatHistory: 38
+  ||||||||||line 54, col 34 to line 54, col 34 of module ChatHistory: 38
+  |||||||||||line 51, col 11 to line 51, col 19 of module ChatHistory: 38
+  ||||||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 38
+  |||||||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 8
+  |||||||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 38
+  ||||||||||||line 51, col 16 to line 51, col 16 of module ChatHistory: 38
+  ||||||||||||line 51, col 18 to line 51, col 18 of module ChatHistory: 8
+  ||||||||||line 54, col 41 to line 54, col 48 of module ChatHistory: 38
+  |||||||||line 54, col 55 to line 54, col 56 of module ChatHistory: 168
+  ||||||line 56, col 52 to line 56, col 53 of module ChatHistory: 211
+  |||||||line 55, col 12 to line 55, col 64 of module ChatHistory: 211
+  ||||||||line 55, col 15 to line 55, col 23 of module ChatHistory: 211
+  ||||||||line 55, col 30 to line 55, col 30 of module ChatHistory: 36
+  |||||||||line 51, col 11 to line 51, col 19 of module ChatHistory: 36
+  ||||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 36
+  |||||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 8
+  |||||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 36
+  ||||||||||line 51, col 16 to line 51, col 16 of module ChatHistory: 36
+  ||||||||||line 51, col 18 to line 51, col 18 of module ChatHistory: 8
+  ||||||||line 55, col 37 to line 55, col 64 of module ChatHistory: 175
+  ||||||line 56, col 55 to line 56, col 61 of module ChatHistory: 211
+  line 72, col 5 to line 72, col 38 of module ChatHistory: 210
+  |line 72, col 11 to line 72, col 38 of module ChatHistory: 211
+  ||line 72, col 12 to line 72, col 13 of module ChatHistory: 211
+  ||line 72, col 22 to line 72, col 37 of module ChatHistory: 211
+  ||line 72, col 29 to line 72, col 37 of module ChatHistory: 211
+  |||line 72, col 36 to line 72, col 37 of module ChatHistory: 211
+  ||||line 58, col 12 to line 58, col 55 of module ChatHistory: 211
+  |||||line 58, col 15 to line 58, col 39 of module ChatHistory: 211
+  |||||line 58, col 46 to line 58, col 47 of module ChatHistory: 93:154
+  |||||line 58, col 54 to line 58, col 55 of module ChatHistory: 118
+  ||||||line 52, col 12 to line 54, col 56 of module ChatHistory: 118
+  |||||||line 52, col 15 to line 53, col 44 of module ChatHistory: 118
+  |||||||line 54, col 17 to line 54, col 56 of module ChatHistory: 118
+  ||||||||line 54, col 20 to line 54, col 27 of module ChatHistory: 118
+  ||||||||line 54, col 34 to line 54, col 48 of module ChatHistory: 38
+  |||||||||line 54, col 34 to line 54, col 34 of module ChatHistory: 38
+  ||||||||||line 51, col 11 to line 51, col 19 of module ChatHistory: 38
+  |||||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 38:76
+  ||||||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 8
+  ||||||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 38
+  |||||||||||line 51, col 16 to line 51, col 16 of module ChatHistory: 38
+  |||||||||||line 51, col 18 to line 51, col 18 of module ChatHistory: 8
+  |||||||||line 54, col 41 to line 54, col 48 of module ChatHistory: 38
+  ||||||||line 54, col 55 to line 54, col 56 of module ChatHistory: 80:224
+  line 73, col 5 to line 73, col 38 of module ChatHistory: 210
+  |line 73, col 11 to line 73, col 38 of module ChatHistory: 211
+  ||line 73, col 12 to line 73, col 13 of module ChatHistory: 211
+  ||line 73, col 22 to line 73, col 37 of module ChatHistory: 211
+  ||line 73, col 29 to line 73, col 37 of module ChatHistory: 211
+  |||line 73, col 36 to line 73, col 37 of module ChatHistory: 211
+  ||||line 55, col 12 to line 55, col 64 of module ChatHistory: 211
+  |||||line 55, col 15 to line 55, col 23 of module ChatHistory: 211
+  |||||line 55, col 30 to line 55, col 30 of module ChatHistory: 36
+  ||||||line 51, col 11 to line 51, col 19 of module ChatHistory: 36
+  |||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 36:80
+  ||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 8
+  ||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 36
+  |||||||line 51, col 16 to line 51, col 16 of module ChatHistory: 36
+  |||||||line 51, col 18 to line 51, col 18 of module ChatHistory: 8
+  |||||line 55, col 37 to line 55, col 64 of module ChatHistory: 175
+  ||||||line 55, col 40 to line 55, col 49 of module ChatHistory: 175
+  ||||||line 55, col 63 to line 55, col 64 of module ChatHistory: 175:378
+  line 74, col 5 to line 74, col 64 of module ChatHistory: 210
+  |line 74, col 11 to line 74, col 64 of module ChatHistory: 211
+  ||line 74, col 14 to line 74, col 20 of module ChatHistory: 211
+  ||line 74, col 27 to line 74, col 56 of module ChatHistory: 40
+  |||line 74, col 28 to line 74, col 29 of module ChatHistory: 40
+  |||line 74, col 38 to line 74, col 55 of module ChatHistory: 40
+  |||line 74, col 51 to line 74, col 55 of module ChatHistory: 40
+  ||||line 74, col 51 to line 74, col 51 of module ChatHistory: 40
+  |||||line 56, col 11 to line 56, col 62 of module ChatHistory: 40
+  ||||||line 23, col 2 to line 24, col 49 of module ChatHistory: 40
+  |||||||line 23, col 3 to line 23, col 14 of module ChatHistory: 40
+  |||||||line 23, col 17 to line 23, col 26 of module ChatHistory: 40
+  |||||||line 23, col 29 to line 23, col 38 of module ChatHistory: 40
+  |||||||line 23, col 41 to line 23, col 49 of module ChatHistory: 40
+  |||||||line 23, col 52 to line 23, col 60 of module ChatHistory: 40
+  |||||||line 24, col 3 to line 24, col 11 of module ChatHistory: 40
+  |||||||line 24, col 14 to line 24, col 28 of module ChatHistory: 40
+  |||||||line 24, col 39 to line 24, col 48 of module ChatHistory: 40
+  ||||||||line 21, col 15 to line 21, col 63 of module ChatHistory: 40
+  |||||||||line 21, col 19 to line 21, col 63 of module ChatHistory: 40
+  ||||||||||line 21, col 31 to line 21, col 62 of module ChatHistory: 40
+  |||||||||||line 21, col 48 to line 21, col 61 of module ChatHistory: 28
+  |||||||||||line 21, col 38 to line 21, col 44 of module ChatHistory: 40
+  ||||||||line 24, col 47 to line 24, col 47 of module ChatHistory: 28
+  ||||||line 56, col 17 to line 56, col 17 of module ChatHistory: 40
+  ||||||line 56, col 19 to line 56, col 19 of module ChatHistory: 40
+  ||||||line 56, col 21 to line 56, col 21 of module ChatHistory: 40
+  ||||||line 56, col 23 to line 56, col 47 of module ChatHistory: 40
+  ||||||line 56, col 49 to line 56, col 50 of module ChatHistory: 40
+  ||||||line 56, col 52 to line 56, col 53 of module ChatHistory: 40
+  ||||||line 56, col 55 to line 56, col 61 of module ChatHistory: 40
+  ||line 74, col 63 to line 74, col 64 of module ChatHistory: 171
+  line 75, col 5 to line 75, col 69 of module ChatHistory: 210
+  |line 75, col 11 to line 75, col 69 of module ChatHistory: 211
+  ||line 75, col 14 to line 75, col 25 of module ChatHistory: 211
+  ||line 75, col 32 to line 75, col 61 of module ChatHistory: 4
+  ||line 75, col 68 to line 75, col 69 of module ChatHistory: 207
+  line 76, col 5 to line 77, col 75 of module ChatHistory: 210
+  |line 76, col 15 to line 77, col 75 of module ChatHistory: 211
+  ||line 76, col 16 to line 76, col 21 of module ChatHistory: 211
+  ||line 76, col 30 to line 77, col 74 of module ChatHistory: 211
+  ||line 76, col 37 to line 77, col 74 of module ChatHistory: 211
+  |||line 76, col 40 to line 76, col 47 of module ChatHistory: 211
+  |||line 76, col 54 to line 76, col 54 of module ChatHistory: 38
+  |||line 77, col 46 to line 77, col 74 of module ChatHistory: 173
+  line 78, col 5 to line 78, col 45 of module ChatHistory: 210
+  |line 78, col 13 to line 78, col 45 of module ChatHistory: 211
+  ||line 78, col 14 to line 78, col 17 of module ChatHistory: 211
+  ||line 78, col 26 to line 78, col 44 of module ChatHistory: 211
+  ||line 78, col 33 to line 78, col 44 of module ChatHistory: 211
+  |||line 78, col 40 to line 78, col 44 of module ChatHistory: 211
+  ||||line 78, col 40 to line 78, col 40 of module ChatHistory: 211
+  |||||line 56, col 11 to line 56, col 62 of module ChatHistory: 211
+  ||||||line 23, col 2 to line 24, col 49 of module ChatHistory: 211
+  |||||||line 23, col 3 to line 23, col 14 of module ChatHistory: 211
+  |||||||line 23, col 17 to line 23, col 26 of module ChatHistory: 211
+  |||||||line 23, col 29 to line 23, col 38 of module ChatHistory: 211
+  |||||||line 23, col 41 to line 23, col 49 of module ChatHistory: 211
+  |||||||line 23, col 52 to line 23, col 60 of module ChatHistory: 211
+  |||||||line 24, col 3 to line 24, col 11 of module ChatHistory: 211
+  |||||||line 24, col 14 to line 24, col 28 of module ChatHistory: 211
+  |||||||line 24, col 39 to line 24, col 48 of module ChatHistory: 211
+  ||||||||line 21, col 15 to line 21, col 63 of module ChatHistory: 211
+  |||||||||line 21, col 19 to line 21, col 63 of module ChatHistory: 211
+  ||||||||||line 21, col 31 to line 21, col 62 of module ChatHistory: 211
+  |||||||||||line 21, col 48 to line 21, col 61 of module ChatHistory: 165
+  |||||||||||line 21, col 38 to line 21, col 44 of module ChatHistory: 211
+  ||||||||line 24, col 47 to line 24, col 47 of module ChatHistory: 165
+  ||||||line 56, col 17 to line 56, col 17 of module ChatHistory: 211
+  ||||||line 56, col 19 to line 56, col 19 of module ChatHistory: 211
+  ||||||line 56, col 21 to line 56, col 21 of module ChatHistory: 211
+  ||||||line 56, col 23 to line 56, col 47 of module ChatHistory: 211
+  |||||||line 56, col 26 to line 56, col 32 of module ChatHistory: 211
+  |||||||line 56, col 39 to line 56, col 39 of module ChatHistory: 93
+  |||||||line 56, col 46 to line 56, col 47 of module ChatHistory: 118:148
+  ||||||line 56, col 49 to line 56, col 50 of module ChatHistory: 211
+  |||||||line 52, col 12 to line 54, col 56 of module ChatHistory: 211
+  ||||||||line 52, col 15 to line 53, col 44 of module ChatHistory: 211
+  |||||||||line 52, col 15 to line 52, col 60 of module ChatHistory: 211
+  ||||||||||line 52, col 15 to line 52, col 45 of module ChatHistory: 211
+  |||||||||||line 52, col 15 to line 52, col 21 of module ChatHistory: 211
+  |||||||||||line 52, col 26 to line 52, col 45 of module ChatHistory: 93
+  ||||||||||line 52, col 50 to line 52, col 60 of module ChatHistory: 49
+  |||||||||line 53, col 22 to line 53, col 44 of module ChatHistory: 5
+  ||||||||line 53, col 51 to line 53, col 51 of module ChatHistory: 5
+  ||||||||line 54, col 17 to line 54, col 56 of module ChatHistory: 206
+  |||||||||line 54, col 20 to line 54, col 27 of module ChatHistory: 206
+  |||||||||line 54, col 34 to line 54, col 48 of module ChatHistory: 38
+  ||||||||||line 54, col 34 to line 54, col 34 of module ChatHistory: 38
+  |||||||||||line 51, col 11 to line 51, col 19 of module ChatHistory: 38
+  ||||||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 38
+  |||||||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 8
+  |||||||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 38
+  ||||||||||||line 51, col 16 to line 51, col 16 of module ChatHistory: 38
+  ||||||||||||line 51, col 18 to line 51, col 18 of module ChatHistory: 8
+  ||||||||||line 54, col 41 to line 54, col 48 of module ChatHistory: 38
+  |||||||||line 54, col 55 to line 54, col 56 of module ChatHistory: 168
+  ||||||line 56, col 52 to line 56, col 53 of module ChatHistory: 211
+  |||||||line 55, col 12 to line 55, col 64 of module ChatHistory: 211
+  ||||||||line 55, col 15 to line 55, col 23 of module ChatHistory: 211
+  ||||||||line 55, col 30 to line 55, col 30 of module ChatHistory: 36
+  |||||||||line 51, col 11 to line 51, col 19 of module ChatHistory: 36
+  ||||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 36
+  |||||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 8
+  |||||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 36
+  ||||||||||line 51, col 16 to line 51, col 16 of module ChatHistory: 36
+  ||||||||||line 51, col 18 to line 51, col 18 of module ChatHistory: 8
+  ||||||||line 55, col 37 to line 55, col 64 of module ChatHistory: 175
+  ||||||line 56, col 55 to line 56, col 61 of module ChatHistory: 211
+  line 79, col 5 to line 79, col 43 of module ChatHistory: 210
+  |line 79, col 16 to line 79, col 43 of module ChatHistory: 211
+  line 80, col 5 to line 80, col 16 of module ChatHistory: 210
+  |line 80, col 12 to line 80, col 16 of module ChatHistory: 211
+  line 81, col 5 to line 81, col 77 of module ChatHistory: 210
+<Direct line 133, col 1 to line 133, col 11 of module ChatHistory>: 10:18
+  line 133, col 16 to line 133, col 18 of module ChatHistory: 54
+  |line 133, col 16 to line 133, col 16 of module ChatHistory: 36
+  |line 133, col 18 to line 133, col 18 of module ChatHistory: 36
+  line 133, col 23 to line 133, col 30 of module ChatHistory: 18
+  line 133, col 35 to line 133, col 43 of module ChatHistory: 18
+  line 120, col 5 to line 120, col 13 of module ChatHistory: 18
+  line 121, col 5 to line 121, col 46 of module ChatHistory: 18
+  |line 121, col 11 to line 121, col 46 of module ChatHistory: 18
+  ||line 121, col 14 to line 121, col 20 of module ChatHistory: 18
+  |||line 121, col 14 to line 121, col 17 of module ChatHistory: 18
+  ||||line 107, col 14 to line 108, col 62 of module ChatHistory: 18
+  |||||line 107, col 14 to line 108, col 57 of module ChatHistory: 18
+  ||||||line 108, col 22 to line 108, col 56 of module ChatHistory: 4
+  |||||||line 108, col 22 to line 108, col 35 of module ChatHistory: 4
+  |||||||line 108, col 40 to line 108, col 56 of module ChatHistory: 2
+  ||||||line 107, col 21 to line 107, col 47 of module ChatHistory: 18
+  |||||line 108, col 61 to line 108, col 62 of module ChatHistory: 18
+  |||line 121, col 19 to line 121, col 20 of module ChatHistory: 18
+  ||line 121, col 27 to line 121, col 28 of module ChatHistory: 18
+  line 122, col 5 to line 122, col 70 of module ChatHistory: 18
+  |line 122, col 13 to line 122, col 70 of module ChatHistory: 18
+  ||line 122, col 14 to line 122, col 17 of module ChatHistory: 18
+  ||line 122, col 26 to line 122, col 69 of module ChatHistory: 18
+  ||line 122, col 33 to line 122, col 69 of module ChatHistory: 18
+  |||line 122, col 33 to line 122, col 34 of module ChatHistory: 18
+  |||line 122, col 42 to line 122, col 68 of module ChatHistory: 18
+  ||||line 122, col 45 to line 122, col 51 of module ChatHistory: 18
+  |||||line 122, col 45 to line 122, col 48 of module ChatHistory: 18
+  ||||||line 107, col 14 to line 108, col 62 of module ChatHistory: 18
+  |||||||line 107, col 14 to line 108, col 57 of module ChatHistory: 18
+  ||||||||line 108, col 22 to line 108, col 56 of module ChatHistory: 4
+  |||||||||line 108, col 22 to line 108, col 35 of module ChatHistory: 4
+  |||||||||line 108, col 40 to line 108, col 56 of module ChatHistory: 2
+  ||||||||line 107, col 21 to line 107, col 47 of module ChatHistory: 18
+  |||||||line 108, col 61 to line 108, col 62 of module ChatHistory: 18
+  |||||line 122, col 50 to line 122, col 51 of module ChatHistory: 18
+  ||||line 122, col 58 to line 122, col 59 of module ChatHistory: 18:48
+  line 123, col 5 to line 123, col 31 of module ChatHistory: 18
+  line 124, col 5 to line 124, col 74 of module ChatHistory: 18
+  |line 124, col 11 to line 124, col 74 of module ChatHistory: 18
+  ||line 124, col 12 to line 124, col 13 of module ChatHistory: 18
+  ||line 124, col 22 to line 124, col 73 of module ChatHistory: 18
+  ||line 124, col 29 to line 124, col 73 of module ChatHistory: 18
+  |||line 124, col 29 to line 124, col 30 of module ChatHistory: 18
+  |||line 124, col 38 to line 124, col 72 of module ChatHistory: 18
+  ||||line 124, col 41 to line 124, col 54 of module ChatHistory: 18
+  ||||line 124, col 61 to line 124, col 62 of module ChatHistory: 18:20
+  line 125, col 5 to line 125, col 42 of module ChatHistory: 18
+  |line 125, col 11 to line 125, col 42 of module ChatHistory: 18
+  ||line 125, col 12 to line 125, col 13 of module ChatHistory: 18
+  ||line 125, col 22 to line 125, col 41 of module ChatHistory: 18
+  ||line 125, col 29 to line 125, col 41 of module ChatHistory: 18
+  |||line 125, col 29 to line 125, col 30 of module ChatHistory: 18
+  |||line 125, col 37 to line 125, col 41 of module ChatHistory: 18
+  ||||line 109, col 15 to line 111, col 17 of module ChatHistory: 18
+  |||||line 109, col 18 to line 109, col 33 of module ChatHistory: 18
+  |||||line 111, col 16 to line 111, col 17 of module ChatHistory: 18:20
+  line 126, col 5 to line 126, col 31 of module ChatHistory: 18
+  |line 126, col 11 to line 126, col 31 of module ChatHistory: 18
+  ||line 126, col 12 to line 126, col 13 of module ChatHistory: 18
+  ||line 126, col 22 to line 126, col 30 of module ChatHistory: 18
+  ||line 126, col 29 to line 126, col 30 of module ChatHistory: 18
+  |||line 114, col 12 to line 114, col 31 of module ChatHistory: 18
+  ||||line 11, col 16 to line 11, col 66 of module ChatHistory: 18:36
+  |||||line 11, col 29 to line 11, col 65 of module ChatHistory: 36:72
+  ||||||line 11, col 42 to line 11, col 64 of module ChatHistory: 72
+  |||||||line 9, col 12 to line 9, col 69 of module ChatHistory: 72
+  ||||||||line 9, col 15 to line 9, col 20 of module ChatHistory: 72
+  ||||||||line 9, col 34 to line 9, col 69 of module ChatHistory: 72
+  |||||||||line 9, col 51 to line 9, col 69 of module ChatHistory: 80
+  ||||||||||line 9, col 64 to line 9, col 69 of module ChatHistory: 96
+  ||||||||||line 9, col 60 to line 9, col 60 of module ChatHistory: 80
+  |||||||||line 9, col 47 to line 9, col 47 of module ChatHistory: 72
+  |||||||line 11, col 47 to line 11, col 63 of module ChatHistory: 72:256
+  ||||||||line 11, col 48 to line 11, col 54 of module ChatHistory: 72
+  ||||||||line 11, col 56 to line 11, col 62 of module ChatHistory: 72
+  ||||||line 11, col 36 to line 11, col 36 of module ChatHistory: 36
+  |||||line 11, col 23 to line 11, col 23 of module ChatHistory: 18
+  ||||line 114, col 19 to line 114, col 23 of module ChatHistory: 18
+  ||||line 114, col 25 to line 114, col 30 of module ChatHistory: 18
+  line 127, col 5 to line 127, col 34 of module ChatHistory: 18
+  |line 127, col 11 to line 127, col 34 of module ChatHistory: 18
+  ||line 127, col 12 to line 127, col 13 of module ChatHistory: 18
+  ||line 127, col 22 to line 127, col 33 of module ChatHistory: 18
+  ||line 127, col 29 to line 127, col 33 of module ChatHistory: 18
+  |||line 116, col 15 to line 118, col 32 of module ChatHistory: 18:36
+  ||||line 116, col 28 to line 118, col 31 of module ChatHistory: 36
+  |||||line 116, col 31 to line 117, col 63 of module ChatHistory: 36
+  |||||line 118, col 27 to line 118, col 31 of module ChatHistory: 36
+  ||||||line 118, col 27 to line 118, col 28 of module ChatHistory: 36
+  |||||||line 115, col 12 to line 115, col 34 of module ChatHistory: 36
+  ||||||||line 11, col 16 to line 11, col 66 of module ChatHistory: 36
+  |||||||||line 11, col 29 to line 11, col 65 of module ChatHistory: 36:72
+  ||||||||||line 11, col 42 to line 11, col 64 of module ChatHistory: 72
+  |||||||||||line 9, col 12 to line 9, col 69 of module ChatHistory: 72
+  |||||||||||line 11, col 47 to line 11, col 63 of module ChatHistory: 72:216
+  ||||||||||||line 11, col 48 to line 11, col 54 of module ChatHistory: 72
+  ||||||||||||line 11, col 56 to line 11, col 62 of module ChatHistory: 72
+  ||||||||||line 11, col 36 to line 11, col 36 of module ChatHistory: 36
+  |||||||||line 11, col 23 to line 11, col 23 of module ChatHistory: 36
+  ||||||||line 115, col 19 to line 115, col 23 of module ChatHistory: 36
+  ||||||||line 115, col 25 to line 115, col 33 of module ChatHistory: 36
+  ||||||line 118, col 30 to line 118, col 30 of module ChatHistory: 36
+  ||||line 116, col 22 to line 116, col 22 of module ChatHistory: 18
+  line 128, col 5 to line 128, col 39 of module ChatHistory: 18
+  line 129, col 5 to line 129, col 22 of module ChatHistory: 18
+  line 130, col 5 to line 130, col 43 of module ChatHistory: 18
+  line 131, col 5 to line 131, col 82 of module ChatHistory: 18
+  line 133, col 62 to line 133, col 74 of module ChatHistory: 18
+<Cleanup line 163, col 1 to line 163, col 10 of module ChatHistory>: 8:8
+  line 164, col 5 to line 164, col 14 of module ChatHistory: 8
+  |line 164, col 5 to line 164, col 11 of module ChatHistory: 18
+  |line 164, col 13 to line 164, col 13 of module ChatHistory: 18
+  line 164, col 20 to line 164, col 41 of module ChatHistory: 18
+  line 165, col 5 to line 165, col 42 of module ChatHistory: 8
+  line 166, col 5 to line 166, col 72 of module ChatHistory: 8
+  line 167, col 5 to line 167, col 68 of module ChatHistory: 8
+  line 168, col 5 to line 169, col 56 of module ChatHistory: 8
+<StateOK line 224, col 1 to line 224, col 7 of module ChatHistory>
+  line 224, col 12 to line 225, col 69 of module ChatHistory: 164
+  |line 224, col 12 to line 225, col 63 of module ChatHistory: 164
+  ||line 224, col 12 to line 225, col 45 of module ChatHistory: 164
+  |||line 224, col 12 to line 225, col 30 of module ChatHistory: 164
+  ||||line 224, col 12 to line 224, col 61 of module ChatHistory: 164
+  |||||line 224, col 12 to line 224, col 47 of module ChatHistory: 164
+  ||||||line 224, col 12 to line 224, col 31 of module ChatHistory: 164
+  |||||||line 224, col 12 to line 224, col 17 of module ChatHistory: 164
+  ||||||||line 204, col 11 to line 208, col 72 of module ChatHistory: 164
+  |||||||||line 204, col 14 to line 204, col 68 of module ChatHistory: 164
+  |||||||||line 205, col 14 to line 205, col 68 of module ChatHistory: 164
+  ||||||||||line 205, col 14 to line 205, col 35 of module ChatHistory: 164
+  ||||||||||line 205, col 40 to line 205, col 68 of module ChatHistory: 164
+  |||||||||||line 205, col 40 to line 205, col 45 of module ChatHistory: 164
+  |||||||||||line 205, col 51 to line 205, col 68 of module ChatHistory: 164
+  ||||||||||||line 205, col 52 to line 205, col 52 of module ChatHistory: 164
+  ||||||||||||line 205, col 57 to line 205, col 67 of module ChatHistory: 164
+  |||||||||||||line 205, col 57 to line 205, col 57 of module ChatHistory: 164
+  |||||||||||||line 205, col 62 to line 205, col 67 of module ChatHistory: 164:328
+  ||||||||||||||line 205, col 63 to line 205, col 66 of module ChatHistory: 164
+  |||||||||line 206, col 14 to line 206, col 43 of module ChatHistory: 164
+  |||||||||line 207, col 14 to line 207, col 66 of module ChatHistory: 164
+  |||||||||line 208, col 14 to line 208, col 72 of module ChatHistory: 164
+  ||||||||||line 208, col 27 to line 208, col 72 of module ChatHistory: 328
+  ||||||||||line 208, col 23 to line 208, col 23 of module ChatHistory: 164
+  |||||||line 224, col 22 to line 224, col 31 of module ChatHistory: 164
+  ||||||||line 209, col 15 to line 215, col 46 of module ChatHistory: 164
+  |||||||||line 210, col 2 to line 215, col 46 of module ChatHistory: 327
+  ||||||||||line 210, col 5 to line 210, col 35 of module ChatHistory: 327
+  |||||||||||line 210, col 5 to line 210, col 9 of module ChatHistory: 327
+  |||||||||||line 210, col 13 to line 210, col 35 of module ChatHistory: 327
+  ||||||||||||line 25, col 18 to line 25, col 43 of module ChatHistory: 327
+  |||||||||||||line 25, col 24 to line 25, col 43 of module ChatHistory: 327
+  ||||||||||||||line 25, col 25 to line 25, col 32 of module ChatHistory: 298
+  ||||||||||||||line 25, col 42 to line 25, col 42 of module ChatHistory: 327
+  ||||||||||||line 210, col 19 to line 210, col 20 of module ChatHistory: 233
+  ||||||||||||line 210, col 22 to line 210, col 28 of module ChatHistory: 327
+  ||||||||||line 211, col 5 to line 211, col 35 of module ChatHistory: 327
+  |||||||||||line 211, col 5 to line 211, col 9 of module ChatHistory: 327
+  |||||||||||line 211, col 13 to line 211, col 35 of module ChatHistory: 327
+  ||||||||||||line 25, col 18 to line 25, col 43 of module ChatHistory: 327
+  |||||||||||||line 25, col 24 to line 25, col 43 of module ChatHistory: 327
+  ||||||||||||||line 25, col 25 to line 25, col 32 of module ChatHistory: 298
+  ||||||||||||||line 25, col 42 to line 25, col 42 of module ChatHistory: 327
+  ||||||||||||line 211, col 19 to line 211, col 20 of module ChatHistory: 233
+  ||||||||||||line 211, col 22 to line 211, col 28 of module ChatHistory: 327
+  ||||||||||line 212, col 5 to line 212, col 35 of module ChatHistory: 326
+  |||||||||||line 212, col 5 to line 212, col 9 of module ChatHistory: 326
+  |||||||||||line 212, col 13 to line 212, col 35 of module ChatHistory: 326
+  ||||||||||||line 25, col 18 to line 25, col 43 of module ChatHistory: 326
+  |||||||||||||line 25, col 24 to line 25, col 43 of module ChatHistory: 326
+  ||||||||||||||line 25, col 25 to line 25, col 32 of module ChatHistory: 296
+  ||||||||||||||line 25, col 42 to line 25, col 42 of module ChatHistory: 326
+  ||||||||||||line 212, col 19 to line 212, col 20 of module ChatHistory: 232
+  ||||||||||||line 212, col 22 to line 212, col 28 of module ChatHistory: 326
+  ||||||||||line 213, col 5 to line 214, col 63 of module ChatHistory: 326
+  |||||||||||line 213, col 27 to line 214, col 63 of module ChatHistory: 1304
+  ||||||||||||line 213, col 27 to line 213, col 56 of module ChatHistory: 1304
+  |||||||||||||line 213, col 27 to line 213, col 37 of module ChatHistory: 1304
+  |||||||||||||line 213, col 39 to line 213, col 56 of module ChatHistory: 1304
+  ||||||||||||||line 26, col 17 to line 27, col 74 of module ChatHistory: 1304
+  |||||||||||||||line 9, col 12 to line 9, col 69 of module ChatHistory: 1304
+  ||||||||||||||||line 9, col 15 to line 9, col 20 of module ChatHistory: 1304
+  ||||||||||||||||line 9, col 34 to line 9, col 69 of module ChatHistory: 108
+  |||||||||||||||line 26, col 22 to line 27, col 73 of module ChatHistory: 1304:324
+  ||||||||||||||||line 26, col 23 to line 26, col 31 of module ChatHistory: 108
+  ||||||||||||||||line 26, col 41 to line 27, col 72 of module ChatHistory: 1304:1412
+  |||||||||||||||||line 26, col 52 to line 27, col 71 of module ChatHistory: 1184
+  ||||||||||||||||||line 26, col 52 to line 27, col 53 of module ChatHistory: 1184
+  |||||||||||||||||||line 26, col 52 to line 26, col 67 of module ChatHistory: 1184
+  |||||||||||||||||||line 27, col 42 to line 27, col 53 of module ChatHistory: 432
+  ||||||||||||||||||line 27, col 58 to line 27, col 71 of module ChatHistory: 216
+  |||||||||||||||||line 26, col 48 to line 26, col 48 of module ChatHistory: 1304
+  ||||||||||||||line 213, col 42 to line 213, col 43 of module ChatHistory: 928
+  ||||||||||||||line 213, col 45 to line 213, col 51 of module ChatHistory: 1304
+  ||||||||||||||line 213, col 53 to line 213, col 53 of module ChatHistory: 416
+  ||||||||||||||line 213, col 55 to line 213, col 55 of module ChatHistory: 216
+  ||||||||||||line 214, col 34 to line 214, col 63 of module ChatHistory: 1304
+  |||||||||||||line 214, col 34 to line 214, col 44 of module ChatHistory: 1304
+  |||||||||||||line 214, col 46 to line 214, col 63 of module ChatHistory: 1304
+  ||||||||||||||line 28, col 17 to line 31, col 45 of module ChatHistory: 1304
+  |||||||||||||||line 9, col 12 to line 9, col 69 of module ChatHistory: 1304
+  ||||||||||||||||line 9, col 15 to line 9, col 20 of module ChatHistory: 1304
+  ||||||||||||||||line 9, col 34 to line 9, col 69 of module ChatHistory: 4
+  |||||||||||||||line 28, col 22 to line 31, col 44 of module ChatHistory: 1304:12
+  ||||||||||||||||line 28, col 23 to line 28, col 31 of module ChatHistory: 4
+  ||||||||||||||||line 28, col 41 to line 31, col 43 of module ChatHistory: 1304:1308
+  |||||||||||||||||line 28, col 52 to line 31, col 42 of module ChatHistory: 1184
+  ||||||||||||||||||line 28, col 52 to line 29, col 35 of module ChatHistory: 1184
+  |||||||||||||||||||line 28, col 52 to line 29, col 17 of module ChatHistory: 1184
+  ||||||||||||||||||||line 28, col 52 to line 28, col 67 of module ChatHistory: 1184
+  ||||||||||||||||||||line 29, col 6 to line 29, col 17 of module ChatHistory: 432
+  |||||||||||||||||||line 29, col 22 to line 29, col 35 of module ChatHistory: 216
+  ||||||||||||||||||line 30, col 6 to line 31, col 42 of module ChatHistory: 108
+  |||||||||||||||||||line 30, col 19 to line 31, col 42 of module ChatHistory: 152
+  ||||||||||||||||||||line 30, col 19 to line 30, col 55 of module ChatHistory: 152
+  |||||||||||||||||||||line 30, col 19 to line 30, col 39 of module ChatHistory: 152
+  |||||||||||||||||||||line 30, col 44 to line 30, col 55 of module ChatHistory: 4
+  ||||||||||||||||||||line 31, col 24 to line 31, col 42 of module ChatHistory: 4
+  |||||||||||||||||||line 30, col 15 to line 30, col 15 of module ChatHistory: 108
+  |||||||||||||||||line 28, col 48 to line 28, col 48 of module ChatHistory: 1304
+  ||||||||||||||line 214, col 49 to line 214, col 50 of module ChatHistory: 928
+  ||||||||||||||line 214, col 52 to line 214, col 58 of module ChatHistory: 1304
+  ||||||||||||||line 214, col 60 to line 214, col 60 of module ChatHistory: 416
+  ||||||||||||||line 214, col 62 to line 214, col 62 of module ChatHistory: 216
+  |||||||||||line 213, col 14 to line 213, col 14 of module ChatHistory: 326
+  |||||||||||line 213, col 23 to line 213, col 23 of module ChatHistory: 326
+  ||||||||||line 215, col 5 to line 215, col 46 of module ChatHistory: 326
+  |||||||||||line 215, col 18 to line 215, col 46 of module ChatHistory: 652
+  ||||||||||||line 215, col 18 to line 215, col 26 of module ChatHistory: 652
+  |||||||||||||line 20, col 14 to line 20, col 51 of module ChatHistory: 652
+  ||||||||||||||line 20, col 27 to line 20, col 51 of module ChatHistory: 1252
+  ||||||||||||||line 20, col 23 to line 20, col 23 of module ChatHistory: 652
+  |||||||||||||line 215, col 23 to line 215, col 23 of module ChatHistory: 652
+  |||||||||||||line 215, col 25 to line 215, col 25 of module ChatHistory: 652
+  ||||||||||||line 215, col 28 to line 215, col 46 of module ChatHistory: 652
+  |||||||||||||line 32, col 18 to line 34, col 45 of module ChatHistory: 652
+  ||||||||||||||line 32, col 31 to line 34, col 45 of module ChatHistory: 564
+  |||||||||||||||line 32, col 31 to line 32, col 62 of module ChatHistory: 564
+  ||||||||||||||||line 32, col 31 to line 32, col 46 of module ChatHistory: 564
+  ||||||||||||||||line 32, col 51 to line 32, col 62 of module ChatHistory: 212
+  |||||||||||||||line 33, col 6 to line 34, col 45 of module ChatHistory: 108
+  ||||||||||||||||line 33, col 7 to line 34, col 45 of module ChatHistory: 108
+  |||||||||||||||||line 33, col 20 to line 34, col 45 of module ChatHistory: 152
+  ||||||||||||||||||line 33, col 20 to line 33, col 56 of module ChatHistory: 152
+  |||||||||||||||||||line 33, col 20 to line 33, col 40 of module ChatHistory: 152
+  |||||||||||||||||||line 33, col 45 to line 33, col 56 of module ChatHistory: 4
+  ||||||||||||||||||line 34, col 27 to line 34, col 45 of module ChatHistory: 4
+  |||||||||||||||||line 33, col 16 to line 33, col 16 of module ChatHistory: 108
+  ||||||||||||||line 32, col 27 to line 32, col 27 of module ChatHistory: 652
+  |||||||||||||line 215, col 34 to line 215, col 35 of module ChatHistory: 464
+  |||||||||||||line 215, col 37 to line 215, col 43 of module ChatHistory: 652
+  |||||||||||||line 215, col 45 to line 215, col 45 of module ChatHistory: 208
+  |||||||||||line 215, col 14 to line 215, col 14 of module ChatHistory: 326
+  |||||||||line 209, col 24 to line 209, col 24 of module ChatHistory: 164
+  ||||||line 224, col 36 to line 224, col 47 of module ChatHistory: 163
+  |||||||line 216, col 17 to line 216, col 79 of module ChatHistory: 163
+  ||||||||line 216, col 30 to line 216, col 79 of module ChatHistory: 326
+  |||||||||line 216, col 49 to line 216, col 79 of module ChatHistory: 296
+  |||||||||line 216, col 39 to line 216, col 45 of module ChatHistory: 326
+  ||||||||line 216, col 26 to line 216, col 26 of module ChatHistory: 163
+  |||||line 224, col 52 to line 224, col 61 of module ChatHistory: 163
+  ||||||line 217, col 15 to line 217, col 69 of module ChatHistory: 163
+  |||||||line 217, col 28 to line 217, col 69 of module ChatHistory: 326
+  ||||||||line 217, col 28 to line 217, col 43 of module ChatHistory: 326
+  ||||||||line 217, col 48 to line 217, col 69 of module ChatHistory: 36
+  |||||||||line 217, col 48 to line 217, col 66 of module ChatHistory: 36
+  ||||||||||line 19, col 16 to line 19, col 48 of module ChatHistory: 36
+  |||||||||||line 19, col 17 to line 19, col 39 of module ChatHistory: 36
+  ||||||||||||line 19, col 17 to line 19, col 25 of module ChatHistory: 36
+  |||||||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 36
+  ||||||||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 8
+  ||||||||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 36
+  |||||||||||||line 19, col 22 to line 19, col 22 of module ChatHistory: 36
+  |||||||||||||line 19, col 24 to line 19, col 24 of module ChatHistory: 8
+  ||||||||||||line 19, col 32 to line 19, col 39 of module ChatHistory: 36
+  |||||||||||line 19, col 44 to line 19, col 48 of module ChatHistory: 36
+  ||||||||||line 217, col 55 to line 217, col 55 of module ChatHistory: 36
+  ||||||||||line 217, col 57 to line 217, col 65 of module ChatHistory: 8
+  |||||||||line 217, col 68 to line 217, col 69 of module ChatHistory: 36
+  |||||||line 217, col 24 to line 217, col 24 of module ChatHistory: 163
+  ||||line 225, col 15 to line 225, col 30 of module ChatHistory: 163
+  |||||line 218, col 21 to line 219, col 58 of module ChatHistory: 163
+  ||||||line 218, col 22 to line 218, col 70 of module ChatHistory: 163
+  |||||||line 218, col 22 to line 218, col 44 of module ChatHistory: 163
+  ||||||||line 25, col 18 to line 25, col 43 of module ChatHistory: 163
+  |||||||||line 25, col 24 to line 25, col 43 of module ChatHistory: 163:259
+  ||||||||||line 25, col 25 to line 25, col 32 of module ChatHistory: 288
+  ||||||||||line 25, col 42 to line 25, col 42 of module ChatHistory: 163
+  ||||||||line 218, col 28 to line 218, col 29 of module ChatHistory: 160
+  ||||||||line 218, col 31 to line 218, col 37 of module ChatHistory: 163
+  |||||||line 218, col 48 to line 218, col 70 of module ChatHistory: 163
+  ||||||||line 25, col 18 to line 25, col 43 of module ChatHistory: 163
+  |||||||||line 25, col 24 to line 25, col 43 of module ChatHistory: 163
+  ||||||||||line 25, col 25 to line 25, col 32 of module ChatHistory: 288
+  ||||||||||line 25, col 42 to line 25, col 42 of module ChatHistory: 163
+  ||||||||line 218, col 54 to line 218, col 55 of module ChatHistory: 160
+  ||||||||line 218, col 57 to line 218, col 63 of module ChatHistory: 163
+  ||||||line 219, col 36 to line 219, col 58 of module ChatHistory: 163
+  |||||||line 219, col 42 to line 219, col 58 of module ChatHistory: 163
+  ||||||||line 219, col 43 to line 219, col 49 of module ChatHistory: 326
+  ||||||||line 219, col 57 to line 219, col 57 of module ChatHistory: 163
+  |||line 225, col 35 to line 225, col 45 of module ChatHistory: 163
+  ||||line 220, col 16 to line 221, col 83 of module ChatHistory: 163
+  |||||line 220, col 31 to line 221, col 83 of module ChatHistory: 652
+  ||||||line 220, col 31 to line 220, col 45 of module ChatHistory: 652
+  ||||||line 221, col 15 to line 221, col 83 of module ChatHistory: 348
+  |||||line 220, col 27 to line 220, col 27 of module ChatHistory: 163
+  ||line 225, col 50 to line 225, col 63 of module ChatHistory: 163
+  |||line 222, col 19 to line 223, col 71 of module ChatHistory: 163
+  ||||line 222, col 32 to line 223, col 71 of module ChatHistory: 326
+  |||||line 222, col 32 to line 223, col 66 of module ChatHistory: 326
+  ||||||line 222, col 33 to line 222, col 57 of module ChatHistory: 326
+  |||||||line 222, col 39 to line 222, col 57 of module ChatHistory: 326
+  ||||||||line 222, col 40 to line 222, col 48 of module ChatHistory: 652
+  |||||||||line 18, col 14 to line 18, col 46 of module ChatHistory: 652
+  ||||||||||line 18, col 37 to line 18, col 45 of module ChatHistory: 208
+  ||||||||||line 18, col 21 to line 18, col 33 of module ChatHistory: 652
+  |||||||||line 222, col 45 to line 222, col 45 of module ChatHistory: 652
+  |||||||||line 222, col 47 to line 222, col 47 of module ChatHistory: 200
+  ||||||||line 222, col 56 to line 222, col 56 of module ChatHistory: 326
+  ||||||line 223, col 44 to line 223, col 66 of module ChatHistory: 326
+  |||||||line 25, col 18 to line 25, col 43 of module ChatHistory: 326
+  ||||||||line 25, col 24 to line 25, col 43 of module ChatHistory: 326
+  |||||||||line 25, col 25 to line 25, col 32 of module ChatHistory: 296
+  |||||||||line 25, col 42 to line 25, col 42 of module ChatHistory: 326
+  |||||||line 223, col 50 to line 223, col 51 of module ChatHistory: 232
+  |||||||line 223, col 53 to line 223, col 59 of module ChatHistory: 326
+  |||||line 223, col 70 to line 223, col 71 of module ChatHistory: 326
+  ||||line 222, col 28 to line 222, col 28 of module ChatHistory: 163
+  |line 225, col 68 to line 225, col 69 of module ChatHistory: 163
+End of statistics.
+208 states generated, 164 distinct states found, 153 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 00s at (2026-12-03 16:54:00)

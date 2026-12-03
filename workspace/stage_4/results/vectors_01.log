@@ -1,0 +1,57 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed -5482181353172698858 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 25876] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_4\OptimizationRefinement.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{839b4dff-1088-4a4c-9986-2680b6150695}\AC\Temp\tlc-5086492866852133573\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{839b4dff-1088-4a4c-9986-2680b6150695}\AC\Temp\tlc-5086492866852133573\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{839b4dff-1088-4a4c-9986-2680b6150695}\AC\Temp\tlc-5086492866852133573\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{839b4dff-1088-4a4c-9986-2680b6150695}\AC\Temp\tlc-5086492866852133573\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{839b4dff-1088-4a4c-9986-2680b6150695}\AC\Temp\tlc-5086492866852133573\_JsonTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{839b4dff-1088-4a4c-9986-2680b6150695}\AC\Temp\tlc-5086492866852133573\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{839b4dff-1088-4a4c-9986-2680b6150695}\AC\Temp\tlc-5086492866852133573\Json.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{839b4dff-1088-4a4c-9986-2680b6150695}\AC\Temp\tlc-5086492866852133573\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module OptimizationRefinement
+Semantic errors:
+
+*** Errors: 6
+
+line 16, col 31 to line 16, col 33 of module OptimizationRefinement
+
+Unknown operator: `Min'.
+
+
+line 18, col 16 to line 18, col 18 of module OptimizationRefinement
+
+Unknown operator: `Min'.
+
+
+line 47, col 36 to line 47, col 40 of module OptimizationRefinement
+
+Unknown operator: `Range'.
+
+
+line 51, col 28 to line 51, col 32 of module OptimizationRefinement
+
+Unknown operator: `Range'.
+
+
+line 51, col 54 to line 51, col 58 of module OptimizationRefinement
+
+Unknown operator: `Range'.
+
+
+line 55, col 36 to line 55, col 40 of module OptimizationRefinement
+
+Unknown operator: `Range'.
+
+
+Starting... (2026-12-03 16:00:46)
+Error: Parsing or semantic analysis failed.
+Finished in 00s at (2026-12-03 16:00:46)

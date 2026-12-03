@@ -1,0 +1,37 @@
+{
+  "command": [
+    "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+    "-Xmx1536m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-fp",
+    "0",
+    "-fpmem",
+    "0.2",
+    "-coverage",
+    "1",
+    "-noGenerateSpecTE",
+    "-config",
+    "OptimizationRows.cfg",
+    "-metadir",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\optimization_Rows_03_states",
+    "-dumpTrace",
+    "json",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\optimization_Rows_03_trace.json",
+    "OptimizationRefinement.tla"
+  ],
+  "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4",
+  "inputs_sha256": {
+    "OptimizationRefinement.tla": "209f7c94d812cc038d2d4104566a8f6743651f75be63b50ab50ee42fae5bd88e",
+    "OptimizationRows.cfg": "5e1a0668bf297f47faa41210543dedb9ae4aff55e043d31d0c198e1ca46ee614"
+  },
+  "started_utc": "2026-12-03T08:33:54.127299+00:00",
+  "mode": "exhaustive",
+  "status": "finished",
+  "returncode": 150,
+  "elapsed_seconds": 0.5
+}

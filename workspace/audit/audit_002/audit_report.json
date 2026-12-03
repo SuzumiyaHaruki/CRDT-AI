@@ -1,16 +1,44 @@
 {
   "decision": "ready",
-  "summary": "AUD-001 is resolved by corrected balanced-map/query bounds and revised trade-off analysis. AUD-002 is resolved by the guarded local full-clear reset, its refinement proof, a 46,500-state formal check, and 70,240 passing continuation comparisons. No material finding remains open. Candidate C3 is ready for final human acceptance under Section 18.",
+  "summary": "AUD-001 is closed. The revised journal rule preserves semantics and resolves the demonstrated fallback cost; verification and workload results reproduce. All three review areas and prior follow-up obligations are complete, with no material open findings. The candidate is ready for Section 17 human acceptance.",
   "scope": [
-    "All four unchanged requirement packs, current D-01 through D-10, the Stage 4 report, prior audit findings and designer responses.",
-    "Reviewed C2-to-C3 algorithm, pseudocode, proof and cost changes, including local/remote dispatch, exact targets, payload cleanup, memoization, snapshot ownership and continuation behavior.",
-    "Verified current identities and raw outcomes for all 66 selected formal runs, 409 archived input files, and current document and cost/query experiment hashes.",
-    "Independently reran nine positive TLC configurations, six fault controls and one continuation witness; all had the expected outcomes. Reran the map/clear probes and two integrated clear/clear-regrow workloads, reproducing the reported results.",
-    "Evidence and reproduction commands: workspace/audit/audit_002/audit_notes.md, tlc_results.json, revision_integrity.json and workload_results.json."
+    {
+      "area": "semantics",
+      "conclusion": "The restricted journal composition preserves original operations, causal coverage and immutable captures. No material correctness defect identified; the prior semantic conclusions remain applicable.",
+      "evidence": [
+        "workspace/stage_2/pseudocode.md:180 and Section 11.5 require empty fields, exact endpoint equality, fresh immutable certificates and exact fit/eviction accounting. Failed fits preserve the old tail.",
+        "workspace/stage_3/correctness_proof.md:139 derives P13 from the existing P5 certificate contract, including concurrent receiver work, frozen plans and cleanup ownership.",
+        "workspace/audit/audit_002/reviewed_changes.diff confirms the normative change is confined to journal caching; business operations, transport, retrieval and lifecycle rules are unchanged. The reproduced lifecycle regression passed, and its late-body fault was detected."
+      ],
+      "unfinished": []
+    },
+    {
+      "area": "verification",
+      "conclusion": "The affected proof obligations, model correspondence, budget boundaries, captured-plan behavior and regressions are supported. No material coverage gap or unfinished check remains.",
+      "evidence": [
+        "workspace/audit/audit_002/revision_integrity.json validates all 64 submitted TLC runs, transitive model/configuration hashes and six experiment manifests. Previously reviewed model/configuration families and codec/tree kernels are unchanged.",
+        "Independent copied checks passed: JournalCache 1,062 states; seeded coalescing 302,842 states with Safety and Terminates; lifecycle 24 states with completion. Capture, budget, adjacency and late-body faults were detected; the oversized-patch combination witness was reachable.",
+        "prototype/results/audit002_journal.json records 2,000 passing generated cases, 120,000 actions and fourteen boundary checks. Exact commands, logs and traces for all eight follow-up TLC runs are retained under workspace/audit/audit_002/models/results/.",
+        "Reproduction commands and abstraction limits are documented in workspace/audit/audit_002/audit_notes.md."
+      ],
+      "unfinished": []
+    },
+    {
+      "area": "efficiency",
+      "conclusion": "AUD-001 closed: the adopted reduction, actual journal-selection workloads, explicit overheads and remaining trade-offs satisfy Sections 14.1 and 15.3.",
+      "evidence": [
+        "All eight workload results in workspace/stage_4/complexity_analysis.md Section 8 reproduced, including duplicate admissions, mixed reminders, remote interleavings and the unchanged nonempty-only fallback control.",
+        "For 100,000 messages, four origins, a 64 KiB journal and 512 empty-field effects, response metadata decreases from 2,210,483 to 43 bytes. The final journal certificate occupies 243 bytes including its specified envelope; the request remains 99 bytes.",
+        "The broader-composition comparison reproduced 133 versus 7,765 response bytes for a requester already covering 99 of 100 new messages, with 200 versus two guard comparisons. This supports retaining restricted composition for the stated workload priorities.",
+        "The revised analysis accounts for exact journal charges, O(R) endpoint comparison when roots differ, immutable captured storage and continuing fallback costs. Detailed closure reasoning is retained in workspace/audit/audit_002/audit_notes.md."
+      ],
+      "unfinished": []
+    }
   ],
   "findings": [],
   "limitations": [
-    "The audit reran a focused subset of the 66 selected runs. Finite compositional checks and written proofs do not constitute an unbounded machine-checked implementation refinement.",
-    "Performance evidence measures serialized traffic and operation/allocation counts, not production latency, throughput or RSS. Production implementation conformance is outside this algorithm-design deliverable."
+    "Formal checks are bounded and fingerprint-based; general mathematical arguments were reviewed, not mechanically proved. Generated journal tests abstract monotone facts, and the lifecycle regression is scripted.",
+    "All 64 submitted runs were checked for evidence integrity; eight relevant configurations were independently rerun in this follow-up. Earlier completed review remains applicable to unchanged components.",
+    "Performance results are exact encoded bytes and planner work for specified workloads, not production timing or network-latency measurements. Production durability and service/network integration remain outside the supplied executable artifacts."
   ]
 }

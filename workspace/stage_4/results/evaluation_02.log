@@ -1,0 +1,8 @@
+{"seed": 20261204, "cases": 2000, "result": "PASS", "core_roundtrips": 2000, "patch_roundtrips": 2000, "content_roundtrips": 4000, "tree_equivalences": 6000, "malformed_rejected": 5, "continuation_checks": 2001, "tombstone_algebra_cases": 729}
+{"n": 10000, "checkpoint_raw_bytes": 1922808, "checkpoint_compact_bytes": 220479, "local_first_use_kernels_before": 1.1010323999798857, "local_first_use_kernels_after": 0.42797239997889847, "clear_patch_before": 155388, "clear_patch_after": 66178}
+{"n": 100000, "checkpoint_raw_bytes": 19232817, "checkpoint_compact_bytes": 2210483, "local_first_use_kernels_before": 14.003449799958616, "local_first_use_kernels_after": 5.067965900117997, "clear_patch_before": 1550401, "clear_patch_after": 661178}
+{"n": 200000, "checkpoint_raw_bytes": 38542791, "checkpoint_compact_bytes": 4498232, "local_first_use_kernels_before": 25.826262099959422, "local_first_use_kernels_after": 10.090669400000479, "clear_patch_before": 3100401, "clear_patch_after": 1322289}
+Many-conversation profile complete
+Random-identifier profile complete
+Deletion-heavy profile complete
+C:\Users\23359\Desktop\CRDT\workspace\stage_4\results\evaluation_02.json

@@ -1,287 +1,253 @@
-# D-02 — Abstract Semantics and Derived Properties
+# D-02 — Abstract Semantics and Verification Targets
 
-## 1. Purpose, notation, and evidence status
+## 1. Purpose and status
 
-This document is a specification-level oracle for the Stage 1 input. It defines acceptable observable behavior and the obligations a later CRDT design must discharge. It does not select a replicated representation, message format, synchronization topology, causal encoding, or garbage-collection algorithm. [D-01](requirements_analysis.md) records semantic boundaries, resolved questions, and histories H-01–H-28.
+This document is the abstract reference for Stage 1, derived from `input.md`. [D-01](requirements_analysis.md) records scope, material-issue review, interaction histories and cost objectives. The definitions below describe required business effects without choosing a concrete CRDT category, wire format, data structure or synchronization topology. They are not an implementation that stores the entire mathematical event history.
 
-The derivations below are paper arguments about the abstract model. Verification methods and executions are planned targets, not claims that an executable model, implementation, or benchmark has been run. No assumptions beyond A-01–A-12 are introduced. Model-checking bounds discussed below are test scopes only, never environmental restrictions.
+Safety means that every observable state/finite execution prefix satisfies the property. Liveness means eventual progress under stated premises; ordinary local completion uses local execution and A-12, while distributed progress additionally uses A-07, A-09 and A-13. Strong convergence is a relation between executions/states, not a claim that separated replicas immediately agree.
 
-Notation: `x in S` denotes membership; `S \ T` is set difference; `|S|` or `card(S)` is cardinality; `union` is set union; `exists` and `forall` have their usual meanings. A prime denotes the next observable state. `G` means always and `F` means eventually over an execution. All per-state sets are finite at each finite execution prefix under A-12; no uniform lifetime bound is assumed.
+No inconsistency was found in this abstract account of the supplied requirements. No stronger environmental assumption is introduced. Live keyset pagination is a technical convention within FR-08's explicit design freedom. Finite synchronization cuts are a proposed way to discharge completion obligations; their construction is deferred. Proof sketches here establish abstract algebraic facts only. No concrete protocol, model checker result, implementation test or performance result is claimed.
 
-## 2. Abstract domain and state
+## 2. Mathematical objects and abstract state
 
-### 2.1 Fixed domain
+### 2.1 Identities, messages and causality
 
-Let `R` be the fixed replica set of size N >= 2 and `C` the fixed conversation set of size K >= 2. Each conversation has its fixed participant pair including account A. For each valid message ID m, `record(m)` is its immutable full record, `conv(m)` its conversation, and `incoming(m)` true exactly when its sender is that conversation's other participant. These functions are semantic notation for supplied records, not an external storage service or an oracle available to implementations.
+Let C be the fixed set of K >= 2 conversations. Replica identifiers range over an extensible set R and are never reused. Let M be the universe of admitted immutable messages in an execution. For a message ID m, the record has `conv(m)`, `sender(m)`, `body(m)` and its position in the externally supplied stable strict total order `<_c`. Define `incoming(m)` iff its sender is the other participant of `conv(m)`. All other valid records are outgoing. There is no order comparison between messages in different conversations unless a later technical policy explicitly supplies one; such a comparison has no causal meaning.
 
-For each c, `<_c` is the stable total ordering relation supplied under A-04. It orders message records independently of admission time, incorporation order, management causality, and physical clocks. No dense numbering or prefix-visibility assumption is made.
+Let E be the accepted logical updates in the execution prefix and `u ≺ v` the specification's strict causal precedence. Every update has a unique enduring identity and immutable kind, conversation, arguments/targets and causal relationships. A finite prefix has finitely many events. Acceptance of an update at its origin applies it there atomically; packet reception alone does not imply incorporation elsewhere.
 
-### 2.2 Events, effect identities, and causality
+At the creation of an ordinary local update v, every already incorporated update at that replica, and every earlier distinct local update, causally precedes v; take transitive closure. An addition also precedes its triggered automatic acknowledgement inside their common observable transition. Causality is not reconstructed from physical timestamps, message ordering keys or subsequent delivery order. If u and v are incomparable they are concurrent.
 
-Let `U` be the growing set of valid accepted logical updates in an execution. Each update has a unique abstract effect identity, an origin, a conversation, an immutable kind and arguments, and a fixed causal past. Different acceptance events for the same message may be different members of U. Retransmitting an update preserves its identity, arguments, and causal relations (Section 4, SR-06, CR-08).
+Global E, immutable records and `≺` are mathematical witnesses for reasoning, not a runtime central registry. A runtime representation must retain or recover the information needed for the relevant comparisons and exact targets. It may enforce causal incorporation, or support noncausal incorporation while preserving the original causal evidence. Neither choice follows merely from the network model.
 
-The strict partial order `<` on updates is generated by:
-
-1. Distinct local updates accepted at the same replica in local acceptance order.
-2. Incorporation of update u at a replica before acceptance of a local update v there, giving `u < v`.
-3. Transitive closure of those edges, including the specified edge from a visibility-producing update to its triggered automatic acknowledgement, even within one observable transition.
-
-`Pred(v) = {u in U : u < v}` is fixed when v is accepted. Network receipt alone adds no causal edge. Packet delivery order alone does not order two remote updates. Cross-conversation events may carry causal paths; those paths do not make an update modify another conversation's data. A concrete design must represent or enforce all causal distinctions relevant to semantics, particularly SR-05, without using physical time.
-
-The reference effect kinds are:
-
-| Kind | Arguments | Abstract contribution |
-|---|---|---|
-| `Admit(m)` | Immutable message identity and record information | Acceptance of m by ID. Multiple admission identities for m contribute the same membership fact. |
-| `Ack(c, T, reason)` | Fixed incoming-ID target set T; reason is opening or automatic acknowledgement | Acknowledgement of each target. An opening can have an empty target. |
-| `Delete(c, T, reason)` | Fixed target set T; reason is individual delete or history clear | Permanent deletion of every target, independent of admission-event identity. |
-| `Set(c)` | Its own unique update identity | A reminder-setting effect. |
-| `Clear(c)` | Its fixed causal scope | Cancellation of every setting for c in its causal past. |
-| `Neutral(c, reason)` | Local-control or semantically neutral event information | No account-query contribution; preserves event order in this reference model. |
-
-The effect representation does not prescribe software operation granularity (Section 2.4). An opening's acknowledgement and active-state change belong to one local transition. A close has only local-control behavior and can be represented by a neutral marker. Whether neutral events require distinct concrete transmitted records is a design choice; if represented as accepted logical updates their effects and causal significance must be incorporated or equivalently summarized under CR-02. Queries do not create updates. An implementation may combine effects, but must exhibit the abstract causal edge to any newly generated automatic acknowledgement.
-
-### 2.3 Per-replica state
-
-For replica r, use the following abstract state:
+### 2.2 Semantic state at replica r
 
 | Symbol | Meaning |
 |---|---|
-| `I_r subset U` | Incorporated update identities, including locally accepted effects and effects incorporated through valid summaries. This is a monotone ghost history, not a requirement to store an unbounded physical log. |
-| `active_r in C union {none}` | Device-local active conversation; excluded from the replicated account projection. |
-| `Payload_r` | Locally available full immutable records. It must cover every visible message; deleted records may be omitted only under the retention obligations below. |
-| Pending communication state | Received fragments, buffered updates, retransmission work, and dependency requests. Not incorporated merely because a packet was received; no partial account effect may leak. |
+| J_r | The logical updates incorporated at r, including equivalents represented by summaries. This is a proof-level set; an implementation need not keep an event log. |
+| active_r | One element of C or `none`, local to r. |
+| Bodies_r | Complete immutable records locally available to r, distinguishing retained preservation copies from evictable cache where needed. |
+| Pending_r | Local retrieval and transport state, including staged but unapplied updates, outstanding requests and dependency buffers. |
+| initialized_r | Whether ordinary operations may use the replica's coherent state. Returning replicas with retained initialized state remain locally usable. |
 
-I_r need not be causally closed in this general oracle. A later design may enforce causal closure or safely incorporate complete self-contained effects before predecessors. The abstract causal past remains the full transitive past, not just the predecessor identities individually present in I_r. Buffering and packet staging are invisible steps and must not prevent FR-09 local completion or CR-02 progress.
-
-Initially I_r and Payload_r are empty and active_r is none for every replica. Conversations and participant mappings are already known (A-11).
-
-### 2.4 Derived account facts and queries
-
-The following equations define the account projection `F(I_r)`:
+Define the following projections from J = J_r:
 
 ```text
-Accepted_r = {m : exists e in I_r with kind(e) = Admit(m)}
+Accepted(J) = { m : an incorporated acceptance update accepts m }
+Deleted(J)  = union { target(d) : d in J is DeleteMessage or ClearHistory }
+Ack(J)      = union { target(a) : a in J is a valid opening/automatic acknowledgement }
 
-Acked_r(c) = union {T : Ack(c, T, reason) is in I_r}
-Deleted_r(c) = union {T : Delete(c, T, reason) is in I_r}
+History(J,c) = { m in Accepted(J) : conv(m) = c and m not in Deleted(J) }
+IncomingHistory(J,c) = { m in History(J,c) : incoming(m) }
+Unread(J,c) = cardinality(IncomingHistory(J,c) minus Ack(J))
 
-Visible_r(c) = {m in Accepted_r : conv(m) = c and m not in Deleted_r(c)}
-IncomingVisible_r(c) = {m in Visible_r(c) : incoming(m)}
-UnreadIDs_r(c) = IncomingVisible_r(c) \ Acked_r(c)
-Unread_r(c) = |UnreadIDs_r(c)|
-
-Settings_r(c) = {s in I_r : kind(s) = Set(c)}
-Cancelled_r(c) = {s in Settings_r(c) :
-                   exists q in I_r with kind(q) = Clear(c) and s < q}
-LiveSettings_r(c) = Settings_r(c) \ Cancelled_r(c)
-Reminder_r(c) = (LiveSettings_r(c) is not empty)
-
-History_r(c) = records of Visible_r(c), sorted by <_c
-QueryConversation_r(c) = (History_r(c), Unread_r(c), Reminder_r(c))
-QueryConversationList_r() =
-  {(c, Unread_r(c), Reminder_r(c)) : c in C}
+Settings(J,c) = { s in J : s is SetReminder(c) }
+Surviving(J,c) = { s in Settings(J,c) :
+                  no d in J is ClearReminder(c) with s ≺ d }
+Reminder(J,c) = (Surviving(J,c) is nonempty)
 ```
 
-The record returned in History is read from Payload_r, whose contents must equal `record(m)` for each visible m. Using the semantic function above never permits fetching an unavailable visible record from the external system. Message uniqueness and stable total ordering make the history deterministic.
+`Ack(J)` is logical acknowledgement evidence, including effects whose targets are currently deleted or whose acceptance has not yet been incorporated in a permitted noncausal execution. Deletion does not create acknowledgement evidence. `Deleted(J)` similarly suppresses later acceptance of a target. Exact physical retention of these witnesses is a construction choice subject to refinement and cleanup proofs.
 
-A clear incorporated before one of its causal settings still cancels that setting when the setting is incorporated later. Equivalently, the clear contributes a permanent cancellation predicate for its causal predecessors, even while some settings are absent from Settings_r. Merely removing currently materialized setting entries does not implement this equation.
+The replicated observable projection is the histories (ordered by `<_c`), logical acknowledgement states, unread counts and reminder flags. Delete evidence and causal evidence also constrain future behavior even when not directly displayed. Active conversation, body cache and pending status are not compared by CR-01, but their local safety rules still apply. A full record returned to a user must match the immutable record and be live at that query's observation point.
 
-Acknowledgement and deletion facts can exist before local message acceptance. They do not admit a message or make it visible. Deletion does not imply acknowledgement, and acknowledgement does not imply visibility. Reminder equations use only reminder effects for c; message equations never use reminders. The active conversation does not enter F.
+At account creation every J and body collection is empty, every reminder is inactive and every active conversation is none (A-11). A newly joining replica later installs a covered existing state; it is not allowed to treat missing metadata as proof of an empty account.
 
-## 3. Abstract transition relation
+### 2.3 Event vocabulary and valid provenance
 
-### 3.1 Common rules
+The following effects suffice as an abstract vocabulary; one business event may package multiple effects atomically. Internal granularity remains delegated by `input.md` Section 2.4.
 
-Local operations are serialized logically at their replica, with guards and targets evaluated on the immediately preceding observable state. Each accepted local effect is added to U and I_r with its causal past fixed; the entire operation, local control change, and any required automatic acknowledgement become observable together. No successful local operation waits for another replica (FR-09).
-
-Remote incorporation adds the original complete effect or a proven equivalent summary to I_r without re-evaluating its original user guard. It does not execute the user's operation on a fresh local target set. Incorporation of a remote opening or closing does not change active_r. Bulk updates have one linearization point covering their entire original target set (Section 3.2, FR-09, SR-02).
-
-Messages pending only as incomplete records cannot be accepted into a visible state. A remote `Admit(m)` with no complete local record can be incorporated only if m is already deleted or is deleted in the same transition. Otherwise, the update must be staged until its record is available. A concrete design that imposes other dependencies must specify and justify them (SR-06, CR-04, CR-09).
-
-### 3.2 Local rules
-
-Let pre-state visible and acknowledgement sets be those in Section 2.4.
-
-| Action | Guard | Atomic abstract transition |
-|---|---|---|
-| ReceiveMessage(m) | Supplied valid complete incoming record | Add a valid Admit(m); make the record available if m is visible; perform Section 3.3 automatic acknowledgement when applicable. If already deleted, retain its logical deletion despite this new acceptance. |
-| SendMessage(m), including optional external outgoing delivery | Complete valid outgoing record supplied after successful external acceptance or delivery | Same admission semantics; outgoing m creates no unread obligation. No inter-account sending algorithm is specified here. |
-| OpenConversation(c) | c in C | Fix `T = IncomingVisible_r(c)` from the pre-state. Add Ack(c, T, opening); set active_r to c. No visibility, deletion, or reminder change. Previously active conversation loses only its local active status. |
-| CloseConversation(c) | active_r = c | Set active_r to none; account projection unchanged. Represent causal ordering by a neutral event if needed by the reference refinement. |
-| DeleteMessage(c, m) | `m in Visible_r(c)` | Add Delete(c, {m}, individual). Do not change Acked_r or any other message's deletion fact. |
-| ClearHistory(c) | c in C | Fix `T = Visible_r(c)` from the pre-state; add Delete(c, T, clear-history). Both senders and acknowledged messages are included. The empty target is valid. |
-| SetReminder(c) | Reminder_r(c) = false | Add a fresh setting s for c. No earlier clear can have this new s in its causal past, so the local result is active. |
-| ClearReminder(c) | Reminder_r(c) = true | Add a fresh clear q with its actual causal past. Every currently incorporated setting for c causally precedes q, so the local result is inactive. A concurrent setting not yet incorporated is not cancelled. |
-| Either query | Specified conversation where applicable | Return the Section 2.4 result, leaving account state, active_r, and logical update history unchanged. |
-
-Opening includes already acknowledged incoming messages in its semantic target even if a representation avoids redundant physical work. Reopening the already active conversation is valid. Invalid calls are outside valid histories; error codes or retry interfaces are not prescribed. Connectivity transitions by themselves change none of these abstract variables.
-
-### 3.3 Automatic acknowledgement and remote batches
-
-For a permitted transition incorporating one or more complete base effects, first form a private candidate account projection `F_base` and apply any local active-state change from the initiating operation. For the active conversation c, identify incoming messages newly visible relative to the pre-state:
-
-```text
-NewIncoming(c) = IncomingVisible_base(c) \ IncomingVisible_pre(c)
-NeedAck(c) = NewIncoming(c) \ Acked_base(c)
-```
-
-If c is active when these messages become visible, every ID in NeedAck must be covered by a new local acknowledgement before the transition is published. One acknowledgement may cover the whole set, or several effects may partition it. Targets must be newly visible incoming messages in that active conversation. Already covered newly visible messages need no additional effect; redundant coverage of them is permitted by FR-03 but gives no new acknowledgement fact. No arbitrary unseen, outgoing, or other-conversation IDs may be added.
-
-The new effect has the required causal dependence on every visibility-producing update it covers, and follows other incorporated causal predecessors as required by Section 4. The candidate and acknowledgement effects commit atomically. For a local open, its explicit acknowledgement already covers every pre-state visible incoming message. Other transitions preserve the active-zero invariant because existing visible incoming messages in an active conversation were already acknowledged and acknowledgement is monotone.
-
-The formulas use observable visibility. If an admission and deletion are incorporated in the same batch and the message is never visible in the observable state, this batch need not acknowledge it. If admission becomes visible in an earlier transition while active, acknowledgement is mandatory then. These are different histories with potentially different generated logical updates (H-27), not counterexamples to convergence.
-
-Remote incorporation of an opening acknowledges its original target only. Any newly visible incoming messages introduced by other effects in that transition and acknowledged due to the receiver's own active state receive separate local effects. A pending packet incorporated after closing does not inherit the earlier active status.
-
-### 3.4 Refinement freedom
-
-A concrete implementation may use buffers, indexes, counters, compressed sets, causal contexts, checkpoints, or merged states. It must supply an abstraction mapping to the states and transitions above. Internal processing steps must either be invisible stuttering steps or implement one permitted whole observable transition. Multiple complete updates may form one such transition; a prefix of one bulk update may not.
-
-The ghost I_r remains monotone even if physical records are summarized or discarded. Claiming equivalent incorporation requires proof that the summary preserves the original effects and relevant causal relations. Byte-for-byte equality of replica representations is not required.
-
-## 4. Safety properties
-
-Safety properties forbid bad finite observable prefixes. They hold regardless of whether communication is currently progressing.
-
-| ID | Invariant or safety obligation | Requirements and verification method |
-|---|---|---|
-| P-01 | Every visible ID appears in exactly its immutable conversation and at most once across all histories; all copies of its record agree. | CR-03, A-02–A-03, SR-06. Induct on admission/refinement; enumerate independent admission events for the same ID (H-01–H-03). |
-| P-02 | `m in Visible_r(c)` implies `Payload_r[m] = record(m)` in full. No partial record or deleted placeholder appears in a history. | SR-06, CR-04, FR-08. State invariant on staging, atomic incorporation, and payload removal (H-01, H-10, H-24). |
-| P-03 | `m in Visible_r(c)` iff m has been accepted at r, belongs to c, and no incorporated deletion targets it. After quiescence and convergence, visible IDs are exactly admitted IDs never targeted by any accepted delete. | CR-04. First clause is safety; final-state clause also uses L-01–L-02. Compare queries with the set oracle, including deletion-before-admission. |
-| P-04 | `m in Deleted_r(c)` remains true abstractly forever; `G(deleted_r(m) => G(not visible_r(m)))`. Later admissions, stale replays, synchronization, and compaction cannot resurrect it. | CR-05, CR-12. Induction and replay/compaction continuations (H-03, H-24). |
-| P-05 | An incoming m is acknowledged iff an applied valid FR-03 effect targets m. Acked_r is monotone; deletion and reminders cannot add or remove acknowledgement facts. | CR-06, FR-03–FR-05, SR-02, SR-04. Provenance/target invariant and transition induction (H-05–H-14). |
-| P-06 | `Unread_r(c) = card(IncomingVisible_r(c) \ Acked_r(c)) >= 0`. Outgoing, deleted, or acknowledged messages contribute zero. Each ID contributes at most one. | CR-07, SR-06. Query oracle and count/index refinement (H-02, H-22, H-28). |
-| P-07 | `active_r = c => Unread_r(c) = 0` at every observable state. active_r changes only by local open/close/switch; remote opens and connectivity changes do not change it. | FR-03, CR-07, CR-13. Transition induction including batches and generated acknowledgements (H-06–H-09, H-12–H-14, H-27). |
-| P-08 | A reminder is active exactly when an incorporated setting has no incorporated causally subsequent clear for its conversation. Concurrent and later settings survive an earlier clear. Cancellation of a fixed setting is permanent. | FR-06–FR-07, SR-05. Causal-set oracle, delayed clear/set tests, transitive-context witness (H-17–H-20). |
-| P-09 | Every open and clear uses its fixed origin target; every individual delete targets exactly its valid message. A clear and effective individual deletes of its fixed target have equal final visibility. No order-key inference expands targets. | FR-03–FR-05, SR-02–SR-03. Origin snapshots recorded by oracle, metamorphic final-state check (H-04–H-05, H-15–H-16). |
-| P-10 | An update for c affects no other conversation's account projection. Reminder operations preserve all history, acknowledgement, and unread facts; message operations preserve reminder facts. Switching affects the old conversation's local active status only. | SR-04, CR-13. Projection/frame-condition proof and two-conversation interleavings (H-09, H-20–H-22). |
-| P-11 | Histories contain exactly visible complete records in <_c order. Lists contain exactly one summary for every specified conversation, matching individual queries at the same state. Queries are pure. | FR-08, CR-11. Sorted-set oracle, state-before/after query comparison, empty histories (H-01, H-05, H-25). |
-| P-12 | Every accepted origin action meets its precondition in its immediate pre-state. Targets, effect identities, and transitive causal pasts are immutable. Auto-acknowledgement follows its trigger causally. Remote incorporation does not re-evaluate origin guards. | FR-09, Section 4, CR-09, CR-12. Instrumented event graph and guards; packet receive/incorporate separation. |
-| P-13 | Every execution without concurrent logical updates refines the sequential operation semantics of Sections 6–7. | CR-10. Sequential oracle plus proof from the local rules; retain duplicate external deliveries and both directions. |
-| P-14 | A successful local event, a remote bulk effect, and any acknowledgement required by a visibility transition appear atomically. A query never observes a strict partial target effect or an active incoming message before required acknowledgement. | FR-09, FR-03. Linearization/refinement argument and adversarial queries during staged application (H-15, H-27). |
-| P-15 | Equal incorporated logical-update sets with equal abstract causal relations imply equal account projections. Any permitted incorporation order yielding that same set yields that projection. | CR-01, CR-09. Determinism of F, algebra/refinement proof, permutation tests (H-23). Active state is excluded; auto-acknowledgements are included. |
-| P-16 | Reapplying one update is observationally idempotent, including after any common valid continuation. Accepted effects cannot disappear through merge or summary replacement; valid deletion or causal cancellation may supersede visibility or a setting. | CR-08, CR-12. Set-union idempotence at the oracle level, continuation tests and summary simulation (H-02–H-03, H-19, H-24). |
-
-Unread count, visible history size, and reminder Boolean are not monotone. Accepted, acknowledgement, and deletion facts are monotone at the abstract level. A particular setting can only become cancelled, but the aggregate reminder can become active again through a fresh or previously unincorporated concurrent setting. These distinctions prevent a false monotonicity proof based on user-visible fields.
-
-### 4.1 Abstract proof sketches and their limits
-
-**Identity and deletion.** Accepted membership is a set of message IDs, so duplicate admission identities cannot duplicate an ID. Visible membership subtracts the union of deletion targets. Since that union only grows, a deleted ID cannot reappear regardless of future admission effects. A-03 fixes the record and conversation for each ID. This proves the abstract parts of P-01, P-03, and P-04; payload safety P-02 still needs a concrete retention and incorporation proof.
-
-**Acknowledgement and active-zero.** Acked is exactly the union of valid acknowledgement targets, proving its provenance and monotonicity once generation validity is established. Initially no conversation is active. Opening acknowledges every pre-state incoming visible ID. Any later newly visible incoming ID in the active conversation is covered before publication by Section 3.3; deletion can only remove unread candidates; no other event can unacknowledge an old visible ID. This establishes P-05–P-07 in the abstract transition system.
-
-**Reminder cancellation.** SR-05 is exactly the existential test for a clear causally following a setting. A clear cannot cancel a concurrent setting or a new setting created after it. A local valid clear follows every setting already incorporated at its origin, making the immediate reminder inactive. The causal predicate also handles clear-before-set incorporation and transitive predecessors. This establishes P-08 abstractly, subject to a concrete implementation preserving the predicate rather than using arrival order.
-
-**Convergence and replay.** F is a deterministic function of immutable updates, their fixed causal order, and fixed records/order relations. Admission membership and target unions are commutative and idempotent; setting cancellation is a set-and-causal-relation predicate. Thus equal I gives equal F and `F(I union {u} union {u}) = F(I union {u})`. The same identity holds after adding a common fixed continuation J. This proves P-15 and the oracle's P-16 for fixed update sets, not dissemination progress. A full operational replay proof must also show duplicate processing does not regenerate required effects spuriously or change future causal meaning.
-
-**Isolation.** Every set union and cancellation test is filtered by the targeted conversation and immutable membership. Cross-conversation causal paths can determine whether a later same-conversation setting is cancelled, but incorporating an update for D alone does not change C's projection. Opening D removes C's local active status only. This proves the account-data frame conditions of P-10 without pretending that device-local active control is independent for every conversation.
-
-## 5. Liveness and local availability
-
-Liveness rules are conditional on the supplied progress/storage assumptions. They do not require bounded delay, synchronized clocks, or a completion-time deadline.
-
-| ID | Temporal obligation | Required argument and limits |
-|---|---|---|
-| L-01 | For every accepted logical update u and replica r: `G(accepted(u) => F(u incorporated at r))`, counting a sufficient equivalent summary. | CR-02, SR-01, CR-12. Show dissemination, retries, relay progress, dependency acquisition, and fair processing for each fixed update under A-07, even while new updates continue. Include generated acknowledgements, admission effects for deleted messages, and neutral effects if accepted as logical updates. |
-| L-02 | If new logical updates cease and synchronization continues under A-07, eventually every replica exposes the same account projection. | CR-02. Combine L-01 for the finite ceased update set with P-15; internal representations and active states need not match. A claim that only user actions cease must separately account for later generated acknowledgements. |
-| L-03 | For every admitted message never targeted by any accepted deletion, every replica eventually exposes its full immutable record as visible. | CR-04, SR-06. Combine eventual admission with payload preservation and acquisition. If a deletion exists, eventual logical acceptance plus deletion may be achieved without every replica ever displaying or storing the full deleted record. |
-| L-04 | Every locally valid management action, query, and already-supplied complete external record acceptance finishes after finite local processing, with its full effect visible before success and without remote acknowledgement. | FR-09, DC-02–DC-03. Show a finite local work bound for each finite pre-state and no communication wait. Receiver buffering, compaction, or background synchronization cannot lock out valid local work until a peer responds. A-12 supplies finite local resources, not a constant-time operation bound. |
-
-L-04 combines termination with safety restrictions on communication dependencies and successful completion. P-14 supplies its atomicity component. CR-04 similarly combines an invariant (P-02–P-03) with eventual payload visibility (L-03). Classification by requirement alone would obscure these distinct obligations.
-
-### 5.1 Progress proof structure required of a future protocol
-
-Fix one accepted update u and one destination r. Identify a retained source or sufficient summary for u and its payload when required. Establish a finite communication path after reachability stabilizes, with any relay storage responsibility stated. Show that u cannot be continually overtaken or evicted by new writes, retries, snapshots, or compaction. A-07's fair-delivery condition applies to a fixed packet retransmitted infinitely often; a protocol using changing encodings must explain how it nevertheless obtains the required delivery guarantee.
-
-Next, prove complete receipt and eventual incorporation, not merely packet arrival. All dependency and payload requests need the same progress argument. Any dependency ordering must be well founded: each accepted update has a finite causal past at its finite acceptance point, and resolving old work cannot wait on an ever-growing set of future updates. Fairly scheduled continuously enabled tasks must actually exist for fixed outstanding work. Feedback used to stop retries must certify incorporation or safe retained responsibility, with retransmission progress for the feedback when needed.
-
-This is a proof template, not an assumption that fair anti-entropy exists. L-01 under continuing updates cannot be replaced by a quiescent-only convergence experiment. Network partitions of arbitrary finite length preserve safety; liveness is invoked under the eventual reachability and functioning-replica conditions of A-07.
-
-## 6. Representation, retention, and design proof obligations
-
-| ID | Obligation | Required evidence |
-|---|---|---|
-| O-01 | Supply an explicit CRDT-based core whose observable projection refines Sections 2–3. | DC-01, DC-05. Give state, local generation, merge/incorporation, query rules, and algebra. For a state-based construction prove join properties; for operation delivery prove required commutation/idempotence and dependency enforcement; for composition prove component interaction. No particular CRDT category is mandated here. |
-| O-02 | Preserve record availability from initial durable admission onward. | A-04, A-09, SR-06, ER-03. Identify retained holders and transfer responsibility for non-deleted payloads without external retrieval. For deleted payload omission, prove acceptance/deletion and all dependent effects remain transferable and never expose a missing visible record. |
-| O-03 | Prove each proposed compaction or removal safe for all permitted future continuations. | CR-05–CR-06, CR-08, CR-12, ER-05. Same current queries are insufficient. Include delayed packets, fresh duplicate admissions, causal successors, reconnecting retained replicas, and future local actions. Preserve abstract provenance or a justified representation of it, along with dissemination/dependency progress. |
-| O-04 | Encode update identity and causal meaning correctly without physical-clock correctness assumptions. | Section 4, A-10, SR-05–SR-06, CR-08–CR-09, DC-04. Include different acceptance identities for one message, retransmissions, transitive ancestors, and generated acknowledgement causality. |
-| O-05 | Implement atomic incorporation and locally terminating actions without distributed approval. | FR-09, DC-02–DC-03. Supply local transaction/linearization and finite-work arguments; no global locks, global synchronization barriers, per-operation distributed consensus, or central ordering/approval of management actions. |
-| O-06 | Prove protocol progress under exactly A-07, including ongoing writes. | CR-02. Instantiate Section 5.1 for data, metadata, dependencies, acknowledgements, and relays. State any extra assumption; restrictive assumptions require approval under Section 20. |
-| O-07 | Maintain an explicit requirement-to-rule-to-evidence map for the final saved design. | Section 18 and later supplied Sections 16/19. Connect every FR/SR/CR/DC/ER obligation to its rule and proof/check; repeat affected evidence after revisions. An oracle proof alone is not implementation correctness. |
-
-### 6.1 Retention limits that follow from the semantics
-
-Non-deleted visible payload must remain locally available. In addition, an admitted, never-deleted message must remain recoverably available within the replicated system until every replica can obtain it. Removing the sole complete copy without such retained responsibility violates SR-06 and L-03.
-
-Deleted payload bytes and deletion identity metadata have different purposes. If deletion can reach a lagging replica in the same transition as a payload-free admission, and all causal/dependency obligations remain satisfiable, the lagging replica need not reconstruct the deleted payload. No blanket requirement that all replicas first store that full record follows from SR-06. Conversely, omitting the payload without ensuring effective deletion at the receiver is unsafe.
-
-Global acknowledgement of a deletion does not rule out future external delivery of its message ID. Forgetting a deletion record is safe only when some remaining representation or invariant still rejects every admission of that deleted ID while not falsely deleting untargeted IDs. With arbitrary IDs and unrestricted repeated deliveries, time-based expiration alone cannot meet this condition; no general bounded-metadata claim follows from convergence. The detailed lower bound and any compression benefit depend on the chosen representation and ID distribution and belong to later cost analysis.
-
-The same future-continuation discipline applies to reminder cancellation: dropping a clear without preserving suppression of its causal settings can let an old setting reactivate the reminder. Acknowledgement information cannot be lost where it would permit an incoming message to become unread again. For permanently deleted IDs, physical elimination of some acknowledgement detail may be possible only through a proved abstraction/refinement that preserves required facts and progress; it is not authorized just because the unread count currently ignores that ID.
-
-## 7. Cost objectives and evidence targets
-
-Costs are optimization objectives; their explicit analysis is mandatory. The symbols below are a minimum vocabulary, not complexity claims for an unselected algorithm.
-
-| Parameter | Meaning |
+| Abstract effect | Fixed information and origin condition |
 |---|---|
-| N, K | Fixed replica and conversation counts. |
-| M, M_c, V_c | Unique admitted messages in total and per conversation, and currently visible messages in a specified conversation. |
-| B, B_visible, b_m | Admitted payload bytes, currently visible payload bytes, and one record's byte size under the chosen accounting. |
-| U_count = card(U) | Accepted logical update count, including automatic acknowledgements and distinct duplicate-admission events; not necessarily proportional to M. This is the cost parameter called U in D-01, distinguished here from the event set U. |
-| a, d | Origin target size of one open and one clear-history operation. Acknowledged incoming messages remain part of the open target. |
-| W, H | Pending synchronization work and retained algorithm metadata, with units and local/global scope specified by the design. |
-| p, h, rho | Packet/fragment count, protocol overhead bytes, and retransmission factor or count, defined explicitly in a future analysis. |
+| Accept(c,m) | Immutable m belongs to c. External acceptance has the complete valid record and durable admission; synchronized acceptance can use sufficient metadata backed by admitted content. A duplicate logical update keeps its identity; an independent acceptance of m may have another update ID. |
+| Acknowledge(c,T,opening) | T is exactly the incoming portion of c's known history immediately before this opening. The origin also changes its local active conversation. |
+| Acknowledge(c,T,automatic) | T consists of incoming messages newly added to active c that lack prior or accompanying applied coverage. Each triggering addition causally precedes its acknowledgement. Separate effects per message or an equivalent grouped effect are permitted. |
+| Delete(c,T,single) | T = {m}; at origin, c is active, m is live in c and its complete record is local. |
+| Delete(c,T,clear) | T is exactly the origin's pre-state History(c), including both senders and missing bodies. No active-conversation precondition. |
+| Set(c) | Origin reminder for c is inactive. The new update identity is a distinct setting token. |
+| ClearSetting(c,context) | Origin reminder for c is active. Cancels every setting s of c with s ≺ this update; the abstract context fixes this relation for later incorporation. |
+| Local control event | Closing changes only active status; opening also has the acknowledgement effect above. Empty or already-covered effects may be observational no-ops. Local event positions still participate in causal ordering where relevant. |
 
-| ID | Required analysis | Verification or evidence method |
+Local control positions and no-op updates can be represented by causal context rather than separately transmitted marker packets. Their representation cannot reorder subsequent accepted effects. Remote delivery of an opening or a closing never opens/closes a conversation at the receiver.
+
+For reminder cancellation, **causal past is the rule**, not just the currently displayed flag or the tokens carried in the same packet. If noncausal incorporation is allowed, some causal ancestors may not yet be in J_r. A clear must still carry or recover sufficient evidence to cancel such a setting when it is incorporated. Causally closed incorporation with sufficient summaries is an alternative requiring its own dependency-progress proof.
+
+## 3. Abstract transition rules
+
+### 3.1 Origin operations
+
+Each row is a logical atomic transition. All its origin preconditions and ordinary target sets use the same pre-state. There is no intervening observable partial effect. A local serialization point chooses which of simultaneously pending local work/remote incorporation goes first.
+
+| Operation | Transition |
+|---|---|
+| ReceiveMessage / successful SendMessage / additional outgoing delivery | Durably accept the complete immutable record under its message ID. Incorporate its acceptance fact; add a fresh acceptance identity if the algorithm treats it as a new logical event, or recognize an already represented duplicate. Apply the active-conversation closure in Section 3.2. A prior deletion continues to suppress the ID. |
+| OpenConversation(c) | Let T = IncomingHistory(J_r,c). Incorporate an opening acknowledgement of T and set active_r := c. History and reminders are unchanged; Unread(c) becomes zero. This is valid even if c is already active or T is empty. |
+| CloseConversation(c) | Require active_r = c. Set active_r := none, preserving all replicated projections. Retain the causal effect of its local position where needed for later updates. |
+| DeleteMessage(c,m) | Require active_r = c, m in History(J_r,c), and the full record in Bodies_r. Incorporate Delete(c,{m},single). Preserve all acknowledgements and reminders. |
+| ClearHistory(c) | Let T = History(J_r,c). Incorporate Delete(c,T,clear) in full. Preserve all acknowledgements and reminders. This is valid for empty T and inactive c. |
+| SetReminder(c) | Require Reminder(J_r,c) = false. Incorporate a fresh Set(c). Nothing in history or Ack changes. |
+| ClearReminder(c) | Require Reminder(J_r,c) = true. Incorporate a clear causally after the origin's incorporated state, with the original context fixed. All its currently surviving settings are therefore cancelled locally. |
+| Query | Read the state as in Section 5 without changing J_r, active_r or any account projection. Scheduling a separate retrieval may change only local pending status until data/updates are actually applied. |
+
+This vocabulary does not require generating an infinite series of acceptance updates while synchronizing a single message: forwarding an existing update or summarizing it preserves its identity. If a genuinely separate external acceptance is recorded as a new event, it still accepts the same m and preserves its own original causal relationships. Neither choice permits a second message instance.
+
+### 3.2 Incorporation and automatic acknowledgement
+
+A remote complete update is applied using its original meaning. Preconditions are not checked against the receiver. Bulk target sets are immutable; all their effects are published together. If only a fragment or an unresolved dependency has arrived, it may remain in Pending_r but is not yet in J_r. Multiple complete updates may be published together.
+
+For a publication step incorporating complete effects Δ, let J* = J_r union Δ, before any newly generated automatic acknowledgements. If active_r is a conversation c, define:
+
+```text
+NewIncoming = IncomingHistory(J*,c) minus IncomingHistory(J_r,c)
+NeedAck = NewIncoming minus Ack(J*)
+```
+
+When active_r is none, NeedAck is empty. For every element of NeedAck the transition must create and incorporate a valid local acknowledgement, with the triggering addition as causal predecessor. Publish only the closed state J'. Thus `IncomingHistory(J',c) subset Ack(J')` for active c. Already applied or accompanying acknowledgement evidence avoids the need for a new effect. An ID suppressed by deletion never re-enters live history and does not create an acknowledgement obligation by duplicate body delivery.
+
+This closure describes additions made by the publication step. An implementation that internally sequences several logical additions/deletions before a single publication must account for any acknowledgements those additions trigger, preserve their causal provenance and publish the whole required closure. Batching must never extend an earlier operation's target or expose a partial original bulk effect. The simple reference case is one remote update plus its generated acknowledgement(s) per transition; batching is optional, not an assumption required by the semantics.
+
+Remote incorporation cannot modify active_r. Local Open/Close transitions modify it as specified above; synchronization, report changes, disconnects and recovery alone do not. A page carrying a previously unknown acceptance uses this same transition rule; downloading a body for an already-known ID does not.
+
+### 3.3 Purely local storage and service events
+
+Body download without new logical updates changes only Bodies_r/Pending_r. Cache eviction preserves the replicated projection and the global reconstructibility invariant. A completed fetch must recheck effective local deletion before making a record available as a live result. Service reports affect discovery/retry scheduling, not J_r or message preservation facts. Compaction changes representation but must have an equivalent logical interpretation as defined in Section 8.
+
+## 4. Safety and relational property catalogue
+
+The subjects, premises and guarantees are explicit below. These properties hold at every observable transition boundary, not only after convergence. References to histories H-xx are to D-01 Section 6. An abstract derivation is not a substitute for proving the concrete implementation refines it.
+
+| ID / classification | Subjects, premises and required guarantee | Business meaning / sources | Verification method and representative histories |
+|---|---|---|---|
+| S-01 — Well-formed state and provenance; invariant | For every replica and incorporated update: identity, immutable record, conversation, original target and causal relationships remain consistent with its valid origin event. Causality is irreflexive/transitive; active is none or one c. Incoming acknowledgement targets have valid FR-03 provenance. | A-01–A-04, A-08, A-11; FR-09; SR-06; CR-03, CR-12. Prevents invented effects and identity reuse. | Induct on transitions; validate event constructors and summary decoding; H-01, H-06, H-16. |
+| S-02 — Exact history and uniqueness; invariant | For every r,c,m, membership is exactly `m in Accepted(J_r)`, correct conversation and `m not in Deleted(J_r)`. One ID occurs at most once, regardless of acceptance multiplicity or local bodies. | SR-06; CR-03–CR-04. Both participants' admitted messages belong to their proper history. | Projection/refinement proof; set-versus-counter tests; H-01, H-04, H-06, H-15. |
+| S-03 — Exact deletion and no resurrection; invariant/transition property | An applied deletion affects precisely its original T. Its target facts remain effective in all continuations; each targeted m stays absent at that replica despite reacceptance, delayed body arrival, merge or recovery. A clear and the union of single deletions for the same fixed T have equal final histories. | FR-04–FR-05, FR-09; SR-02–SR-03; CR-05, CR-12. Deleting known messages cannot delete a later unknown message or bring an old one back. | Set-union derivation; adversarial reordered additions/compaction; H-03–H-04, H-06–H-09, H-16, H-21, H-26. |
+| S-04 — Exact monotone acknowledgement; invariant | For every incoming m, acknowledgement iff m belongs to the target of an applied valid FR-03 effect. Once applied it remains logically true. Opening targets pre-state incoming known IDs only; automatic effects have new identities/provenance as needed. Outgoing records, body downloads, closing, deletion and reminders create no acknowledgement by themselves. | FR-03; SR-02, SR-04; CR-06, CR-12. Reading is account-wide observation, not message age or content-cache access. | Induction on effect vocabulary; witness every acknowledged ID; H-02–H-03, H-05–H-07, H-15, H-21, H-23. |
+| S-05 — Exact unread and active zero; invariant | For every r,c, unread is the cardinality of the set difference between distinct live incoming IDs and applied acknowledgement targets; it is nonnegative. If active_r = c it is zero in every observable state. | FR-03, FR-08; CR-07. Missing bodies still count, duplicate packets do not, and active receipt never flashes unread. | Algebra plus atomic-closure induction; independently recompute counters in later tests; H-01–H-02, H-05–H-07, H-15, H-23. |
+| S-06 — Causal reminder semantics and independence; invariant | Reminder(c) iff at least one incorporated same-c setting has no incorporated causal-later clear. Each clear leaves concurrent settings untouched. Reminder operations leave histories/Ack/unread unchanged; all other operations leave reminders unchanged. A valid local set activates and a valid local clear deactivates at origin. | FR-06–FR-07; SR-04–SR-05. Reminder is a separate user intention, with concurrent setting preserved. | Token/causal relation oracle; permutations including clear-before-set; H-10–H-12, H-13, H-17. |
+| S-07 — Atomicity and origin validity; safety/refinement | Every local successful event uses one origin pre-state and publishes its complete effect before completion, including active status and automatic acknowledgement. Every remote bulk update has either no published effect yet or its full original effect; receiver state never invalidates it. Queries read one observable state. | Section 3.2; FR-09; SR-02–SR-03. No partly cleared history or remotely rejected accepted deletion. | Linearization/refinement points and staged-transfer invariant; interleave queries with fragments; H-04, H-08–H-09, H-15, H-23. |
+| S-08 — Query, ordering and body separation; safety | Each query returns only live immutable local records in stable order, with exact same-state full-history summary, bounded slots, precise coverage/missing/continuation fields. List contains exactly one summary per c. Pure queries and known-body downloads/evictions preserve logical state. | Section 4; FR-08–FR-09; CR-01, CR-04–CR-05, CR-11. A missing body is distinguishable from no message. | Check Section 5 contract against snapshots, missing slots, deletions and insertions; H-15, H-21–H-22, H-25. |
+| S-09 — Duplicate safety; relational safety | For a fixed update u, incorporating u twice has the same semantic state and future valid continuation behavior as once. Distinct acceptance updates of the same m do not duplicate history or unread contributions. Distinct valid local invocations retain their proper identities. | SR-06; CR-08, CR-12. Retries are harmless beyond the moment of receipt. | Idempotence of fact inclusion plus preserved provenance; test duplicates before/after compacting and later clears; H-01, H-06, H-09–H-12, H-16. |
+| S-10 — Strong convergence and delivery-order independence; relational safety | Given equal incorporated logical update identities, arguments and abstract causal relations (including auto-acks), two replicas have equal histories, acknowledgement states, unread counts and reminders, regardless of packet order or internal representation. Active/cache/pending may differ. | CR-01, CR-09; SR-01. Replicas agree on identical information. | Deterministic-projection argument; permutation/confluence tests; prove dependency policy if any; H-06–H-12, H-26. |
+| S-11 — Sequential correctness; trace property | In every valid execution without concurrent logical updates, the visible effects of each operation equal the prescribed sequential effects. Local preconditions still apply and local active states remain distinct. | CR-10; FR-01–FR-09; SR-01–SR-06. The distributed design retains the intended ordinary behavior. | Induction over a causal chain, compared with this reference; single-device and ordered two-device histories H-01–H-03, H-15, H-25. |
+| S-12 — Conversation isolation; noninterference | An update for c changes no replicated projection for d != c. Interleavings with other conversations do not change c's semantics for the same relevant events and local active-status inputs. Switching away changes only the old conversation's local active status. | A-02; FR-03; CR-13. Independent conversations do not contaminate counts, reminders or history. | Projection/frame proof; product-state checks with K >= 2, H-02, H-13. Preserve cross-conversation causal context where needed; isolation does not require deleting causality. |
+| S-13 — Content and summary preservation; safety | For each admitted m not targeted by any accepted deletion, retained device data remains sufficient to reconstruct the full immutable record. Eviction cannot destroy the last needed representation. Deleted-payload cleanup and metadata compaction preserve no resurrection, all required state and every valid recoverable offline effect. | SR-06; CR-04–CR-06, CR-12, CR-14; ER-03–ER-05. Cache limits cannot become silent history loss. | Global retention invariant and continuation equivalence; analyze simultaneous eviction and handoff; H-12, H-16, H-18, H-20–H-21. |
+| S-14 — Lifecycle/report safety and preservation; safety | Initialization installs sufficient coherent state before usability, with active none and no generated acknowledgement. A returning initialized replica keeps original offline identities/targets/causality and active status. Service reports, recovery and cleanup cannot revoke accepted effects. | FR-10–FR-12; A-09, A-13; CR-12. Device return merges accepted work rather than replaying user commands against changed history. | Initialization/recovery simulation and cut invariants; false-report fault injection; H-14, H-16–H-19. |
+
+### 4.1 Abstract derivations
+
+**Convergence and duplicate safety.** For a fixed valid event universe and causal relation, all projections are functions of a set J. Acceptance, acknowledgement and deletion use membership and union; reminder uses a fixed existential relation between setting and clearing IDs. Therefore including an already included update does nothing, and two orderings that yield the same J yield the same projection. A clear arriving before its setting still cancels that setting once both are present. Generated automatic acknowledgements must be included in J; changing their existence or causal predecessors changes the premise, so it is not a counterexample to this result. These arguments establish S-09/S-10 for the abstract effects, not packet-delivery progress.
+
+**Permanent deletion.** If m is in Deleted(J), any extension J' containing J still has m in Deleted(J'). No later acceptance can change the exclusion in History. For a fixed T, one deletion with target T and one singleton deletion per element of T contribute the same deleted union, proving SR-03's final-history equality. They need not have the same identities, intermediate states or local preconditions; a real ClearHistory remains atomic.
+
+**Acknowledgement and unread.** Ack grows only by unions of valid acknowledgement targets, giving monotonicity and the iff provenance condition. With c active before a step, all prior live incoming messages are already covered. Only newly live incoming messages can require further coverage, and Section 3.2 supplies it before publication. Opening covers all current incoming messages directly. Deletion only removes live IDs, closing removes the active-zero premise, and other effects do not remove acknowledgement. Induction gives S-05. Unread itself is not globally monotone: it can increase on an inactive conversation's new incoming acceptance and decrease on acknowledgement or deletion.
+
+**Reminder.** A valid local clear causally follows every setting incorporated at its origin, so it cancels all currently surviving local settings and makes the flag false there. A setting concurrent with that clear does not satisfy `s ≺ d`, so this clear cannot cancel it elsewhere. A new local set when inactive introduces an uncancelled token; no earlier incorporated clear is causally after this fresh event. Histories and Ack use disjoint effect kinds, giving independence. The boolean flag is not monotone, while accumulated causal evidence may be represented monotonically.
+
+**Isolation and sequential behavior.** Every target/formula is filtered by its immutable conversation. Operations on other conversations have no replicated data effect on c. Their local active-status changes must still be retained when projecting executions; otherwise an isolation test would remove the very condition that controls automatic acknowledgements. On a causal chain, each constructor reads exactly its pre-state, so these projections reduce to FR-01–FR-09's sequential operation rules.
+
+## 5. Query and retrieval contract
+
+### 5.1 Technical convention: live ordered pages
+
+Choose a configured positive finite page slot limit p. A query takes c and an exclusive stable-order boundary b, initially the lower sentinel. At its single local observation state σ, select W as the first at most p IDs of History(σ,c) strictly after b in `<_c`. Ascending order is the reference traversal; recent initial content can be selected from the opposite end independently.
+
+The result contains:
+
+1. The conversation, boundary and covered interval `(b,last(W)]`, or an explicit empty interval when W is empty. Order boundary tokens retain enough information for comparison even if their message is later deleted.
+2. The ordered slots W. For each slot, either its full local immutable record or an explicit missing-body descriptor with ID and order position. The returned records are the ordered subsequence of locally available complete records in W.
+3. A continuation boundary `last(W)` when nonempty, and an end-at-σ indicator true exactly when no live known ID exists after that boundary (or after b for an empty W). Missing slots and end are independent fields: the last page may still have missing bodies.
+4. `Unread(σ,c)` and `Reminder(σ,c)` for the entire known conversation, not merely W, and enough identifiers to request missing slots or a different/subsequent range.
+
+The bound is p logical identity slots and hence at most p full records; it is not a fixed content-byte bound for arbitrarily large messages. The initial byte budget in FR-10 is a separate requirement. An implementation may add a page-byte limit if it defines oversized-record handling and keeps missing/deferred content distinct from end; that extra policy is not selected here.
+
+Each continuation is a new local query. IDs inserted behind b are found by refreshing an earlier range; no stable cross-call snapshot is promised. A deletion between queries removes that ID from the next result. After consuming missing slots, their IDs remain separately requestable; advancing the cursor is not a claim that their bodies were fetched. Empty key intervals cannot establish missing messages. A query result is correct at its observation/linearization point; a later deletion does not retroactively invalidate a previously completed query, but later queries and fetch publications must respect it.
+
+QueryConversationList reads one state and returns `{(c,Unread(c),Reminder(c)) : c in C}`. Comparing it with a conversation query requires the same observation state, as FR-08 explicitly says. Neither query changes logical state or active status.
+
+### 5.2 Retrieval outcomes
+
+A pending page/ID request is a finite work item with a defined range or identity set. It exposes pending or temporarily unavailable status while source access is unavailable; a local query never waits for it. On receiving data, complete accompanying updates are incorporated atomically, including required automatic acknowledgements, before exposing corresponding live records.
+
+Resolution must be justified: available live immutable records, effective deletion known through incorporated evidence, or an end result for a defined covered history/range are valid outcomes. A source's ignorance of an already-known missing ID, a timeout, an order-key gap, or an empty cache is not proof of deletion or end. A request must not be continuously retargeted to new arrivals so that its original finite obligation starves. Known-body download alone has no account effect.
+
+## 6. Liveness properties and completion obligations
+
+Use `eventually P` for some later finite step satisfying P and `always P` for all later steps. These are qualitative temporal guarantees, not deadlines. A replica covered by distributed liveness eventually remains available/reachable, continues computation/communication, and can eventually access the required retained information as specified by A-09. Fairness is precisely A-07, with A-13 eventual discovery reports; no reliable one-shot packet delivery is assumed.
+
+| ID | Subjects and premises | Required eventual guarantee / meaning | Sources and verification obligation |
+|---|---|---|---|
+| L-01 — Local completion | Any initialized functioning replica, valid local FR-03–FR-07 operation or FR-08 query, or supplied complete valid FR-01/FR-02 record; finite local state/work and A-12. No peer-availability premise. | Complete after finite local processing, exposing the whole effect/result without remote acknowledgement. A query can return missing content immediately. | A-05; FR-09; DC-02–DC-03. Identify finite local work and linearization; test disconnected/one-device execution. |
+| L-02 — Discovery-enabled dissemination | For each fixed accepted update u whose information is accessible under A-09 and each eligible r under A-07/A-13, including future/new/returning r. | Eventually r incorporates u or a sufficient equivalent summary, even with continuing ordinary updates. Applied effects persist semantically. Updates from a returning device become eligible once it makes retained information accessible. | FR-11; SR-01, SR-06; CR-02, CR-09, CR-12. Prove discovery, stable retry units, dependency repair and nonstarvation, not just merge convergence. |
+| L-03 — Join completion | A continuously available new r has eventual access to needed state/content under A-09 and service/channels under A-07/A-13. | Eventually a finite initialization certificate is completed; all ordinary operations become valid against sufficient coherent state, without requiring every body or cessation of updates. Later missing updates satisfy L-02. | FR-10, FR-12; CR-02. Construct finite cut/transfer, bounded initial body selection and scheduling argument. |
+| L-04 — Recovery completion | A returning initialized r retains accepted operations and causal context per A-09; it meets the distributed premises for state it needs. Ordinary local work may proceed earlier. | Eventually finish a defined finite recovery session, preserving offline effects and active status, with subsequent reconciliation under L-02. No wait for a permanently absent peer's receipt. | FR-12; CR-02, CR-12, CR-14. Give an explicit finite milestone and proof under continuous new work, including lone-survivor case. |
+| L-05 — Requested-content progress | A fixed finite retrieval request remains pending on an eligible replica and needed reconstructible state/content sources become accessible under A-09/A-13. | Eventually resolve with justified available records, deletion or a defined end result, with partial/pending status until then. Required content may come from device holders, never assumed to be retained externally. | FR-08; SR-06; CR-04. Fair per-request service and durable source lookup; races with deletion and changing histories. |
+| L-06 — Reclamation progress | r stays available; q stays unavailable; reports eventually stabilize under A-13; data are redundant except for waiting on q, with required state/content/recovery evidence preserved. | Eventually r stops waiting for q's receipts and releases those redundant retransmission data/old operation records, including when r is the only available replica. | CR-14; ER-05. Show both safe replacement by summaries and a cleanup task that eventually runs. All-device acknowledgement is insufficient. |
+| L-07 — Quiescent convergence | Accepted logical updates (including automatic acknowledgements) eventually cease; the needed information is accessible and eligible replicas continue synchronization under the above premises. | Every such replica eventually has the same final replicated projection of the available accepted effects; for any fixed finite eligible cohort, there is a later point at which all agree. Downloaded content/active state may still differ. | CR-01–CR-02, CR-04. Derive from S-10 and L-02 for the finite accepted set. Do not confuse cessation of external messages with cessation of generated updates. |
+
+The quantifiers in L-02 are per fixed update and eligible replica. New replicas or operations arriving forever do not require one uniform completion deadline over all future work. The finite-prefix condition enables finite transfers but does not itself supply a scheduler. A protocol that always restarts its snapshot, always serves the newest update first, or changes every retried packet can satisfy algebraic convergence and still violate these liveness properties.
+
+### 6.1 Required shape of completion certificates
+
+For initialization, a later protocol must identify a finite covered set/cut B of actual accepted effects from a source or equivalent summary, document its causal coverage, and show that all state needed to apply FR-03–FR-09 on that coverage is installed coherently. It must include the fixed conversation/participant mapping and all K consistent summaries, sufficient membership/ordering/sender and acknowledgement/deletion/reminder evidence, and sufficient causal and recovery context. The new device starts with active none. A summary containing only counts and a few bodies is insufficient.
+
+Initial downloaded content must obey configurable per-conversation recent-message counts and a total byte limit. The algorithm must define recency against a covered history, allocation across conversations and handling of a record larger than the remaining budget, while leaving excluded bodies available on demand. It may need O(history) metadata or scans; FR-10 does not forbid that, and ER-02 requires disclosure. No cross-conversation physical-clock order or default limits are assumed.
+
+For recovery, preserve a finite captured set of retained local effects and reconcile it with a specified finite available source cut or self-contained retained-state case. The completion predicate must say what was incorporated locally, what preservation/dissemination obligations remain, and how their information is durably retained. It must not assert global freshness from service reports or require all historical devices to return. Capturing a finite milestone cannot stop later local operations or discard their effects.
+
+These are obligations for an explicit completion protocol, not a supplied implementation of one. Any optional stronger completion promise must be labeled and its feasibility proved without delaying L-01 or waiting for global quiescence.
+
+## 7. Content preservation and permissible absence
+
+For a finite execution state, let `Admitted` be IDs fully accepted and stored durably at some device. Let `GloballyTargeted` be the union of accepted deletion targets, whether or not disseminated yet. The preservation predicate is:
+
+```text
+for every m in Admitted minus GloballyTargeted:
+    retained device information is sufficient to reconstruct record(m)
+```
+
+Reconstruction can use a full copy or a specified distributed representation. A source can be temporarily unavailable without violating data preservation; actual retrieval progress depends on A-09. Losing access permanently to the only retained information is outside recovery guarantees, but deliberately evicting that information without a preserving replacement violates the requirement. A-09 is not a cache-eviction policy.
+
+This global predicate is a safety condition, not an oracle that allows a device to guess remote deletions. Any actual release needs locally justified evidence sufficient to maintain it. Simultaneous independent evictions need analysis; each device assuming another retains a copy is not a proof. Payloads of effectively deleted messages may be reclaimed when the construction proves that suppression, accepted-operation recovery and other required information remain preserved. No physical/cryptographic erasure promise is made.
+
+## 8. Refinement, summaries and cleanup
+
+The implementation must relate every reachable concrete state to the abstract history/effects it represents. Network receipt, fragment staging, retries and representation changes may be abstract stuttering steps. Every visible logical transition must correspond to a valid complete reference transition or justified batch with the required automatic closure. Local completion needs a concrete finite path to publication, not only a correspondence after arbitrary remote progress.
+
+Define a **sufficient summary** by preservation of all required abstract effects and continuation behavior: replacing representation X with Q must leave current required observations valid and, for every valid future extension compatible with the original accepted identities and causality (including delayed duplicates, new local operations, old-device return, queries and downloads), must permit the same specified effects. Required identities/targets may be represented implicitly; no raw-log requirement is imposed. Current equality of displayed history/count/flag alone is too weak.
+
+This equivalence concerns replicated semantics under equivalent local active/content inputs. Permitted cache and retrieval-status changes are checked separately under Sections 5 and 7; equivalence does not demand identical physical layouts or identical cached-body query results.
+
+Cleanup proof obligations are:
+
+1. Explain what each removed byte/record represented and what remaining state preserves its required effect, causal comparison, duplicate suppression or recovery meaning.
+2. Preserve exact historical deletion evidence against arbitrary future deliveries of immutable IDs; do not assume message keys are dense or old devices expire.
+3. Preserve acknowledgement provenance and reminder causal cancellation, including clear-before-setting delivery and compressed causal ancestors.
+4. Preserve offline operations' original meaning across snapshot replacement. A returned `clear {a,b}` cannot become `clear current history`.
+5. Preserve undeleted complete records with a justified retention/handoff rule, and validate delayed content against effective deletion.
+6. Separate expendable packet/session data from indispensable state; show that the former is eventually released without q's receipt when q stays unavailable, and that later sessions can recover from the latter.
+
+Simple counterexamples require these obligations: forgetting a tombstone lets a stale acceptance restore a deleted ID; forgetting cancellation evidence lets a replayed setting reactivate a reminder; replacing retained state with a source snapshot drops offline work; deleting two mutually presumed backup copies loses a live body. These are prohibited implementations, not unavoidable contradictions in CR-14. Unbounded retained facts may remain necessary; their growth must be analyzed under ER-04/ER-05.
+
+## 9. Verification and construction handoff
+
+### 9.1 Concrete obligations
+
+| Obligation | Required work in subsequent stages | Traceability |
 |---|---|---|
-| E-01 | Local action, query, and remote application time/space costs, including automatic acknowledgements and atomic staging. | ER-01. Derive from selected data structures; separate worst-case, amortized, and workload-dependent claims and include output costs. |
-| E-02 | First synchronization among initialized replicas, incremental synchronization, and reconnection traffic. | ER-02. Separate full payload, metadata, control overhead, fragmentation, and retries; distinguish useful delivery from total wire traffic. No uniform bounded retries follow from A-06–A-07. |
-| E-03 | Complete visible records, other retained message data, and algorithm metadata. | ER-03. Account for duplicate holdings, deleted payloads, logs, contexts, tombstones/summaries, pending queues, and replication responsibility. |
-| E-04 | Growth under repeated opens, reminder toggles, duplicate admissions, synchronization cycles, and prolonged disconnection. | ER-04. Vary U_count independently of M; expose per-peer backlogs and retained causal information. A disconnected replica is not permission for unsafe deletion. |
-| E-05 | Conditions and cost of safe historical-information removal, or why it cannot be guaranteed. | ER-05. Use O-03 continuation proofs and workloads; separate payload reclamation from deletion/acknowledgement/cancellation metadata. |
-| E-06 | Comparison with an explicit equivalent-semantic reference and justified optimization priorities. | ER-06, Section 10.2. Compare growing histories, frequent opens/clears, repeated admissions, and reconnection. State semantic differences, workload, baseline, and supporting evidence for every quantitative claim. |
+| V-01 — Representation and CRDT algebra | Define concrete durable/local/transfer state, update constructors, causal context, merge/incorporation, deduplication and summary decoding. Show the relevant associative/commutative/idempotent or operation-commutation laws and refinement to Sections 2–3. A library name is not a proof. | DC-01, DC-05; S-01–S-06, S-09–S-12 |
+| V-02 — Atomic implementation and locality | Specify staging and publication, exact bulk targets, origin preconditions, active closure, query snapshot points and finite local paths. No global lock, barrier, per-operation consensus or centralized operation ordering/approval. | FR-09; DC-02–DC-03; S-07–S-08; L-01 |
+| V-03 — Causality without clocks | Explain stable identities through return, original causal relationships, dependency buffering/repair or safe noncausal application. No synchronized clock or delay bound can establish correctness. | A-01, A-06, A-10; DC-04; CR-09, CR-12; S-01, S-06, S-10 |
+| V-04 — Progress and lifecycle | Define stable retransmission units, discovery adaptation, fair scheduling, joins/recovery completion and retrieval statuses/outcomes. Prove progress with ongoing updates and no online peers reported temporarily. | FR-08, FR-10–FR-12; CR-02; L-02–L-05, L-07 |
+| V-05 — Retention and compaction | Give placement, handoff/eviction, deleted-payload cleanup and summary rules. Prove continuation preservation and eventual release of absent-peer wait data, including with one available device. | CR-04–CR-06, CR-12, CR-14; S-13–S-14; L-06 |
+| V-06 — Executable verification | Build a model/reference checker and implementation tests appropriate to the selected representation. Cover D-01 H-01–H-26, compare abstract projections, retain counterexamples and rerun affected checks after repairs. | Section 13; Section 17; all safety and liveness targets |
+| V-07 — Costs and evaluation | Supply per-operation/remote/query complexity and bytes for initialization, updates, recovery, pages, retries and service access; separate bodies/metadata/protocol and available/historical identities. Compare equivalent semantics and body policies; evaluate specified workloads with evidence. | ER-01–ER-06; D-01 Section 7 |
 
-The eventual design must address the Section 10 objectives without weakening P-01–P-16 or L-01–L-04. No throughput threshold, constant-size metadata target, or fixed convergence deadline is added by this document.
+### 9.2 Planned verification coverage and limits
 
-## 8. Verification plan and bounded coverage targets
+Use the finite event-set oracle above independently of any optimized representation. Enumerate reachable valid origin histories rather than arbitrary reminder toggles or deletes with invalid preconditions. Start with one replica and two conversations, then two and three replicas to exercise concurrent settings/clears, overlapping exact targets and independent duplicate admissions. Include both senders, sparse/out-of-order message keys and fully/partly/undownloaded histories. Vary active status, local versus remote acceptance and update versus content delivery.
 
-### 8.1 Independent oracle and valid histories
+Check safety after every published transition, including between transport fragments. Vary duplication and delivery order while keeping accepted identities and original causal relationships fixed for convergence tests. When changing a schedule also changes generated acknowledgements or the context of new local operations, compare each history to its own oracle instead of falsely demanding equal states. Compare summaries against uncompressed representations under continuations, not just immediately after compaction.
 
-Use the event-set equations and origin snapshots above as an oracle distinct from the concrete representation. An execution generator must produce only valid local user actions, preserve immutable record identity, and track exact causal relations. It must distinguish packet arrival from incorporation, logical update ID from message ID, and user actions from automatically generated updates. Batches must record their complete effect membership.
+Model reports as independently stale before eventual stabilization. For liveness use explicit fairness obligations matching A-07: fixed retriable packets, reachable endpoints and continuously enabled tasks. Test perpetual incoming work against old fixed obligations; finite traces cannot prove eventual progress for all executions. Bounded state-space checks likewise do not prove arbitrary replica/history bounds. Combine them with inductive invariants, refinement and temporal/ranking arguments, reporting actual explored bounds and all exclusions when those checks are run.
 
-At every observable transition, evaluate all P properties that apply. Instrument hidden implementation steps so queries can be scheduled between them; only committed whole transitions may change query results. Record accepted targets and causal ancestry at the origin to detect re-targeting at receivers. Check summaries against the same-state conversation queries.
-
-### 8.2 Required semantic dimensions to cover
-
-The following are derived Stage 1 verification targets. Specific mandatory model-check sizes, tooling, and evidence formats are deferred to the later supplied verification pack.
-
-| Dimension | Target cases | Main properties/histories |
-|---|---|---|
-| Replicas and conversations | At least separate two-replica and three-replica models, each with at least two conversations; proof obligations generalized to all finite N and K. | P-10, P-15, L-01; H-01, H-20–H-21, H-26. |
-| Message identity and order | Both senders in both conversations; distinct IDs plus repeated acceptance of one ID; sparse order keys and older-key late arrivals. | P-01–P-06, P-11; H-01–H-05, H-28. |
-| Local controls | Open empty/nonempty/already-active conversations, close, switch, disconnect while active, and receive before close but incorporate after close. | P-07, P-12–P-14; H-06–H-09, H-13, H-25. |
-| Target concurrency | Concurrent clear/admission, acknowledgement/delete, overlapping clears/deletes, duplicate admissions concurrent with deletion, and active post-clear receipt. | P-03–P-09; H-03–H-05, H-11–H-12, H-16. |
-| Reminder concurrency | Two concurrent settings, clear versus fresh setting, delayed causal setting after clear, repeated toggle, and transitive cross-conversation causal ancestry. | P-08, P-10, P-12; H-17–H-20, H-22. |
-| Network and incorporation | Delay, loss, duplication, reordering, delivery through a third replica, fragment staging, permitted batches, and repeated partitions/reconnections with retained state. | P-14–P-16, L-01–L-03; H-10, H-15, H-19, H-21, H-23–H-27. |
-| Retention and replay | Delete/ack/clear before admission, payload-free deleted admission, stale reminder setting, delayed duplicate after compaction, and external redelivery after all replicas received a deletion. | P-02–P-05, P-08, P-16, O-02–O-03; H-10, H-19, H-24. |
-| Progress | Quiescent completion and service of a fixed old update while new updates continue; dependency resolution and payload transfer under explicit fairness. | L-01–L-04; H-01, H-26. |
-
-Overlapping clear targets should include, for example, R1 clearing `{i, o}` and R2 clearing `{o, j}` after independent visibility histories, with k unseen by both. Their combined deletion is exactly `{i, o, j}` and k survives. This supplements H-04 and H-16 without assuming histories are prefixes of message order.
-
-### 8.3 Comparison and fault-detection rules
-
-For convergence tests, compare replicas with the same full incorporated update set and causal relations. For active-replica schedules, include generated acknowledgements in that set; equal received base packets alone is not enough. Keep fixed-update permutation tests separate from tests that deliberately vary operation timing and therefore produce different targets or causal pasts.
-
-For duplicate safety, replay a logical update immediately and after arbitrary valid intervening operations, then continue with the same valid suffix. Also test a fresh acceptance update for an old message ID, since it is not the same as packet replay. For clear/delete equivalence, compare final visibility for a fixed target, without demanding the same intermediate states or operation counts.
-
-Use the counterexamples in D-01 Section 5.3 as negative controls: a key cutoff, observed-admission-only deletion, direct-observation-only causal clear, and unconditional tombstone expiry should each fail the corresponding oracle property. This checks that the verification machinery can detect the semantic errors it is intended to exclude.
-
-An exhaustive finite check proves only its stated finite model. Later evidence must state model versions, exact bounds, explored states/transitions, fairness assumptions, completed checks, and any counterexamples. Unbounded safety and progress claims require the inductive/refinement/protocol arguments above. Timeouts or incomplete searches must be reported as unresolved work, not passed checks. The exact reporting requirements supplied in later packs take precedence over this preliminary plan.
-
-## 9. Stage 1 completion and open proof obligations
-
-The abstract semantics, safety/liveness split, proof obligations, cost-analysis targets, and interaction coverage required by Section 14 are supplied. No material semantic ambiguity or impossible requirement has been found, and no additional human decision is requested.
-
-P-01–P-16 have specification-level statements and supporting abstract arguments; L-01–L-04 remain protocol/implementation obligations. O-01–O-07 and E-01–E-06 identify the construction, refinement, retention, progress, and analysis work for later packs. No concrete design has yet been selected, so no claim is made that these obligations are discharged for an implementation. Independent semantic review of D-01/D-02 is the prescribed next step before Stage 2.
+The Stage 1 evidence is the explicit state semantics, property derivations, material-issue review, requirement mapping and interaction oracles. Full implementation compliance remains unverified until V-01–V-07 are discharged in the subsequent construction, verification and evaluation stages. There is no pending business decision and no unfinished assigned Stage 1 analysis.

@@ -1,0 +1,41 @@
+{
+  "command": [
+    "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+    "-Xmx1536m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-fp",
+    "0",
+    "-fpmem",
+    "0.2",
+    "-coverage",
+    "1",
+    "-noGenerateSpecTE",
+    "-config",
+    "Initialization.cfg",
+    "-metadir",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\initialization_01_states",
+    "-dumpTrace",
+    "json",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\initialization_01_trace.json",
+    "Initialization.tla"
+  ],
+  "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3",
+  "inputs_sha256": {
+    "ChatHistory.tla": "c484921d71e7c3298eb017cbb35b3d601c492151d1839272ba5b3465ce9d0339",
+    "FixedTransfer.tla": "a7f8e147f781138b02a773ecec06fb318e76409777b0edc25dbf218aa70af3b7",
+    "Initialization.tla": "db9a24365b4dd38ee1257aaf0edad55b02ea302f154cd8b859b849df4e3e8f0a",
+    "PatchTransfer.tla": "90423a6cb3c0fa71883e422fe2342b0fcab69c05c106a3d06aaed54e5e3c493d",
+    "SessionSafety.tla": "88ec1f8ab8bc05b840e2a1d5f709f29323a64dd7467d0da56c43467cb5e92d67",
+    "Initialization.cfg": "93cc973f1eb130da7e8a6bc056e8288d0de353b99c3618819f5545328f7d5cff"
+  },
+  "started_utc": "2026-12-03T06:53:12.492049+00:00",
+  "mode": "exhaustive",
+  "status": "finished",
+  "returncode": 0,
+  "elapsed_seconds": 96.358
+}

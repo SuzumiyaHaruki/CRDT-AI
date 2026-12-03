@@ -1,328 +1,231 @@
-# D-07 — Verification Report and Reproduction Guide
+# D-07 — Verification Evidence Report
 
-## 1. Review outcome and evidence categories
+The selected design is the state CRDT with exact message flags, causal prefix coverage, per-origin reminder maxima, guarded deltas and fixed metadata checkpoints. [D-05](correctness_proof.md) establishes its abstract safety and progress under A-01–A-13. [D-06](counterexample_analysis.md) records counterexamples, verification repairs and adversarial histories. This package verifies the specified algorithm; it is not a production implementation or Section 17 acceptance.
 
-The current package contains **23 completed exhaustive TLC checks, 19 detected deliberate faults, and 24 reached interaction witnesses**. No counterexample to the unmodified selected algorithm was found. The largest completed safety configuration has 1,005,907 distinct states; the automatic-acknowledgement liveness configuration has 48,365. All selected passing runs exhausted their queues and completed their configured temporal checks. These are finite checks of related models, not one exhaustive exploration of the unbounded implementation.
+The Stage 3 baseline inventory is [results_summary.md](results_summary.md); [results_index.json](results_index.json) validates its relevant saved model/configuration hashes and records historical design hashes. That baseline has 19 successful exhaustive configurations, one seeded simulation, ten detected faulty variants and eleven reachability witnesses, all 41 with their expected results. Diagnostic, superseded and incomplete exploratory runs are separate. The current post-audit inventory is [Stage 4 final_evidence.json](../stage_4/final_evidence.json): 64 completed runs, comprising reruns of all 52 previously submitted configurations and twelve audit/cache additions. D-05 P12–P13 and the Stage 4 D-10 matrix supersede later-stage placeholders below. Existing model abstractions are unchanged; the added journal model and refinement supply AUD-001's new proof obligations.
 
-[correctness_proof.md](correctness_proof.md) (D-05) supplies the general inductive and progress arguments. [counterexample_analysis.md](counterexample_analysis.md) (D-06) explains the histories, controls, modeling repairs, failed executions, and replacements. [run_results.md](run_results.md) gives every selected run's state counts, depth, time, raw output, and trace links. [evidence_index.json](evidence_index.json) is the machine-readable index, including commands, input hashes, and historical runs. Counts summed across configurations overlap and must not be presented as a single checked state space.
+## 1. Reproduction and evidence integrity
 
-Stage 4 refined the Stage 2 representation with an exact reminder cardinality cache, omission of empty certificates, removal of completed-GC root cache ownership, and earlier release of a locally deleted payload after all-member admission evidence. D-05 §§10–12 prove these changes and the audit-driven local full-clear reset; the complete established suite was rerun and two focused positive checks, an extended retention model, and new controls/witnesses added. The original Stage 3 baseline is preserved in workspace/stage_4/baseline and historical raw files. No business semantics or environmental assumption changed. D-08–D-10 now complete optimization, evaluation and final traceability; independent human acceptance remains pending.
+Tools actually used: TLC2 **2026.11.28.004411**, revision **40a7882**; Eclipse Adoptium Java **21.0.13.1**, 64-bit Windows 11; Python 3.13. No additional package or network access is needed. TLC ran with a 1536 MiB maximum Java heap, ParallelGC, fingerprint polynomial 0, `-fpmem 0.2`, one worker unless the manifest says two, and coverage statistics enabled. Logs report TLC's probabilistic fingerprint-collision estimates; these are bounded model-checking results, not a collision-free formal proof.
 
-This report uses Section 19.2 categories as follows:
-
-| Category | Meaning in this package |
-|---|---|
-| **Proven** | The cited written argument establishes the algorithm-level property under A-01–A-12 and the explicit finite exact-computation, atomic publication, immutable-object, and fair-service primitive contracts. This is not a TLAPS proof or a production-code certification. |
-| **Boundedly Checked** | A completed TLC state-space and, where configured, temporal check found no counterexample within its stated constants and abstractions. |
-| **Experimentally Observed** | A witness, scenario execution, or Python test exhibited the stated behavior. A reached witness does not prove universal correctness. |
-| **Unverified** | No applicable completed argument/check is supplied for that claim, or a claim lies beyond the algorithm-design package. |
-| **Violated** | A valid counterexample refutes the particular checked variant/property. In this package this applies to deliberate mutants, and to intentionally false reachability assertions; it does not describe the selected design. |
-| **Not Applicable** | A component does not own a property. Responsibility is assigned explicitly elsewhere; this category never waives a mandatory system requirement. |
-
-## 2. Model correspondence and abstraction boundaries
-
-The authoritative implementation-level design is [algorithm_specification.md](../stage_2/algorithm_specification.md), with [pseudocode.md](../stage_2/pseudocode.md). [ChatHistory.tla](ChatHistory.tla) is the primary semantic model. Its source-indexed immutable `log` is ghost history for generating and independently interpreting updates; it is not a centralized ordering or admission service. Each replica changes its own source sequence independently. `st[r].v` determines its incorporated source prefixes. Packet reception alone never advances that vector.
-
-| Algorithm mechanism | Formal representation | Checked consequence and complementary evidence |
-|---|---|---|
-| ReceiveMessage, SendMessage, optional outgoing delivery | `Local(r,"Admit",c,m)` with sender direction fixed by `Incoming` | One logical acceptance dot per invocation, ID-based membership, correct count, automatic acknowledgement if needed. External transmission success/validity is an input assumption A-03–A-04. |
-| Open, close, switch | `Local` with `Open`/`Close`; `st[r].act` is local only | Original incoming target, active zero unread, closing preserves account data, other conversation frame condition. |
-| DeleteMessage and ClearHistory | `Local` with `Delete`/`Clear`; immutable `target` captured by `Make` | Local guards, exact original targets, complete atomic application, no resurrection. Root/set correspondence is proved in D-05 §3.2 and supported by TargetGraph and the AVL supplement. |
-| Reminder set/clear | `Set`/`Unset`; componentwise `sm`/`cm` maxima and exact `live` count cache | Compared against the independent existential setting/causal-cancellation oracle `ORem`, rather than only recomputing the implementation formula. |
-| Automatic acknowledgement | `AutoNeeded`, a second `Make`/`Apply` before publication | A distinct source dot whose context includes the visibility trigger. Both effects share one TLA+ action, matching one observable transaction. |
-| Remote preparation and commit | `Ready` and `Incorporate` | Separate delivery and incorporation, own-origin prefix plus all context dependencies, original arguments, atomic effect plus optional automatic acknowledgement. No remote guard is re-evaluated. |
-| Offer/delivery/loss/replay | `Send`, `Deliver`, `Drop`, `Replay`, retained `inbox` | Detailed configurations expose packets, loss, repeat delivery, and arbitrary delivery order. Coarse configurations combine send/delivery but retain separate incorporation and arbitrary inter-origin order. Transfer supplies chunk and receipt detail. |
-| Disconnection/reconnection | `Partition(S)` before `Heal` | Arbitrarily many partition changes may precede permanent reachability. Local operations remain enabled offline; active state and retained data survive. Network isolation is abstracted by endpoint reachability, not a physical topology. |
-| Visible payload and query projection | `p` means complete record available; `Obs` sorts visible IDs and includes cached unread and reminder | `PayloadSafety`, independent count equation, and `StrongConvergence`. A-03 fixes the immutable record behind each ID. Ordering keys are sparse and reverse ID order, preventing use of ID order or a dense prefix as the display/target rule. |
-| Stable deletion certificate and payload reclamation | Main `Reclaim` has an abstract locally-deleted plus all-replicas-accepted guard | The main model does not implement omniscient reclamation. Retention checks the local admission-receipt or deletion-certificate evidence establishing this guard; D-05 §§7/11 prove sufficiency. The implementation does not read global replica state. |
-| Retired update headers and retained facts | Ghost history retained for the oracle; concrete retirement omitted in the main model | Retention checks receipt truth and source responsibilities. D-05 §§6–8 explains why actual headers may retire while facts and causal prefixes remain. |
-| Immutable target graph fetch, pins, closure and Covered memos | TargetGraph requests shared roots, receives nodes, closes subtrees, processes and collects | Checks no partial targets, no premature memo, and readiness surviving collection. AVL construction and general finite-DAG reasoning are separate obligations addressed below. |
-
-The principal invariants are:
-
-| Assertion | Independent meaning |
-|---|---|
-| `TypeOK` | States, counters, message sets, active conversation, and vectors stay within the configured domains. |
-| `CausalClosed` | Every incorporated dot's context is present; own-origin state equals accepted local history; no fictitious source prefix exists. |
-| `ExactFacts` | Accepted, acknowledged, deleted, and reminder effects equal interpretation of the incorporated immutable event history. |
-| `UnreadExact`, `ActiveZero` | The maintained count equals visible incoming minus acknowledged; active conversations have zero unread. |
-| `PayloadSafety`, `NoResurrection` | Every visible message has a full local payload; no original applied deletion target is visible. Together with immutable growing history and `ExactFacts`, this covers permanent deletion across future steps. |
-| `StrongConvergence` | Equal incorporated source-prefix vectors imply identical conversation query results; active and transport/cache state are excluded. |
-| `OriginTargets`, `AutoCausality` | Snapshot targets are original pre-state sets; automatic effects target incoming messages in the active conversation and causally follow their triggers. |
-| `ReminderCacheExact` | The maintained live-origin count equals the number of surviving vector components; queries use this count, while ExactFacts compares with the historical setting/cancellation oracle. |
-| `ConversationIsolation` | A history variable accumulates the frame condition after every local/remote transition, comparing all other conversation projections. |
-| `EventualIncorporation` | Every generated dot eventually belongs to every replica's incorporated prefixes. |
-| `EventualConvergence` | Eventually all query projections agree forever. In these finite-user configurations only finitely many automatic effects can be generated. |
-
-Several properties are intentionally true by construction at this abstraction: immutable records and membership follow fixed valid message constants; query sorting is a pure function of the visibility set; query calls do not mutate state; a TLA+ action publishes atomically. These facts are not tests of a byte parser, a display-index implementation, hardware persistence, or a transaction library. D-05 supplies the corresponding refinement contracts and arguments. `ExactFacts`, cached `Unread`, causal closure, payload availability, reminder cancellation, and frame checks can fail independently of those constructions; the mutants demonstrate that they do.
-
-The main model allows delivery of any existing unincorporated source dot, including an out-of-window future dot. This conservatively broadens the source's actual window-one behavior for safety. The causal-prefix guard remains mandatory. The `crossCausalBuffer` witness exercises an actual cross-origin dependency, not just the artificial same-origin overtaking made possible by that overapproximation. The progress proof for the implemented source window uses D-05 §8 and Transfer, not the broader sender behavior alone.
-
-## 3. Bounds and completed exploration
-
-All main configurations use two fixed conversations. `U` below is the **total number of user/external invocations**, excluding seed events and automatically generated acknowledgements. Automatic effects are not disabled by reaching U. Their finite bound follows from each incoming ID becoming visible at most once per replica. All normal configurations use `Fault="none"` and `Witness="none"`.
-
-`All` means Admit, Open, Close, Delete, Clear, Set, Unset. `Detailed` separates packet send, delivery, loss, and application; `coarse` combines send/delivery. A seed of s records is the valid reachable prefix in which source 1 admits IDs 1..s and every replica incorporates them while closed. Seeded configurations complement, rather than replace, checks from the actual A-11 empty state. The seeded reminder is likewise one valid source-1 setting incorporated everywhere.
-
-| Configuration | Replicas; message universe | U; initial prefix | Enabled user operations; network | Primary purpose |
-|---|---|---|---|---|
-| [ChatHistory.cfg](ChatHistory.cfg) | 2; 2, incoming C1 and outgoing C2 | 1; empty | All; detailed | Initial exhaustive check and empty-operation/guard behavior. |
-| [core_2rep.cfg](core_2rep.cfg) | 2; same 2 | 2; empty | All; detailed | Two-operation interleavings, packet loss/duplicates. |
-| [core_3rep.cfg](core_3rep.cfg) | 3; 4, both directions in each conversation | 2; empty | All; coarse | Nondeterministic operations/origins/conversations and synchronization. |
-| [core_partition.cfg](core_partition.cfg) | 3; 2, incoming C1/outgoing C2 | 1; empty | All; detailed, partitions | Offline local acceptance, repeated disconnect/reconnect, retained inboxes. |
-| [core_bulk.cfg](core_bulk.cfg) | 3; 3, incoming/outgoing C1 plus incoming C2 | 2; IDs 1,2 in C1 | Admit, Clear; coarse | Multi-ID atomic clear includes both directions; concurrent admissions and isolation. |
-| [core_late.cfg](core_late.cfg) | 3; 3, two incoming C1 plus outgoing C2 | 2; incoming ID1 | Admit, Open, Clear; coarse | Late older-key arrival outside snapshot targets. |
-| [core_admit3.cfg](core_admit3.cfg) | 3; 3, incoming/outgoing C1 plus incoming C2 | 3; empty | Admit; coarse | Three concurrent source origins, distinct messages and duplicate-ID events. |
-| [core_reminder.cfg](core_reminder.cfg) | 3; no messages | 3; empty | Set, Unset; coarse | Concurrent sets and observed causal cancellation. |
-| [core_reminder_reset.cfg](core_reminder_reset.cfg) | 3; no messages | 3; C1 reminder set | Set, Unset; coarse | Concurrent clearing, clear-then-reset, stale observations. |
-| [core_both_conversations.cfg](core_both_conversations.cfg) | 3; 4, both directions in each conversation | 2; all four records | Open, Close, Delete, Clear, Set, Unset; coarse | Management in both populated conversations, switching and per-conversation isolation. |
-| [sequential.cfg](sequential.cfg) | 2; incoming C1/outgoing C2 | 4; empty | All; coarse, only R1 user operations after all prior dots incorporated | Sequential oracle and checked `NoConcurrency`. |
-| [CoreLiveness.cfg](CoreLiveness.cfg) | 2; one incoming C1 | 1; that record | Open, Clear, Set; detailed, partitions | Temporal incorporation/convergence after recovery. |
-| [CoreLiveness_auto.cfg](CoreLiveness_auto.cfg) | 2; one incoming C1 | 2; empty | Open, Admit; detailed, partitions | Temporal dissemination of automatically generated effects as well as their visibility triggers. |
-
-Every row checks the twelve main invariants listed in Section 2. The last two additionally check `FutureDotBound`, `EventualIncorporation`, and `EventualConvergence`; the sequential row adds `NoConcurrency`. The other rows make safety claims only. User counts bound configurations, not the proposed algorithm's acceptance of operations.
-
-The seven original component/scenario checks are listed below. Section 9 adds two optimization checks and Section 11 adds the audit-driven clear-refinement check.
-
-| Model/configuration | Bounds and abstraction | Safety and temporal checks |
-|---|---|---|
-| [Transfer.tla](Transfer.tla), [Transfer.cfg](Transfer.cfg) | One source/destination ticket; two fixed chunks; repeatedly lost offers/GETs/DATA/receipts; disconnection/recovery; an unrelated `churn` action can run forever | `TypeOK`, `AtomicObject`, `SoundReceipt`, `RetainResponsibility`; `EventuallyDone` requires application, receipt knowledge and retirement. |
-| [Retention.tla](Retention.tla), [Retention.cfg](Retention.cfg) | Three replicas, one message; source 1 admission then deletion; source 2 independent duplicate; prefix receipts, source retirement, stable certificate, later external duplicates | `VisiblePayload`, `PermanentDeletion`, `CertificateTruth`, `ReceiptTruth`, `HeaderResponsibility`, `PayloadResponsibility`, `SafeOmission`, typing; `Progress`. Packet delivery is abstract fair work justified by Transfer and D-05. |
-| [TargetGraph.tla](TargetGraph.tla), [TargetGraph.cfg](TargetGraph.cfg) | Four immutable nodes denoting three IDs; two roots sharing a subtree; up to two requests; cached and initially missing objects; arbitrary collection | `ClosureSound`, `MemoSound`, `ExactTargets`, `ReadyPreserved`, typing; `EventualProcessing`. General tree construction is supported separately. |
-| [scenario_open7.cfg](scenario_open7.cfg) | Three replicas, two conversations, seven incoming C1 IDs; five seeded; R1 opens, R2/R3 admit remaining two; U=3 | Main invariants, `ScenarioSafety`, `ScenarioProgress`: all seven eventually visible and acknowledged. |
-| [scenario_close7.cfg](scenario_close7.cfg) | Same messages; R1 opens and closes before other admissions; U=4 | Same checks: exactly two unread after convergence. |
-| [scenario_clear.cfg](scenario_clear.cfg) | Three replicas/two conversations; incoming and outgoing C1 seed; R1 clears, R2 admits an older-key C1 message, R3 sets C2 reminder; U=3 | Same checks: only the untargeted new message visible/unread in C1, C2 reminder active. |
-| [scenario_reminder.cfg](scenario_reminder.cfg) | Three replicas/two conversations, no messages; seed C1 setting; R1 clear then set, R2 clears old setting before receiving newer ones, R3 clears after convergence; U=4 | Same checks: concurrent new setting survives the stale clear, then the informed clear deactivates everywhere. |
-
-[ScenarioRegression.tla](ScenarioRegression.tla) fixes the short user history for each example but explores its permitted communication interleavings exhaustively. These scenario regressions supplement the nondeterministic operation configurations; they do not replace them.
-
-No state constraint, symmetry quotient, TLC simulation, or time cutoff was used for the selected checks. Stuttering is allowed. The command's `-deadlock` flag suppresses deadlock diagnostics for bounded terminal states; it does **not** establish deadlock freedom. The applicable temporal properties and general progress argument supply the liveness evidence. TLC's fingerprint-based exploration and reported collision estimates remain the normal limitations of TLC, not a formal theorem prover.
-
-## 4. Progress assumptions and fairness correspondence
-
-Safety configurations impose no progress assumption. Their partition actions may alternate forever; state-space exhaustion explores the resulting finite graph, not a bound on the number or duration of disruptions.
-
-For liveness, eventual `Heal` abstracts A-07's eventual permanent reachability, directly or through relays. Weak fairness on continuously enabled send/processing tasks represents the specified local scheduler. Strong fairness of a particular fixed-packet delivery represents A-07's fair-loss premise: repeated transmission cannot be lost forever once endpoints remain reachable. It does not impose fairness on changing packet bytes or force a user to create updates. Duplicate receipt replies use fixed dots in the design, which is essential for that premise.
-
-The current [CoreLiveness.tla](CoreLiveness.tla) compiles fairness only for possible future dots beyond the universally incorporated seed and for distinct source/destination endpoints. It checks `FutureDotBound` as an invariant. A source can create at most U user events plus one automatic event per incoming ID in these configurations; when Admit is disabled, the seeded records are already visible everywhere while closed, so no later automatic admission effect exists. Excluding self-transmissions and impossible/seed dots removes vacuous formula terms. It does not drop fairness for any reachable needed update. This addressed a real TLC liveness-table memory failure without weakening the properties, raising operation rejection limits, or assuming reliable delivery.
-
-Transfer exposes losses for every packet role. `SF(Serve(j))` combines delivery of a repeatedly retried fixed GET with its fair local response; the concrete algorithm separates them. While the chunk remains needed, GET is retransmitted and the source retains its bytes. Repeated GET service produces the same DATA, allowing the same fair-loss argument on responses. Offers regenerate lost APPLIED receipts after application. Unbounded `OtherWork` can interleave, so `EventuallyDone` does not depend on all unrelated activity ceasing. Induction over finitely many chunks/nodes, causal ancestors, and earlier source-stream entries is supplied in D-05 §8; the two-chunk model alone is not that unbounded induction.
-
-Retention uses weak fairness for each enabled abstract dissemination, receipt, certificate, and retirement action. This is a component-level assumption discharged by Transfer plus the finite causal-past/source-retention proof. It is not a new application assumption that all packets arrive. TargetGraph uses weak fairness for receive, close, and process work. Pinning preserves readiness; the missing-pin mutant shows why a merely repeatedly enabled processing step would not suffice under weak fairness.
-
-Scenario models use a finite scripted user history and coarse communication with `WF(CaseUser)` and `WF(Catchup)`. There is no packet-loss action in those regressions. Every successful nonstuttering Catchup increases `2 * sum of incorporated prefixes + number of retained pending deliveries`: a fresh delivery adds one; incorporation increases a prefix and removes at most one delivery; an automatic effect increases it further. This quantity has a finite bound in the configured scenario. Thus infinitely many successful alternative Catchup actions cannot starve a remaining needed one. In the reminder scenario the temporary delay lasts only until the third local action, which remains locally valid and is weakly fair. Aggregate fairness is justified **only for these bounded monotone regressions**; continuing-work liveness uses the per-ticket Transfer check and written proof.
-
-## 5. Non-vacuity, controls, and supplementary checks
-
-The 24 witness configurations deliberately assert `NoWitness` or `NoGoal` and stop when the requested condition becomes reachable. Their counterexample status is expected. They demonstrate switching, closing, individual and bulk deletion, reminder clearing and concurrent settings, automatic acknowledgement from both external and synchronized admission, fresh duplicate-ID events, two conversations, offline operations, packet overtaking, duplicate delivery, and late arrival after close. Additional witnesses show three mutually concurrent origins with multiple distinct messages, concurrent acknowledgement/deletion, concurrent duplicate admission/deletion, actual payload reclamation, a local offline event followed by recovery and convergence, a cross-origin causal buffer, Covered-memo reuse, confirmed empty-deletion retirement without a certificate, safe local payload release before deletion is applied everywhere, and a complete local bulk clear followed by a fresh admission.
-
-The 19 negative controls remove auto-acknowledgement, double-count a duplicate, retarget at a receiver, apply only part of a bulk target, resurrect a deleted ID, cancel a concurrent reminder setting, ignore cross-origin dependencies, stop retries, retire too soon, issue an early GC certificate, forget deletion facts, omit a cached-root pin, install a premature memo, omit a reminder-cache decrement, use deletion-dot numbers as certificate numbers after empty-certificate omission, release a deleted payload before confirming admission at every member, reset a remote subset as if it were a complete local clear, skip deletion facts during bulk reset, or drop the original clear target pin. Each reaches its intended relevant assertion/temporal violation. D-06 supplies the triggering history, detection, and selected-design safeguard; [run_results.md](run_results.md) links every retained trace. These controls change explicitly named faulty variants, not the required semantics or the normal properties.
-
-[avl_checks.py](avl_checks.py) supplements TLA+ rather than replacing it. It translates the persistent AVL insert/erase/rotation rules and checks exact set denotation, heights, balance, ordering, immutable old nodes, persistence of every prior snapshot in the exhaustive enumeration, and no-op root stability. The executed exhaustive enumeration covers all operation words up to length six over four keys: 299,593 prefixes and 299,592 transitions. Seeded testing covers 64 traces of 300 actions over 64 keys (19,200 transitions), seeds 20261201 through 20261264, checking periodically captured old roots after each subsequent step. A deliberate rotation-subtree loss is detected on insert 3,2,1. [raw/avl_checks.result.json](raw/avl_checks.result.json) records the actual passing result, 1.956 seconds, bounds, seeds and code/pseudocode hashes. Its evidence category is **Experimentally Observed**, including the finite Python enumeration; the general structural argument is D-05 §3.2.
-
-129 historical/superseded runs are retained, including the prior baseline, exploratory smoke checks and failed executions. They are not current passing evidence. Their issues include TLA+ expression/quantifier modeling errors, TLC temporal formula-size and memory limits, and an output-classification error in the runner. D-06 identifies the successful replacements. No failed execution is counted as a passing check. No selected run remains unfinished, and no available tool remains a blocker.
-
-## 6. Requirement-by-requirement evidence
-
-References `P §x` below mean [D-05](correctness_proof.md); `A §x` means the Stage 2 [algorithm specification](../stage_2/algorithm_specification.md); `C §x` means [candidate designs](../stage_2/candidate_designs.md). The model evidence is limited to Sections 2–4's stated bounds. Where a row combines **Proven** and **Boundedly Checked**, the former is the general written argument and the latter is supporting finite evidence, not an inference that TLC proved the general result.
-
-### 6.1 Functional requirements
-
-| Requirement | Evidence category and result | Evidence |
-|---|---|---|
-| FR-01 incoming acceptance | **Proven; Boundedly Checked.** Accept complete immutable input durably, with exactly one visible ID and correct unread/auto effects. | P §§4.1–4.2,5; core admission configurations, `ExactFacts`, `UnreadExact`, `ActiveZero`, `PayloadSafety`; autoLocal witness. |
-| FR-02 successful outgoing acceptance | **Proven; Boundedly Checked.** Same admission rules; outgoing IDs never add unread. | P §4.1; core_3rep, core_admit3, core_both_conversations, sequential; immutable sender classification is assumed-valid input. |
-| FR-03 open/close/automatic acknowledgement | **Proven; Boundedly Checked; Experimentally Observed** witnesses. Exact open target, local active switching, neutral close, same-transition automatic effects from both visibility sources. | P §§3.1,4.2,5; main invariants, CoreLiveness_auto, open7/close7, switch/close/autoLocal/autoSync/lateClosed witnesses. |
-| FR-04 individual deletion | **Proven; Boundedly Checked.** Visible-ID guard, one target, other acknowledgements unchanged. | P §4.3; core and sequential, ExactFacts, delete witness. |
-| FR-05 clear history | **Proven; Boundedly Checked.** All and only original visible messages, including outgoing/acknowledged; one atomic effect. | P §§3.2,4.3,5; core_bulk, both_conversations, scenario_clear; partial/retarget controls. |
-| FR-06 reminder set | **Proven; Boundedly Checked.** Inactive guard and new uncancelled setting. | P §4.4; reminder configurations and independent ORem oracle. |
-| FR-07 reminder clear | **Proven; Boundedly Checked.** Active guard, original causal cancellation only. | P §§3.1,4.4; reminder_reset/scenario_reminder; concurrent-cancellation control. |
-| FR-08 queries | **Proven; Boundedly Checked** projections. Complete ordered visible records and consistent K summaries; state unchanged. | P §4.5, A §4 and pseudocode §5; Obs and StrongConvergence. Pure list construction/query purity are by construction; no production index or API tested. |
-| FR-09 local completion, validity, atomicity | **Proven; Boundedly Checked** semantic transitions. Finite local work without a remote wait; guards at original pre-state; whole bulk/auto effects before publication; remote validity not rechecked. | P §5; Local/Incorporate, target oracle, partial-effect control; Transfer.AtomicObject. Low-level durable transactions are an implementation contract. |
-
-### 6.2 Semantic requirements
-
-| Requirement | Evidence category and result | Evidence |
-|---|---|---|
-| SR-01 account-wide effects | **Proven; Boundedly Checked.** Every accepted acknowledgement, deletion and reminder update reaches all fixed members. | P §8; CoreLiveness properties, Transfer, isolation invariant. |
-| SR-02 observed-state targets | **Proven; Boundedly Checked.** Original targets never expanded using receiver history or ordering keys; auto effects are separate dots. | P §§3,4.2–4.3; OriginTargets/ExactFacts/AutoCausality; core_late; retarget control. |
-| SR-03 clear versus individual deletions | **Proven; Boundedly Checked** union semantics. Same fixed target gives identical final deleted-ID union; no claim of equal intermediate states/cost. | P §4.3; core_bulk and exact target/deletion interpretation. |
-| SR-04 reminder independence | **Proven; Boundedly Checked.** Disjoint message and reminder effects, including empty histories and zero unread. | P §4.4; independent fact oracle and per-operation frame; reminder-only and seeded populated configurations. |
-| SR-05 concurrent reminder semantics | **Proven; Boundedly Checked.** Causal preceding settings cancelled, concurrent settings preserved. | P §4.4 max-vector lemma; ORem, scenario_reminder, reminder mutant. |
-| SR-06 message identity, replication, complete records | **Proven; Boundedly Checked.** Fresh event dots do not duplicate message identity; source responsibility persists; visible data complete; omitted payload only for deleted messages. | P §§4.1,7–8; duplicateAdmission/duplicateDelete witnesses, payload invariants, Retention/Transfer. External re-delivery is not required. |
-
-### 6.3 Correctness requirements
-
-| Requirement | Evidence category and result | Evidence |
-|---|---|---|
-| CR-01 strong convergence | **Proven; Boundedly Checked.** Join-derived query projection determined by incorporated updates/causality. | P §6; StrongConvergence and independent ExactFacts. Auto effects included; Active excluded. |
-| CR-02 eventual incorporation/convergence | **Proven; Boundedly Checked.** Fixed-ticket fair-loss progress, finite causal induction and retained payloads; continues despite new work. | P §8; two CoreLiveness configurations, Transfer with unbounded churn, scenario temporal checks. Unbounded multi-update case uses written induction. |
-| CR-03 uniqueness/membership | **Proven; Boundedly Checked** ID-set abstraction. One instance per immutable ID, fixed conversation. | P §4.1; ExactFacts/typing, repeated acceptance controls. Fixed valid input mapping is by construction. |
-| CR-04 visibility/preservation | **Proven; Boundedly Checked.** Visible iff accepted and undeleted; complete local records; never-deleted admission eventually present everywhere. | P §§4.1,7.2,8.3; ExactFacts/PayloadSafety, Retention, CoreLiveness. |
-| CR-05 no resurrection | **Proven; Boundedly Checked.** Permanent per-ID deletion survives replay, new acceptance and cleanup. | P §§4.3,7; NoResurrection, Retention.PermanentDeletion, resurrection/forget controls. |
-| CR-06 acknowledgement correctness/monotonicity | **Proven; Boundedly Checked.** Exactly applied original FR-03 targets, never reversed. | P §4.2; ExactFacts.OH, AutoCausality; ackDelete witness. |
-| CR-07 unread accuracy/active zero | **Proven; Boundedly Checked.** Count equals visible unacknowledged incoming IDs, active count zero. | P §4.2; UnreadExact/ActiveZero, duplicateCount/noAuto controls, open7/close7. |
-| CR-08 repeated-update safety | **Proven; Boundedly Checked.** Idempotent replay and equivalent future continuation; fresh user/acceptance events remain distinct. | P §6; Replay and duplicate delivery witness; exact fact/count checks; semantic join idempotence. |
-| CR-09 delivery-order independence | **Proven; Boundedly Checked.** Fixed contributions commute; causal buffering defined/enforced; equal update sets have equal result. | P §§3.1,6; arbitrary delivery/inter-origin order, StrongConvergence, crossCausalBuffer and noCausal control. |
-| CR-10 sequential correctness | **Proven; Boundedly Checked.** Induction on causal total order matches each operation. | P §§4–5; Sequential with four calls, NoConcurrency plus main invariants. |
-| CR-11 stable message order | **Proven; Boundedly Checked** pure sorted projection. | P §4.5; Obs uses sparse stable Key, visibility set filters deletions. Actual display index correctness follows its stated exact ordered-map contract. |
-| CR-12 accepted-operation preservation | **Proven; Boundedly Checked.** Source retains responsibility until incorporation, summaries preserve effects; supersession only as specified. | P §§6–8; ExactFacts/CausalClosed, Retention header responsibility, Transfer retention, current liveness. |
-| CR-13 conversation isolation | **Proven; Boundedly Checked.** Every transition frames all untargeted query projections, including prior conversation on switch. | P §4.5; ConversationIsolation, both_conversations, scenario_clear, switch and twoConversations witnesses. |
-
-### 6.4 Design constraints and required cost analysis
-
-| Requirement | Evidence category and result | Evidence |
-|---|---|---|
-| DC-01 CRDT core | **Proven.** Explicit inflationary product join, associative/commutative/idempotent semantics. | A §7, P §6; finite convergence supports rather than defines the algebraic argument. |
-| DC-02 no global lock/barrier/consensus for completion | **Proven** by control/data dependency inspection. | P §5,9; pseudocode local transactions contain no remote wait. All-member receipts gate cleanup only. |
-| DC-03 no central management-order authority | **Proven** by construction. | Per-origin local dots and contexts; independent source streams. Ghost log is verification history, not an implementation authority. |
-| DC-04 no physical-clock/max-delay reliance | **Proven** by construction and progress argument. | Logical prefix counters, original causal contexts, external stable message order, fair-loss retries; P §§3,8–9. |
-| DC-05 explicit design/proof | **Proven** as artifact-completeness claim. | D-03/D-04 define all algorithms and critical primitive contracts; D-05 supplies arguments; no library name replaces a transition rule. |
-| ER-01 computation | **Proven** corrected conditional bounds, including nested map work and per-record lookups; **Experimentally Observed** query/mutation and reproduced audit comparison/allocation kernels. Production timing remains Unverified. | A §10; C §§3,5–6; D-08 §§3,9 and AUD-001/AUD-002; local bulk reset distinguished from remote subset erasure. |
-| ER-02 communication | **Proven** analytical accounting; **Experimentally Observed** serialized-cost comparisons in D-08, with production throughput Unverified. | A §10; payload versus metadata/packet overhead, new/incremental/reconnection work, repeat fixed packets. Under arbitrary finite loss there is no finite worst-case retransmission multiplier or latency bound. |
-| ER-03 storage/replication availability | **Proven; Boundedly Checked** safety mechanisms. | A §§9–10, P §§7–8, Retention/Transfer. Visible complete records, other retained payloads and metadata counted separately; source responsibility and safe deleted-payload omission explicit. |
-| ER-04 metadata growth | **Proven** analytical bounds and unbounded-growth limitations. | C §§3,5–7; A §10 covers repeated opens/clears, duplicate admissions, old target roots and disconnected source-header backlog. No lifetime constant-space claim. |
-| ER-05 safe historical removal | **Proven; Boundedly Checked.** All-member receipt/header rule, stable-deletion certificates, pin/memo/tree rules; permanent ID facts retained against later duplicates. | P §7; Retention and TargetGraph; negative early-retire/GC/forget/pin/memo controls. |
-| ER-06 equivalent-semantic reference comparison | **Proven** as symbolic comparison under stated data-structure/workload models; **Experimentally Observed** optimization evaluation in D-08, including alternative-favorable cases and explicit limits. | C §§4–7 compares full-state frozen snapshots, explicit target arrays and shared target trees under the same business semantics. Costs include correctness-preserving retry/retention. |
-
-The computational checks here do not constitute application performance measurements. The Python AVL timings and TLC timings measure verification work, not chat synchronization throughput. Optimization objectives have no invented pass/fail threshold and are tracked separately from safety.
-
-### 6.5 Mandatory prose, assumptions, scope, and deliverables
-
-| Source | Compliance/evidence status |
-|---|---|
-| §§2.1–2.4 scope, feasibility, every valid history | **Proven** at the algorithm level by D-05 under the fixed membership/conversation and retained-state assumptions. Local active state, both directions and account-only deletion are modeled. No finite model bound is proposed as a product restriction. |
-| §3.2 original pre-state targets; remote original effect; every observable intermediate state; eventual guarantees without deadline | **Proven; Boundedly Checked** by snapshot targets, atomic publication and per-transition invariants. Internal chunk/node processing is not observable partial application. No convergence deadline is claimed. |
-| §4 logical identity, incorporation versus receipt, causal definition, automatic-trigger edge | **Proven; Boundedly Checked** by dot/V distinction, retained inbox, new auto dot and AutoCausality. Message identity differs from acceptance-event identity. |
-| A-01–A-06, A-08–A-09, A-11–A-12 | **Assumptions**, not discoveries from TLC. Fixed finite identities/conversations, valid immutable records, trusted functioning retained replicas and finite local resources define the allowed environment. Zero-seed checks implement A-11; seeded checks are labeled reachable prefixes. Source retention and nonblocking local computation are algorithm obligations checked/proved separately. |
-| A-07 and A-10, plus the final §5 paragraph | A-07's reachability/local fairness/fair-loss conditions are explicit in §4; dissemination is proved rather than assumed. A-10 is met without physical clocks. No new restrictive environment assumption or business change is proposed. Local atomic/exact primitive contracts refine the algorithm's responsibility; they are not a reliable-network assumption. |
-| §9 freedom and mandatory constraints | D-03 explains chosen representation/topology/encoding; D-04 defines them; DC rows above supply evidence. A relay is compatible with the transport endpoint abstraction. |
-| §10 required parameters, worst case versus workload/amortized costs, priorities and quantitative baseline | **Proven** analytical accounting in D-03 §§2–7 and D-04 §10. Parameter definitions and limits stated; useful bytes distinguished from arbitrary retransmission cost. **Experimentally Observed** Stage 4 optimization/evaluation in D-08; objectives have no invented numeric acceptance threshold. |
-| §§12–14 discovery, technical/business decisions and independent interaction analysis | D-01/D-02 cover semantics, proof targets and 28 histories; D-03 records technical choices and alternatives. No material ambiguity or required restrictive assumption found. D-06 adds executed interaction/counterexample evidence and distinguishes model repairs from specification changes. |
-| §15.1 candidate evaluation | D-03 compares materially different feasible representations/incorporation methods, correctness, workloads, long-term costs and alternatives. No candidate is rejected solely for proof effort. |
-| §15.2 complete definition | D-04 specification/pseudocode define state/init, queries, all local operations, identity, causal incorporation, fair synchronization, CRDT laws, cleanup, and critical library contracts. D-05 checks these components; focused models address omitted essential mechanisms. |
-| §16.1 arguments and mandatory coverage | D-05 plus this matrix: safety, sequential/local behavior, convergence/progress, local/remote/cleanup preservation, implementation versus abstract invariants, constraints/costs separately. **Proven** subject to the stated proof scope. |
-| §16.2 valid TLA+, execution, correspondence, expansion, reachability, controls, failure/repair record | **Boundedly Checked / Experimentally Observed.** Current 23 checks, 19 mutants, 24 witnesses; commands/raw outputs archived; three-replica concurrency, both directions/two conversations and relevant recovery included. Models supplemented compositionally where details are abstracted. Limits remain explicit in §8. |
-| §17 D-01–D-07 | Required files exist in the Stage 1/2/3 directories. D-07 includes ChatHistory.tla/ChatHistory.cfg plus component/scenario models, all configs, scripts, raw evidence and this report. D-08–D-10 are complete in Stage 4; D-10 is the final six-column requirement matrix. |
-| §18 acceptance criteria | Current requirements/design/proof/bounded-evidence coverage supplied. Whole-package acceptance is provisional until subsequent assigned work and independent human review finish; this agent does not grant final acceptance. |
-| §19.1 current reproducible evidence | All selected model/config/design hashes and archived input snapshots validated by build_evidence.py. Historical evidence kept separate. No conversation history is needed to reproduce commands or interpret bounds. |
-| §19.2 evidence categories | Each numbered mandatory requirement and relevant prose obligation is mapped above. Fault controls are labeled Violated variants, not successful selected designs. Component-level Not Applicable never substitutes for system evidence. |
-| §20 decisions, revision, resources, continuity, review | One agent/session; only permitted artifact paths modified; no input packs/prompts changed. Observed TLC limits/errors retained and repaired; no self-imposed timeout used to leave assigned checks unfinished. No approval-dependent semantic change. Progress, limits and later obligations reported. |
-| §21 staged organization | This Stage 3 verification package is updated for the final Stage 4 candidate. Earlier baseline artifacts remain preserved; all assigned stages are complete and independent human review remains pending. |
-
-Inter-account transmission, external initial delivery success, dynamic membership, crashes/storage loss, malicious input, physical erasure, and UI behavior are **Not Applicable** to the specified algorithm: their responsibility lies with the explicitly out-of-scope environment or external messaging system in §2.3/A-04. Complete message replication *after admission* is in scope and has separate SR-06/CR-02 evidence; it is not delegated back to that external system.
-
-## 7. Reproduction, tools, and evidence integrity
-
-All commands run from `C:\Users\23359\Desktop\CRDT\workspace\stage_3`. Text files are UTF-8. The installed executables are used by absolute path:
-
-```text
-Python: C:\Users\23359\AppData\Local\Programs\Python\Python313\python.exe
-Java:   C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot\bin\java.exe
-TLC:    C:\Users\23359\Desktop\CRDT\.tools\tla2tools.jar
-```
-
-The actual TLC banner is **TLC2 Version 2026.11.28.004411 (rev: 40a7882)**. Logs report Eclipse Adoptium Java 21.0.13.1, 64-bit Windows 11, one worker. The JVM requests a 1536 MB maximum heap with ParallelGC; the TLC banner reports 1365 MB heap and 64 MB off-heap. Seed 20261201 and fingerprint polynomial 0 are fixed for reproducibility. Version/hash, flags and heap are recorded for each run.
-
-For example, the exact argument structure used by [run_tlc.py](run_tlc.py) for the main check is:
-
-```text
-"C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot\bin\java.exe" -Xmx1536m -XX:+UseParallelGC -cp "C:\Users\23359\Desktop\CRDT\.tools\tla2tools.jar" tlc2.TLC -workers 1 -seed 20261201 -fp 0 -coverage 1 -deadlock -metadir "C:\Users\23359\Desktop\CRDT\workspace\stage_3\raw\ChatHistory_c3.states" -config "C:\Users\23359\Desktop\CRDT\workspace\stage_3\ChatHistory.cfg" "C:\Users\23359\Desktop\CRDT\workspace\stage_3\ChatHistory.tla"
-```
-
-The process environment sets `JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8`. Every `raw/<run>.command.json` contains the exact Windows command line, argument list, working directory, input hashes and start time. Its `.result.json` records completion time, exit/result classification, counts, violated properties and version; `.out` preserves complete output and action coverage. `.inputs/` preserves the then-current local model dependencies, config, runner and Stage 2 design files. The installed JAR is identified by hash, not copied. Counterexample traces are also extracted into `.trace.txt` for convenient review; the original `.out` remains authoritative.
-
-The managed PowerShell environment had a provider-resolution failure with direct native invocation. [launch_python.ps1](launch_python.ps1) uses an explicit .NET process launch with redirected output and no visible window; Python then launches Java by absolute path. Use a fresh run suffix to preserve all existing evidence:
+From `C:\Users\23359\Desktop\CRDT`, one current core check is reproduced with:
 
 ```powershell
-$launcher = [ScriptBlock]::Create((Get-Content -LiteralPath 'C:\Users\23359\Desktop\CRDT\workspace\stage_3\launch_python.ps1' -Raw -Encoding UTF8))
-& $launcher -PythonArgs @('run_suite.py','core','review1')
-& $launcher -PythonArgs @('run_suite.py','focused','review1')
-& $launcher -PythonArgs @('run_suite.py','liveness','review1')
-& $launcher -PythonArgs @('run_suite.py','scenarios','review1')
-& $launcher -PythonArgs @('run_suite.py','more','review1')
-& $launcher -PythonArgs @('run_suite.py','negative','review1')
-& $launcher -PythonArgs @('run_suite.py','witness','review1')
-& $launcher -PythonArgs @('run_suite.py','optimization','review1')
+& 'C:\Users\23359\AppData\Local\Programs\Python\Python313\python.exe' -B `
+  'workspace/stage_3/run_verification.py' ChatHistory.tla ChatHistory.cfg reproduce_core
 ```
 
-`run_suite.py` prints each result and the list of unexpected outcomes. The negative and witness suites expect a counterexample; they do not expect a healthy-variant safety pass. A single fresh main run can instead be launched with `@('run_tlc.py','ChatHistory.tla','ChatHistory.cfg','--name','ChatHistory_review2')`. The launcher accepts whitespace-free arguments only; the supplied relative filenames satisfy this contract. Executable/working-directory paths containing spaces are passed using ProcessStartInfo and Python's argument arrays, not shell interpolation.
+The runner executes Java using the exact absolute paths supplied by the input pack. Each `results/<label>.json` contains its full argument array, working directory, UTC start, elapsed time, exit code, mode and SHA-256 input hashes. Each `.log` contains unedited TLC output including version, bounds via configuration parsing, coverage, completion statistics and any trace. For expected failures, `_trace.json` is the machine-readable full counterexample. The runner refuses to overwrite evidence labels. Console output is only a short tail; use the saved log for the actual result.
 
-The saved configs are authoritative. `prepare_configs.py`, `prepare_scenarios.py`, and `prepare_more.py` document their generation if regeneration is wanted. They write artifacts only. `avl_checks.py` reproduces the supplement and writes its result JSON. `build_evidence.py` regenerates the index/table for the existing run names explicitly selected in current_selection.json; it verifies expected outcomes, empty completed queues, current model/config/JAR/design hashes and exact archived snapshots. Newly suffixed reruns do not silently replace the reviewed selection. `archive_existing.py` is a historical one-time archival utility and is not part of the normal reproduction sequence.
-
-The supplement and evidence audit use the same launcher:
+The corresponding direct command shape, with the exact run-specific values available in the manifest, is:
 
 ```powershell
-& $launcher -PythonArgs @('avl_checks.py')
-& $launcher -PythonArgs @('build_evidence.py')
-& $launcher -PythonArgs @('audit_package.py')
+& 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot\bin\java.exe' `
+  -Xmx1536m -XX:+UseParallelGC -cp 'C:\Users\23359\Desktop\CRDT\.tools\tla2tools.jar' `
+  tlc2.TLC -workers 1 -fp 0 -fpmem 0.2 -coverage 1 -noGenerateSpecTE `
+  -config ChatHistory.cfg -metadir results/reproduce_direct_states `
+  -dumpTrace json results/reproduce_direct_trace.json ChatHistory.tla
 ```
 
-The AVL script writes the fixed `raw/avl_checks.result.json` path, so preserve that file first if retaining the original timing alongside a rerun. `audit_package.py` additionally checks required deliverables, UTF-8 decoding, relative document links, requirement-row coverage, published hashes, and the AVL code/design hashes; it writes `package_audit.json`.
+Run that direct command from `workspace/stage_3`. To reproduce the entire current suite, using fresh output labels:
 
-Current authoritative SHA-256 identities are:
+```powershell
+$py = 'C:\Users\23359\AppData\Local\Programs\Python\Python313\python.exe'
+$suite = Get-Content -LiteralPath 'workspace/stage_3/verification_suite.json' -Raw -Encoding UTF8 | ConvertFrom-Json
+foreach ($case in $suite) {
+    $runLabel = 'reproduce_' + $case.label
+    $extra = @($case.options)
+    & $py -B 'workspace/stage_3/run_verification.py' $case.module $case.config $runLabel @extra
+    $result = Get-Content -LiteralPath "workspace/stage_3/results/$runLabel.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($result.returncode -ne $case.expected_exit) { throw "Unexpected result for $runLabel" }
+}
+```
 
-| Artifact | SHA-256 |
-|---|---|
-| Stage 2 candidate_designs.md | `6c648d859004e02eaec7f74d4805813167035ea20c093178443f1d7c30f6955e` |
-| Stage 2 algorithm_specification.md | `65b50588e62d0aaa2fec3834690e2f3882f25e20a93209f0cad530edb57f1d45` |
-| Stage 2 pseudocode.md | `86fb1d677b13000182808bd637612683c2145a60ecd7169bc76498d487870f24` |
-| ChatHistory.tla | `09719c02dac5d5d5c1b269ce1ec99b0ba7ab5acc231543d450d064951d63cd6d` |
-| Installed tla2tools.jar | `df7cef5d37bcca879817424c001696e07fd094d68a72690449af3045fd972469` |
-| avl_checks.py | `4dbbd858387fa56fccf1d52e21bfb9378fed4cb05407d2c8ec307a06e1b2b35f` |
+Exit 0 is required for positive checks; exit 12 and an invariant trace are required for the faulty/witness configurations. The Python runner itself reports rather than propagates TLC's exit code, so the suite checks the manifest. Use a different prefix for another reproduction. To verify the submitted evidence and regenerate its index:
 
-Per-run records identify all component/config hashes as well. The evidence audit passed on the final saved model/config/design files. The current analytical reports explain those unchanged artifacts; no model edit occurred after their selected passing checks.
+```powershell
+& 'C:\Users\23359\AppData\Local\Programs\Python\Python313\python.exe' -B `
+  'workspace/stage_3/summarize_results.py'
+```
 
-## 8. Remaining limits, obligations, and stopping basis
+The summarizer rejects unfinished final runs, wrong exit codes, missing expected traces and changed relevant model/configuration hashes. A manifest hashes all TLA files present at that run; only its module and transitive local imports are relevant to that run, so later addition of an unrelated component does not invalidate it. `verification_suite.json` is the reproduction inventory, not a second model implementation. All text is UTF-8. Inputs/prompts/audits and controller-owned reports were not edited.
 
-The assigned Stage 3 exploration goals are complete: small exhaustive checks were expanded to three-origin concurrency, both directions in both conversations, bulk targets, active switching, automatic effects from both sources, causal buffering, recovery, cleanup, sequential histories, and temporal checks. All selected runs completed; no simulation substitutes for an incomplete exhaustive run. The observed TLC formula/memory limits led to justified model decomposition and fairness compilation, followed by completed reruns at the same heap setting. Work stops for the requested stage review, not because of an arbitrary elapsed-time limit.
+## 2. Model correspondence
 
-The remaining verification limits are explicit:
+### 2.1 Main model: ChatHistory.tla
 
-- The models are compositional finite abstractions, not one machine-checked refinement from arbitrary-size byte transport/AVL storage through all user operations. D-05 provides the connecting general arguments. Larger N, histories and causal backlogs are covered by those arguments, not by the listed finite TLC counts.
-- TargetGraph verifies a fixed shared graph's fetch/pin/memo semantics; AVL construction has a written structural argument and executable supplement. Neither constitutes a machine-checked theorem for every possible tree.
-- Transfer verifies a fixed finite object ticket under arbitrary repeated loss and infinite unrelated work. Fair scheduling across unboundedly many newly appended obligations, finite causal-past induction and source-window progress are written algorithm proofs.
-- No production storage engine, parser, thread scheduler, byte serializer or query-index implementation exists in this task. Their conformance to the explicit primitive contracts is **Unverified implementation work**, not evidence of a semantic defect or a missing assumed reliable external archive.
-- Stage 4 optimization, quantitative evaluation and D-08–D-10 are complete. Production implementation conformance and unbounded machine-checked refinement are not claimed. Independent human acceptance remains pending.
+`ev` is a verification-only immutable sequence of original event descriptions. Its index names a ghost effect; each effect also records origin, origin-local dot, kind, conversation, original add/ack/delete targets and causal predecessor set. Sequence order records the checker execution, not a central runtime order. `seen[r]` describes incorporated effects; `kn`, `ak`, `dl`, `sm`, `cm` are independently maintained concrete canonical projections. `Projection` compares these fields to unions and an explicit causal setting/clear oracle. It is an invariant to be tested, not used as a transition guard. Headers/body bytes are abstracted to immutable IDs with fixed conversation/sender/order assignments.
 
-There is no unresolved selected-algorithm counterexample, pending semantic decision, unavailable required tool, or ongoing check at this review point.
-
-## 9. Final optimization checks and evidence selection
-
-The final selected run names are in [current_selection.json](current_selection.json); [run_results.md](run_results.md) gives their actual counts/times and full raw links. Every original core, sequential, scenario, liveness, transfer, retention, target, fault and witness configuration was rerun with the saved final design. The twelve main invariants include ReminderCacheExact. ExactFacts independently checks the cached reminder result against original setting/clearing events.
-
-| Added check | Model/bound and result | Evidence |
+| Algorithm transition / observable state | Main-model action / variable | Correspondence and supporting check |
 |---|---|---|
-| Empty-certificate stream | Three replicas, two admitted messages in C1; five valid source deletion events: empty C2 clear, delete first C1 message, empty C2 clear, delete second C1 message, empty C1 clear. Causal prefix receipts, retirement, certificates, payload cleanup and abstract fair service explored. Type/ExactDeletion/VisiblePayload/ReceiptTruth/CertificateTruth/Consecutive/NoEmptyCertificate/ExactCertificates/RetainedObligations and Progress passed in 1,496 states. | [EmptyCertificates.tla](EmptyCertificates.tla), [EmptyCertificates.cfg](EmptyCertificates.cfg), [output](raw/EmptyCertificates_c3.out) |
-| Ephemeral completed target | TargetGraph's same four-node/two-request graph, KeepLatest=FALSE; pending pins remain. All safety assertions and EventualProcessing passed in 122 states. | [target_ephemeral.cfg](target_ephemeral.cfg), [output](raw/target_ephemeral_c3.out) |
-| Missing reminder cache decrement | Valid clear after the seeded setting; ExactFacts violated in 2 states, as intended. | [trace](raw/negative_reminder_cache_c3.trace.txt) |
-| Certificate numbering gap | Using delete-dot numbers after an omitted empty certificate violates Consecutive in 229 explored states. | [trace](raw/negative_certificate_gap_c3.trace.txt) |
-| Empty omission reachability | First empty deletion retires after all-member receipts while certificate sequence remains zero; expected NoWitness violation reached in 57 states. | [trace](raw/witness_empty_certificate_c3.trace.txt) |
+| External incoming/outgoing full-record acceptance | `Local(...,"add",...)`; `pins` | Fresh origin event; immutable keyed membership; first accepting body pinned. Incoming is a configured subset, outgoing its complement. |
+| Open, close, switch, clear, delete, set/clear reminder | `Local` kinds `open`, `close`, `clear`, `delete`, `set`, `remclear` | Origin preconditions and full targets; delete requires active conversation and pin/cache availability. Opening ignores cache completeness. |
+| Same-publication external automatic acknowledgement | `Local` add's `ack` target | Contracts the real acceptance plus its immediate automatic dot into one observable bundle; see the refinement explanation below. |
+| Remote join plus new automatic effect | `ApplySnapshot`, `Incorporate`, new `auto` event | Complete original snapshot targets; causal closure; active closure with a separately identified local event. |
+| Send, delivery, staging and incorporation | `Send`, `Deliver`, `Drop`, `Incorporate`; `wire`, `mail` | A frozen packet remains separate from canonical state; delivery alone does not apply it. Retained packets allow duplicate delivery; source state can change after capture. |
+| Coarse complete synchronization | `Direct` in `DirectSpec` | Used for a larger semantic state check; concrete fixed transfer is independently checked below. |
+| History/unread/reminder query projection | `Hist`, `Unread`, `Flag` | Exact message membership and summaries after every observable step; actual keyset paging is handled by Initialization plus D-05 P6. |
+| Fixed body request, source reply, final result, eviction | `FetchStart`, `FetchReply`, `FetchFinish`, `Evict` | Requested IDs fixed; source must have a live complete copy; receiver rechecks deletion before exposure. `ok` is a sticky failure observation. |
+| Joining device / offline retained state | `ready`, `NewReplica`, `Availability` | New device can accept external records before a baseline; management waits for ready; offline devices retain state and can run local operations. Main join contracts a zero-body-limit initialization. Full selected-body lifecycle is separately checked. |
+| Service and cleanup | `Service`, `report`, `Cleanup`, `logHeld` | Reports are independent of actual availability; log cleanup leaves semantic summaries and live pins intact. Detailed session release/progress is in components. |
 
-EmptyCertificates starts from a valid reachable source prefix, not A-11; the normal unseeded core checks retain A-11 coverage. Its abstract delivery/receipts are discharged by the unchanged fixed-packet Transfer argument. It changes no logical deletion targets. TargetGraph keeps the original KeepLatest=TRUE configuration for business target caching and adds FALSE for completed GC caching. The new representation choices are proved in D-05 §10. No new reliability/fairness assumption was added.
+The main-model contraction of acceptance and immediate automatic acknowledgement preserves target sets, visible state and causal boundaries: no legal observable state or local command exists between them; every later effect observing the bundle follows both. The runtime's two dots are order-preservingly renamed to one bundle rank in this model, so reminder maxima comparisons and prefix relations are unchanged. This is a verified-state abstraction, not permission for an implementation to lose the two runtime identities. D-05 P1/P3 and PatchTransfer's complete-effect coverage justify the refinement. Remote auto effects remain explicit, allowing the convergence check to include them.
 
-The first EmptyCertificates_s4 attempt failed semantic parsing because an unspaced `=<<>>` assignment was tokenized as an operator expression. Its raw input/output are preserved. Spacing was repaired; EmptyCertificates_c3 completed. This was a model-authoring defect, not an algorithm counterexample. The final full suite and the AVL supplement have completed; no counterexample remains against the selected candidate.
+`StateOK` contains `TypeOK`, `Projection`, `CausalClosed`, `ActiveZero`, `ContentPreserved`, `Convergence`, `NoResurrection` and `ok`. Sets directly enforce one instance per ID; fixed message mappings directly enforce conversation assignment. Immutable header/record equality and stable ordering therefore rely on the input assumptions plus D-04's checks, rather than being adversarial malformed-data tests. Monotone acknowledgement/deletion follows from append-only ghost events/seen sets and the checked projection. Convergence is conditioned on equal seen effects, including generated auto-acks; local active/cache states are deliberately excluded.
 
-Stage 4 [D-08](../stage_4/complexity_analysis.md), [D-09](../stage_4/limitations.md) and [D-10](../stage_4/traceability_matrix.md) complete cost/optimization evidence, limitations and final traceability. The final package audit checks all ten deliverables, document links, requirement rows and exact evidence/experiment identities. The historical Stage 3 baseline results are preserved, not relabeled as final-model results.
+### 2.2 Focused models for essential mechanisms
 
-## 10. Final all-admitted payload-retention refinement
+| Module | Concrete mechanism represented | Assertions / progress and refinement |
+|---|---|---|
+| `PatchTransfer.tla` | Per-origin complete prefixes, event contexts and omitted redundant fields; arbitrary journal discard; frozen planner journal/cut; receiver/source changes during planning; delta chain or checkpoint fallback | `CompletePrefixes` independently unions original full effects; `PlanCertificate` checks base-plus-fields equals covered effects; `Terminates` checks fixed planning completion. Arbitrary monotone fact sets abstract message flags and max-register downsets. D-05 P5 proves the general semilattice lifting and bounded-comparison fallback. |
+| `SessionSafety.tla` | Two successive requests, two separately delivered chunks, persistent highest sequence, stale requests/replies/controls, cancellation and arbitrary false availability reports | `Safety` checks reconstructed payload equals the response captured for that request and is applied once. Packets remain replayable indefinitely. Finite request bound is a safety bound, not a liveness guarantee. Encoding and durable handle publication are refined by D-05 P8. |
+| `FixedTransfer.tla` | Arbitrarily wrong reports before stabilization; correct eligible or persistently absent suffix; immutable finite response with lossy/repeated chunks; source changes forever | `Safety`, and `Progress` for either complete transfer or absent-peer release. Two- and four-chunk configurations. A fresh eligible session after stabilization is the abstraction boundary; SessionSafety and P9 cover the finite stale prefix and retries leading to it. |
+| `Initialization.tla` | Reachable seeded source history, bootstrap ID, fixed source cut/recent selection, per-conversation and byte limits including oversized records, concurrent source admission/deletion/sync, body response races, pending pages at every bounded boundary, cache eviction | `Safety` checks fixed selection/budgets, bootstrap preservation and live-only returned results. `Initialized` and `PagesFinish` are temporal. Source records are retained at the source; the model contracts transport into fair response steps, justified by FixedTransfer/P9. Main model covers the acknowledgement/reminder part of the baseline. |
+| `ReminderCompression.tla` | Explicit setting/clear events keyed by `(origin,counter)` and known event sets, versus independently maintained two-maxima summaries; three replicas, two conversations, five local operations | `Safety` checks causal closure, both exact maxima and equivalence to surviving setting tokens. Removing the main model's arbitrary global enumeration order merges equivalent histories; all enabled reminder operations and merge interleavings remain. D-05 P4 proves the unbounded specialization. |
+| `Scenarios.tla`, `Witnesses.tla` | Scripted required histories and reachability predicates using the same main actions | Eight safety/completion regressions and eleven expected-false invariant witnesses. They supplement nondeterministic exploration; they do not substitute for it. |
 
-The retained payload optimization adds a local monotone allAccepted bit established by all-peer APPLIED receipts for an own-origin ADMIT, or by a stable deletion certificate. Payload release still requires local permanent deletion. Every destination has already accepted the ID and therefore has its complete record while visible or permanent deletion; no source bytes remain needed for future duplicate admissions. D-05 §11 supplies the general induction and fixed-ticket availability argument. No new packet, logical dot, causal edge or restrictive assumption is introduced.
+For monotone maxima in the patch abstraction, a field value n can be represented by facts `(field,1)..(field,n)` in a finite bounded domain; joining these downsets is maximum. Omitting an already-covered downset is exactly guarded redundant-field omission. Thus the patch component tests a more general monotone-fact mechanism, while the reminder component checks the specific compressed business interpretation. No component is asserted to be a full executable implementation of D-04.
 
-The main Reclaim action now admits local deletion plus global acceptance as a safety overapproximation. The actual receipt evidence is checked in the extended Retention model: AcceptedEvidenceTruth and the existing visibility, header/payload responsibility, no-resurrection, certificate and progress properties pass in 7,337 states. [Current output](raw/Retention_c3.out) is tied to the final saved design. [The early-release fault](raw/negative_early_accepted_c3.trace.txt) is detected by PayloadResponsibility; [the valid early-release witness](raw/witness_early_payload_c3.trace.txt) frees a deleted source copy while another member has not applied deletion. Certificate release remains the fallback for replicas without allAccepted evidence.
+## 3. Bounds, exploration and results
 
-All 23 positive checks, 19 controls and 24 witnesses in current_selection.json are fresh completed runs matching the current model/config/design hashes. The prior C0/C1/C2 results are historical. The Stage 4 cost simulator and timing kernels are separately rerun against current code/design identities; the final audit records their verification. No unfinished run or unresolved selected-design counterexample is excluded from the final status.
+Final numbers and links are generated in [results_summary.md](results_summary.md). Main completed exhaustive results:
 
-## 11. Independent audit response and complete local clear refinement
+| Run / configuration | Bounds and search | Distinct states / depth | Result |
+|---|---|---:|---|
+| `core_small_05` / ChatHistory.cfg | 2 replicas, 2 conversations, 2 messages (one incoming, one outgoing), at most 2 local business operations, at most 1 wire and 1 delivered snapshot, no environment toggles; full send/deliver/incorporate/content actions | 164,692 / 24 | Boundedly Checked, StateOK |
+| `core_three_02` / ChatHistoryThree.cfg | 3 replicas, 2 conversations, 3 messages (2 incoming, 1 outgoing), 3 local operations with at most one non-auto operation per origin; complete direct joins; replica symmetry and CoreView | 147,307 / 12 | Boundedly Checked, StateOK |
+| `single_replica_01` / SingleReplica.cfg | 1 replica, 2 conversations, incoming/outgoing messages, 4 local operations; no remote peer required | 11,347 / 6 | Boundedly Checked, StateOK |
+| `patches_02` / PatchTransfer.cfg | 2 origins, 2 arbitrary facts, 2 local effects, all target subsets, journal loss, arbitrary merges and frozen plans | 205,658 / 14 | Boundedly Checked, Safety and Terminates |
+| `sessions_03` / SessionSafety.cfg | 2 request IDs, 2 chunks, source state changes, arbitrary availability/report booleans and replayed packet/control sets | 27,280 / 21 | Boundedly Checked, Safety |
+| `initialization_02` / Initialization.cfg | 4 IDs across 2 conversations, lengths 5/1/2/1, initial budget 3, per-conversation count 2, page size 2; every boundary in {0,1,2,3,4} | 157,322 / 22 | Boundedly Checked, Safety, Initialized, PagesFinish |
+| `initialization_zero_01` / InitializationZero.cfg | Same IDs/source with zero initial body budget and page size 1 | 87,506 / 21 | Boundedly Checked, same properties |
+| `transfer_live_02` / FixedTransfer.cfg | 2 chunks; eligible endpoints after arbitrary unstable prefix; lossy transport; ongoing source noise | 174 / 14 | Boundedly Checked, Safety and Progress |
+| `transfer_four_01` / FourChunks.cfg | Expanded to 4 independently lossy chunks | 2,142 / 20 | Boundedly Checked, Safety and Progress |
+| `transfer_absent_01` / AbsentTransfer.cfg | Peer persists unavailable; stale reports eventually correct; local source remains running | 28 / 5 | Boundedly Checked, Safety and eventual release |
+| `reminder_compression_01` / ReminderCompression.cfg | 3 origins, 2 conversations, 5 setting/clearing operations, every valid causal context and merge order within the bound, origin symmetry | 394,141 / 14 | Boundedly Checked, Safety |
 
-AUD-001 is addressed by correcting the computation analysis, and AUD-002 by the guarded originating ClearHistory specialization. The Stage 2 design is C3. D-05 §12 proves that common permanent fact/cleanup/memo traversal followed by one empty-index/unread reset refines individual erasure over exactly the entire original visible history. Outbox/KeepRoot retain that unchanged immutable target. The local-only dispatch never appears in an update or enables a remote subset reset. Logical dots, causal contexts, predicates, business joins, remote incorporation, packet service and all fairness assumptions are unchanged.
+The three-replica main configuration restricts each origin's non-auto events to expose concurrency economically; it does **not** cover repeated management operations at one origin. Single-replica, reminder, patch, scenario and simulation checks cover that separate dimension. `CoreView` omits only `logHeld`: with Fault=None, dropping that optional log is an observational stutter, and deleted-pin cleanup remains enabled independently of it. It changes neither future canonical transitions nor the checked invariants. Fault configurations do not use that view. Replica symmetry is used only where replica names are interchangeable, never with a designated joining device or temporal liveness checks.
 
-The primary ChatHistory model is unchanged because it already abstracts the local clear as an exact-set atomic deletion. Its derived query sorting is not evidence about stored index reset. The added [ClearRefinement.tla](ClearRefinement.tla) with [ClearRefinement.cfg](ClearRefinement.cfg) compares a recursive per-ID deletion implementation and the bulk implementation using separate stored visible/incoming/history sets and unread fields. Constants give three IDs (incoming/outgoing C1, incoming C2), two conversations, arbitrary well-formed initial accepted/ack/deleted/storage-safe subsets and reminder/active states, and at most three total actions. An originating clear is optional and occurs only at step zero; remote-subset deletions and subsequent admissions supply the other actions. Initial states overapproximate reachable storage knowledge; this is a refinement check, not a replacement for the core empty-state histories. Old-ID and fresh-ID continuations can trigger active automatic acknowledgement. Source target ownership and other-conversation frames are explicit; shapes, actual source traffic and node closure are supplied by TargetGraph, core/Transfer and the AVL tests rather than claimed inside this small component.
+Exploration began with the small full-network model; parse/model errors were repaired, then bounds expanded to three replicas, four local operations on one replica, more reminder operations, four chunks, bounded initialization/pages and the targeted histories. Diagnostic runs and repairs are detailed in D-06, including superseded boolean guards. No failure is hidden by relabeling a model error as an algorithm proof. Coverage goals, rather than a single large monolithic configuration, determine the component decomposition.
 
-The completed [positive run](raw/ClearRefinement_c3_repeat2.out) exhausts 46,500 states and checks TypeOK, SameState, DerivedIndexes, TargetOwnership and Isolation. The [remote-subset reset fault](raw/negative_clear_remote_c3_repeat1.trace.txt) and [skipped deletion-fact fault](raw/negative_clear_facts_c3_repeat1.trace.txt) violate SameState; the [lost original target pin](raw/negative_clear_pin_c3_repeat1.trace.txt) violates TargetOwnership. The [bulk clear then fresh admission witness](raw/witness_clear_late_c3_repeat1.trace.txt) violates its intentionally false NoWitness assertion. No liveness property is newly claimed by this component; all existing temporal checks are rerun unchanged against C3 hashes.
+One exploratory run is incomplete: `reminders_five_01`, the main sequence-history model restricted to five reminder operations, was closed after the focused `reminder_compression_01` finished the same reminder coverage. Its last recorded progress was 4,820,495 generated / 1,038,605 distinct states, depth 10, with 623,783 queued states; it is not counted as a bounded pass. The cause of redundant exploration was the main model's global ghost-event enumeration order. Renaming each ghost event to `(origin,dot)` preserves its kind, conversation, context edges and each replica's known set, as well as all reminder maxima and enabled set/clear/merge transitions. Conversely, any focused event graph has a topological enumeration giving a main-model reminder history; log-only cleanup is a stutter. Thus this decomposition keeps three replicas, both conversations, all valid repeated reminder operations and causal interleavings at the five-operation bound. The completed component explored 2,521,927 generated / 394,141 distinct states in 206.110 seconds. This was a coverage-preserving verification reorganization, not an external resource-limit claim or abandoned required check. The interrupted manifest retains its command/hashes and disposition; its exec session ended with code 1 without a TLC completion code.
 
-The auditor's unchanged map and clear probes are incorporated under [audit_001_response](../stage_4/audit_001_response/run_probes.py). Their [evidence record](../stage_4/audit_001_response/probe_evidence.json) binds exact scripts/current AVL and C3 design hashes to reproduced results: 70,240 finite clear/continuation comparisons pass, and measured target-node allocations fall from 53,058 to zero at 4096 IDs. These kernels do not simulate the protocol or prove arbitrary tree sizes. The map probe counts deterministic balanced-map comparisons, addressing the previously unsupported additive bounds; closure/extrema and second-index omissions are explicitly disclosed in D-08 §9. The integrated C3 cost run covers 13 workload instances including clear/regrow, with per-synchronization semantic checks and matched logical-history digests across C2/C3.
+The seeded full-model simulation `core_simulation_02` used **3 replicas, 4 messages, 2 conversations, 12 local business operations, 2 wire/2 delivered packets, one designated joining replica, and 6 availability/report toggles**, with seed **20261203**, maximum depth **160**, **1,000 traces** and **203,511 states checked**. It found no violation. This is **Experimentally Observed**, not exhaustive at those bounds. The exact command includes `-simulate num=1000 -depth 160 -seed 20261203`. State checks can exceed the sum of retained trace lengths because TLC examines generated successors during simulation.
 
-Two newly authored model defects were found before successful checks: the first draft referenced a bound variable in another domain of the same quantifier, and the second draft omitted parentheses around a disjunction on the right of a primed Boolean assignment, leaving one successor variable unspecified. Their [semantic-error output](raw/ClearRefinement_c3.out) and [incomplete-state output](raw/ClearRefinement_c3_repeat1.out) are preserved; both are model/abstraction defects, not valid algorithm counterexamples. The corrected model reran all five focused configurations. These failures and older C2 runs are historical, not counted as passing C3 evidence.
+Eight finite scenario configurations each completed all scripted steps and checked their endpoint and intermediate assertions; depths range from 10 to 19. Eleven expected-counterexample witness checks prove the listed endpoints, three-way concurrency and both automatic acknowledgement paths are reachable. Ten deliberately faulty variants each produced the intended invariant failure. Their traces and repairs are in D-06; they are meaningful checks of the assertions, not normal-algorithm failures.
 
-Reproduce the new formal group with the Stage 3 launcher using `run_suite.py audit_clear review1`. Reproduce the auditor kernels with the Stage 4 launcher using `audit_001_response/run_probes.py`. All established groups were also rerun; the final selection is 23 exhaustive positive checks, 19 detected controls and 24 reached witnesses. The evidence index records 196 historical runs separately. No required check is left running or omitted because of these repairs. Independent auditor re-review and human acceptance remain separate review steps.
+## 4. Fairness, progress and nonvacuity
+
+Safety configurations have no fairness premises and permit indefinite network delay/absence. They disable deadlock reporting because operation bounds and completed scripted histories can legitimately stop producing nonstuttering successors. For progress, explicit temporal properties still reject a forever-stalled required milestone.
+
+- PatchTransfer uses weak fairness of Extend and Finish. The captured journal and source goal are finite; new events cannot extend that plan's work set. When applicable entries end or the target is covered, Finish stays enabled. `plan.on ~> ~plan.on` is checked. Begin and nonempty Extend/Finish have nonzero coverage in the raw output, so the premise is reachable.
+- FixedTransfer uses weak fairness of Stabilize, Correct, Start, Publish and Reclaim, and each Offer; it uses strong fairness of each fixed-chunk Deliver. This is the finite channel abstraction of A-07: if a fixed chunk remains needed, the scheduler retries that exact packet infinitely, and repeated transmissions between reachable endpoints must yield deliveries. Deliver can be only intermittently enabled because Loss removes offers, so weak fairness alone would be too weak. This is not an added reliable-single-send assumption. Stabilize/Correct express A-07/A-13's eventual suffix; arbitrary finite flapping remains possible before it.
+- FixedTransfer's `Noise` can change the source forever without changing the captured response. Noise need not be fair, so the checked behaviors include both ongoing change and quiescence. No progress property requires updates to stop. The moving-response negative control reaches an active transfer, demonstrating that its antecedent is possible.
+- Initialization uses weak fairness of Capture, Sync, Respond, Resolve and FinishInit. These stand for local work and the eventual completion of eligible concrete transfers. Selected IDs never expand. Any missing selected/page ID has a live source body or eventual deletion evidence under the model's source-access premise. `Initialized` and `(pagePending != {}) ~> (pagePending = {})` are checked. Positive coverage includes nonempty selections, pending pages, replies and resolution; the late-body control demonstrates the important deletion/reply race.
+- Scenarios use weak fairness of the next scripted step. `Finished` catches invalid scripts/preconditions. Endpoint witness traces separately demonstrate all steps actually occur.
+
+The complete network's unbounded CR-02 theorem is **Proven by D-05 P9**, supported by these bounded progress components; it is not labeled an exhaustive TLC check of infinitely many origins/updates. The scheduler's finite-round/FIFO argument, eventual per-peer discovery, repeated fixed requests and preservation of canonical cuts connect the components. Arbitrary delay, no-online reports and ongoing arrivals do not become a hidden time bound. A permanently inaccessible sole copy remains A-09's explicit exclusion.
+
+## 5. Interaction coverage and abstraction limits
+
+The following map covers D-01's histories and Section 15.2's interaction list. “Proof” means the indicated D-05 lemma; the precise small-instance configuration is given where machine evidence exists. Larger numerical examples are covered by induction, not claimed as literal TLC history sizes.
+
+| Histories / interaction | Evidence |
+|---|---|
+| H-01/02: same-ID duplicates, both senders, single-device operations, active state across disconnect/switch | SingleReplica, main simulation; external-auto witness; P2/P3/P6. |
+| H-03/04/15: unknown lower-key arrival, exact clear, missing-body open/clear including outgoing messages | Scenarios 1/2, main projection; P2/P5. No numeric watermark exists. |
+| H-05/23: automatic acknowledgement before/after close, body downloads independent | Scenario 6; both auto witnesses; small nondeterministic model and P3. |
+| H-06/07: independent admissions, deletion/acknowledgement delivery orders, effects retained | Core/patch projections; Scenario 2 for independent same-ID admissions; P1–P3/P7 prove arbitrary conflicting target unions, including schedules beyond the small operation bound. |
+| H-08/09: overlapping clears and fragmented atomic bulk effects | PatchTransfer permits arbitrary {a,b} target subsets and complete-effect application; partial-effect control and Scenario 8. P2/P5/P8 prove general overlap and atomicity. A literal three-message overlapping-clear trace is not separately claimed. |
+| H-10/11/12: causal/concurrent reminder settings and clears, stale setting replay | ReminderCompression, Scenario 7, ClearWins control, guarded patch model; P4/P5. |
+| H-13: two-conversation isolation and switches | Core projections with K=2, Scenarios 1/6/8; P6 frame argument. |
+| H-14: joining during admission/deletion, bounded recent selection, bootstrap | Scenario 3, Initialization/InitializationZero and fixed transfer; P10. |
+| H-16/17: offline targets/active state survive cleanup and recovery; later incoming auto-ack | Scenario 4 plus Scenario 6's active incorporation, core simulation; P3/P7/P10 compose the retained-active/offline-operation case. |
+| H-18/19: lone survivor, stale online/offline reports, report-only safety and eventual discovery | SingleReplica, SessionSafety's arbitrary reports, FixedTransfer eligible/absent configurations; P9/P10. Service reports never imply a receipt. |
+| H-20: sole live-body retention during eviction | Main ContentPreserved, EvictPin control and P7. Custody handoff is not selected; the optional handoff branch is Not Applicable to this design. |
+| H-21/22: missing versus end, different page ranges/sizes, cursor deletion/insertion, late body | Initialization explores every bounded boundary for both conversations with concurrent source updates and page sizes 1/2; Scenario 5 and LateBody control. P6 proves stable keyset continuation and gaps; page presentation uses a set window in the component, so sorted serialization is a proof claim. |
+| H-24: continuing operations/joins while fixed old obligations remain | FixedTransfer source noise, PatchTransfer changing source/receiver during a captured plan, Initialization fixed selection; P9's general scheduler and per-fixed-update quantifiers. No finite run proves infinitely many joins. |
+| H-25/26: empty/no-op effects, old updates before dependencies, complete causal repair | Core local constructors, NoGuard/Partial controls, PatchTransfer fallback; P2/P5. A standalone causally dependent effect is not incorporated early; its packet may arrive early without becoming a logical effect. |
+
+Safety-essential abstractions are backed by focused checks or explicit refinement arguments: byte transport by SessionSafety/FixedTransfer plus exact codec rules; contextual patches by PatchTransfer; reminder compression by ReminderCompression; full initialization/content selection by Initialization; pins and retained offline state by core invariants/P7. These are not a machine-checked composition proof. The production actor, persistent-tree implementation, byte codec, durable filesystem writes, real device service and real network stack have no supplied implementation to execute. Their specified primitive contracts and mapping are proof obligations for any future implementation, not blockers to verifying this algorithm specification.
+
+## 6. Mandatory requirement evidence
+
+Categories use Section 18.2 literally. **Proven** denotes the mathematical argument in D-05 under the stated model, not a TLC theorem-prover certificate. **Boundedly Checked** applies only to completed finite configurations; **Experimentally Observed** to simulation. **Unverified** is used for genuinely unfinished later-stage work. No selected-algorithm mandatory behavior is currently classified Violated. Not Applicable is used only for excluded components, not as a waiver.
+
+### 6.1 Functional and semantic requirements
+
+| ID | Result and evidence |
+|---|---|
+| FR-01 | Proven P2/P7: complete incoming record and pin durable before publication. Boundedly Checked add/pin/projection; external-auto witness. |
+| FR-02 | Proven P2/P7: same constructor for successful outgoing send/additional outgoing delivery; no unread contribution. Boundedly Checked outgoing IDs in core, SingleReplica and Scenario 1. External send success is supplied by A-04, not reimplemented. |
+| FR-03 | Proven P2/P3/P6: exact open targets, local switch/close, active closure independent of bodies, disconnect retains active. Boundedly Checked core, Scenarios 1/4/6 and auto witnesses. |
+| FR-04 | Proven P2: active/live/complete-body origin preconditions and singleton delete; preserved remote effect. Boundedly Checked SingleReplica and Scenarios 3/5. |
+| FR-05 | Proven P2/P5: full pre-state target including missing/outgoing IDs. Boundedly Checked Scenarios 1/4/8; Retarget/Partial controls. |
+| FR-06 | Proven P4: inactive-only set and concurrent survival. Boundedly Checked reminder oracle and Scenario 7. |
+| FR-07 | Proven P4: active-only clear cancels causal predecessor settings. Boundedly Checked reminder oracle; ClearWins control. |
+| FR-08 | Proven P6/P9: one-state query/list, all K summaries, bounded keyset pages, missing/range/end distinction, finite fixed retrieval with deletion checks. Boundedly Checked core summary predicates and Initialization Safety/PagesFinish; ordering serialization and list construction are direct pseudocode proofs, not GUI tests. |
+| FR-09 | Proven P2/P3/P5/P8: local finite work, exact preconditions/targets, all-or-nothing root publication and complete remote batches. Boundedly Checked single-device, patch, session and bulk scenario; Partial control. |
+| FR-10 | Proven P10: coherent metadata, source-cut bounded selection, no implicit full-body download/no init acknowledgement, finite certificate and continuing sync. Boundedly Checked Scenario 3 and both initialization configurations. |
+| FR-11 | Proven P9/P10: repeated discovery, report-only scheduling, fair peer probes and safety with no online peers. Boundedly Checked arbitrary reports in SessionSafety and eventual correction in FixedTransfer. |
+| FR-12 | Proven P7/P9/P10: retained-state local usability and specified recovery certificate, original offline effects/active preserved; eventual reconciliation. Boundedly Checked offline Scenario 4 and component mechanisms; global remote freshness at completion is not promised. |
+| SR-01 | Proven P9: every accepted management effect disseminates account-wide; P6 retains conversation scope. Boundedly Checked merges/projections. |
+| SR-02 | Proven P2/P3/P5: fixed original targets; auto-acks are additional effects. Boundedly Checked Scenario 2; Retarget control. |
+| SR-03 | Proven P2: union of singleton targets equals bulk target, with separate bulk atomicity. Boundedly Checked exact union fields and Scenario 8; Partial control. |
+| SR-04 | Proven P2/P4/P6: separate fields/frame property. Boundedly Checked reminder oracle and core projection. |
+| SR-05 | Proven P4: prefix cancellation is equivalent to explicit causal setting tokens. Boundedly Checked ReminderCompression and Scenario 7. |
+| SR-06 | Proven P1/P2/P7/P9: immutable ID deduplication, metadata-only acceptance with exact targets/counts/causality, pins and external-independent dissemination. Boundedly Checked duplicate admissions/merges and content invariant. |
+
+### 6.2 Correctness requirements and constraints
+
+| ID | Result and evidence |
+|---|---|
+| CR-01 | Proven P1–P6/P11: deterministic projection of equal complete effects including auto-acks. Boundedly Checked Projection/Convergence. |
+| CR-02 | Proven P9/P10/P11: each fixed accessible effect reaches each eligible replica; finite-cut joins and quiescent agreement. Boundedly Checked component temporal properties; not an exhaustive unbounded network liveness result. |
+| CR-03 | Proven P1/P2/P6; set-based uniqueness and fixed assignments directly represented, with TypeOK/Projection checked. |
+| CR-04 | Proven P2/P7/P9: exact accepted-minus-deleted history and origin pin preservation; Boundedly Checked ContentPreserved and retrieval components. |
+| CR-05 | Proven P3/P6/P7: persistent del, filtered bodies/current query. Boundedly Checked NoResurrection/ok/good and ForgetDeletion/LateBody controls. |
+| CR-06 | Proven P2/P3: acknowledgement iff valid applied target, monotone. Boundedly Checked explicit target oracle; NoAuto control. |
+| CR-07 | Proven P3/P6: exact set cardinality and active zero. Boundedly Checked Unread/ActiveZero; counts independent of cache. |
+| CR-08 | Proven P1/P3/P5/P8: idempotence with future continuation and session one-application guard; Boundedly Checked repeated snapshots/chunks and StaleApply control. |
+| CR-09 | Proven P1/P5: join order independence with complete causal-prefix dependency enforcement and fallback. Boundedly Checked patch certificates, replayed session packets and core snapshots. |
+| CR-10 | Proven P2–P4/P11 by causal-chain induction; Boundedly Checked SingleReplica and sequential scenario segments. |
+| CR-11 | Proven P6 using immutable supplied total order; bounded Initialization window selection checked. No assumption of consecutive keys. |
+| CR-12 | Proven P1/P5/P7/P10: identities/effects/causal comparisons survive joins, cleanup and retained recovery. Boundedly Checked prefix/projection invariants and Scenario 4; NoGuard/ForgetDeletion controls. |
+| CR-13 | Proven P6 frame/isolation argument; Boundedly Checked two-conversation projections and Scenarios 1/6/8. |
+| CR-14 | Proven P7/P10: logs dispensable after canonical durability; offline reports release wait-only transfers even with one available device; Boundedly Checked Discard, Cleanup and absent-transfer Progress. |
+| DC-01 | Proven P1/P5: explicit join-semilattice plus guarded delta certificates. Boundedly Checked oracle refinement, not reliance on a library name. |
+| DC-02 | Proven P2: local actor jobs need no global barrier/lock/consensus. SingleReplica checks reinforce independent completion; the code paths contain no remote wait. |
+| DC-03 | Proven P1/P2: local identities and causal conflict resolution, no authority approves ordinary operations. External sending remains explicitly outside this restriction. |
+| DC-04 | Proven P1/P4/P9/P10: counters/causality and eventual service reports; no physical clock/delay bound establishes correctness. |
+| DC-05 | Proven/documented by D-04 constructors, D-05 algebra and all explicit models. No third-party CRDT library substitutes for the argument. |
+
+### 6.3 Analysis, prose requirements and whole-package status
+
+| Requirement or clause | Evidence / status |
+|---|---|
+| ER-01 | Proven analytical bounds in D-04 Section 11 and D-03: local/query/remote work, target-size costs, tree/context overhead. No measured latency claim. |
+| ER-02 | Analytical work complete in D-03/D-04: new usability, updates, recovery and pages; full metadata scans disclosed; payload/metadata/protocol and unbounded retries/service queries distinguished. Workload timings at tens/hundreds of thousands of messages remain Unverified pending Stage 4. |
+| ER-03 | Proven P7 and analytical accounting: origin pins versus cache versus owned results versus metadata, no custody handoff, deleted-payload release. Boundedly Checked pin invariant/eviction fault. |
+| ER-04 | Analytical growth complete in D-03/D-04: historical R versus available A, retained N headers/tombstones, counters/log-bit growth, bounded journal versus current transfer memory and old identities. Empirical long-run characterization remains Stage 4. |
+| ER-05 | Proven P5/P7/P10; justified retained suppression/prefix/reminder/watermark data and CR-14 progress. More compact equivalent summaries are an optimization opportunity, not an unproved deletion rule. |
+| ER-06 | D-03 compares full canonical exchange baseline with identical semantics/body policy, selected contextual deltas, and persistent exact-target DAG alternative. Symbolic cost comparison supplied; quantitative evaluation/selection refinement remains Stage 4. |
+| Section 2.4 and 3.2 | Proven P2/P3/P8: business target sets and observable transitions respected; no API-granularity restriction introduced; all eventual claims conditional on stated execution conditions. |
+| Section 4 normative body/cache distinction and causal auto-ack ordering | Proven P1/P3/P6/P7; model contraction explicitly explained above; downloads alone do not accept a new logical message or acknowledge it. |
+| A-01–A-13 applicability | D-05 Section 1 and P1/P7/P9/P10 identify every environment premise. Stable identities, fixed participants, valid immutable records, retained state, no physical-clock reliance, sufficient finite local resources and trusted service are preserved; eventual status is not a receipt. Assumptions are premises, not independently proven services. |
+| Sections 9.1/9.2 local versus lifecycle waiting | D-04 and P2/P9/P10: lifecycle/content may wait; initialized local management/query and supplied full-message acceptance do not. |
+| Section 10 optimization objectives/workloads | Candidate costs/priorities and feasible reductions documented in D-03; no optimization threshold fabricated. Full quantitative evaluation is Unverified until Stage 4. |
+| Sections 12/13 | D-01/D-02 material-issue review, boundaries, property derivation and interaction histories; Stage 3 finds no pending business decision. Technical verification repairs retained in D-06. |
+| Section 14.1 | D-03 compares materially different state/transport approaches, equivalent baseline, costs and circumstances favoring alternatives. Correctness/efficiency, rather than proof difficulty alone, justify selection. |
+| Section 14.2 | D-04 defines state/meaning, every operation, joins/deltas, IDs/dependencies, fixed transport/discovery, lifecycle, queries, cleanup and precise primitive semantics. P1–P10 establish those rules. |
+| Section 15.1 | D-05 and this full matrix establish abstract/implementation invariants and mandatory compliance under stated assumptions; optimization evidence separated. |
+| Section 15.2 | TLA+/TLC executed; correspondence, bounds, fairness, three-way concurrency, interactions, nonvacuity, negative controls, raw outputs and repairs supplied. Bounded/unbounded and exhaustive/simulation distinctions explicit. |
+| Sections 17/19/20 | Required Stage 3 work submitted; valid verification defects repaired; no requirements relaxed without approval; continued earlier design preserved. Stage 4 and independent audit/human acceptance remain the prescribed later workflow. |
+| Section 18.1 | Saved models/configurations, a single TLC runner, suite/validator, raw logs/traces/manifests and relative artifact links permit reproduction without this conversation. Superseded evidence marked; no temporary generator is required. |
+| Section 18.2 | Per-requirement categories and responsible evidence provided here; expected faulty-variant violations are separate from the selected design. |
+| D-01–D-04 | Available and used as the semantic/design basis; no business-semantic repair required in this stage. |
+| D-05–D-07 | Current proof, counterexample analysis and executed verification package supplied. |
+| D-08–D-10 / Sections 15.3, 18.3 | Unverified / not yet assigned by an available input pack. Stage 4 performance experiments, optimization and final evaluation remain substantive whole-package obligations. |
+| Explicit out-of-scope components | Not Applicable to this algorithm: external inter-account transmission/initial admission guarantee, device-registration implementation, malicious/security handling, lost-storage crash recovery, permanent sole-copy inaccessibility, physical erasure and UI. Responsible environment is identified by Sections 1/2.3 and A-04/A-09/A-13; no in-scope mandatory behavior is waived. |
+
+The limitations of finite TLC bounds are not converted into additional system assumptions. The required arbitrary-history argument is D-05; the component checks search for counterexamples to its mechanisms. No production performance benefit, full-history-free metadata initialization, constant metadata bound, bounded retry traffic or globally fresh recovery certificate is claimed.

@@ -1,0 +1,431 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed 2871477166349665550 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 22640] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_3\SessionSafety.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-13315162001064330851\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-13315162001064330851\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-13315162001064330851\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-13315162001064330851\_JsonTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-13315162001064330851\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-13315162001064330851\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-13315162001064330851\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-13315162001064330851\Json.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module SessionSafety
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module SessionSafety
+Starting... (2026-12-03 18:12:03)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-03 18:12:03.
+Error: Invariant Safety is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ source = {1}
+/\ packets = {}
+/\ applied = {}
+/\ closed = {}
+/\ reportC = TRUE
+/\ up = TRUE
+/\ requests = {}
+/\ reportS = TRUE
+/\ valid = TRUE
+/\ birth = <<{}, {}>>
+/\ cur = 0
+/\ server = 0
+/\ high = 0
+/\ got = <<-1, -1>>
+/\ issued = 0
+/\ controls = {}
+
+State 2: <Start line 15, col 2 to line 18, col 99 of module SessionSafety>
+/\ source = {1}
+/\ packets = {}
+/\ applied = {}
+/\ closed = {}
+/\ reportC = TRUE
+/\ up = TRUE
+/\ requests = {1}
+/\ reportS = TRUE
+/\ valid = TRUE
+/\ birth = <<{}, {}>>
+/\ cur = 1
+/\ server = 0
+/\ high = 0
+/\ got = <<-1, -1>>
+/\ issued = 1
+/\ controls = {}
+
+State 3: <Cancel line 48, col 2 to line 50, col 106 of module SessionSafety>
+/\ source = {1}
+/\ packets = {}
+/\ applied = {}
+/\ closed = {}
+/\ reportC = TRUE
+/\ up = TRUE
+/\ requests = {1}
+/\ reportS = TRUE
+/\ valid = TRUE
+/\ birth = <<{}, {}>>
+/\ cur = 0
+/\ server = 0
+/\ high = 0
+/\ got = <<-1, -1>>
+/\ issued = 1
+/\ controls = {1}
+
+State 4: <Start line 15, col 2 to line 18, col 99 of module SessionSafety>
+/\ source = {1}
+/\ packets = {}
+/\ applied = {}
+/\ closed = {}
+/\ reportC = TRUE
+/\ up = TRUE
+/\ requests = {1, 2}
+/\ reportS = TRUE
+/\ valid = TRUE
+/\ birth = <<{}, {}>>
+/\ cur = 2
+/\ server = 0
+/\ high = 0
+/\ got = <<-1, -1>>
+/\ issued = 2
+/\ controls = {1}
+
+State 5: <Serve(1) line 20, col 2 to line 25, col 98 of module SessionSafety>
+/\ source = {1}
+/\ packets = {}
+/\ applied = {}
+/\ closed = {}
+/\ reportC = TRUE
+/\ up = TRUE
+/\ requests = {1, 2}
+/\ reportS = TRUE
+/\ valid = TRUE
+/\ birth = <<{1}, {}>>
+/\ cur = 2
+/\ server = 1
+/\ high = 1
+/\ got = <<-1, -1>>
+/\ issued = 2
+/\ controls = {1}
+
+State 6: <Emit(1) line 32, col 2 to line 35, col 61 of module SessionSafety>
+/\ source = {1}
+/\ packets = {[q |-> 1, i |-> 1, val |-> 1]}
+/\ applied = {}
+/\ closed = {}
+/\ reportC = TRUE
+/\ up = TRUE
+/\ requests = {1, 2}
+/\ reportS = TRUE
+/\ valid = TRUE
+/\ birth = <<{1}, {}>>
+/\ cur = 2
+/\ server = 1
+/\ high = 1
+/\ got = <<-1, -1>>
+/\ issued = 2
+/\ controls = {1}
+
+State 7: <Emit(2) line 32, col 2 to line 35, col 61 of module SessionSafety>
+/\ source = {1}
+/\ packets = {[q |-> 1, i |-> 1, val |-> 1], [q |-> 1, i |-> 2, val |-> 0]}
+/\ applied = {}
+/\ closed = {}
+/\ reportC = TRUE
+/\ up = TRUE
+/\ requests = {1, 2}
+/\ reportS = TRUE
+/\ valid = TRUE
+/\ birth = <<{1}, {}>>
+/\ cur = 2
+/\ server = 1
+/\ high = 1
+/\ got = <<-1, -1>>
+/\ issued = 2
+/\ controls = {1}
+
+State 8: <Next line 72, col 39 to line 72, col 67 of module SessionSafety>
+/\ source = {1}
+/\ packets = {[q |-> 1, i |-> 1, val |-> 1], [q |-> 1, i |-> 2, val |-> 0]}
+/\ applied = {}
+/\ closed = {}
+/\ reportC = TRUE
+/\ up = TRUE
+/\ requests = {1, 2}
+/\ reportS = TRUE
+/\ valid = TRUE
+/\ birth = <<{1}, {}>>
+/\ cur = 2
+/\ server = 1
+/\ high = 1
+/\ got = <<1, -1>>
+/\ issued = 2
+/\ controls = {1}
+
+State 9: <Next line 72, col 39 to line 72, col 67 of module SessionSafety>
+/\ source = {1}
+/\ packets = {[q |-> 1, i |-> 1, val |-> 1], [q |-> 1, i |-> 2, val |-> 0]}
+/\ applied = {}
+/\ closed = {}
+/\ reportC = TRUE
+/\ up = TRUE
+/\ requests = {1, 2}
+/\ reportS = TRUE
+/\ valid = TRUE
+/\ birth = <<{1}, {}>>
+/\ cur = 2
+/\ server = 1
+/\ high = 1
+/\ got = <<1, 0>>
+/\ issued = 2
+/\ controls = {1}
+
+State 10: <Publish line 43, col 2 to line 46, col 96 of module SessionSafety>
+/\ source = {1}
+/\ packets = {[q |-> 1, i |-> 1, val |-> 1], [q |-> 1, i |-> 2, val |-> 0]}
+/\ applied = {2}
+/\ closed = {}
+/\ reportC = TRUE
+/\ up = TRUE
+/\ requests = {1, 2}
+/\ reportS = TRUE
+/\ valid = FALSE
+/\ birth = <<{1}, {}>>
+/\ cur = 0
+/\ server = 1
+/\ high = 1
+/\ got = <<1, 0>>
+/\ issued = 2
+/\ controls = {1, 2}
+
+"CounterExample written: C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\aud001_final4_fault_stale_02_trace.json"
+The coverage statistics at 2026-12-03 18:12:03 (see https://explain.tlapl.us/module-coverage-statistics for how to interpret the following statistics).
+<source line 6, col 38 to line 6, col 43 of module SessionSafety>: 2
+<packets line 6, col 63 to line 6, col 69 of module SessionSafety>: 30
+<applied line 7, col 34 to line 7, col 40 of module SessionSafety>: 2
+<closed line 7, col 21 to line 7, col 26 of module SessionSafety>: 4
+<reportC line 7, col 47 to line 7, col 53 of module SessionSafety>: 2
+<up line 7, col 43 to line 7, col 44 of module SessionSafety>: 2
+<requests line 6, col 53 to line 6, col 60 of module SessionSafety>: 3
+<reportS line 7, col 56 to line 7, col 62 of module SessionSafety>: 2
+<valid line 7, col 65 to line 7, col 69 of module SessionSafety>: 1
+<birth line 6, col 46 to line 6, col 50 of module SessionSafety>: 8
+<cur line 6, col 19 to line 6, col 21 of module SessionSafety>: 3
+<server line 6, col 30 to line 6, col 35 of module SessionSafety>: 3
+<high line 6, col 24 to line 6, col 27 of module SessionSafety>: 3
+<got line 7, col 29 to line 7, col 31 of module SessionSafety>: 6
+<issued line 6, col 11 to line 6, col 16 of module SessionSafety>: 3
+<controls line 7, col 11 to line 7, col 18 of module SessionSafety>: 4
+<Init line 10, col 1 to line 10, col 4 of module SessionSafety>: 3:3
+  line 10, col 12 to line 10, col 64 of module SessionSafety: 3
+  line 11, col 18 to line 11, col 33 of module SessionSafety: 3:6
+  |line 11, col 31 to line 11, col 32 of module SessionSafety: 6
+  |line 11, col 25 to line 11, col 25 of module SessionSafety: 3
+  line 11, col 38 to line 11, col 48 of module SessionSafety: 3
+  line 11, col 53 to line 11, col 62 of module SessionSafety: 3:984
+  line 12, col 12 to line 12, col 35 of module SessionSafety: 3
+  line 12, col 44 to line 12, col 59 of module SessionSafety: 3:6
+  |line 12, col 57 to line 12, col 58 of module SessionSafety: 6
+  |line 12, col 51 to line 12, col 51 of module SessionSafety: 3
+  line 13, col 12 to line 13, col 21 of module SessionSafety: 3:4614
+  line 13, col 26 to line 13, col 32 of module SessionSafety: 3
+  line 13, col 37 to line 13, col 48 of module SessionSafety: 3
+  line 13, col 53 to line 13, col 64 of module SessionSafety: 3
+  line 13, col 69 to line 13, col 78 of module SessionSafety: 3
+<Start line 14, col 1 to line 14, col 5 of module SessionSafety>: 13:88
+  line 15, col 5 to line 15, col 9 of module SessionSafety: 2580
+  |line 15, col 5 to line 15, col 7 of module SessionSafety: 2492
+  line 15, col 14 to line 15, col 21 of module SessionSafety: 88
+  |line 15, col 14 to line 15, col 19 of module SessionSafety: 921
+  line 15, col 26 to line 15, col 27 of module SessionSafety: 88
+  line 15, col 32 to line 15, col 38 of module SessionSafety: 88
+  line 16, col 5 to line 16, col 37 of module SessionSafety: 88
+  line 16, col 42 to line 16, col 73 of module SessionSafety: 88
+  |line 16, col 52 to line 16, col 73 of module SessionSafety: 88
+  ||line 16, col 52 to line 16, col 59 of module SessionSafety: 88
+  ||line 16, col 64 to line 16, col 73 of module SessionSafety: 88:164
+  |||line 16, col 65 to line 16, col 72 of module SessionSafety: 88
+  line 17, col 5 to line 17, col 25 of module SessionSafety: 88
+  |line 17, col 10 to line 17, col 25 of module SessionSafety: 88:176
+  ||line 17, col 23 to line 17, col 24 of module SessionSafety: 176
+  ||line 17, col 17 to line 17, col 17 of module SessionSafety: 88
+  line 18, col 5 to line 18, col 99 of module SessionSafety: 88
+<Serve line 19, col 1 to line 19, col 8 of module SessionSafety>: 330:609
+  line 20, col 5 to line 20, col 18 of module SessionSafety: 5573
+  |line 20, col 5 to line 20, col 5 of module SessionSafety: 4964
+  |line 20, col 11 to line 20, col 18 of module SessionSafety: 4964
+  line 20, col 23 to line 20, col 28 of module SessionSafety: 609
+  |line 20, col 23 to line 20, col 23 of module SessionSafety: 4206
+  |line 20, col 25 to line 20, col 28 of module SessionSafety: 4206
+  line 21, col 5 to line 21, col 11 of module SessionSafety: 609
+  line 22, col 5 to line 22, col 38 of module SessionSafety: 609
+  |line 22, col 14 to line 22, col 37 of module SessionSafety: 609
+  ||line 22, col 17 to line 22, col 23 of module SessionSafety: 609
+  ||line 22, col 30 to line 22, col 30 of module SessionSafety: 323
+  line 23, col 5 to line 23, col 66 of module SessionSafety: 609
+  |line 23, col 13 to line 23, col 65 of module SessionSafety: 609
+  ||line 23, col 16 to line 23, col 22 of module SessionSafety: 609
+  ||line 23, col 29 to line 23, col 54 of module SessionSafety: 323
+  ||line 23, col 61 to line 23, col 65 of module SessionSafety: 286
+  line 24, col 5 to line 24, col 55 of module SessionSafety: 609
+  |line 24, col 14 to line 24, col 54 of module SessionSafety: 609
+  ||line 24, col 17 to line 24, col 23 of module SessionSafety: 609
+  ||line 24, col 30 to line 24, col 35 of module SessionSafety: 323
+  ||line 24, col 42 to line 24, col 54 of module SessionSafety: 286
+  |||line 24, col 42 to line 24, col 47 of module SessionSafety: 286
+  |||line 24, col 52 to line 24, col 54 of module SessionSafety: 286:108
+  ||||line 24, col 53 to line 24, col 53 of module SessionSafety: 286
+  line 25, col 5 to line 25, col 98 of module SessionSafety: 609
+<Reject line 26, col 1 to line 26, col 9 of module SessionSafety>: 816:2274
+  line 27, col 5 to line 27, col 18 of module SessionSafety: 7236
+  |line 27, col 5 to line 27, col 5 of module SessionSafety: 4962
+  |line 27, col 11 to line 27, col 18 of module SessionSafety: 4962
+  line 27, col 23 to line 27, col 29 of module SessionSafety: 2274
+  |line 27, col 23 to line 27, col 23 of module SessionSafety: 4204
+  |line 27, col 26 to line 27, col 29 of module SessionSafety: 4204
+  line 27, col 34 to line 27, col 41 of module SessionSafety: 5871
+  |line 27, col 34 to line 27, col 34 of module SessionSafety: 3597
+  |line 27, col 36 to line 27, col 41 of module SessionSafety: 3597
+  line 28, col 5 to line 28, col 25 of module SessionSafety: 2274
+  |line 28, col 13 to line 28, col 25 of module SessionSafety: 2274
+  ||line 28, col 13 to line 28, col 18 of module SessionSafety: 2274
+  ||line 28, col 23 to line 28, col 25 of module SessionSafety: 2274:2212
+  |||line 28, col 24 to line 28, col 24 of module SessionSafety: 2274
+  line 29, col 5 to line 30, col 54 of module SessionSafety: 2274
+<Emit line 31, col 1 to line 31, col 7 of module SessionSafety>: 1084:2644
+  line 32, col 5 to line 32, col 12 of module SessionSafety: 7604
+  |line 32, col 5 to line 32, col 10 of module SessionSafety: 4960
+  line 32, col 17 to line 32, col 23 of module SessionSafety: 5288
+  |line 32, col 17 to line 32, col 17 of module SessionSafety: 2644
+  |line 32, col 23 to line 32, col 23 of module SessionSafety: 2644
+  line 33, col 5 to line 33, col 92 of module SessionSafety: 2644
+  |line 33, col 14 to line 33, col 92 of module SessionSafety: 2644
+  ||line 33, col 14 to line 33, col 20 of module SessionSafety: 2644
+  ||line 33, col 25 to line 33, col 92 of module SessionSafety: 2644:6384
+  |||line 33, col 26 to line 33, col 91 of module SessionSafety: 2644
+  line 34, col 5 to line 35, col 61 of module SessionSafety: 2644
+<Publish line 42, col 1 to line 42, col 7 of module SessionSafety>: 7:13
+  line 43, col 5 to line 43, col 9 of module SessionSafety: 2500
+  |line 43, col 5 to line 43, col 7 of module SessionSafety: 2488
+  line 43, col 27 to line 43, col 35 of module SessionSafety: 1782
+  |line 43, col 27 to line 43, col 32 of module SessionSafety: 1758
+  |line 43, col 34 to line 43, col 35 of module SessionSafety: 1758
+  line 43, col 23 to line 43, col 23 of module SessionSafety: 1571
+  line 44, col 5 to line 44, col 74 of module SessionSafety: 12
+  |line 44, col 13 to line 44, col 73 of module SessionSafety: 13
+  ||line 44, col 13 to line 44, col 52 of module SessionSafety: 13
+  |||line 44, col 13 to line 44, col 17 of module SessionSafety: 13
+  |||line 44, col 23 to line 44, col 51 of module SessionSafety: 13
+  ||||line 44, col 23 to line 44, col 40 of module SessionSafety: 13
+  |||||line 44, col 32 to line 44, col 39 of module SessionSafety: 26
+  |||||line 44, col 30 to line 44, col 30 of module SessionSafety: 13
+  ||||line 44, col 42 to line 44, col 51 of module SessionSafety: 13
+  ||line 44, col 57 to line 44, col 73 of module SessionSafety: 10
+  line 45, col 5 to line 45, col 29 of module SessionSafety: 12
+  |line 45, col 14 to line 45, col 29 of module SessionSafety: 13
+  ||line 45, col 14 to line 45, col 20 of module SessionSafety: 13
+  ||line 45, col 25 to line 45, col 29 of module SessionSafety: 13:24
+  |||line 45, col 26 to line 45, col 28 of module SessionSafety: 13
+  line 45, col 34 to line 45, col 60 of module SessionSafety: 12
+  |line 45, col 44 to line 45, col 60 of module SessionSafety: 13
+  ||line 45, col 44 to line 45, col 51 of module SessionSafety: 13
+  ||line 45, col 56 to line 45, col 60 of module SessionSafety: 13:6
+  |||line 45, col 57 to line 45, col 59 of module SessionSafety: 13
+  line 45, col 65 to line 45, col 70 of module SessionSafety: 12
+  line 46, col 5 to line 46, col 96 of module SessionSafety: 12
+<Cancel line 47, col 1 to line 47, col 6 of module SessionSafety>: 7:1568
+  line 48, col 5 to line 48, col 9 of module SessionSafety: 4053
+  |line 48, col 5 to line 48, col 7 of module SessionSafety: 2485
+  line 49, col 5 to line 49, col 31 of module SessionSafety: 1568
+  |line 49, col 15 to line 49, col 31 of module SessionSafety: 1568
+  ||line 49, col 15 to line 49, col 22 of module SessionSafety: 1568
+  ||line 49, col 27 to line 49, col 31 of module SessionSafety: 1568:2212
+  |||line 49, col 28 to line 49, col 30 of module SessionSafety: 1568
+  line 49, col 36 to line 49, col 41 of module SessionSafety: 1568
+  line 49, col 46 to line 49, col 66 of module SessionSafety: 1568
+  |line 49, col 51 to line 49, col 66 of module SessionSafety: 1568:3136
+  ||line 49, col 64 to line 49, col 65 of module SessionSafety: 3136
+  ||line 49, col 58 to line 49, col 58 of module SessionSafety: 1568
+  line 50, col 5 to line 50, col 106 of module SessionSafety: 1568
+<ClosedReply line 51, col 1 to line 51, col 14 of module SessionSafety>: 213:225
+  line 52, col 5 to line 52, col 16 of module SessionSafety: 5187
+  |line 52, col 5 to line 52, col 5 of module SessionSafety: 4962
+  |line 52, col 11 to line 52, col 16 of module SessionSafety: 4962
+  line 52, col 21 to line 52, col 25 of module SessionSafety: 1121
+  |line 52, col 21 to line 52, col 23 of module SessionSafety: 896
+  |line 52, col 25 to line 52, col 25 of module SessionSafety: 896
+  line 53, col 5 to line 53, col 10 of module SessionSafety: 225
+  line 53, col 15 to line 53, col 35 of module SessionSafety: 225
+  |line 53, col 20 to line 53, col 35 of module SessionSafety: 225:450
+  ||line 53, col 33 to line 53, col 34 of module SessionSafety: 450
+  ||line 53, col 27 to line 53, col 27 of module SessionSafety: 225
+  line 54, col 5 to line 55, col 57 of module SessionSafety: 225
+<Receipt line 56, col 1 to line 56, col 10 of module SessionSafety>: 267:571
+  line 57, col 5 to line 57, col 18 of module SessionSafety: 5533
+  |line 57, col 5 to line 57, col 5 of module SessionSafety: 4962
+  |line 57, col 11 to line 57, col 18 of module SessionSafety: 4962
+  line 57, col 23 to line 57, col 30 of module SessionSafety: 3073
+  |line 57, col 23 to line 57, col 28 of module SessionSafety: 2502
+  |line 57, col 30 to line 57, col 30 of module SessionSafety: 2502
+  line 57, col 35 to line 57, col 43 of module SessionSafety: 571
+  line 58, col 5 to line 59, col 61 of module SessionSafety: 571
+<OfflineCleanup line 60, col 1 to line 60, col 14 of module SessionSafety>: 428:582
+  line 61, col 5 to line 61, col 12 of module SessionSafety: 3065
+  |line 61, col 6 to line 61, col 12 of module SessionSafety: 2483
+  line 61, col 17 to line 61, col 24 of module SessionSafety: 1835
+  |line 61, col 17 to line 61, col 22 of module SessionSafety: 1253
+  line 61, col 29 to line 61, col 37 of module SessionSafety: 582
+  line 62, col 5 to line 63, col 61 of module SessionSafety: 582
+<Environment line 64, col 1 to line 64, col 11 of module SessionSafety>: 761:19864
+  line 65, col 28 to line 65, col 60 of module SessionSafety: 19864
+  line 65, col 18 to line 65, col 24 of module SessionSafety: 2483
+  line 66, col 5 to line 66, col 104 of module SessionSafety: 19864
+<Update line 67, col 1 to line 67, col 6 of module SessionSafety>: 197:1196
+  line 68, col 5 to line 68, col 14 of module SessionSafety: 3679
+  |line 68, col 5 to line 68, col 10 of module SessionSafety: 2483
+  |line 68, col 12 to line 68, col 14 of module SessionSafety: 2483
+  line 68, col 19 to line 68, col 31 of module SessionSafety: 1196
+  line 69, col 5 to line 69, col 116 of module SessionSafety: 1196
+<Next line 70, col 1 to line 70, col 4 of module SessionSafety (72 39 72 67)>: 503:1212
+  line 37, col 5 to line 37, col 17 of module SessionSafety: 2592
+  |line 37, col 5 to line 37, col 5 of module SessionSafety: 1833
+  |line 37, col 11 to line 37, col 17 of module SessionSafety: 1833
+  line 37, col 22 to line 37, col 23 of module SessionSafety: 759
+  line 37, col 28 to line 37, col 32 of module SessionSafety: 1798
+  |line 37, col 28 to line 37, col 30 of module SessionSafety: 1039
+  line 38, col 6 to line 38, col 12 of module SessionSafety: 1212
+  |line 38, col 6 to line 38, col 8 of module SessionSafety: 759
+  |line 38, col 10 to line 38, col 12 of module SessionSafety: 759
+  line 38, col 17 to line 38, col 34 of module SessionSafety: 1518
+  |line 38, col 17 to line 38, col 21 of module SessionSafety: 759
+  line 39, col 5 to line 39, col 34 of module SessionSafety: 1212
+  line 40, col 5 to line 41, col 57 of module SessionSafety: 1212
+  line 72, col 66 to line 72, col 66 of module SessionSafety: 1833
+  line 72, col 48 to line 72, col 54 of module SessionSafety: 2477
+<Safety line 74, col 1 to line 74, col 6 of module SessionSafety>
+  line 74, col 11 to line 75, col 60 of module SessionSafety: 4627
+  |line 74, col 11 to line 75, col 38 of module SessionSafety: 4627
+  ||line 74, col 11 to line 74, col 56 of module SessionSafety: 4627
+  |||line 74, col 11 to line 74, col 31 of module SessionSafety: 4627
+  ||||line 74, col 11 to line 74, col 15 of module SessionSafety: 4627
+  ||||line 74, col 20 to line 74, col 31 of module SessionSafety: 4626
+  |||line 74, col 37 to line 74, col 55 of module SessionSafety: 4626
+  ||||line 74, col 37 to line 74, col 41 of module SessionSafety: 4626
+  ||||line 74, col 46 to line 74, col 55 of module SessionSafety: 2892
+  ||line 75, col 15 to line 75, col 37 of module SessionSafety: 4626
+  |||line 75, col 15 to line 75, col 22 of module SessionSafety: 4626
+  |||line 75, col 27 to line 75, col 37 of module SessionSafety: 2316
+  |line 75, col 43 to line 75, col 60 of module SessionSafety: 4626
+End of statistics.
+30699 states generated, 4627 distinct states found, 2152 states left on queue.
+The depth of the complete state graph search is 10.
+Finished in 00s at (2026-12-03 18:12:03)

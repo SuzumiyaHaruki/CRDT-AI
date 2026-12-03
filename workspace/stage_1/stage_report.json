@@ -1,14 +1,11 @@
 {
   "stage": 1,
-  "summary": "Created requirements_analysis.md (D-01) and formal_properties.md (D-02) in English UTF-8. Completed abstract semantics, 28 interaction histories, safety/liveness properties, and verification obligations. No material semantic issues found. Artifact checks passed.",
+  "summary": "Completed requirements_analysis.md (D-01) and formal_properties.md (D-02), covering abstract semantics, safety and liveness properties, 26 interaction histories, and verification and cost targets. UTF-8 and cross-reference checks passed. No material business questions were found.",
   "blockers": [],
-  "unresolved_obligations": [
-    "Independent human semantic review of D-01 and D-02.",
-    "Later input packs: algorithm construction, executable verification, cost analysis, and optimization."
-  ],
-  "experiment": 4,
+  "unresolved_obligations": [],
+  "experiment": 6,
   "model": "gpt-6-astra",
   "reasoning_effort": "xhigh",
   "run_id": "stage_1_001",
-  "requirements_version": "1.15"
+  "requirements_version": "1.30"
 }

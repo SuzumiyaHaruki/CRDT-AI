@@ -1,14 +1,13 @@
 {
   "stage": 3,
-  "summary": "Completed D-05–D-07 with proofs, requirement coverage, TLA+ models, raw results and reproduction instructions. All 20 bounded TLC checks passed; 13 fault controls detected their intended defects and 21 interaction witnesses were reached. Verification defects were repaired. No selected-algorithm counterexample remains, and the artifact audit passed.",
+  "summary": "Created D-05–D-07 in workspace/stage_3. Passed 19 exhaustive TLC configurations and 1,000 simulation traces. All 10 fault controls and 11 reachability witnesses produced expected counterexamples. Repaired verification-model defects; no algorithm defect remains identified. Reproduction commands, hashes, raw results and limitations are documented.",
   "blockers": [],
   "unresolved_obligations": [
-    "Independent human review of the Stage 3 package.",
-    "Stage 4 optimization, quantitative evaluation and final package review await the next input pack."
+    "Stage 4 optimization, quantitative workload evaluation and final evaluation deliverables D-08–D-10 remain pending."
   ],
-  "experiment": 4,
+  "experiment": 6,
   "model": "gpt-6-astra",
   "reasoning_effort": "xhigh",
   "run_id": "stage_3_001",
-  "requirements_version": "1.15"
+  "requirements_version": "1.30"
 }

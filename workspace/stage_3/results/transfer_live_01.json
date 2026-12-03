@@ -1,0 +1,39 @@
+{
+  "command": [
+    "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+    "-Xmx1536m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-fp",
+    "0",
+    "-fpmem",
+    "0.2",
+    "-coverage",
+    "1",
+    "-noGenerateSpecTE",
+    "-config",
+    "FixedTransfer.cfg",
+    "-metadir",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\transfer_live_01_states",
+    "-dumpTrace",
+    "json",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\transfer_live_01_trace.json",
+    "FixedTransfer.tla"
+  ],
+  "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3",
+  "inputs_sha256": {
+    "ChatHistory.tla": "00d1670b6d4f45534b6f679fd7cbffd5935ecb2daefb44df39438655b2d0b4eb",
+    "FixedTransfer.tla": "a9f10da1d18c921a2a775cd64ebfab6965cdba9101232bc49232c4007cb0380d",
+    "PatchTransfer.tla": "ba2c1f8409b1ec2f287d01f70676ee8d8778dd868478b64e1927b9409446ea8f",
+    "FixedTransfer.cfg": "a0cd1ac65f119310d7d9495a23f4851bfd3317c006ac7781746c5a79766da10d"
+  },
+  "started_utc": "2026-12-03T06:41:58.600894+00:00",
+  "mode": "exhaustive",
+  "status": "finished",
+  "returncode": 75,
+  "elapsed_seconds": 0.708
+}

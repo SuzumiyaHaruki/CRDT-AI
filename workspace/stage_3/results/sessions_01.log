@@ -1,0 +1,77 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed 1508319209659691456 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 28336] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_3\SessionSafety.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{88565d52-0cae-43b4-920e-447f51b1bc9b}\AC\Temp\tlc-17716815462851909005\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{88565d52-0cae-43b4-920e-447f51b1bc9b}\AC\Temp\tlc-17716815462851909005\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{88565d52-0cae-43b4-920e-447f51b1bc9b}\AC\Temp\tlc-17716815462851909005\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{88565d52-0cae-43b4-920e-447f51b1bc9b}\AC\Temp\tlc-17716815462851909005\_JsonTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{88565d52-0cae-43b4-920e-447f51b1bc9b}\AC\Temp\tlc-17716815462851909005\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{88565d52-0cae-43b4-920e-447f51b1bc9b}\AC\Temp\tlc-17716815462851909005\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{88565d52-0cae-43b4-920e-447f51b1bc9b}\AC\Temp\tlc-17716815462851909005\Json.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{88565d52-0cae-43b4-920e-447f51b1bc9b}\AC\Temp\tlc-17716815462851909005\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module SessionSafety
+Semantic errors:
+
+*** Errors: 10
+
+line 12, col 57 to line 12, col 57 of module SessionSafety
+
+Could not find declaration or definition of symbol '-.'.
+
+
+line 12, col 57 to line 12, col 58 of module SessionSafety
+
+Couldn't resolve prefix operator symbol `-.'.
+
+
+line 17, col 23 to line 17, col 23 of module SessionSafety
+
+Could not find declaration or definition of symbol '-.'.
+
+
+line 17, col 23 to line 17, col 24 of module SessionSafety
+
+Couldn't resolve prefix operator symbol `-.'.
+
+
+line 43, col 34 to line 43, col 34 of module SessionSafety
+
+Could not find declaration or definition of symbol '-.'.
+
+
+line 43, col 34 to line 43, col 35 of module SessionSafety
+
+Couldn't resolve prefix operator symbol `-.'.
+
+
+line 49, col 64 to line 49, col 64 of module SessionSafety
+
+Could not find declaration or definition of symbol '-.'.
+
+
+line 49, col 64 to line 49, col 65 of module SessionSafety
+
+Couldn't resolve prefix operator symbol `-.'.
+
+
+line 53, col 33 to line 53, col 33 of module SessionSafety
+
+Could not find declaration or definition of symbol '-.'.
+
+
+line 53, col 33 to line 53, col 34 of module SessionSafety
+
+Couldn't resolve prefix operator symbol `-.'.
+
+
+Starting... (2026-12-03 14:53:13)
+Error: Parsing or semantic analysis failed.
+Finished in 00s at (2026-12-03 14:53:13)

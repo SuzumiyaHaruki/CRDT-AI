@@ -1,0 +1,116 @@
+{
+  "command": [
+    "C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\initialization_benchmark.py",
+    "--label",
+    "initialization_pipeline_01",
+    "--repetitions",
+    "2"
+  ],
+  "status": "finished",
+  "inputs_sha256": {
+    "evaluate.py": "1b65c19527c486a5101a6b2994a0834d1f3a7a8ef4199636686a7201de2046c2",
+    "initialization_benchmark.py": "1bffff55ddf7d498eae527bf764f39938163eabf5c2eb360d87bb3811db0c4f2",
+    "optimization_checks.py": "fdeee49edb4d2753e45cedc834bbb3a19166454f22d38740c6dc68819da74dfb",
+    "optimization_kernels.py": "6ba1a8e9039f36e199eee00967149199559a5c4fb9a33cb33710aadc0565b17c"
+  },
+  "started_utc": "2026-12-03T08:40:55.546048+00:00",
+  "profiles": [
+    {
+      "n": 10000,
+      "before": {
+        "wall_seconds": [
+          0.6802548000123352,
+          0.6734517000149935
+        ],
+        "cpu_seconds": [
+          0.578125,
+          0.5625
+        ],
+        "wall_median": 0.6768532500136644,
+        "cpu_median": 0.5703125
+      },
+      "after": {
+        "wall_seconds": [
+          0.14443639997625723,
+          0.14118699997197837
+        ],
+        "cpu_seconds": [
+          0.140625,
+          0.140625
+        ],
+        "wall_median": 0.1428116999741178,
+        "cpu_median": 0.140625
+      },
+      "initial_records": 40,
+      "selected_payload_bytes": 43968,
+      "metadata_before": 1922808,
+      "metadata_after": 220479
+    },
+    {
+      "n": 100000,
+      "before": {
+        "wall_seconds": [
+          15.679979500011541,
+          15.773043500026688
+        ],
+        "cpu_seconds": [
+          14.359375,
+          13.78125
+        ],
+        "wall_median": 15.726511500019114,
+        "cpu_median": 14.0703125
+      },
+      "after": {
+        "wall_seconds": [
+          4.782935000024736,
+          5.469087600009516
+        ],
+        "cpu_seconds": [
+          4.0625,
+          4.625
+        ],
+        "wall_median": 5.126011300017126,
+        "cpu_median": 4.34375
+      },
+      "initial_records": 40,
+      "selected_payload_bytes": 43968,
+      "metadata_before": 19232817,
+      "metadata_after": 2210483
+    },
+    {
+      "n": 200000,
+      "before": {
+        "wall_seconds": [
+          27.77711470000213,
+          32.66619910002919
+        ],
+        "cpu_seconds": [
+          24.453125,
+          27.015625
+        ],
+        "wall_median": 30.22165690001566,
+        "cpu_median": 25.734375
+      },
+      "after": {
+        "wall_seconds": [
+          9.599957300000824,
+          10.835101499978919
+        ],
+        "cpu_seconds": [
+          8.34375,
+          9.109375
+        ],
+        "wall_median": 10.217529399989871,
+        "cpu_median": 8.7265625
+      },
+      "initial_records": 40,
+      "selected_payload_bytes": 44016,
+      "metadata_before": 38542791,
+      "metadata_after": 4498232
+    }
+  ],
+  "result": "PASS",
+  "finished_utc": "2026-12-03T08:44:35.023876+00:00"
+}

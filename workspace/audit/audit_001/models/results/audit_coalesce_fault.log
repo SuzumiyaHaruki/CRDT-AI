@@ -1,0 +1,505 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed 8818140029820039465 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 29776] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\audit\audit_001\models\AuditCoalesce.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{317b2a3c-8a14-44f6-8557-a957dc602384}\AC\Temp\tlc-11405309688508051857\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{317b2a3c-8a14-44f6-8557-a957dc602384}\AC\Temp\tlc-11405309688508051857\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{317b2a3c-8a14-44f6-8557-a957dc602384}\AC\Temp\tlc-11405309688508051857\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{317b2a3c-8a14-44f6-8557-a957dc602384}\AC\Temp\tlc-11405309688508051857\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{317b2a3c-8a14-44f6-8557-a957dc602384}\AC\Temp\tlc-11405309688508051857\_JsonTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{317b2a3c-8a14-44f6-8557-a957dc602384}\AC\Temp\tlc-11405309688508051857\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{317b2a3c-8a14-44f6-8557-a957dc602384}\AC\Temp\tlc-11405309688508051857\Json.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{317b2a3c-8a14-44f6-8557-a957dc602384}\AC\Temp\tlc-11405309688508051857\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module AuditCoalesce
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module AuditCoalesce
+Starting... (2026-12-03 17:50:04)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-03 17:50:04.
+Error: Invariant Safety is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ facts = (r1 :> {} @@ r2 :> {})
+/\ journal = (r1 :> {} @@ r2 :> {})
+/\ v = (r1 :> (r1 :> 0 @@ r2 :> 0) @@ r2 :> (r1 :> 0 @@ r2 :> 0))
+/\ pulse = FALSE
+/\ events = <<>>
+/\ plan = [ todo |-> {},
+  work |-> (r1 :> 0 @@ r2 :> 0),
+  base |-> (r1 :> 0 @@ r2 :> 0),
+  on |-> FALSE,
+  src |-> r1,
+  dst |-> r1,
+  goal |-> (r1 :> 0 @@ r2 :> 0),
+  source |-> {},
+  fields |-> {} ]
+
+State 2: <Make(r1,{}) line 22, col 5 to line 26, col 31 of module AuditCoalesce>
+/\ facts = (r1 :> {} @@ r2 :> {})
+/\ journal = ( r1 :>
+      { [ base |-> (r1 :> 0 @@ r2 :> 0),
+          ending |-> (r1 :> 1 @@ r2 :> 0),
+          delta |-> {} ] } @@
+  r2 :> {} )
+/\ v = (r1 :> (r1 :> 1 @@ r2 :> 0) @@ r2 :> (r1 :> 0 @@ r2 :> 0))
+/\ pulse = FALSE
+/\ events = << [ full |-> {},
+     n |-> 1,
+     o |-> r1,
+     base |-> (r1 :> 0 @@ r2 :> 0),
+     ending |-> (r1 :> 1 @@ r2 :> 0),
+     delta |-> {} ] >>
+/\ plan = [ todo |-> {},
+  work |-> (r1 :> 0 @@ r2 :> 0),
+  base |-> (r1 :> 0 @@ r2 :> 0),
+  on |-> FALSE,
+  src |-> r1,
+  dst |-> r1,
+  goal |-> (r1 :> 0 @@ r2 :> 0),
+  source |-> {},
+  fields |-> {} ]
+
+State 3: <Make(r1,{a}) line 22, col 5 to line 26, col 31 of module AuditCoalesce>
+/\ facts = (r1 :> {a} @@ r2 :> {})
+/\ journal = ( r1 :>
+      { [ base |-> (r1 :> 0 @@ r2 :> 0),
+          ending |-> (r1 :> 1 @@ r2 :> 0),
+          delta |-> {} ],
+        [ base |-> (r1 :> 1 @@ r2 :> 0),
+          ending |-> (r1 :> 2 @@ r2 :> 0),
+          delta |-> {a} ] } @@
+  r2 :> {} )
+/\ v = (r1 :> (r1 :> 2 @@ r2 :> 0) @@ r2 :> (r1 :> 0 @@ r2 :> 0))
+/\ pulse = FALSE
+/\ events = << [ full |-> {},
+     n |-> 1,
+     o |-> r1,
+     base |-> (r1 :> 0 @@ r2 :> 0),
+     ending |-> (r1 :> 1 @@ r2 :> 0),
+     delta |-> {} ],
+   [ full |-> {a},
+     n |-> 2,
+     o |-> r1,
+     base |-> (r1 :> 1 @@ r2 :> 0),
+     ending |-> (r1 :> 2 @@ r2 :> 0),
+     delta |-> {a} ] >>
+/\ plan = [ todo |-> {},
+  work |-> (r1 :> 0 @@ r2 :> 0),
+  base |-> (r1 :> 0 @@ r2 :> 0),
+  on |-> FALSE,
+  src |-> r1,
+  dst |-> r1,
+  goal |-> (r1 :> 0 @@ r2 :> 0),
+  source |-> {},
+  fields |-> {} ]
+
+State 4: <Next line 79, col 25 to line 79, col 63 of module AuditCoalesce>
+/\ facts = (r1 :> {a} @@ r2 :> {})
+/\ journal = ( r1 :>
+      { [ base |-> (r1 :> 0 @@ r2 :> 0),
+          ending |-> (r1 :> 2 @@ r2 :> 0),
+          delta |-> {} ] } @@
+  r2 :> {} )
+/\ v = (r1 :> (r1 :> 2 @@ r2 :> 0) @@ r2 :> (r1 :> 0 @@ r2 :> 0))
+/\ pulse = FALSE
+/\ events = << [ full |-> {},
+     n |-> 1,
+     o |-> r1,
+     base |-> (r1 :> 0 @@ r2 :> 0),
+     ending |-> (r1 :> 1 @@ r2 :> 0),
+     delta |-> {} ],
+   [ full |-> {a},
+     n |-> 2,
+     o |-> r1,
+     base |-> (r1 :> 1 @@ r2 :> 0),
+     ending |-> (r1 :> 2 @@ r2 :> 0),
+     delta |-> {a} ] >>
+/\ plan = [ todo |-> {},
+  work |-> (r1 :> 0 @@ r2 :> 0),
+  base |-> (r1 :> 0 @@ r2 :> 0),
+  on |-> FALSE,
+  src |-> r1,
+  dst |-> r1,
+  goal |-> (r1 :> 0 @@ r2 :> 0),
+  source |-> {},
+  fields |-> {} ]
+
+State 5: <Next line 75, col 27 to line 75, col 77 of module AuditCoalesce>
+/\ facts = (r1 :> {a} @@ r2 :> {})
+/\ journal = ( r1 :>
+      { [ base |-> (r1 :> 0 @@ r2 :> 0),
+          ending |-> (r1 :> 2 @@ r2 :> 0),
+          delta |-> {} ] } @@
+  r2 :>
+      { [ base |-> (r1 :> 0 @@ r2 :> 0),
+          ending |-> (r1 :> 2 @@ r2 :> 0),
+          delta |-> {} ] } )
+/\ v = (r1 :> (r1 :> 2 @@ r2 :> 0) @@ r2 :> (r1 :> 2 @@ r2 :> 0))
+/\ pulse = FALSE
+/\ events = << [ full |-> {},
+     n |-> 1,
+     o |-> r1,
+     base |-> (r1 :> 0 @@ r2 :> 0),
+     ending |-> (r1 :> 1 @@ r2 :> 0),
+     delta |-> {} ],
+   [ full |-> {a},
+     n |-> 2,
+     o |-> r1,
+     base |-> (r1 :> 1 @@ r2 :> 0),
+     ending |-> (r1 :> 2 @@ r2 :> 0),
+     delta |-> {a} ] >>
+/\ plan = [ todo |-> {},
+  work |-> (r1 :> 0 @@ r2 :> 0),
+  base |-> (r1 :> 0 @@ r2 :> 0),
+  on |-> FALSE,
+  src |-> r1,
+  dst |-> r1,
+  goal |-> (r1 :> 0 @@ r2 :> 0),
+  source |-> {},
+  fields |-> {} ]
+
+"CounterExample written: C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_001\\models\\results\\audit_coalesce_fault_trace.json"
+The coverage statistics at 2026-12-03 17:50:05 (see https://explain.tlapl.us/module-coverage-statistics for how to interpret the following statistics).
+<facts line 7, col 22 to line 7, col 26 of module AuditCoalesce>: 16
+<journal line 7, col 29 to line 7, col 35 of module AuditCoalesce>: 172
+<v line 7, col 19 to line 7, col 19 of module AuditCoalesce>: 15
+<pulse line 7, col 44 to line 7, col 48 of module AuditCoalesce>: 2
+<events line 7, col 11 to line 7, col 16 of module AuditCoalesce>: 101
+<plan line 7, col 38 to line 7, col 41 of module AuditCoalesce>: 104
+<Init line 14, col 1 to line 14, col 4 of module AuditCoalesce>: 3:3
+  line 15, col 5 to line 15, col 17 of module AuditCoalesce: 3
+  line 15, col 24 to line 15, col 41 of module AuditCoalesce: 3:6
+  |line 15, col 37 to line 15, col 40 of module AuditCoalesce: 6
+  |line 15, col 31 to line 15, col 31 of module AuditCoalesce: 3
+  line 15, col 52 to line 15, col 67 of module AuditCoalesce: 3:6
+  |line 15, col 65 to line 15, col 66 of module AuditCoalesce: 6:92
+  |line 15, col 59 to line 15, col 59 of module AuditCoalesce: 3
+  line 16, col 13 to line 16, col 28 of module AuditCoalesce: 3:6
+  |line 16, col 26 to line 16, col 27 of module AuditCoalesce: 6:1113
+  |line 16, col 20 to line 16, col 20 of module AuditCoalesce: 3
+  line 16, col 33 to line 16, col 43 of module AuditCoalesce: 3
+  line 17, col 5 to line 18, col 93 of module AuditCoalesce: 3
+<Make line 19, col 1 to line 19, col 9 of module AuditCoalesce (22 5 26 31)>: 472:792
+  line 22, col 8 to line 22, col 25 of module AuditCoalesce: 792
+  |line 22, col 8 to line 22, col 18 of module AuditCoalesce: 1568
+  |line 22, col 20 to line 22, col 25 of module AuditCoalesce: 1568
+  line 22, col 30 to line 22, col 42 of module AuditCoalesce: 1584
+  |line 22, col 30 to line 22, col 30 of module AuditCoalesce: 792
+  |line 22, col 42 to line 22, col 42 of module AuditCoalesce: 792
+  line 23, col 8 to line 23, col 31 of module AuditCoalesce: 792
+  line 24, col 8 to line 24, col 72 of module AuditCoalesce: 792
+  line 25, col 8 to line 25, col 102 of module AuditCoalesce: 792
+  |line 25, col 17 to line 25, col 102 of module AuditCoalesce: 792
+  ||line 25, col 18 to line 25, col 24 of module AuditCoalesce: 792
+  ||line 25, col 33 to line 25, col 101 of module AuditCoalesce: 792
+  ||line 25, col 38 to line 25, col 101 of module AuditCoalesce: 792
+  |||line 25, col 43 to line 25, col 101 of module AuditCoalesce: 792:5704
+  ||||line 25, col 44 to line 25, col 100 of module AuditCoalesce: 792
+  line 26, col 8 to line 26, col 31 of module AuditCoalesce: 792
+<Checkpoint line 37, col 1 to line 37, col 15 of module AuditCoalesce>: 149:384
+  line 38, col 5 to line 38, col 7 of module AuditCoalesce: 1152
+  |line 38, col 5 to line 38, col 5 of module AuditCoalesce: 768
+  |line 38, col 7 to line 38, col 7 of module AuditCoalesce: 768
+  line 38, col 12 to line 38, col 42 of module AuditCoalesce: 384
+  |line 38, col 15 to line 38, col 42 of module AuditCoalesce: 384
+  ||line 38, col 16 to line 38, col 16 of module AuditCoalesce: 384
+  ||line 38, col 25 to line 38, col 41 of module AuditCoalesce: 384
+  ||line 38, col 30 to line 38, col 41 of module AuditCoalesce: 384
+  |||line 6, col 14 to line 6, col 60 of module AuditCoalesce: 384:768
+  ||||line 6, col 27 to line 6, col 59 of module AuditCoalesce: 768
+  |||||line 6, col 30 to line 6, col 39 of module AuditCoalesce: 768
+  |||||line 6, col 46 to line 6, col 49 of module AuditCoalesce: 565
+  |||||line 6, col 56 to line 6, col 59 of module AuditCoalesce: 203
+  ||||line 6, col 21 to line 6, col 21 of module AuditCoalesce: 384
+  |||line 38, col 37 to line 38, col 40 of module AuditCoalesce: 384
+  line 39, col 5 to line 39, col 45 of module AuditCoalesce: 384
+  line 40, col 5 to line 40, col 43 of module AuditCoalesce: 384
+<Discard line 41, col 1 to line 41, col 10 of module AuditCoalesce>: 171:223
+  line 42, col 5 to line 42, col 17 of module AuditCoalesce: 607
+  |line 42, col 5 to line 42, col 14 of module AuditCoalesce: 384
+  |line 42, col 16 to line 42, col 17 of module AuditCoalesce: 384
+  line 42, col 22 to line 42, col 54 of module AuditCoalesce: 223
+  |line 42, col 31 to line 42, col 54 of module AuditCoalesce: 223
+  ||line 42, col 32 to line 42, col 38 of module AuditCoalesce: 223
+  ||line 42, col 47 to line 42, col 53 of module AuditCoalesce: 223
+  ||line 42, col 52 to line 42, col 53 of module AuditCoalesce: 223:36
+  line 43, col 5 to line 43, col 43 of module AuditCoalesce: 223
+<Begin line 44, col 1 to line 44, col 10 of module AuditCoalesce>: 207:252
+  line 45, col 5 to line 45, col 12 of module AuditCoalesce: 1020
+  |line 45, col 6 to line 45, col 12 of module AuditCoalesce: 768
+  line 45, col 17 to line 45, col 19 of module AuditCoalesce: 756
+  |line 45, col 17 to line 45, col 17 of module AuditCoalesce: 504
+  |line 45, col 19 to line 45, col 19 of module AuditCoalesce: 504
+  line 46, col 5 to line 47, col 75 of module AuditCoalesce: 252
+  |line 46, col 11 to line 47, col 75 of module AuditCoalesce: 252
+  ||line 46, col 12 to line 46, col 22 of module AuditCoalesce: 252
+  ||line 46, col 24 to line 46, col 32 of module AuditCoalesce: 252
+  ||line 46, col 34 to line 46, col 42 of module AuditCoalesce: 252
+  ||line 46, col 44 to line 46, col 56 of module AuditCoalesce: 252
+  ||line 46, col 58 to line 46, col 70 of module AuditCoalesce: 252
+  ||line 47, col 8 to line 47, col 20 of module AuditCoalesce: 252
+  ||line 47, col 22 to line 47, col 40 of module AuditCoalesce: 252
+  ||line 47, col 42 to line 47, col 54 of module AuditCoalesce: 252:585
+  ||line 47, col 56 to line 47, col 74 of module AuditCoalesce: 252
+  line 48, col 5 to line 48, col 46 of module AuditCoalesce: 252
+<Extend line 49, col 1 to line 49, col 6 of module AuditCoalesce>: 12:24
+  line 50, col 5 to line 50, col 11 of module AuditCoalesce: 216
+  |line 50, col 5 to line 50, col 8 of module AuditCoalesce: 192
+  line 11, col 16 to line 11, col 30 of module AuditCoalesce: 52
+  |line 11, col 16 to line 11, col 16 of module AuditCoalesce: 28
+  |line 11, col 22 to line 11, col 30 of module AuditCoalesce: 28
+  line 5, col 28 to line 5, col 37 of module AuditCoalesce: 48
+  |line 5, col 28 to line 5, col 31 of module AuditCoalesce: 52
+  |line 5, col 34 to line 5, col 37 of module AuditCoalesce: 52
+  line 5, col 24 to line 5, col 24 of module AuditCoalesce: 28
+  line 11, col 41 to line 11, col 49 of module AuditCoalesce: 28
+  line 11, col 51 to line 11, col 56 of module AuditCoalesce: 28
+  line 12, col 39 to line 12, col 64 of module AuditCoalesce: 48
+  |line 12, col 40 to line 12, col 64 of module AuditCoalesce: 24
+  ||line 5, col 15 to line 5, col 37 of module AuditCoalesce: 24
+  |||line 5, col 28 to line 5, col 37 of module AuditCoalesce: 34
+  |||line 5, col 24 to line 5, col 24 of module AuditCoalesce: 24
+  ||line 12, col 46 to line 12, col 54 of module AuditCoalesce: 24
+  ||line 12, col 56 to line 12, col 63 of module AuditCoalesce: 24
+  line 51, col 38 to line 51, col 38 of module AuditCoalesce: 28
+  line 52, col 11 to line 53, col 64 of module AuditCoalesce: 24
+  |line 52, col 17 to line 53, col 64 of module AuditCoalesce: 24
+  ||line 52, col 18 to line 52, col 21 of module AuditCoalesce: 24
+  ||line 52, col 37 to line 52, col 52 of module AuditCoalesce: 24
+  |||line 6, col 14 to line 6, col 60 of module AuditCoalesce: 24:48
+  ||||line 6, col 27 to line 6, col 59 of module AuditCoalesce: 48
+  |||||line 6, col 30 to line 6, col 39 of module AuditCoalesce: 48
+  |||||line 6, col 46 to line 6, col 49 of module AuditCoalesce: 24
+  |||||line 6, col 56 to line 6, col 59 of module AuditCoalesce: 24
+  ||||line 6, col 21 to line 6, col 21 of module AuditCoalesce: 24
+  |||line 52, col 44 to line 52, col 51 of module AuditCoalesce: 24
+  ||line 53, col 28 to line 53, col 49 of module AuditCoalesce: 24
+  ||line 53, col 52 to line 53, col 63 of module AuditCoalesce: 24
+  line 51, col 14 to line 51, col 22 of module AuditCoalesce: 66
+  line 54, col 5 to line 54, col 46 of module AuditCoalesce: 24
+<Finish line 55, col 1 to line 55, col 6 of module AuditCoalesce (59 5 63 41)>: 28:84
+  line 59, col 8 to line 59, col 14 of module AuditCoalesce: 234
+  |line 59, col 8 to line 59, col 11 of module AuditCoalesce: 192
+  line 5, col 28 to line 5, col 37 of module AuditCoalesce: 84
+  |line 5, col 28 to line 5, col 31 of module AuditCoalesce: 118
+  |line 5, col 34 to line 5, col 37 of module AuditCoalesce: 118
+  line 5, col 24 to line 5, col 24 of module AuditCoalesce: 66
+  line 56, col 24 to line 56, col 32 of module AuditCoalesce: 66
+  line 56, col 34 to line 56, col 42 of module AuditCoalesce: 66
+  line 59, col 32 to line 59, col 41 of module AuditCoalesce: 108
+  |line 59, col 33 to line 59, col 41 of module AuditCoalesce: 66
+  ||line 13, col 14 to line 13, col 45 of module AuditCoalesce: 66
+  |||line 13, col 35 to line 13, col 45 of module AuditCoalesce: 24
+  ||||line 11, col 16 to line 12, col 64 of module AuditCoalesce: 24
+  |||||line 11, col 16 to line 11, col 57 of module AuditCoalesce: 24
+  ||||||line 11, col 16 to line 11, col 30 of module AuditCoalesce: 24
+  ||||||line 11, col 35 to line 11, col 57 of module AuditCoalesce: 24
+  |||||||line 5, col 15 to line 5, col 37 of module AuditCoalesce: 24
+  ||||||||line 5, col 28 to line 5, col 37 of module AuditCoalesce: 48
+  ||||||||line 5, col 24 to line 5, col 24 of module AuditCoalesce: 24
+  |||||||line 11, col 41 to line 11, col 49 of module AuditCoalesce: 24
+  |||||||line 11, col 51 to line 11, col 56 of module AuditCoalesce: 24
+  |||||line 12, col 39 to line 12, col 64 of module AuditCoalesce: 24
+  ||||||line 12, col 40 to line 12, col 64 of module AuditCoalesce: 24
+  |||||||line 5, col 15 to line 5, col 37 of module AuditCoalesce: 24
+  ||||||||line 5, col 28 to line 5, col 37 of module AuditCoalesce: 34
+  ||||||||line 5, col 24 to line 5, col 24 of module AuditCoalesce: 24
+  |||||||line 12, col 46 to line 12, col 54 of module AuditCoalesce: 24
+  |||||||line 12, col 56 to line 12, col 63 of module AuditCoalesce: 24
+  ||||line 13, col 44 to line 13, col 44 of module AuditCoalesce: 24
+  |||line 13, col 23 to line 13, col 31 of module AuditCoalesce: 66
+  line 60, col 8 to line 60, col 44 of module AuditCoalesce: 84
+  |line 60, col 11 to line 60, col 44 of module AuditCoalesce: 84
+  ||line 60, col 12 to line 60, col 12 of module AuditCoalesce: 84
+  ||line 60, col 21 to line 60, col 43 of module AuditCoalesce: 84
+  ||line 60, col 33 to line 60, col 43 of module AuditCoalesce: 84
+  |||line 6, col 14 to line 6, col 60 of module AuditCoalesce: 84:168
+  ||||line 6, col 27 to line 6, col 59 of module AuditCoalesce: 168
+  ||||line 6, col 21 to line 6, col 21 of module AuditCoalesce: 84
+  |||line 60, col 40 to line 60, col 42 of module AuditCoalesce: 84
+  ||||line 57, col 13 to line 57, col 53 of module AuditCoalesce: 84
+  |||||line 57, col 16 to line 57, col 23 of module AuditCoalesce: 84
+  ||||||line 56, col 18 to line 56, col 43 of module AuditCoalesce: 84
+  |||||||line 5, col 15 to line 5, col 37 of module AuditCoalesce: 84
+  ||||||||line 5, col 28 to line 5, col 37 of module AuditCoalesce: 168
+  ||||||||line 5, col 24 to line 5, col 24 of module AuditCoalesce: 84
+  |||||||line 56, col 24 to line 56, col 32 of module AuditCoalesce: 84
+  |||||||line 56, col 34 to line 56, col 42 of module AuditCoalesce: 84
+  |||||line 57, col 30 to line 57, col 38 of module AuditCoalesce: 84
+  line 61, col 8 to line 61, col 51 of module AuditCoalesce: 84
+  |line 61, col 15 to line 61, col 51 of module AuditCoalesce: 84
+  ||line 61, col 16 to line 61, col 20 of module AuditCoalesce: 84
+  ||line 61, col 29 to line 61, col 50 of module AuditCoalesce: 84
+  ||line 61, col 41 to line 61, col 50 of module AuditCoalesce: 84
+  |||line 61, col 47 to line 61, col 50 of module AuditCoalesce: 84
+  ||||line 58, col 14 to line 58, col 58 of module AuditCoalesce: 84
+  |||||line 58, col 17 to line 58, col 24 of module AuditCoalesce: 84
+  ||||||line 56, col 18 to line 56, col 43 of module AuditCoalesce: 84
+  |||||||line 5, col 15 to line 5, col 37 of module AuditCoalesce: 84
+  ||||||||line 5, col 28 to line 5, col 37 of module AuditCoalesce: 168
+  ||||||||line 5, col 24 to line 5, col 24 of module AuditCoalesce: 84
+  |||||||line 56, col 24 to line 56, col 32 of module AuditCoalesce: 84
+  |||||||line 56, col 34 to line 56, col 42 of module AuditCoalesce: 84
+  |||||line 58, col 31 to line 58, col 41 of module AuditCoalesce: 84
+  line 62, col 8 to line 62, col 37 of module AuditCoalesce: 84
+  line 63, col 8 to line 63, col 41 of module AuditCoalesce: 84
+<Noise line 64, col 1 to line 64, col 5 of module AuditCoalesce>: 151:192
+  line 64, col 13 to line 64, col 25 of module AuditCoalesce: 192
+  line 64, col 30 to line 64, col 70 of module AuditCoalesce: 192
+<Next line 74, col 1 to line 74, col 4 of module AuditCoalesce (75 27 75 77)>: 153:508
+  line 28, col 5 to line 28, col 20 of module AuditCoalesce: 2712
+  |line 28, col 5 to line 28, col 5 of module AuditCoalesce: 2205
+  |line 28, col 11 to line 28, col 20 of module AuditCoalesce: 2205
+  line 29, col 6 to line 29, col 20 of module AuditCoalesce: 2205
+  line 5, col 28 to line 5, col 37 of module AuditCoalesce: 1014
+  |line 5, col 28 to line 5, col 31 of module AuditCoalesce: 4298
+  |line 5, col 34 to line 5, col 37 of module AuditCoalesce: 4298
+  line 5, col 24 to line 5, col 24 of module AuditCoalesce: 2205
+  line 29, col 31 to line 29, col 34 of module AuditCoalesce: 2205
+  line 29, col 36 to line 29, col 41 of module AuditCoalesce: 2205
+  line 30, col 8 to line 30, col 22 of module AuditCoalesce: 2029
+  line 32, col 13 to line 32, col 21 of module AuditCoalesce: 2536
+  |line 32, col 13 to line 32, col 13 of module AuditCoalesce: 2029
+  |line 32, col 15 to line 32, col 21 of module AuditCoalesce: 2029
+  line 33, col 5 to line 33, col 39 of module AuditCoalesce: 507
+  |line 33, col 8 to line 33, col 39 of module AuditCoalesce: 508
+  ||line 33, col 9 to line 33, col 9 of module AuditCoalesce: 508
+  ||line 33, col 18 to line 33, col 38 of module AuditCoalesce: 508
+  ||line 33, col 23 to line 33, col 38 of module AuditCoalesce: 508
+  |||line 6, col 14 to line 6, col 60 of module AuditCoalesce: 508:1016
+  ||||line 6, col 27 to line 6, col 59 of module AuditCoalesce: 1016
+  |||||line 6, col 30 to line 6, col 39 of module AuditCoalesce: 1016
+  |||||line 6, col 46 to line 6, col 49 of module AuditCoalesce: 822
+  |||||line 6, col 56 to line 6, col 59 of module AuditCoalesce: 194
+  ||||line 6, col 21 to line 6, col 21 of module AuditCoalesce: 508
+  |||line 33, col 30 to line 33, col 37 of module AuditCoalesce: 508
+  line 34, col 5 to line 34, col 38 of module AuditCoalesce: 507
+  |line 34, col 12 to line 34, col 38 of module AuditCoalesce: 508
+  line 35, col 5 to line 35, col 43 of module AuditCoalesce: 507
+  |line 35, col 14 to line 35, col 43 of module AuditCoalesce: 508
+  ||line 35, col 15 to line 35, col 21 of module AuditCoalesce: 508
+  ||line 35, col 30 to line 35, col 42 of module AuditCoalesce: 508
+  ||line 35, col 35 to line 35, col 42 of module AuditCoalesce: 508
+  |||line 35, col 40 to line 35, col 42 of module AuditCoalesce: 508:994
+  ||||line 35, col 41 to line 35, col 41 of module AuditCoalesce: 508
+  line 36, col 5 to line 36, col 35 of module AuditCoalesce: 507
+  line 75, col 70 to line 75, col 70 of module AuditCoalesce: 2205
+  line 75, col 72 to line 75, col 72 of module AuditCoalesce: 2205
+  line 75, col 74 to line 75, col 74 of module AuditCoalesce: 2205
+  line 75, col 76 to line 75, col 76 of module AuditCoalesce: 2029
+  line 75, col 36 to line 75, col 45 of module AuditCoalesce: 777
+  line 75, col 53 to line 75, col 60 of module AuditCoalesce: 777:561
+  |line 75, col 60 to line 75, col 60 of module AuditCoalesce: 777
+<Next line 74, col 1 to line 74, col 4 of module AuditCoalesce (79 25 79 63)>: 42:57
+  line 67, col 5 to line 67, col 20 of module AuditCoalesce: 421
+  |line 67, col 5 to line 67, col 5 of module AuditCoalesce: 373
+  |line 67, col 11 to line 67, col 20 of module AuditCoalesce: 373
+  line 67, col 25 to line 67, col 40 of module AuditCoalesce: 421
+  |line 67, col 25 to line 67, col 25 of module AuditCoalesce: 373
+  |line 67, col 31 to line 67, col 40 of module AuditCoalesce: 373
+  line 67, col 45 to line 67, col 49 of module AuditCoalesce: 421
+  |line 67, col 45 to line 67, col 45 of module AuditCoalesce: 373
+  |line 67, col 49 to line 67, col 49 of module AuditCoalesce: 373
+  line 68, col 5 to line 68, col 21 of module AuditCoalesce: 148
+  |line 68, col 5 to line 68, col 12 of module AuditCoalesce: 100
+  |line 68, col 16 to line 68, col 21 of module AuditCoalesce: 100
+  line 69, col 6 to line 69, col 29 of module AuditCoalesce: 96
+  |line 69, col 6 to line 69, col 10 of module AuditCoalesce: 48
+  line 69, col 35 to line 69, col 44 of module AuditCoalesce: 57
+  |line 69, col 35 to line 69, col 41 of module AuditCoalesce: 48
+  |line 69, col 43 to line 69, col 44 of module AuditCoalesce: 48
+  line 69, col 49 to line 69, col 58 of module AuditCoalesce: 33
+  |line 69, col 49 to line 69, col 55 of module AuditCoalesce: 24
+  |line 69, col 57 to line 69, col 58 of module AuditCoalesce: 24
+  line 70, col 5 to line 71, col 71 of module AuditCoalesce: 57
+  |line 70, col 14 to line 71, col 71 of module AuditCoalesce: 57
+  ||line 70, col 15 to line 70, col 21 of module AuditCoalesce: 57
+  ||line 70, col 30 to line 71, col 70 of module AuditCoalesce: 57
+  ||line 70, col 35 to line 71, col 70 of module AuditCoalesce: 57
+  |||line 70, col 36 to line 70, col 42 of module AuditCoalesce: 57
+  |||line 71, col 19 to line 71, col 70 of module AuditCoalesce: 57:71
+  ||||line 71, col 20 to line 71, col 69 of module AuditCoalesce: 57
+  line 72, col 5 to line 72, col 43 of module AuditCoalesce: 57
+  line 79, col 58 to line 79, col 58 of module AuditCoalesce: 373
+  line 79, col 60 to line 79, col 60 of module AuditCoalesce: 373
+  line 79, col 62 to line 79, col 62 of module AuditCoalesce: 373
+  line 79, col 36 to line 79, col 45 of module AuditCoalesce: 382
+<Safety line 89, col 1 to line 89, col 6 of module AuditCoalesce>
+  line 89, col 11 to line 89, col 45 of module AuditCoalesce: 1386
+  |line 89, col 11 to line 89, col 26 of module AuditCoalesce: 1386
+  ||line 82, col 21 to line 84, col 79 of module AuditCoalesce: 1386
+  |||line 83, col 2 to line 84, col 79 of module AuditCoalesce: 2772
+  ||||line 83, col 5 to line 83, col 27 of module AuditCoalesce: 2772
+  |||||line 83, col 5 to line 83, col 12 of module AuditCoalesce: 2772
+  |||||line 83, col 14 to line 83, col 27 of module AuditCoalesce: 2772
+  ||||||line 10, col 16 to line 10, col 87 of module AuditCoalesce: 2772
+  |||||||line 10, col 22 to line 10, col 87 of module AuditCoalesce: 2772
+  ||||||||line 10, col 23 to line 10, col 36 of module AuditCoalesce: 2998
+  ||||||||line 10, col 46 to line 10, col 86 of module AuditCoalesce: 2772:5770
+  |||||||||line 10, col 59 to line 10, col 85 of module AuditCoalesce: 4880
+  |||||||||line 10, col 53 to line 10, col 55 of module AuditCoalesce: 2772
+  ||||||line 83, col 23 to line 83, col 26 of module AuditCoalesce: 2752
+  ||||line 84, col 5 to line 84, col 79 of module AuditCoalesce: 2771
+  |||||line 84, col 20 to line 84, col 79 of module AuditCoalesce: 4878
+  ||||||line 84, col 20 to line 84, col 49 of module AuditCoalesce: 4878
+  ||||||line 84, col 54 to line 84, col 79 of module AuditCoalesce: 2996
+  |||||||line 5, col 15 to line 5, col 37 of module AuditCoalesce: 2996
+  ||||||||line 5, col 28 to line 5, col 37 of module AuditCoalesce: 5992
+  ||||||||line 5, col 24 to line 5, col 24 of module AuditCoalesce: 2996
+  |||||||line 84, col 60 to line 84, col 63 of module AuditCoalesce: 2996
+  |||||||line 84, col 65 to line 84, col 78 of module AuditCoalesce: 2996
+  |||||line 84, col 14 to line 84, col 16 of module AuditCoalesce: 2771
+  |||line 82, col 30 to line 82, col 30 of module AuditCoalesce: 1386
+  |line 89, col 31 to line 89, col 45 of module AuditCoalesce: 1385
+  ||line 85, col 20 to line 88, col 35 of module AuditCoalesce: 1385
+  |||line 85, col 20 to line 85, col 26 of module AuditCoalesce: 1385
+  |||line 86, col 2 to line 88, col 35 of module AuditCoalesce: 655
+  ||||line 86, col 5 to line 86, col 32 of module AuditCoalesce: 655
+  |||||line 5, col 15 to line 5, col 37 of module AuditCoalesce: 655
+  ||||||line 5, col 28 to line 5, col 37 of module AuditCoalesce: 1310
+  ||||||line 5, col 24 to line 5, col 24 of module AuditCoalesce: 655
+  |||||line 86, col 11 to line 86, col 21 of module AuditCoalesce: 655
+  |||||line 86, col 23 to line 86, col 31 of module AuditCoalesce: 655
+  ||||line 87, col 5 to line 87, col 62 of module AuditCoalesce: 655
+  |||||line 87, col 5 to line 87, col 40 of module AuditCoalesce: 655
+  ||||||line 87, col 5 to line 87, col 23 of module AuditCoalesce: 655
+  |||||||line 10, col 16 to line 10, col 87 of module AuditCoalesce: 655
+  ||||||||line 10, col 22 to line 10, col 87 of module AuditCoalesce: 655
+  |||||||||line 10, col 23 to line 10, col 36 of module AuditCoalesce: 328
+  |||||||||line 10, col 46 to line 10, col 86 of module AuditCoalesce: 655:983
+  ||||||||||line 10, col 59 to line 10, col 85 of module AuditCoalesce: 1094
+  ||||||||||line 10, col 53 to line 10, col 55 of module AuditCoalesce: 655
+  |||||||line 87, col 14 to line 87, col 22 of module AuditCoalesce: 651
+  ||||||line 87, col 30 to line 87, col 40 of module AuditCoalesce: 655
+  |||||line 87, col 44 to line 87, col 62 of module AuditCoalesce: 655
+  ||||||line 10, col 16 to line 10, col 87 of module AuditCoalesce: 655
+  |||||||line 10, col 22 to line 10, col 87 of module AuditCoalesce: 655
+  ||||||||line 10, col 23 to line 10, col 36 of module AuditCoalesce: 340
+  ||||||||line 10, col 46 to line 10, col 86 of module AuditCoalesce: 655:995
+  |||||||||line 10, col 59 to line 10, col 85 of module AuditCoalesce: 1094
+  |||||||||line 10, col 53 to line 10, col 55 of module AuditCoalesce: 655
+  ||||||line 87, col 53 to line 87, col 61 of module AuditCoalesce: 651
+  ||||line 88, col 5 to line 88, col 35 of module AuditCoalesce: 655
+  |||||line 88, col 5 to line 88, col 15 of module AuditCoalesce: 655
+  |||||line 88, col 17 to line 88, col 35 of module AuditCoalesce: 655
+  ||||||line 10, col 16 to line 10, col 87 of module AuditCoalesce: 655
+  |||||||line 10, col 22 to line 10, col 87 of module AuditCoalesce: 655
+  ||||||||line 10, col 23 to line 10, col 36 of module AuditCoalesce: 354
+  ||||||||line 10, col 46 to line 10, col 86 of module AuditCoalesce: 655:1009
+  |||||||||line 10, col 59 to line 10, col 85 of module AuditCoalesce: 1094
+  |||||||||line 10, col 53 to line 10, col 55 of module AuditCoalesce: 655
+  ||||||line 88, col 26 to line 88, col 34 of module AuditCoalesce: 651
+End of statistics.
+2151 states generated, 1386 distinct states found, 1218 states left on queue.
+The depth of the complete state graph search is 5.
+Finished in 01s at (2026-12-03 17:50:05)

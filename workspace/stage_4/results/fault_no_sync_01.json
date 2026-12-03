@@ -1,0 +1,38 @@
+{
+  "command": [
+    "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+    "-Xmx1536m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-fp",
+    "0",
+    "-fpmem",
+    "0.2",
+    "-coverage",
+    "1",
+    "-noGenerateSpecTE",
+    "-config",
+    "FaultNoSync.cfg",
+    "-metadir",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\fault_no_sync_01_states",
+    "-dumpTrace",
+    "json",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\fault_no_sync_01_trace.json",
+    "NotificationProgress.tla"
+  ],
+  "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4",
+  "inputs_sha256": {
+    "NotificationProgress.tla": "662d4418f605087c057ee01440cd7b3eb1d6e302c35d2f4ce119478d7ed562cc",
+    "OptimizationRefinement.tla": "fb578902a2f7a29e25dcc455ccd1fb0b72aacb0a9e4b5fcc1ffe6200dfa71b1f",
+    "FaultNoSync.cfg": "21ea5f6b0dbb65a0419b8c7b13b0b347cc4fd41d1db070de286cde2236804369"
+  },
+  "started_utc": "2026-12-03T08:38:25.794913+00:00",
+  "mode": "exhaustive",
+  "status": "finished",
+  "returncode": 13,
+  "elapsed_seconds": 0.75
+}

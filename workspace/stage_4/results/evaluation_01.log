@@ -1,0 +1,5 @@
+{"seed": 20261204, "cases": 2000, "result": "PASS", "core_roundtrips": 2000, "patch_roundtrips": 2000, "content_roundtrips": 4000, "tree_equivalences": 6000, "malformed_rejected": 5, "continuation_checks": 2001}
+{"n": 10000, "checkpoint_raw_bytes": 1922808, "checkpoint_compact_bytes": 220479, "local_first_use_kernels_before": 1.042477700044401, "local_first_use_kernels_after": 0.4006548000033945, "clear_patch_before": 155388, "clear_patch_after": 66178}
+{"n": 100000, "checkpoint_raw_bytes": 19232817, "checkpoint_compact_bytes": 2210483, "local_first_use_kernels_before": 11.967754399986006, "local_first_use_kernels_after": 4.914420700049959, "clear_patch_before": 1550401, "clear_patch_after": 661178}
+{"n": 200000, "checkpoint_raw_bytes": 38542791, "checkpoint_compact_bytes": 4498232, "local_first_use_kernels_before": 25.118197400006466, "local_first_use_kernels_after": 9.935024200065527, "clear_patch_before": 3100401, "clear_patch_after": 1322289}
+C:\Users\23359\Desktop\CRDT\workspace\stage_4\results\evaluation_01.json

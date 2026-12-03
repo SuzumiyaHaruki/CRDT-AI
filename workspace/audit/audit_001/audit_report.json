@@ -1,42 +1,64 @@
 {
   "decision": "revise",
-  "summary": "Two material performance findings remain: the computational bounds omit nested balanced-map costs, and local history clearing performs avoidable index rebuilding. No functional counterexample was found. Eight independent TLC checks passed and three fault controls were detected; current hashes and raw outcomes were verified for all 61 selected runs.",
+  "summary": "The examined semantics and verification evidence are supported, with no correctness counterexample found. One material performance finding remains: empty-field operations exhaust the patch journal and cause avoidable full-history metadata transfers. A restricted, semantics-preserving coalescing alternative has supporting proof, bounded checks and cost evidence.",
   "scope": [
-    "All four stage input packs and prompts, D-01 through D-10, and the current Stage 4 report, including the authorized Section 20 amendment.",
-    "Causal incorporation, exact targets, automatic acknowledgement, reminder cancellation, replay, payload retention, source retirement, fixed-packet progress, and target collection.",
-    "Independent copied-model TLC runs: Transfer, Retention, TargetGraph, target_ephemeral, EmptyCertificates, core_3rep, core_bulk, core_reminder_reset; three negative controls. Results: workspace/audit/audit_001/tlc_results.json.",
-    "Computation, communication and storage analyses and representative workload comparisons; independent balanced-map operation counts and local-clear refinement/allocation experiments. Detailed arguments: workspace/audit/audit_001/audit_notes.md."
+    {
+      "area": "semantics",
+      "conclusion": "Examined original targets, causal subjects and premises, atomic acknowledgement, reminders, queries, lifecycle completion, content preservation and cleanup. No material semantic defect identified.",
+      "evidence": [
+        "Reviewed all four input packs against stage_1/formal_properties.md, stage_2/algorithm_specification.md and pseudocode.md, and stage_3/correctness_proof.md P1-P12; audit_notes.md records the conclusions.",
+        "Copied core check passed with 164,692 distinct states. The additional AuditLifecycle regression passed through partial content receipt, offline clear, cleanup, return and active synchronization; its LateBody control failed as intended.",
+        "Recovery's retained-state completion does not assert remote freshness; recurring dissemination separately discharges CR-02. Fixed-response retries, origin pins and retained suppression evidence support the stated availability and cleanup premises."
+      ],
+      "unfinished": []
+    },
+    {
+      "area": "verification",
+      "conclusion": "Submitted evidence is reproducible at its stated bounds. Essential abstractions have focused checks and accompanying arguments; no additional material coverage gap identified in the current design.",
+      "evidence": [
+        "workspace/audit/audit_001/audit_probe_results.json validates relevant source/configuration hashes, completion results and raw evidence for all 52 submitted final TLC runs.",
+        "Independent copied runs passed: core 164,692; sessions 27,280; initialization 157,322; patches 205,658; four-chunk transfer 2,142 distinct states. Exact commands and raw logs are in workspace/audit/audit_001/models/results/audit_*.json and .log.",
+        "Copied generated refinement checks passed 2,000 cases; final field-size measurements were reproduced in prototype/results/audit_checks.json and audit_fields.json.",
+        "Audit-only coalescing checks passed at 229,954 and 302,842 distinct states; a nonempty-field-dropping mutation failed Safety and a witness reached coalescing. All 11 audit TLC runs completed with their expected results."
+      ],
+      "unfinished": [
+        "After AUD-001 is addressed, verify the final journal rule, immutable captured plans, budget accounting and affected patch/lifecycle regressions against the revised candidate."
+      ]
+    },
+      {
+      "area": "efficiency",
+      "conclusion": "Reviewed computation, initialization, content placement, lifetime metadata, traffic and equivalent baselines. Existing encoding/bulk/tombstone improvements are supported, but journal eviction caused by routine empty-field effects needs further optimization or an evidence-backed retention decision.",
+      "evidence": [
+        "stage_4/complexity_analysis.md separates payload, metadata, framing and retries, discloses full metadata initialization, and qualifies prototype timing claims. Reproduced field byte counts match the final adaptive codec.",
+        "audit_probes.py exercises reachable shared histories followed by 256 valid OPEN/CLOSE cycles. With 100,000 messages, four origins and a 64 KiB journal, the current planner falls back to 2,210,483 response bytes; restricted coalescing needs 43 bytes with the same requester vector and semantics.",
+        "The same effect occurs with 10,000 messages and with 128 historical origins under a 1 MiB journal. Detailed accounting, the certificate-composition argument, trade-offs and reproduction commands are in workspace/audit/audit_001/audit_notes.md."
+      ],
+      "unfinished": [
+        "Resolve AUD-001 and reassess journal selection and fallback costs on routine and recovery histories, including mixed empty/nonempty effects and remote interleavings."
+      ]
+    }
   ],
   "findings": [
     {
       "id": "AUD-001",
       "kind": "performance",
-      "claim": "The stated worst-case computation bounds omit balanced-map operations performed at every target-tree level and for every queried record.",
+      "claim": "The per-effect journal policy turns frequent operations with no new replicated fields into full-history metadata transfers. The final evaluation conditions its small-patch benefits on journal coverage without evaluating a simple, supported reduction of this dominant fallback cost in the required routine/recovery workloads.",
       "evidence": [
-        "workspace/stage_2/pseudocode.md:9 specifies balanced search trees for Maps. Node (:22), Make (:24), PutImmutableNode (:36) and RecordClosed (:42) access those maps at each Insert/Erase level (:68 and :87). QueryConversation (:308) looks up Messages and Payload for each returned ID.",
-        "workspace/stage_4/complexity_analysis.md:36 and :42 state additive O(lambda + log(V_c+2)) index-mutation costs; :45 states O(lambda + V_c + output bytes) queries. The written implementation instead incurs O(lambda * log(V_c+2)) index work and O(V_c log(M+2)) query dictionary work, before output costs. Its eager clear bound correspondingly becomes O(N + d * lambda * log(V_c+2)).",
-        "From workspace/audit/audit_001, run & 'C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe' '.\\map_cost_probe.py'. With 4,096 visible IDs, one insertion into one target index performs 118 dictionary operations/1,930 key comparisons; querying the records performs 12,288 operations/135,210 comparisons. Results are in map_cost_results.json; these are operation counts, not latency measurements.",
-        "The candidate's AVL supplement uses Python dictionaries, and its cost/query experiments do not measure these balanced-map paths. No constant-time local-handle representation supporting the published bounds is specified."
+        "workspace/stage_2/pseudocode.md:180 stores and charges both full vectors for each patch; OPEN/CLOSE at lines 225/241 produce distinct empty-field patches on already-read history. BUILD_SYNC_REPLY at line 296 requires a retained applicable chain, so send-time aggregation cannot repair an evicted prerequisite.",
+        "workspace/stage_4/complexity_analysis.md:119 compares a supplied no-field patch with a checkpoint, and line 154 prices journal misses. The alternatives at line 194 do not evaluate consecutive empty-certificate coalescing. Sections 10.2, 14.1 and 15.3 require representative workload evaluation and supported reductions or retention trade-offs.",
+        "Reproduce from workspace/audit/audit_001: & 'C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe' -B audit_probes.py. audit_probe_results.json records the reachable-history construction and exact codec results.",
+        "After 512 empty-field effects, the 100,000-message/four-origin/64-KiB case retains at most 276 individual entries and sends a 2,210,483-byte checkpoint. Coalescing retains one certificate, charged 237 bytes before its fixed envelope, and sends a 43-byte patch. The request remains 99 bytes. At 128 origins with a 1-MiB journal, responses are 2,213,581 versus 43 bytes.",
+        "Replacing certified (B,E,empty), (E,F,empty) by (B,F,empty), with exact adjacency and immutable captures, follows the existing P5 certificate-composition argument and preserves all accepted prefixes. audit_notes.md supplies the proof and trade-offs; 2,240 Python continuation checks passed.",
+        "From workspace/audit/audit_001/models, run the absolute Python executable with '-B run_verification.py AuditCoalesceSeeded.tla AuditCoalesceSeeded.cfg reproduce_coalesce_seeded'. The saved audit_coalesce_seeded run passed Safety and Terminates over 302,842 states. The empty-initial-state check also passed; the faulty nonempty coalescing rule was rejected, and a reachability witness confirmed the new action executes."
       ],
-      "impact": "The mandatory ER-01 analysis understates computation for growing short-record histories, individual deletion and large clears. Current cost comparisons and traceability do not establish the advertised worst-case bounds.",
-      "action": "Correct the affected D-03/D-04/D-08 bounds and traceability, or specify and verify a representation that supports them. Reassess the affected workloads; account for node registration, lookup, collection and snapshot ownership, and distinguish expected/amortized guarantees from worst-case guarantees."
-    },
-    {
-      "id": "AUD-002",
-      "kind": "performance",
-      "claim": "Local ClearHistory unnecessarily rebuilds persistent indexes that finish empty; the retained-cost justification overlooks an eager, semantics-preserving bulk reset.",
-      "evidence": [
-        "workspace/stage_2/pseudocode.md:286 captures the entire local visible target, then ApplyTarget (:154) invokes MarkDeleted (:121), individually erasing every target from both persistent indexes and HistoryIndex. Intermediate path copies are unobservable and finish at EMPTY.",
-        "workspace/stage_4/complexity_analysis.md:137 justifies eager clearing against lazy overlays that increase query work. Resetting the source's now-empty indexes after the same eager flag/cleanup traversal requires no lazy overlay, extra query work or remote protocol change.",
-        "From workspace/audit/audit_001, run & 'C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe' '.\\clear_cost_probe.py'. All 70,240 local-state/continuation comparisons agree. A 4,096-message mixed-direction clear allocates 53,058 new target nodes with per-ID erasure versus zero with reset; at 16,384 messages, 253,246 versus zero. Results: clear_cost_results.json.",
-        "workspace/audit/audit_001/audit_notes.md gives the refinement argument: retain the original target/dot/context and pins; apply identical permanent flags, payload cleanup and Covered memos; atomically empty the three local indexes and zero unread. Active, acknowledgements, reminders and other conversations remain unchanged. Remote subset deletion keeps its existing path."
-      ],
-      "impact": "Large local clears incur avoidable O(d log V_c) transient node allocation and associated map/collection work. The alternative reduces local processing to O(N + d * lambda) with the current maps. Sections 15.1 and 16.3 require addressing this major clear-workload cost or justifying its retention against the applicable alternative.",
-      "action": "Adopt the local bulk-reset specialization supported by the refinement and allocation evidence, update the specification/proofs/costs, and rerun affected regressions; alternatively, document a concrete correctness or cost trade-off justifying per-ID rebuilding. Preserve exact target ownership and restrict reset to a complete local clear."
+      "impact": "Reconciliation can serialize, transfer and process metadata proportional to the entire retained history solely because already-read openings/closings exhausted redundant journal records. This affects explicitly required frequent-operation and disconnection workloads. It is an optimization/evaluation obligation, not a correctness violation or a failure against an invented latency threshold.",
+      "action": "Adopt the restricted adjacent-empty-patch coalescing rule or another comparably supported reduction. Preserve original operations, canonical coverage, base guards and immutable captured responses; recheck mixed-field/remote-interleaving cases and established regressions. Evaluate actual journal selection across routine/return histories. Alternatively, provide an evidence-backed retention rationale meeting Sections 14.1 and 15.3, and update the final analysis and traceability."
     }
   ],
   "limitations": [
-    "The audit reran eight positive configurations and three controls, not all 61 selected runs. All selected current hashes and raw outcomes were independently checked; finite TLC results are not an unbounded machine-checked refinement proof.",
-    "The performance probes measure restricted kernels and deterministic operation/allocation counts, not production latency, throughput or RSS. The clear optimization has a written general local-refinement argument and finite continuation checks; integration and affected regression execution remain the designer's responsibility."
+    "TLC checks are finite and use probabilistic fingerprints; the audit examined mathematical arguments but did not mechanically prove their unbounded composition. The added lifecycle test is scripted, not exhaustive.",
+    "The journal experiment measures exact codec bytes and simulates the specified cache/planner policy; it is not a production timing or network benchmark. Journal charges omit the unspecified fixed envelope, favoring current retention. Budgets are experimental choices, not product defaults.",
+    "All 52 submitted final results were checked for evidence integrity; selected configurations were rerun. Production storage durability, actual service/network implementations and end-to-end latency remain outside the supplied executable artifacts.",
+    "Candidate artifacts were not modified. Scripts, model copies, raw results and the detailed reasoning are retained under workspace/audit/audit_001; no resource interruption or unavailable dependency blocked this review."
   ]
 }

@@ -1,0 +1,189 @@
+[
+  {
+    "stage": "stage_4",
+    "label": "aud001_optimization_Vectors_04",
+    "module": "OptimizationRefinement.tla",
+    "config": "OptimizationVectors.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_optimization_Rows_04",
+    "module": "OptimizationRefinement.tla",
+    "config": "OptimizationRows.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_optimization_Bulk_04",
+    "module": "OptimizationRefinement.tla",
+    "config": "OptimizationBulk.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_optimization_Tombstones_04",
+    "module": "OptimizationRefinement.tla",
+    "config": "OptimizationTombstones.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_fault_DropBase_04",
+    "module": "OptimizationRefinement.tla",
+    "config": "FaultDropBase.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_fault_BadPrefix_04",
+    "module": "OptimizationRefinement.tla",
+    "config": "FaultBadPrefix.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_fault_DropUntouched_04",
+    "module": "OptimizationRefinement.tla",
+    "config": "FaultDropUntouched.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_fault_ReviveDead_04",
+    "module": "OptimizationRefinement.tla",
+    "config": "FaultReviveDead.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_notification_01",
+    "module": "NotificationProgress.tla",
+    "config": "NotificationProgress.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_fault_notification_01",
+    "module": "NotificationProgress.tla",
+    "config": "FaultTrustNotice.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_fault_no_sync_01",
+    "module": "NotificationProgress.tla",
+    "config": "FaultNoSync.cfg",
+    "expected_exit": 13,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_JournalCacheSmall_02",
+    "module": "JournalCache.tla",
+    "config": "JournalCacheSmall.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_JournalCache_02",
+    "module": "JournalCache.tla",
+    "config": "JournalCache.cfg",
+    "expected_exit": 0,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_JournalCacheBudgetFault_02",
+    "module": "JournalCache.tla",
+    "config": "JournalCacheBudgetFault.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_JournalCacheCaptureFault_02",
+    "module": "JournalCache.tla",
+    "config": "JournalCacheCaptureFault.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_JournalCacheAdjacencyFault_02",
+    "module": "JournalCache.tla",
+    "config": "JournalCacheAdjacencyFault.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  },
+  {
+    "stage": "stage_4",
+    "label": "aud001_JournalCacheWitness_02",
+    "module": "JournalCache.tla",
+    "config": "JournalCacheWitness.cfg",
+    "expected_exit": 12,
+    "options": [
+      "--workers",
+      "1"
+    ]
+  }
+]

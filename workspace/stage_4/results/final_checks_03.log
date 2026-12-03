@@ -1,0 +1,2 @@
+{"seed": 20261204, "cases": 2000, "result": "PASS", "core_roundtrips": 2000, "patch_roundtrips": 2000, "content_roundtrips": 4000, "tree_equivalences": 6000, "malformed_rejected": 5, "continuation_checks": 2001, "tombstone_algebra_cases": 729}
+C:\Users\23359\Desktop\CRDT\workspace\stage_4\results\final_checks_03.json

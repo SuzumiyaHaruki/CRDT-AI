@@ -1,14 +1,14 @@
 {
   "stage": 2,
-  "summary": "Created candidate_designs.md, algorithm_specification.md, and pseudocode.md. Selected causal deltas with shared immutable target trees, receipt-based log retirement, and safe deleted-payload cleanup. UTF-8 and document checks passed. No known semantic blockers.",
+  "summary": "Completed D-03 and D-04: candidate comparison, selected CRDT design, algorithm specification and pseudocode. Bounded reminder checks passed 217,522 execution prefixes. UTF-8 and document consistency checks passed. No business clarification is required.",
   "blockers": [],
   "unresolved_obligations": [
-    "Independent design review and Stage 3 executable verification of safety, causal delivery, progress, and cleanup.",
-    "Stage 4 quantitative evaluation and optimization, particularly disconnected-replica backlog and deleted-payload retention."
+    "Stage 3: full protocol verification, including atomicity, patch composition, lifecycle, retention and liveness.",
+    "Stage 4: measured performance comparison and optimization against the equivalent-semantics baseline."
   ],
-  "experiment": 4,
+  "experiment": 6,
   "model": "gpt-6-astra",
   "reasoning_effort": "xhigh",
   "run_id": "stage_2_001",
-  "requirements_version": "1.15"
+  "requirements_version": "1.30"
 }

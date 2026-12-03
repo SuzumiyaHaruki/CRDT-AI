@@ -1,0 +1,848 @@
+{
+  "design_sha256": {
+    "../stage_1/requirements_analysis.md": "5bed7ab94c1d59fc563c7069f6ae1e282be55324910e4783fbda3de33fed5754",
+    "../stage_1/formal_properties.md": "957d488b0e37eb8360b3b308773e8cac57e875baad3e68d532181e2fecf85c85",
+    "../stage_2/candidate_designs.md": "89effb11d0d5d421bc0b5b36e1511ab079bdb19d9ca257f94ea88491518161f1",
+    "../stage_2/algorithm_specification.md": "a416a0bae070b9f9a6b2a280fe1092e445c0ffc3f52d76b3e1e4f78520c65c16",
+    "../stage_2/pseudocode.md": "b2cb297bf7650469fc760be96d66f4962fcb50de031ac72074b70b11f811eda5"
+  },
+  "final": [
+    {
+      "label": "core_small_05",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 50.595,
+      "relevant_sha256": {
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e",
+        "ChatHistory.cfg": "d223960fdc0fae14df728c2a87d947b5bce1330c366b18bd3b5d3ea8c563f07d"
+      },
+      "generated": 710981,
+      "distinct": 164692,
+      "queue": 0,
+      "depth": 24
+    },
+    {
+      "label": "core_three_02",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 116.539,
+      "relevant_sha256": {
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e",
+        "ChatHistoryThree.cfg": "8939a982aae16cc714ae329f83ea0b17df56cbbf06ffcc63489161392f883e5a"
+      },
+      "generated": 1392968,
+      "distinct": 147307,
+      "queue": 0,
+      "depth": 12
+    },
+    {
+      "label": "single_replica_01",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 2.286,
+      "relevant_sha256": {
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e",
+        "SingleReplica.cfg": "4fc453cb0b2bdff6180d373864bdf05d8ee68513293fe293b6c300253d371363"
+      },
+      "generated": 20339,
+      "distinct": 11347,
+      "queue": 0,
+      "depth": 6
+    },
+    {
+      "label": "reminder_compression_01",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 206.11,
+      "relevant_sha256": {
+        "ReminderCompression.tla": "e3967794aee586a9963ede0efe28d0e75735418b18cedaa960c0a4a36636f6e3",
+        "ReminderCompression.cfg": "c30eeea34e5425ecb70ea54c04b57536ada9823cbcd6738a1ad2166c342cd844"
+      },
+      "generated": 2521927,
+      "distinct": 394141,
+      "queue": 0,
+      "depth": 14
+    },
+    {
+      "label": "patches_02",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 109.102,
+      "relevant_sha256": {
+        "PatchTransfer.tla": "90423a6cb3c0fa71883e422fe2342b0fcab69c05c106a3d06aaed54e5e3c493d",
+        "PatchTransfer.cfg": "a9bf0edd2d84b838ece1764323f7f9c5e1fccd211435a0024ee6a1ce7362c525"
+      },
+      "generated": 2014019,
+      "distinct": 205658,
+      "queue": 0,
+      "depth": 14
+    },
+    {
+      "label": "sessions_03",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 1.677,
+      "relevant_sha256": {
+        "SessionSafety.tla": "12558867378dd67aa704275044a319b7f46ff877a62d60949b4aee2cb7d15694",
+        "SessionSafety.cfg": "d11ed88abc471f85c58cd3b2d18edb542456dc892edf250fc678c57219394062"
+      },
+      "generated": 326219,
+      "distinct": 27280,
+      "queue": 0,
+      "depth": 21
+    },
+    {
+      "label": "initialization_02",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 101.592,
+      "relevant_sha256": {
+        "Initialization.tla": "ad514c1d289d84340515640a41ddd3c9740a64a39a6dfafb251648edb5643933",
+        "Initialization.cfg": "93cc973f1eb130da7e8a6bc056e8288d0de353b99c3618819f5545328f7d5cff"
+      },
+      "generated": 1843611,
+      "distinct": 157322,
+      "queue": 0,
+      "depth": 22
+    },
+    {
+      "label": "initialization_zero_01",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 52.142,
+      "relevant_sha256": {
+        "Initialization.tla": "ad514c1d289d84340515640a41ddd3c9740a64a39a6dfafb251648edb5643933",
+        "InitializationZero.cfg": "4fef25105f486eacbe9ed1535e90d2b490165a864c975a13db9e9ab641cee2ba"
+      },
+      "generated": 1063299,
+      "distinct": 87506,
+      "queue": 0,
+      "depth": 21
+    },
+    {
+      "label": "transfer_live_02",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 1.421,
+      "relevant_sha256": {
+        "FixedTransfer.tla": "a7f8e147f781138b02a773ecec06fb318e76409777b0edc25dbf218aa70af3b7",
+        "FixedTransfer.cfg": "a0cd1ac65f119310d7d9495a23f4851bfd3317c006ac7781746c5a79766da10d"
+      },
+      "generated": 853,
+      "distinct": 174,
+      "queue": 0,
+      "depth": 14
+    },
+    {
+      "label": "transfer_absent_01",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 0.732,
+      "relevant_sha256": {
+        "FixedTransfer.tla": "a7f8e147f781138b02a773ecec06fb318e76409777b0edc25dbf218aa70af3b7",
+        "AbsentTransfer.cfg": "5b1ce96e607707bab5002661911d2c9b4bd6a60e0381d79085ac2ea7554c92af"
+      },
+      "generated": 139,
+      "distinct": 28,
+      "queue": 0,
+      "depth": 5
+    },
+    {
+      "label": "transfer_four_01",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 1.626,
+      "relevant_sha256": {
+        "FixedTransfer.tla": "a7f8e147f781138b02a773ecec06fb318e76409777b0edc25dbf218aa70af3b7",
+        "FourChunks.cfg": "37722141d96fbf5be974db5d3047e6174cfd446fedbb531a7a1616c7aac79dd8"
+      },
+      "generated": 18901,
+      "distinct": 2142,
+      "queue": 0,
+      "depth": 20
+    },
+    {
+      "label": "core_simulation_02",
+      "status": "PASS",
+      "mode": "simulation",
+      "seconds": 108.353,
+      "relevant_sha256": {
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e",
+        "ChatHistorySimulation.cfg": "a206048580d3215df3ac9d17a676fbec3ae8df4e273cc9bfa31c54b513774bbe"
+      }
+    },
+    {
+      "label": "scenario_1_02",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 0.97,
+      "relevant_sha256": {
+        "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+        "Scenario1.cfg": "eb848830bfbc2b273012fe157250babf5955e6b853d152ecb1349b8acd8e1781",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 20,
+      "distinct": 15,
+      "queue": 0,
+      "depth": 15
+    },
+    {
+      "label": "scenario_2_02",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 0.986,
+      "relevant_sha256": {
+        "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+        "Scenario2.cfg": "47c43e61d8777501ded14046887708fd7e7dae3f764a82a4a64ed8da4cc6fdb4",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 16,
+      "distinct": 12,
+      "queue": 0,
+      "depth": 12
+    },
+    {
+      "label": "scenario_3_02",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 0.98,
+      "relevant_sha256": {
+        "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+        "Scenario3.cfg": "6506047b61e332dd7500cb974cf0e37e2b8af7bc097008b99469617c8a1b69b0",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 15,
+      "distinct": 12,
+      "queue": 0,
+      "depth": 12
+    },
+    {
+      "label": "scenario_4_02",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 1.067,
+      "relevant_sha256": {
+        "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+        "Scenario4.cfg": "2c960635b08b1f662b8063f66fbe6ac434d2002424272291b72a312137b0cce0",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 23,
+      "distinct": 19,
+      "queue": 0,
+      "depth": 19
+    },
+    {
+      "label": "scenario_5_02",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 0.967,
+      "relevant_sha256": {
+        "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+        "Scenario5.cfg": "ff997c3e66e02e0671b32a11ae6c7003e06ef00c85ba9985fa1ca152a26f879f",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 12,
+      "distinct": 10,
+      "queue": 0,
+      "depth": 10
+    },
+    {
+      "label": "scenario_6_02",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 0.922,
+      "relevant_sha256": {
+        "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+        "Scenario6.cfg": "11d285fe08eed61a541ce60455218095896a48ca0822519c647d0f912c0190ab",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 18,
+      "distinct": 15,
+      "queue": 0,
+      "depth": 15
+    },
+    {
+      "label": "scenario_7_02",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 0.932,
+      "relevant_sha256": {
+        "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+        "Scenario7.cfg": "8e070aa608f7a55f9cbe7e0ec661b376a0be1781a4e636e10d7fa8b9082ec899",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 13,
+      "distinct": 13,
+      "queue": 0,
+      "depth": 13
+    },
+    {
+      "label": "scenario_8_02",
+      "status": "PASS",
+      "mode": "exhaustive",
+      "seconds": 0.988,
+      "relevant_sha256": {
+        "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+        "Scenario8.cfg": "e565cd8c440720e6e23773b2015a9bfd5d2bde17f9a123925983bfcd9808d1bc",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 15,
+      "distinct": 12,
+      "queue": 0,
+      "depth": 12
+    },
+    {
+      "label": "witness_scenario_1_02",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 0.949,
+      "relevant_sha256": {
+        "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+        "WitnessScenario1.cfg": "71126a698fb2d493a8e03e0a38f55fc86172e611642ae03186bbb6815e89188b",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 19,
+      "distinct": 15,
+      "queue": 0,
+      "depth": 15
+    },
+    {
+      "label": "witness_scenario_2_02",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 1.001,
+      "relevant_sha256": {
+        "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+        "WitnessScenario2.cfg": "620e38f4fc2f58e31adb5ffc578e715bd61154785f4b22f84654982061f90951",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 15,
+      "distinct": 12,
+      "queue": 0,
+      "depth": 12
+    },
+    {
+      "label": "witness_scenario_3_02",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 1.033,
+      "relevant_sha256": {
+        "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+        "WitnessScenario3.cfg": "5e0408188787d6ed10bec6ff108a6e72b34e3aded97f83969a6978cc86aadab2",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 14,
+      "distinct": 12,
+      "queue": 0,
+      "depth": 12
+    },
+    {
+      "label": "witness_scenario_4_02",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 1.018,
+      "relevant_sha256": {
+        "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+        "WitnessScenario4.cfg": "9f73518bf602a8ce853b5f443db91b87c23f1fb6c96ca3d928325ef5b9de2dab",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 23,
+      "distinct": 19,
+      "queue": 0,
+      "depth": 19
+    },
+    {
+      "label": "witness_scenario_5_02",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 0.944,
+      "relevant_sha256": {
+        "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+        "WitnessScenario5.cfg": "f4ac42374a3369d27f89ff8e7cfcd6c367cceac2685c273c1874e2ffd5de3b46",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 11,
+      "distinct": 10,
+      "queue": 0,
+      "depth": 10
+    },
+    {
+      "label": "witness_scenario_6_02",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 0.95,
+      "relevant_sha256": {
+        "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+        "WitnessScenario6.cfg": "9098a88b5c808daed88c2cb45242f09990f3e4a3976e091180ca467817f36b6f",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 18,
+      "distinct": 15,
+      "queue": 0,
+      "depth": 15
+    },
+    {
+      "label": "witness_scenario_7_02",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 1.005,
+      "relevant_sha256": {
+        "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+        "WitnessScenario7.cfg": "698b760bc4ac598daef283400ed915602a34dabaf3b15877ac8f067feccfd594",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 13,
+      "distinct": 13,
+      "queue": 0,
+      "depth": 13
+    },
+    {
+      "label": "witness_scenario_8_02",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 0.964,
+      "relevant_sha256": {
+        "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+        "WitnessScenario8.cfg": "34f61d135c03d412f67edce2848671f599b322a2a9c7f0645f5588cfb32c980e",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 15,
+      "distinct": 12,
+      "queue": 0,
+      "depth": 12
+    },
+    {
+      "label": "witness_Three_02",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 1.129,
+      "relevant_sha256": {
+        "Witnesses.tla": "ad1513b4ed7cf6f23e6243f00ac8e403ea222a3ca52a89a79b2a7c9693c897cb",
+        "WitnessThree.cfg": "c25bed1ca21b39cf49c56a7d587d77e67e11e9fc36e7ea9589d9a575a16aa3bc",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 443,
+      "distinct": 102,
+      "queue": 90,
+      "depth": 4
+    },
+    {
+      "label": "witness_ExternalAuto_02",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 0.976,
+      "relevant_sha256": {
+        "Witnesses.tla": "ad1513b4ed7cf6f23e6243f00ac8e403ea222a3ca52a89a79b2a7c9693c897cb",
+        "WitnessExternalAuto.cfg": "d3451ca30509daf9f66a260983a334e22514091c4a02790c1e694098411c13f4",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 208,
+      "distinct": 172,
+      "queue": 161,
+      "depth": 3
+    },
+    {
+      "label": "witness_SyncAuto_02",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 1.724,
+      "relevant_sha256": {
+        "Witnesses.tla": "ad1513b4ed7cf6f23e6243f00ac8e403ea222a3ca52a89a79b2a7c9693c897cb",
+        "WitnessSyncAuto.cfg": "367a53cfc5f15828ceea58686e7798de4036ce61998dcb2c8573431a13d8223f",
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e"
+      },
+      "generated": 9973,
+      "distinct": 4799,
+      "queue": 2873,
+      "depth": 6
+    },
+    {
+      "label": "control_NoAuto_final",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 0.963,
+      "relevant_sha256": {
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e",
+        "FaultNoAuto.cfg": "0cf7a8dc682674918f8f901be2b415e03697f89586736a04b9e911d5b6874de3"
+      },
+      "generated": 208,
+      "distinct": 164,
+      "queue": 153,
+      "depth": 3
+    },
+    {
+      "label": "control_Retarget_final",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 1.046,
+      "relevant_sha256": {
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e",
+        "FaultRetarget.cfg": "7fbaba21fe03d367148ecad7d5d04e09c9ba7f0a645106eea8259969360a5a53"
+      },
+      "generated": 773,
+      "distinct": 596,
+      "queue": 562,
+      "depth": 4
+    },
+    {
+      "label": "control_ForgetDeletion_final",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 0.997,
+      "relevant_sha256": {
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e",
+        "FaultForgetDeletion.cfg": "5c245a4b3bd8c5ef456e08a76aceee6b8e8d35a38f1d77c7e45c1465e2c7fd56"
+      },
+      "generated": 486,
+      "distinct": 366,
+      "queue": 333,
+      "depth": 4
+    },
+    {
+      "label": "control_EvictPin_final",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 0.908,
+      "relevant_sha256": {
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e",
+        "FaultEvictPin.cfg": "c64541f2bcebb688b3cad661b95c262338981efcb7c29f0fad7051e3853c9a91"
+      },
+      "generated": 46,
+      "distinct": 37,
+      "queue": 34,
+      "depth": 3
+    },
+    {
+      "label": "control_ClearWins_final",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 1.356,
+      "relevant_sha256": {
+        "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e",
+        "FaultClearWins.cfg": "5a4da5e079c76c43c7b15cb2da393347812232209bb5e9f5d14bcfe993d4f790"
+      },
+      "generated": 3198,
+      "distinct": 2773,
+      "queue": 2569,
+      "depth": 5
+    },
+    {
+      "label": "fault_NoGuard_01",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 0.804,
+      "relevant_sha256": {
+        "PatchTransfer.tla": "90423a6cb3c0fa71883e422fe2342b0fcab69c05c106a3d06aaed54e5e3c493d",
+        "FaultNoGuard.cfg": "c6bf0b4b26f73d914a78cf12018d3e865249fa811b43dc43ea36aee3dc222817"
+      },
+      "generated": 638,
+      "distinct": 377,
+      "queue": 335,
+      "depth": 4
+    },
+    {
+      "label": "fault_Partial_01",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 0.776,
+      "relevant_sha256": {
+        "PatchTransfer.tla": "90423a6cb3c0fa71883e422fe2342b0fcab69c05c106a3d06aaed54e5e3c493d",
+        "FaultPartial.cfg": "7423791789c92066a6699637d346b7dff9aa8632a594657618a4e359c36016be"
+      },
+      "generated": 108,
+      "distinct": 99,
+      "queue": 90,
+      "depth": 3
+    },
+    {
+      "label": "fault_moving_01",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 0.684,
+      "relevant_sha256": {
+        "FixedTransfer.tla": "a7f8e147f781138b02a773ecec06fb318e76409777b0edc25dbf218aa70af3b7",
+        "FaultMoving.cfg": "7899d944f328d27afcf763881bb50a3218d40511923f7a117f281be27d8f5205"
+      },
+      "generated": 104,
+      "distinct": 28,
+      "queue": 9,
+      "depth": 4
+    },
+    {
+      "label": "fault_stale_02",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 0.976,
+      "relevant_sha256": {
+        "SessionSafety.tla": "12558867378dd67aa704275044a319b7f46ff877a62d60949b4aee2cb7d15694",
+        "FaultStale.cfg": "97a2ff5320239d7c619f99c09f3a6d1c351976d18ef89372a62fe4332bb45bb5"
+      },
+      "generated": 30699,
+      "distinct": 4627,
+      "queue": 2152,
+      "depth": 10
+    },
+    {
+      "label": "fault_latebody_02",
+      "status": "EXPECTED_COUNTEREXAMPLE",
+      "mode": "exhaustive",
+      "seconds": 0.838,
+      "relevant_sha256": {
+        "Initialization.tla": "ad514c1d289d84340515640a41ddd3c9740a64a39a6dfafb251648edb5643933",
+        "FaultLateBody.cfg": "e1479c9e79c898d50e78fa92805e81c62c90c59a1dc40da722e9eda7a36f1600"
+      },
+      "generated": 650,
+      "distinct": 338,
+      "queue": 228,
+      "depth": 6
+    }
+  ],
+  "archive": [
+    {
+      "label": "core_simulation_01",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "core_small_01",
+      "status": "finished",
+      "returncode": 150,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "core_small_02",
+      "status": "finished",
+      "returncode": 150,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "core_small_03",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "core_small_04",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "core_three_01",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "fault_ClearWins_01",
+      "status": "finished",
+      "returncode": 12,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "fault_EvictPin_01",
+      "status": "finished",
+      "returncode": 12,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "fault_ForgetDeletion_01",
+      "status": "finished",
+      "returncode": 12,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "fault_latebody_01",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "fault_NoAuto_01",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "fault_NoAuto_02",
+      "status": "finished",
+      "returncode": 12,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "fault_Retarget_01",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "fault_Retarget_02",
+      "status": "finished",
+      "returncode": 12,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "fault_stale_01",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "initialization_01",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "patches_01",
+      "status": "finished",
+      "returncode": 150,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "reminders_01",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "reminders_five_01",
+      "status": "interrupted",
+      "returncode": null,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "scenario_1_01",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "scenario_2_01",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "scenario_3_01",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "scenario_4_01",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "scenario_5_01",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "scenario_6_01",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "scenario_7_01",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "scenario_8_01",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "sessions_01",
+      "status": "finished",
+      "returncode": 150,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "sessions_02",
+      "status": "finished",
+      "returncode": 0,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "transfer_live_01",
+      "status": "finished",
+      "returncode": 75,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "witness_ExternalAuto_01",
+      "status": "finished",
+      "returncode": 12,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "witness_scenario_1_01",
+      "status": "finished",
+      "returncode": 12,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "witness_scenario_2_01",
+      "status": "finished",
+      "returncode": 12,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "witness_scenario_3_01",
+      "status": "finished",
+      "returncode": 12,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "witness_scenario_4_01",
+      "status": "finished",
+      "returncode": 12,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "witness_scenario_5_01",
+      "status": "finished",
+      "returncode": 12,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "witness_scenario_6_01",
+      "status": "finished",
+      "returncode": 12,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "witness_scenario_7_01",
+      "status": "finished",
+      "returncode": 12,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "witness_scenario_8_01",
+      "status": "finished",
+      "returncode": 12,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "witness_SyncAuto_01",
+      "status": "finished",
+      "returncode": 12,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    },
+    {
+      "label": "witness_Three_01",
+      "status": "finished",
+      "returncode": 12,
+      "disposition": "Diagnostic/superseded; see counterexample_analysis.md and verification_report.md"
+    }
+  ]
+}

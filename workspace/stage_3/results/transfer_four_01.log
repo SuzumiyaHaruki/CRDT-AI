@@ -1,0 +1,156 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed 6636682415249102248 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 10748] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_3\FixedTransfer.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1ee37558-5f84-4309-b9fd-88d203bf4829}\AC\Temp\tlc-12274807437970578907\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1ee37558-5f84-4309-b9fd-88d203bf4829}\AC\Temp\tlc-12274807437970578907\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1ee37558-5f84-4309-b9fd-88d203bf4829}\AC\Temp\tlc-12274807437970578907\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1ee37558-5f84-4309-b9fd-88d203bf4829}\AC\Temp\tlc-12274807437970578907\_JsonTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1ee37558-5f84-4309-b9fd-88d203bf4829}\AC\Temp\tlc-12274807437970578907\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1ee37558-5f84-4309-b9fd-88d203bf4829}\AC\Temp\tlc-12274807437970578907\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1ee37558-5f84-4309-b9fd-88d203bf4829}\AC\Temp\tlc-12274807437970578907\Json.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1ee37558-5f84-4309-b9fd-88d203bf4829}\AC\Temp\tlc-12274807437970578907\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module FixedTransfer
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module FixedTransfer
+Starting... (2026-12-03 15:13:43)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-03 15:13:43.
+Progress(20) at 2026-12-03 15:13:43: 18,901 states generated, 2,142 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 2142 total distinct states at (2026-12-03 15:13:43)
+Finished checking temporal properties in 00s at 2026-12-03 15:13:43
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.9E-12
+The coverage statistics at 2026-12-03 15:13:43 (see https://explain.tlapl.us/module-coverage-statistics for how to interpret the following statistics).
+<offered line 5, col 11 to line 5, col 17 of module FixedTransfer>: 16
+<responseValue line 5, col 48 to line 5, col 60 of module FixedTransfer>: 2
+<serverReport line 4, col 41 to line 4, col 52 of module FixedTransfer>: 2
+<source line 5, col 40 to line 5, col 45 of module FixedTransfer>: 2
+<clientReport line 4, col 27 to line 4, col 38 of module FixedTransfer>: 2
+<received line 5, col 20 to line 5, col 27 of module FixedTransfer>: 16
+<applied line 6, col 11 to line 6, col 17 of module FixedTransfer>: 2
+<actual line 4, col 19 to line 4, col 24 of module FixedTransfer>: 2
+<stable line 4, col 11 to line 4, col 16 of module FixedTransfer>: 2
+<retained line 6, col 20 to line 6, col 27 of module FixedTransfer>: 2
+<phase line 4, col 55 to line 4, col 59 of module FixedTransfer>: 3
+<pulse line 6, col 30 to line 6, col 34 of module FixedTransfer>: 2
+<captured line 5, col 30 to line 5, col 37 of module FixedTransfer>: 2
+<Init line 9, col 1 to line 9, col 4 of module FixedTransfer>: 1:1
+  line 9, col 12 to line 9, col 38 of module FixedTransfer: 1
+  line 10, col 12 to line 10, col 65 of module FixedTransfer: 1
+  line 11, col 12 to line 11, col 21 of module FixedTransfer: 1
+  line 11, col 26 to line 11, col 36 of module FixedTransfer: 1:158
+  line 12, col 12 to line 12, col 75 of module FixedTransfer: 1
+<Flap line 13, col 1 to line 13, col 4 of module FixedTransfer>: 1:16
+  line 13, col 12 to line 13, col 18 of module FixedTransfer: 2158
+  |line 13, col 13 to line 13, col 18 of module FixedTransfer: 2142
+  line 13, col 23 to line 13, col 37 of module FixedTransfer: 16
+  line 14, col 12 to line 15, col 77 of module FixedTransfer: 16
+<WrongReport line 16, col 1 to line 16, col 11 of module FixedTransfer>: 6:64
+  line 16, col 19 to line 16, col 25 of module FixedTransfer: 2158
+  |line 16, col 20 to line 16, col 25 of module FixedTransfer: 2142
+  line 17, col 26 to line 17, col 59 of module FixedTransfer: 64
+  line 18, col 5 to line 19, col 40 of module FixedTransfer: 64
+  line 17, col 16 to line 17, col 22 of module FixedTransfer: 16
+<Stabilize line 20, col 1 to line 20, col 9 of module FixedTransfer>: 4:16
+  line 20, col 17 to line 20, col 23 of module FixedTransfer: 2158
+  |line 20, col 18 to line 20, col 23 of module FixedTransfer: 2142
+  line 20, col 28 to line 20, col 39 of module FixedTransfer: 16
+  line 20, col 44 to line 20, col 61 of module FixedTransfer: 16
+  line 21, col 5 to line 22, col 61 of module FixedTransfer: 16
+<Correct line 23, col 1 to line 23, col 7 of module FixedTransfer>: 1:14
+  line 23, col 15 to line 23, col 20 of module FixedTransfer: 10
+  line 23, col 26 to line 23, col 44 of module FixedTransfer: 2132
+  |line 23, col 26 to line 23, col 37 of module FixedTransfer: 2126
+  |line 23, col 39 to line 23, col 44 of module FixedTransfer: 2126
+  line 23, col 49 to line 23, col 67 of module FixedTransfer: 2134
+  |line 23, col 49 to line 23, col 60 of module FixedTransfer: 2126
+  |line 23, col 62 to line 23, col 67 of module FixedTransfer: 2126
+  line 24, col 5 to line 24, col 24 of module FixedTransfer: 14
+  line 24, col 29 to line 24, col 48 of module FixedTransfer: 14
+  line 25, col 5 to line 26, col 40 of module FixedTransfer: 14
+<Start line 27, col 1 to line 27, col 5 of module FixedTransfer>: 4:4
+  line 27, col 13 to line 27, col 60 of module FixedTransfer: 4
+  line 27, col 65 to line 27, col 76 of module FixedTransfer: 2120
+  |line 27, col 65 to line 27, col 69 of module FixedTransfer: 2116
+  line 28, col 5 to line 28, col 21 of module FixedTransfer: 4
+  line 28, col 26 to line 28, col 41 of module FixedTransfer: 4
+  line 28, col 46 to line 28, col 66 of module FixedTransfer: 4
+  line 29, col 5 to line 30, col 40 of module FixedTransfer: 4
+<Offer line 31, col 1 to line 31, col 8 of module FixedTransfer>: 680:8192
+  line 31, col 16 to line 31, col 31 of module FixedTransfer: 16760
+  |line 31, col 16 to line 31, col 20 of module FixedTransfer: 8568
+  line 31, col 36 to line 31, col 47 of module FixedTransfer: 16384
+  |line 31, col 36 to line 31, col 36 of module FixedTransfer: 8192
+  |line 31, col 42 to line 31, col 47 of module FixedTransfer: 8192
+  line 32, col 5 to line 32, col 27 of module FixedTransfer: 8192
+  |line 32, col 14 to line 32, col 27 of module FixedTransfer: 8192
+  ||line 32, col 14 to line 32, col 20 of module FixedTransfer: 8192
+  ||line 32, col 25 to line 32, col 27 of module FixedTransfer: 8192:15360
+  |||line 32, col 26 to line 32, col 26 of module FixedTransfer: 8192
+  line 33, col 5 to line 34, col 61 of module FixedTransfer: 8192
+<Loss line 35, col 1 to line 35, col 7 of module FixedTransfer>: 712:4224
+  line 35, col 15 to line 35, col 27 of module FixedTransfer: 12792
+  |line 35, col 15 to line 35, col 15 of module FixedTransfer: 8568
+  |line 35, col 21 to line 35, col 27 of module FixedTransfer: 8568
+  line 35, col 32 to line 35, col 51 of module FixedTransfer: 4224
+  line 36, col 5 to line 37, col 61 of module FixedTransfer: 4224
+<Deliver line 38, col 1 to line 38, col 10 of module FixedTransfer>: 680:4096
+  line 38, col 18 to line 38, col 33 of module FixedTransfer: 12664
+  |line 38, col 18 to line 38, col 22 of module FixedTransfer: 8568
+  line 38, col 38 to line 38, col 43 of module FixedTransfer: 4096
+  line 38, col 48 to line 38, col 60 of module FixedTransfer: 12288
+  |line 38, col 48 to line 38, col 48 of module FixedTransfer: 8192
+  |line 38, col 54 to line 38, col 60 of module FixedTransfer: 8192
+  line 39, col 5 to line 39, col 29 of module FixedTransfer: 4096
+  |line 39, col 15 to line 39, col 29 of module FixedTransfer: 4096
+  ||line 39, col 15 to line 39, col 22 of module FixedTransfer: 4096
+  ||line 39, col 27 to line 39, col 29 of module FixedTransfer: 4096:8704
+  |||line 39, col 28 to line 39, col 28 of module FixedTransfer: 4096
+  line 40, col 5 to line 41, col 61 of module FixedTransfer: 4096
+<Publish line 42, col 1 to line 42, col 7 of module FixedTransfer>: 32:128
+  line 42, col 15 to line 42, col 30 of module FixedTransfer: 2270
+  |line 42, col 15 to line 42, col 19 of module FixedTransfer: 2142
+  line 42, col 35 to line 42, col 49 of module FixedTransfer: 2176
+  |line 42, col 35 to line 42, col 42 of module FixedTransfer: 2048
+  |line 42, col 44 to line 42, col 49 of module FixedTransfer: 2048
+  line 43, col 5 to line 43, col 17 of module FixedTransfer: 128
+  line 43, col 22 to line 43, col 34 of module FixedTransfer: 128
+  line 43, col 39 to line 43, col 53 of module FixedTransfer: 128
+  line 44, col 5 to line 45, col 53 of module FixedTransfer: 128
+<Reclaim line 46, col 1 to line 46, col 7 of module FixedTransfer>: 2:4
+  line 46, col 15 to line 46, col 20 of module FixedTransfer: 4
+  line 46, col 25 to line 46, col 37 of module FixedTransfer: 2130
+  |line 46, col 26 to line 46, col 37 of module FixedTransfer: 2126
+  line 46, col 42 to line 46, col 49 of module FixedTransfer: 4
+  line 47, col 5 to line 47, col 19 of module FixedTransfer: 4
+  line 48, col 5 to line 49, col 61 of module FixedTransfer: 4
+<Noise line 50, col 1 to line 50, col 5 of module FixedTransfer>: 19:2142
+  line 50, col 10 to line 51, col 99 of module FixedTransfer: 2142
+  line 52, col 5 to line 53, col 43 of module FixedTransfer: 2142
+<Safety line 59, col 1 to line 59, col 6 of module FixedTransfer>
+  line 59, col 11 to line 61, col 41 of module FixedTransfer: 2142
+  |line 59, col 14 to line 59, col 38 of module FixedTransfer: 2142
+  |line 60, col 15 to line 60, col 56 of module FixedTransfer: 2142
+  ||line 60, col 15 to line 60, col 30 of module FixedTransfer: 2142
+  ||line 60, col 35 to line 60, col 56 of module FixedTransfer: 2048
+  |line 61, col 15 to line 61, col 40 of module FixedTransfer: 2142
+  ||line 61, col 15 to line 61, col 21 of module FixedTransfer: 2142
+  ||line 61, col 26 to line 61, col 40 of module FixedTransfer: 64
+End of statistics.
+18901 states generated, 2142 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 20.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 2).
+Finished in 01s at (2026-12-03 15:13:43)

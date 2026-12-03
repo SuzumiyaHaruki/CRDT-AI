@@ -1,0 +1,50 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed 5215029392452311049 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 16136] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_4\OptimizationRefinement.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{327b551f-a427-47d7-9b21-fea96392cb66}\AC\Temp\tlc-12523732990422737000\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{327b551f-a427-47d7-9b21-fea96392cb66}\AC\Temp\tlc-12523732990422737000\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{327b551f-a427-47d7-9b21-fea96392cb66}\AC\Temp\tlc-12523732990422737000\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{327b551f-a427-47d7-9b21-fea96392cb66}\AC\Temp\tlc-12523732990422737000\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{327b551f-a427-47d7-9b21-fea96392cb66}\AC\Temp\tlc-12523732990422737000\_JsonTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{327b551f-a427-47d7-9b21-fea96392cb66}\AC\Temp\tlc-12523732990422737000\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{327b551f-a427-47d7-9b21-fea96392cb66}\AC\Temp\tlc-12523732990422737000\Json.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{327b551f-a427-47d7-9b21-fea96392cb66}\AC\Temp\tlc-12523732990422737000\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module OptimizationRefinement
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module OptimizationRefinement
+Starting... (2026-12-03 16:34:30)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Computed 512 initial states...
+Computed 1024 initial states...
+Error: Invariant Safety is violated by the initial state:
+/\ flags = [a |-> 0, b |-> 0, aa |-> 0, ab |-> 0]
+/\ old = <<4, 4, 4>>
+/\ source = <<0, 0>>
+/\ base = <<0, 0>>
+/\ chosen = {"a", "aa"}
+/\ entryA = 0
+/\ entryB = 0
+/\ entryC = 0
+/\ edits = <<4, 4, 4>>
+/\ ending = <<0, 0>>
+
+"CounterExample written: C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\fault_BadPrefix_04_trace.json"
+Finished in 00s at (2026-12-03 16:34:31)

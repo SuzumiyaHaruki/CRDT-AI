@@ -1,0 +1,41 @@
+{
+  "command": [
+    "C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\evaluate.py",
+    "--label",
+    "final_checks_03",
+    "--checks",
+    "--cases",
+    "2000"
+  ],
+  "started_utc": "2026-12-03T08:43:30.636982+00:00",
+  "environment": {
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 204 Stepping 3, GenuineIntel",
+    "logical_cpus": 8,
+    "gc_enabled": true
+  },
+  "inputs_sha256": {
+    "evaluate.py": "1b65c19527c486a5101a6b2994a0834d1f3a7a8ef4199636686a7201de2046c2",
+    "initialization_benchmark.py": "1bffff55ddf7d498eae527bf764f39938163eabf5c2eb360d87bb3811db0c4f2",
+    "optimization_checks.py": "fdeee49edb4d2753e45cedc834bbb3a19166454f22d38740c6dc68819da74dfb",
+    "optimization_kernels.py": "f26b27caf3e810359b5a52ddd2d2e206339f253afa785b3823a0206cc30379c6"
+  },
+  "status": "finished",
+  "checks": {
+    "seed": 20261204,
+    "cases": 2000,
+    "result": "PASS",
+    "core_roundtrips": 2000,
+    "patch_roundtrips": 2000,
+    "content_roundtrips": 4000,
+    "tree_equivalences": 6000,
+    "malformed_rejected": 5,
+    "continuation_checks": 2001,
+    "tombstone_algebra_cases": 729
+  },
+  "result": "PASS",
+  "finished_utc": "2026-12-03T08:43:44.420116+00:00"
+}

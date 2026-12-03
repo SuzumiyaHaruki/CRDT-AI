@@ -1,0 +1,563 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed -8355292327262787919 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 12896] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_3\Initialization.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1ee37558-5f84-4309-b9fd-88d203bf4829}\AC\Temp\tlc-8173260129180267300\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1ee37558-5f84-4309-b9fd-88d203bf4829}\AC\Temp\tlc-8173260129180267300\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1ee37558-5f84-4309-b9fd-88d203bf4829}\AC\Temp\tlc-8173260129180267300\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1ee37558-5f84-4309-b9fd-88d203bf4829}\AC\Temp\tlc-8173260129180267300\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1ee37558-5f84-4309-b9fd-88d203bf4829}\AC\Temp\tlc-8173260129180267300\_JsonTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1ee37558-5f84-4309-b9fd-88d203bf4829}\AC\Temp\tlc-8173260129180267300\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1ee37558-5f84-4309-b9fd-88d203bf4829}\AC\Temp\tlc-8173260129180267300\Json.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{1ee37558-5f84-4309-b9fd-88d203bf4829}\AC\Temp\tlc-8173260129180267300\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module Initialization
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module Initialization
+Starting... (2026-12-03 15:11:04)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-03 15:11:05.
+Error: Invariant Safety is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ phase = "new"
+/\ cut = {}
+/\ boundary = 0
+/\ cd = {}
+/\ ck = {4}
+/\ initDownloaded = {}
+/\ reply = {}
+/\ selected = {}
+/\ good = TRUE
+/\ pagePending = {}
+/\ sd = {}
+/\ sk = {1, 2, 3}
+/\ initPending = {}
+/\ replyInitial = FALSE
+/\ pulse = FALSE
+/\ pageSlots = {}
+/\ cache = {4}
+
+State 2: <Capture line 28, col 2 to line 32, col 105 of module Initialization>
+/\ phase = "loading"
+/\ cut = {1, 2, 3}
+/\ boundary = 0
+/\ cd = {}
+/\ ck = {1, 2, 3, 4}
+/\ initDownloaded = {}
+/\ reply = {}
+/\ selected = {2, 3}
+/\ good = TRUE
+/\ pagePending = {}
+/\ sd = {}
+/\ sk = {1, 2, 3}
+/\ initPending = {2, 3}
+/\ replyInitial = FALSE
+/\ pulse = FALSE
+/\ pageSlots = {}
+/\ cache = {4}
+
+State 3: <Respond line 46, col 2 to line 50, col 59 of module Initialization>
+/\ phase = "loading"
+/\ cut = {1, 2, 3}
+/\ boundary = 0
+/\ cd = {}
+/\ ck = {1, 2, 3, 4}
+/\ initDownloaded = {}
+/\ reply = {2, 3}
+/\ selected = {2, 3}
+/\ good = TRUE
+/\ pagePending = {}
+/\ sd = {}
+/\ sk = {1, 2, 3}
+/\ initPending = {2, 3}
+/\ replyInitial = TRUE
+/\ pulse = FALSE
+/\ pageSlots = {}
+/\ cache = {4}
+
+State 4: <Delete(2) line 42, col 2 to line 44, col 78 of module Initialization>
+/\ phase = "loading"
+/\ cut = {1, 2, 3}
+/\ boundary = 0
+/\ cd = {}
+/\ ck = {1, 2, 3, 4}
+/\ initDownloaded = {}
+/\ reply = {2, 3}
+/\ selected = {2, 3}
+/\ good = TRUE
+/\ pagePending = {}
+/\ sd = {2}
+/\ sk = {1, 2, 3}
+/\ initPending = {2, 3}
+/\ replyInitial = TRUE
+/\ pulse = FALSE
+/\ pageSlots = {}
+/\ cache = {4}
+
+State 5: <Sync line 34, col 2 to line 36, col 78 of module Initialization>
+/\ phase = "loading"
+/\ cut = {1, 2, 3}
+/\ boundary = 0
+/\ cd = {2}
+/\ ck = {1, 2, 3, 4}
+/\ initDownloaded = {}
+/\ reply = {2, 3}
+/\ selected = {2, 3}
+/\ good = TRUE
+/\ pagePending = {}
+/\ sd = {2}
+/\ sk = {1, 2, 3}
+/\ initPending = {2, 3}
+/\ replyInitial = TRUE
+/\ pulse = FALSE
+/\ pageSlots = {}
+/\ cache = {4}
+
+State 6: <Resolve line 55, col 2 to line 62, col 86 of module Initialization>
+/\ phase = "loading"
+/\ cut = {1, 2, 3}
+/\ boundary = 0
+/\ cd = {2}
+/\ ck = {1, 2, 3, 4}
+/\ initDownloaded = {2, 3}
+/\ reply = {}
+/\ selected = {2, 3}
+/\ good = FALSE
+/\ pagePending = {}
+/\ sd = {2}
+/\ sk = {1, 2, 3}
+/\ initPending = {}
+/\ replyInitial = TRUE
+/\ pulse = FALSE
+/\ pageSlots = {}
+/\ cache = {2, 3, 4}
+
+"CounterExample written: C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\fault_latebody_02_trace.json"
+The coverage statistics at 2026-12-03 15:11:05 (see https://explain.tlapl.us/module-coverage-statistics for how to interpret the following statistics).
+<phase line 18, col 34 to line 18, col 38 of module Initialization>: 3
+<cut line 18, col 41 to line 18, col 43 of module Initialization>: 15
+<boundary line 19, col 35 to line 19, col 42 of module Initialization>: 5
+<cd line 18, col 23 to line 18, col 24 of module Initialization>: 12
+<ck line 18, col 19 to line 18, col 20 of module Initialization>: 2
+<initDownloaded line 18, col 69 to line 18, col 82 of module Initialization>: 4
+<reply line 19, col 45 to line 19, col 49 of module Initialization>: 4
+<selected line 18, col 46 to line 18, col 53 of module Initialization>: 7
+<good line 19, col 66 to line 19, col 69 of module Initialization>: 1
+<pagePending line 19, col 11 to line 19, col 21 of module Initialization>: 2
+<sd line 18, col 15 to line 18, col 16 of module Initialization>: 15
+<sk line 18, col 11 to line 18, col 12 of module Initialization>: 2
+<initPending line 18, col 56 to line 18, col 66 of module Initialization>: 4
+<replyInitial line 19, col 52 to line 19, col 63 of module Initialization>: 2
+<pulse line 19, col 72 to line 19, col 76 of module Initialization>: 2
+<pageSlots line 19, col 24 to line 19, col 32 of module Initialization>: 5
+<cache line 18, col 27 to line 18, col 31 of module Initialization>: 4
+<Init line 22, col 1 to line 22, col 4 of module Initialization>: 3:3
+  line 23, col 5 to line 23, col 14 of module Initialization: 3:8539
+  line 23, col 19 to line 23, col 23 of module Initialization: 3:36
+  line 23, col 28 to line 23, col 33 of module Initialization: 3
+  line 23, col 38 to line 23, col 42 of module Initialization: 3
+  line 23, col 47 to line 23, col 55 of module Initialization: 3
+  line 24, col 5 to line 24, col 25 of module Initialization: 3:168
+  line 24, col 30 to line 24, col 40 of module Initialization: 3:84
+  line 24, col 45 to line 24, col 58 of module Initialization: 3
+  line 24, col 63 to line 24, col 79 of module Initialization: 3:278
+  line 25, col 5 to line 25, col 18 of module Initialization: 3:250
+  line 25, col 23 to line 25, col 34 of module Initialization: 3
+  line 26, col 5 to line 26, col 12 of module Initialization: 3:4
+  line 26, col 17 to line 26, col 34 of module Initialization: 3
+  line 26, col 39 to line 26, col 47 of module Initialization: 3
+  line 26, col 52 to line 26, col 62 of module Initialization: 3
+<Capture line 27, col 1 to line 27, col 7 of module Initialization>: 30:33
+  line 28, col 5 to line 28, col 15 of module Initialization: 152
+  |line 28, col 5 to line 28, col 9 of module Initialization: 119
+  line 29, col 5 to line 29, col 48 of module Initialization: 33
+  line 30, col 5 to line 30, col 27 of module Initialization: 33
+  |line 30, col 15 to line 30, col 27 of module Initialization: 33
+  ||line 16, col 14 to line 16, col 42 of module Initialization: 33
+  |||line 13, col 16 to line 15, col 93 of module Initialization: 165
+  ||||line 13, col 19 to line 13, col 26 of module Initialization: 165
+  ||||line 13, col 33 to line 13, col 33 of module Initialization: 33
+  ||||line 14, col 2 to line 15, col 93 of module Initialization: 132
+  |||||line 14, col 5 to line 14, col 13 of module Initialization: 132
+  |||||line 14, col 20 to line 14, col 36 of module Initialization: 58
+  ||||||line 14, col 25 to line 14, col 31 of module Initialization: 58
+  ||||||line 14, col 33 to line 14, col 33 of module Initialization: 11
+  ||||||line 14, col 35 to line 14, col 35 of module Initialization: 58
+  |||||line 15, col 2 to line 15, col 93 of module Initialization: 74
+  ||||||line 15, col 5 to line 15, col 20 of module Initialization: 74
+  ||||||line 15, col 27 to line 15, col 70 of module Initialization: 49
+  |||||||line 15, col 32 to line 15, col 38 of module Initialization: 49
+  |||||||line 15, col 40 to line 15, col 54 of module Initialization: 34
+  |||||||line 15, col 56 to line 15, col 69 of module Initialization: 49
+  ||||||||line 15, col 56 to line 15, col 56 of module Initialization: 49
+  ||||||||line 15, col 61 to line 15, col 69 of module Initialization: 49:313
+  |||||||||line 15, col 62 to line 15, col 68 of module Initialization: 49
+  ||||||line 15, col 77 to line 15, col 93 of module Initialization: 25
+  |||||||line 15, col 82 to line 15, col 88 of module Initialization: 25
+  |||||||line 15, col 90 to line 15, col 90 of module Initialization: 8
+  |||||||line 15, col 92 to line 15, col 92 of module Initialization: 25
+  |||line 16, col 19 to line 16, col 31 of module Initialization: 33
+  ||||line 12, col 18 to line 12, col 92 of module Initialization: 33:132
+  |||||line 12, col 51 to line 12, col 91 of module Initialization: 132
+  ||||||line 10, col 15 to line 11, col 77 of module Initialization: 132
+  |||||||line 10, col 18 to line 10, col 50 of module Initialization: 132
+  ||||||||line 10, col 18 to line 10, col 48 of module Initialization: 132
+  |||||||||line 10, col 30 to line 10, col 47 of module Initialization: 132
+  ||||||||||line 10, col 38 to line 10, col 46 of module Initialization: 296
+  ||||||||||line 10, col 36 to line 10, col 36 of module Initialization: 132
+  ||||||||line 10, col 50 to line 10, col 50 of module Initialization: 132
+  |||||||line 11, col 7 to line 11, col 77 of module Initialization: 74
+  ||||||||line 11, col 23 to line 11, col 77 of module Initialization: 134
+  |||||||||line 11, col 23 to line 11, col 31 of module Initialization: 134
+  |||||||||line 11, col 36 to line 11, col 77 of module Initialization: 94
+  ||||||||||line 11, col 36 to line 11, col 73 of module Initialization: 94
+  |||||||||||line 11, col 48 to line 11, col 72 of module Initialization: 94
+  ||||||||||||line 11, col 56 to line 11, col 71 of module Initialization: 254
+  |||||||||||||line 11, col 56 to line 11, col 64 of module Initialization: 254
+  |||||||||||||line 11, col 69 to line 11, col 71 of module Initialization: 154
+  ||||||||||||line 11, col 54 to line 11, col 54 of module Initialization: 94
+  ||||||||||line 11, col 75 to line 11, col 77 of module Initialization: 94
+  ||||||||line 11, col 19 to line 11, col 19 of module Initialization: 74
+  ||||||line 12, col 55 to line 12, col 55 of module Initialization: 132
+  ||||||line 12, col 57 to line 12, col 78 of module Initialization: 128
+  ||||||line 12, col 80 to line 12, col 90 of module Initialization: 132
+  |||||line 12, col 24 to line 12, col 45 of module Initialization: 33
+  ||||line 16, col 30 to line 16, col 30 of module Initialization: 33
+  |||line 16, col 33 to line 16, col 38 of module Initialization: 32
+  |||line 16, col 40 to line 16, col 41 of module Initialization: 33:14
+  ||line 30, col 22 to line 30, col 26 of module Initialization: 33
+  line 30, col 32 to line 30, col 63 of module Initialization: 33
+  |line 30, col 45 to line 30, col 63 of module Initialization: 33
+  ||line 30, col 45 to line 30, col 57 of module Initialization: 33
+  |||line 16, col 14 to line 16, col 42 of module Initialization: 33
+  ||||line 13, col 16 to line 15, col 93 of module Initialization: 165
+  |||||line 13, col 19 to line 13, col 26 of module Initialization: 165
+  |||||line 13, col 33 to line 13, col 33 of module Initialization: 33
+  |||||line 14, col 2 to line 15, col 93 of module Initialization: 132
+  ||||||line 14, col 5 to line 14, col 13 of module Initialization: 132
+  ||||||line 14, col 20 to line 14, col 36 of module Initialization: 58
+  |||||||line 14, col 25 to line 14, col 31 of module Initialization: 58
+  |||||||line 14, col 33 to line 14, col 33 of module Initialization: 11
+  |||||||line 14, col 35 to line 14, col 35 of module Initialization: 58
+  ||||||line 15, col 2 to line 15, col 93 of module Initialization: 74
+  |||||||line 15, col 5 to line 15, col 20 of module Initialization: 74
+  |||||||line 15, col 27 to line 15, col 70 of module Initialization: 49
+  ||||||||line 15, col 32 to line 15, col 38 of module Initialization: 49
+  ||||||||line 15, col 40 to line 15, col 54 of module Initialization: 34
+  ||||||||line 15, col 56 to line 15, col 69 of module Initialization: 49
+  |||||||||line 15, col 56 to line 15, col 56 of module Initialization: 49
+  |||||||||line 15, col 61 to line 15, col 69 of module Initialization: 49:38
+  ||||||||||line 15, col 62 to line 15, col 68 of module Initialization: 49
+  |||||||line 15, col 77 to line 15, col 93 of module Initialization: 25
+  ||||||||line 15, col 82 to line 15, col 88 of module Initialization: 25
+  ||||||||line 15, col 90 to line 15, col 90 of module Initialization: 8
+  ||||||||line 15, col 92 to line 15, col 92 of module Initialization: 25
+  ||||line 16, col 19 to line 16, col 31 of module Initialization: 33
+  |||||line 12, col 18 to line 12, col 92 of module Initialization: 33:132
+  ||||||line 12, col 51 to line 12, col 91 of module Initialization: 132
+  |||||||line 10, col 15 to line 11, col 77 of module Initialization: 132
+  ||||||||line 10, col 18 to line 10, col 50 of module Initialization: 132
+  |||||||||line 10, col 18 to line 10, col 48 of module Initialization: 132
+  ||||||||||line 10, col 30 to line 10, col 47 of module Initialization: 132
+  |||||||||||line 10, col 38 to line 10, col 46 of module Initialization: 296
+  |||||||||||line 10, col 36 to line 10, col 36 of module Initialization: 132
+  |||||||||line 10, col 50 to line 10, col 50 of module Initialization: 132
+  ||||||||line 11, col 7 to line 11, col 77 of module Initialization: 74
+  |||||||||line 11, col 23 to line 11, col 77 of module Initialization: 134
+  ||||||||||line 11, col 23 to line 11, col 31 of module Initialization: 134
+  ||||||||||line 11, col 36 to line 11, col 77 of module Initialization: 94
+  |||||||||||line 11, col 36 to line 11, col 73 of module Initialization: 94
+  ||||||||||||line 11, col 48 to line 11, col 72 of module Initialization: 94
+  |||||||||||||line 11, col 56 to line 11, col 71 of module Initialization: 254
+  ||||||||||||||line 11, col 56 to line 11, col 64 of module Initialization: 254
+  ||||||||||||||line 11, col 69 to line 11, col 71 of module Initialization: 154
+  |||||||||||||line 11, col 54 to line 11, col 54 of module Initialization: 94
+  |||||||||||line 11, col 75 to line 11, col 77 of module Initialization: 94
+  |||||||||line 11, col 19 to line 11, col 19 of module Initialization: 74
+  |||||||line 12, col 55 to line 12, col 55 of module Initialization: 132
+  |||||||line 12, col 57 to line 12, col 78 of module Initialization: 128
+  |||||||line 12, col 80 to line 12, col 90 of module Initialization: 132
+  ||||||line 12, col 24 to line 12, col 45 of module Initialization: 33
+  |||||line 16, col 30 to line 16, col 30 of module Initialization: 33
+  ||||line 16, col 33 to line 16, col 38 of module Initialization: 32
+  ||||line 16, col 40 to line 16, col 41 of module Initialization: 33
+  |||line 30, col 52 to line 30, col 56 of module Initialization: 33
+  ||line 30, col 59 to line 30, col 63 of module Initialization: 33
+  line 31, col 5 to line 31, col 20 of module Initialization: 33
+  line 32, col 5 to line 32, col 105 of module Initialization: 33
+<Sync line 33, col 1 to line 33, col 4 of module Initialization>: 30:86
+  line 34, col 5 to line 34, col 15 of module Initialization: 203
+  |line 34, col 5 to line 34, col 9 of module Initialization: 117
+  line 34, col 20 to line 34, col 32 of module Initialization: 86
+  line 34, col 37 to line 34, col 49 of module Initialization: 86
+  line 35, col 5 to line 36, col 78 of module Initialization: 86
+<Admit line 37, col 1 to line 37, col 8 of module Initialization>: 68:68
+  line 38, col 5 to line 38, col 13 of module Initialization: 504
+  |line 38, col 5 to line 38, col 5 of module Initialization: 436
+  |line 38, col 10 to line 38, col 13 of module Initialization: 436
+  line 38, col 18 to line 38, col 30 of module Initialization: 68
+  |line 38, col 22 to line 38, col 30 of module Initialization: 68
+  ||line 38, col 22 to line 38, col 23 of module Initialization: 68
+  ||line 38, col 28 to line 38, col 30 of module Initialization: 68:136
+  |||line 38, col 29 to line 38, col 29 of module Initialization: 68
+  line 39, col 5 to line 40, col 78 of module Initialization: 68
+<Delete line 41, col 1 to line 41, col 9 of module Initialization>: 140:253
+  line 42, col 5 to line 42, col 14 of module Initialization: 689
+  |line 42, col 5 to line 42, col 5 of module Initialization: 436
+  |line 42, col 10 to line 42, col 14 of module Initialization: 436
+  line 42, col 19 to line 42, col 31 of module Initialization: 253
+  |line 42, col 23 to line 42, col 31 of module Initialization: 253
+  ||line 42, col 23 to line 42, col 24 of module Initialization: 253
+  ||line 42, col 29 to line 42, col 31 of module Initialization: 253:434
+  |||line 42, col 30 to line 42, col 30 of module Initialization: 253
+  line 43, col 5 to line 44, col 78 of module Initialization: 253
+<Respond line 45, col 1 to line 45, col 7 of module Initialization>: 31:59
+  line 46, col 5 to line 46, col 15 of module Initialization: 174
+  |line 46, col 5 to line 46, col 9 of module Initialization: 115
+  line 46, col 20 to line 46, col 27 of module Initialization: 143
+  |line 46, col 20 to line 46, col 24 of module Initialization: 84
+  |line 46, col 26 to line 46, col 27 of module Initialization: 84
+  line 47, col 5 to line 47, col 51 of module Initialization: 59
+  line 48, col 5 to line 48, col 35 of module Initialization: 59
+  line 49, col 5 to line 50, col 59 of module Initialization: 59
+<Resolve line 51, col 1 to line 51, col 7 of module Initialization (55 2 62 86)>: 10:29
+  line 55, col 5 to line 55, col 15 of module Initialization: 139
+  |line 55, col 5 to line 55, col 9 of module Initialization: 113
+  line 55, col 21 to line 55, col 41 of module Initialization: 106
+  |line 55, col 22 to line 55, col 37 of module Initialization: 82
+  |line 55, col 40 to line 55, col 41 of module Initialization: 82
+  line 55, col 46 to line 55, col 63 of module Initialization: 85
+  |line 55, col 47 to line 55, col 59 of module Initialization: 81
+  |line 55, col 62 to line 55, col 63 of module Initialization: 81
+  line 56, col 5 to line 56, col 29 of module Initialization: 28
+  |line 56, col 12 to line 56, col 29 of module Initialization: 29
+  line 57, col 5 to line 57, col 43 of module Initialization: 28
+  |line 57, col 18 to line 57, col 43 of module Initialization: 29
+  line 58, col 5 to line 58, col 43 of module Initialization: 28
+  |line 58, col 18 to line 58, col 43 of module Initialization: 29
+  line 59, col 5 to line 59, col 87 of module Initialization: 28
+  |line 59, col 21 to line 59, col 87 of module Initialization: 29
+  ||line 59, col 21 to line 59, col 34 of module Initialization: 29
+  ||line 59, col 40 to line 59, col 86 of module Initialization: 29
+  |||line 59, col 43 to line 59, col 54 of module Initialization: 29
+  |||line 59, col 61 to line 59, col 78 of module Initialization: 27
+  |||line 59, col 85 to line 59, col 86 of module Initialization: 2:2
+  line 60, col 5 to line 60, col 13 of module Initialization: 28
+  |line 60, col 12 to line 60, col 13 of module Initialization: 29
+  line 61, col 5 to line 61, col 44 of module Initialization: 28
+  |line 61, col 12 to line 61, col 43 of module Initialization: 29
+  line 62, col 5 to line 62, col 86 of module Initialization: 28
+<FinishInit line 63, col 1 to line 63, col 10 of module Initialization>: 2:9
+  line 64, col 5 to line 64, col 19 of module Initialization: 119
+  |line 64, col 5 to line 64, col 9 of module Initialization: 110
+  line 64, col 24 to line 64, col 37 of module Initialization: 87
+  |line 64, col 24 to line 64, col 34 of module Initialization: 78
+  |line 64, col 36 to line 64, col 37 of module Initialization: 78
+  line 64, col 42 to line 64, col 55 of module Initialization: 9
+  line 65, col 5 to line 66, col 78 of module Initialization: 9
+<Page line 67, col 1 to line 67, col 9 of module Initialization (70 2 74 57)>: 9:10
+  line 70, col 5 to line 70, col 17 of module Initialization: 1090
+  |line 70, col 5 to line 70, col 9 of module Initialization: 1080
+  line 70, col 22 to line 70, col 35 of module Initialization: 20
+  |line 70, col 22 to line 70, col 32 of module Initialization: 10
+  |line 70, col 34 to line 70, col 35 of module Initialization: 10
+  line 71, col 5 to line 71, col 15 of module Initialization: 10
+  line 71, col 20 to line 71, col 31 of module Initialization: 10
+  |line 71, col 31 to line 71, col 31 of module Initialization: 10
+  ||line 68, col 9 to line 68, col 40 of module Initialization: 10
+  |||line 17, col 16 to line 17, col 72 of module Initialization: 10
+  ||||line 17, col 24 to line 17, col 71 of module Initialization: 20
+  |||||line 17, col 24 to line 17, col 26 of module Initialization: 20
+  |||||line 17, col 31 to line 17, col 71 of module Initialization: 10
+  ||||||line 17, col 31 to line 17, col 62 of module Initialization: 10
+  |||||||line 17, col 43 to line 17, col 61 of module Initialization: 10
+  ||||||||line 17, col 51 to line 17, col 60 of module Initialization: 20
+  |||||||||line 17, col 51 to line 17, col 53 of module Initialization: 20
+  |||||||||line 17, col 58 to line 17, col 60 of module Initialization: 18
+  ||||||||line 17, col 49 to line 17, col 49 of module Initialization: 10
+  ||||||line 17, col 64 to line 17, col 71 of module Initialization: 10
+  ||||line 17, col 22 to line 17, col 22 of module Initialization: 10
+  |||line 68, col 16 to line 68, col 37 of module Initialization: 10:60
+  ||||line 68, col 28 to line 68, col 36 of module Initialization: 40
+  ||||line 68, col 22 to line 68, col 26 of module Initialization: 10
+  |||line 68, col 39 to line 68, col 39 of module Initialization: 10
+  line 71, col 36 to line 71, col 55 of module Initialization: 10
+  |line 71, col 49 to line 71, col 55 of module Initialization: 10
+  ||line 71, col 49 to line 71, col 49 of module Initialization: 10
+  |||line 68, col 9 to line 68, col 40 of module Initialization: 10
+  ||||line 17, col 16 to line 17, col 72 of module Initialization: 10
+  |||||line 17, col 24 to line 17, col 71 of module Initialization: 20
+  ||||||line 17, col 24 to line 17, col 26 of module Initialization: 20
+  ||||||line 17, col 31 to line 17, col 71 of module Initialization: 10
+  |||||||line 17, col 31 to line 17, col 62 of module Initialization: 10
+  ||||||||line 17, col 43 to line 17, col 61 of module Initialization: 10
+  |||||||||line 17, col 51 to line 17, col 60 of module Initialization: 20
+  ||||||||||line 17, col 51 to line 17, col 53 of module Initialization: 20
+  ||||||||||line 17, col 58 to line 17, col 60 of module Initialization: 18
+  |||||||||line 17, col 49 to line 17, col 49 of module Initialization: 10
+  |||||||line 17, col 64 to line 17, col 71 of module Initialization: 10
+  |||||line 17, col 22 to line 17, col 22 of module Initialization: 10
+  ||||line 68, col 16 to line 68, col 37 of module Initialization: 10:60
+  |||||line 68, col 28 to line 68, col 36 of module Initialization: 40
+  |||||line 68, col 22 to line 68, col 26 of module Initialization: 10
+  ||||line 68, col 39 to line 68, col 39 of module Initialization: 10
+  ||line 71, col 51 to line 71, col 55 of module Initialization: 10
+  line 72, col 5 to line 72, col 65 of module Initialization: 10
+  |line 72, col 12 to line 72, col 64 of module Initialization: 10
+  ||line 72, col 12 to line 72, col 36 of module Initialization: 10
+  |||line 72, col 12 to line 72, col 15 of module Initialization: 10
+  |||line 72, col 20 to line 72, col 36 of module Initialization: 10
+  ||||line 72, col 20 to line 72, col 20 of module Initialization: 10
+  |||||line 68, col 9 to line 68, col 40 of module Initialization: 10
+  ||||||line 17, col 16 to line 17, col 72 of module Initialization: 10:20
+  |||||||line 17, col 24 to line 17, col 71 of module Initialization: 20
+  ||||||||line 17, col 24 to line 17, col 26 of module Initialization: 20
+  ||||||||line 17, col 31 to line 17, col 71 of module Initialization: 10
+  |||||||||line 17, col 31 to line 17, col 62 of module Initialization: 10
+  ||||||||||line 17, col 43 to line 17, col 61 of module Initialization: 10
+  |||||||||||line 17, col 51 to line 17, col 60 of module Initialization: 20
+  ||||||||||||line 17, col 51 to line 17, col 53 of module Initialization: 20
+  ||||||||||||line 17, col 58 to line 17, col 60 of module Initialization: 18
+  |||||||||||line 17, col 49 to line 17, col 49 of module Initialization: 10
+  |||||||||line 17, col 64 to line 17, col 71 of module Initialization: 10
+  |||||||line 17, col 22 to line 17, col 22 of module Initialization: 10
+  ||||||line 68, col 16 to line 68, col 37 of module Initialization: 10:60
+  |||||||line 68, col 28 to line 68, col 36 of module Initialization: 40
+  |||||||line 68, col 22 to line 68, col 26 of module Initialization: 10
+  ||||||line 68, col 39 to line 68, col 39 of module Initialization: 10
+  ||||line 72, col 31 to line 72, col 35 of module Initialization: 10
+  ||line 72, col 41 to line 72, col 64 of module Initialization: 10
+  |||line 72, col 41 to line 72, col 54 of module Initialization: 10
+  ||||line 72, col 53 to line 72, col 53 of module Initialization: 10
+  |||||line 68, col 9 to line 68, col 40 of module Initialization: 10
+  ||||||line 17, col 16 to line 17, col 72 of module Initialization: 10
+  |||||||line 17, col 24 to line 17, col 71 of module Initialization: 20
+  ||||||||line 17, col 24 to line 17, col 26 of module Initialization: 20
+  ||||||||line 17, col 31 to line 17, col 71 of module Initialization: 10
+  |||||||||line 17, col 31 to line 17, col 62 of module Initialization: 10
+  ||||||||||line 17, col 43 to line 17, col 61 of module Initialization: 10
+  |||||||||||line 17, col 51 to line 17, col 60 of module Initialization: 20
+  ||||||||||||line 17, col 51 to line 17, col 53 of module Initialization: 20
+  ||||||||||||line 17, col 58 to line 17, col 60 of module Initialization: 18
+  |||||||||||line 17, col 49 to line 17, col 49 of module Initialization: 10
+  |||||||||line 17, col 64 to line 17, col 71 of module Initialization: 10
+  |||||||line 17, col 22 to line 17, col 22 of module Initialization: 10
+  ||||||line 68, col 16 to line 68, col 37 of module Initialization: 10:60
+  |||||||line 68, col 28 to line 68, col 36 of module Initialization: 40
+  |||||||line 68, col 22 to line 68, col 26 of module Initialization: 10
+  ||||||line 68, col 39 to line 68, col 39 of module Initialization: 10
+  |||line 72, col 57 to line 72, col 64 of module Initialization: 10
+  line 73, col 5 to line 74, col 57 of module Initialization: 10
+<Evict line 75, col 1 to line 75, col 8 of module Initialization>: 12:16
+  line 76, col 5 to line 76, col 18 of module Initialization: 450
+  |line 76, col 5 to line 76, col 5 of module Initialization: 434
+  |line 76, col 10 to line 76, col 18 of module Initialization: 434
+  line 76, col 23 to line 76, col 38 of module Initialization: 16
+  line 77, col 5 to line 78, col 78 of module Initialization: 16
+<Noise line 79, col 1 to line 79, col 5 of module Initialization>: 5:110
+  line 80, col 5 to line 80, col 17 of module Initialization: 110
+  line 81, col 5 to line 82, col 72 of module Initialization: 110
+<Safety line 88, col 1 to line 88, col 6 of module Initialization>
+  line 88, col 11 to line 92, col 46 of module Initialization: 338
+  |line 88, col 14 to line 88, col 28 of module Initialization: 338
+  ||line 88, col 14 to line 88, col 17 of module Initialization: 338
+  ||line 88, col 22 to line 88, col 28 of module Initialization: 337
+  |line 89, col 14 to line 89, col 60 of module Initialization: 337
+  ||line 89, col 14 to line 89, col 33 of module Initialization: 337
+  |||line 89, col 14 to line 89, col 21 of module Initialization: 337
+  |||line 89, col 23 to line 89, col 33 of module Initialization: 337
+  ||||line 16, col 14 to line 16, col 42 of module Initialization: 337
+  |||||line 13, col 16 to line 15, col 93 of module Initialization: 1685
+  ||||||line 13, col 19 to line 13, col 26 of module Initialization: 1685
+  ||||||line 13, col 33 to line 13, col 33 of module Initialization: 337
+  ||||||line 14, col 2 to line 15, col 93 of module Initialization: 1348
+  |||||||line 14, col 5 to line 14, col 13 of module Initialization: 1348
+  |||||||line 14, col 20 to line 14, col 36 of module Initialization: 540
+  ||||||||line 14, col 25 to line 14, col 31 of module Initialization: 540
+  ||||||||line 14, col 33 to line 14, col 33 of module Initialization: 41
+  ||||||||line 14, col 35 to line 14, col 35 of module Initialization: 540
+  |||||||line 15, col 2 to line 15, col 93 of module Initialization: 808
+  ||||||||line 15, col 5 to line 15, col 20 of module Initialization: 808
+  ||||||||line 15, col 27 to line 15, col 70 of module Initialization: 521
+  |||||||||line 15, col 32 to line 15, col 38 of module Initialization: 521
+  |||||||||line 15, col 40 to line 15, col 54 of module Initialization: 457
+  |||||||||line 15, col 56 to line 15, col 69 of module Initialization: 521
+  ||||||||||line 15, col 56 to line 15, col 56 of module Initialization: 521
+  ||||||||||line 15, col 61 to line 15, col 69 of module Initialization: 521:466
+  |||||||||||line 15, col 62 to line 15, col 68 of module Initialization: 521
+  ||||||||line 15, col 77 to line 15, col 93 of module Initialization: 287
+  |||||||||line 15, col 82 to line 15, col 88 of module Initialization: 287
+  |||||||||line 15, col 90 to line 15, col 90 of module Initialization: 57
+  |||||||||line 15, col 92 to line 15, col 92 of module Initialization: 287
+  |||||line 16, col 19 to line 16, col 31 of module Initialization: 337
+  ||||||line 12, col 18 to line 12, col 92 of module Initialization: 337:1348
+  |||||||line 12, col 51 to line 12, col 91 of module Initialization: 1348
+  ||||||||line 10, col 15 to line 11, col 77 of module Initialization: 1348
+  |||||||||line 10, col 18 to line 10, col 50 of module Initialization: 1348
+  ||||||||||line 10, col 18 to line 10, col 48 of module Initialization: 1348
+  |||||||||||line 10, col 30 to line 10, col 47 of module Initialization: 1348
+  ||||||||||||line 10, col 38 to line 10, col 46 of module Initialization: 3232
+  ||||||||||||line 10, col 36 to line 10, col 36 of module Initialization: 1348
+  ||||||||||line 10, col 50 to line 10, col 50 of module Initialization: 1348
+  |||||||||line 11, col 7 to line 11, col 77 of module Initialization: 808
+  ||||||||||line 11, col 23 to line 11, col 77 of module Initialization: 1586
+  |||||||||||line 11, col 23 to line 11, col 31 of module Initialization: 1586
+  |||||||||||line 11, col 36 to line 11, col 77 of module Initialization: 1067
+  ||||||||||||line 11, col 36 to line 11, col 73 of module Initialization: 1067
+  |||||||||||||line 11, col 48 to line 11, col 72 of module Initialization: 1067
+  ||||||||||||||line 11, col 56 to line 11, col 71 of module Initialization: 3174
+  |||||||||||||||line 11, col 56 to line 11, col 64 of module Initialization: 3174
+  |||||||||||||||line 11, col 69 to line 11, col 71 of module Initialization: 1844
+  ||||||||||||||line 11, col 54 to line 11, col 54 of module Initialization: 1067
+  ||||||||||||line 11, col 75 to line 11, col 77 of module Initialization: 1067
+  ||||||||||line 11, col 19 to line 11, col 19 of module Initialization: 808
+  ||||||||line 12, col 55 to line 12, col 55 of module Initialization: 1348
+  ||||||||line 12, col 57 to line 12, col 78 of module Initialization: 1176
+  ||||||||line 12, col 80 to line 12, col 90 of module Initialization: 1348
+  |||||||line 12, col 24 to line 12, col 45 of module Initialization: 337
+  ||||||line 16, col 30 to line 16, col 30 of module Initialization: 337
+  |||||line 16, col 33 to line 16, col 38 of module Initialization: 294
+  |||||line 16, col 40 to line 16, col 41 of module Initialization: 337
+  ||||line 89, col 30 to line 89, col 32 of module Initialization: 337
+  ||line 89, col 38 to line 89, col 60 of module Initialization: 337
+  |||line 89, col 38 to line 89, col 52 of module Initialization: 337
+  ||||line 9, col 13 to line 9, col 81 of module Initialization: 858
+  |||||line 9, col 16 to line 9, col 19 of module Initialization: 858
+  |||||line 9, col 40 to line 9, col 57 of module Initialization: 521
+  |||||line 9, col 62 to line 9, col 81 of module Initialization: 521
+  ||||line 89, col 44 to line 89, col 51 of module Initialization: 337
+  |||line 89, col 55 to line 89, col 60 of module Initialization: 337
+  |line 90, col 14 to line 90, col 78 of module Initialization: 337
+  ||line 90, col 24 to line 90, col 78 of module Initialization: 674
+  |||line 90, col 24 to line 90, col 61 of module Initialization: 674
+  ||||line 90, col 36 to line 90, col 60 of module Initialization: 674
+  |||||line 90, col 51 to line 90, col 59 of module Initialization: 1042
+  |||||line 90, col 42 to line 90, col 49 of module Initialization: 674
+  |||line 90, col 64 to line 90, col 78 of module Initialization: 674
+  ||line 90, col 22 to line 90, col 22 of module Initialization: 337
+  |line 91, col 14 to line 91, col 78 of module Initialization: 337
+  ||line 91, col 14 to line 91, col 45 of module Initialization: 337
+  ||line 91, col 50 to line 91, col 78 of module Initialization: 337
+  |||line 91, col 50 to line 91, col 70 of module Initialization: 337
+  ||||line 9, col 13 to line 9, col 81 of module Initialization: 446
+  |||||line 9, col 16 to line 9, col 19 of module Initialization: 446
+  |||||line 9, col 40 to line 9, col 57 of module Initialization: 109
+  |||||line 9, col 62 to line 9, col 81 of module Initialization: 109
+  ||||line 91, col 56 to line 91, col 69 of module Initialization: 337
+  |||line 91, col 73 to line 91, col 78 of module Initialization: 337
+  |line 92, col 15 to line 92, col 45 of module Initialization: 337
+  ||line 92, col 15 to line 92, col 27 of module Initialization: 337
+  ||line 92, col 32 to line 92, col 45 of module Initialization: 19
+End of statistics.
+650 states generated, 338 distinct states found, 228 states left on queue.
+The depth of the complete state graph search is 6.
+Finished in 00s at (2026-12-03 15:11:05)

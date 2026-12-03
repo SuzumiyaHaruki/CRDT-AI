@@ -1,0 +1,39 @@
+{
+  "command": [
+    "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+    "-Xmx1536m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-fp",
+    "0",
+    "-fpmem",
+    "0.2",
+    "-coverage",
+    "1",
+    "-noGenerateSpecTE",
+    "-config",
+    "FaultReviveDead.cfg",
+    "-metadir",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_fault_ReviveDead_04_states",
+    "-dumpTrace",
+    "json",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\results\\aud001_fault_ReviveDead_04_trace.json",
+    "OptimizationRefinement.tla"
+  ],
+  "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4",
+  "inputs_sha256": {
+    "JournalCache.tla": "f8bb97c772a6e995ef70759d3b679831c344605ae97a70afd93e02c8a4150a97",
+    "NotificationProgress.tla": "662d4418f605087c057ee01440cd7b3eb1d6e302c35d2f4ce119478d7ed562cc",
+    "OptimizationRefinement.tla": "fb578902a2f7a29e25dcc455ccd1fb0b72aacb0a9e4b5fcc1ffe6200dfa71b1f",
+    "FaultReviveDead.cfg": "8439b885e749b7bc7a6841c8c71bfb512c6b1f631546875aa0ea3cc118513173"
+  },
+  "started_utc": "2026-12-03T10:08:46.241421+00:00",
+  "mode": "exhaustive",
+  "status": "finished",
+  "returncode": 12,
+  "elapsed_seconds": 0.849
+}

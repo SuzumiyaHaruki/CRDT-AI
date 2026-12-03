@@ -1,0 +1,417 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed -4690052491041530479 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 4496] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_3\PatchTransfer.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{7b9bd66e-c305-4be9-b9de-4d87fb2791e6}\AC\Temp\tlc-13812591346719883301\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{7b9bd66e-c305-4be9-b9de-4d87fb2791e6}\AC\Temp\tlc-13812591346719883301\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{7b9bd66e-c305-4be9-b9de-4d87fb2791e6}\AC\Temp\tlc-13812591346719883301\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{7b9bd66e-c305-4be9-b9de-4d87fb2791e6}\AC\Temp\tlc-13812591346719883301\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{7b9bd66e-c305-4be9-b9de-4d87fb2791e6}\AC\Temp\tlc-13812591346719883301\_JsonTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{7b9bd66e-c305-4be9-b9de-4d87fb2791e6}\AC\Temp\tlc-13812591346719883301\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{7b9bd66e-c305-4be9-b9de-4d87fb2791e6}\AC\Temp\tlc-13812591346719883301\Json.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{7b9bd66e-c305-4be9-b9de-4d87fb2791e6}\AC\Temp\tlc-13812591346719883301\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module PatchTransfer
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module PatchTransfer
+Starting... (2026-12-03 15:08:47)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-03 15:08:47.
+Error: Invariant Safety is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ facts = (r1 :> {} @@ r2 :> {})
+/\ journal = (r1 :> {} @@ r2 :> {})
+/\ v = (r1 :> (r1 :> 0 @@ r2 :> 0) @@ r2 :> (r1 :> 0 @@ r2 :> 0))
+/\ pulse = FALSE
+/\ events = <<>>
+/\ plan = [ todo |-> {},
+  work |-> (r1 :> 0 @@ r2 :> 0),
+  base |-> (r1 :> 0 @@ r2 :> 0),
+  on |-> FALSE,
+  src |-> r1,
+  dst |-> r1,
+  goal |-> (r1 :> 0 @@ r2 :> 0),
+  source |-> {},
+  fields |-> {} ]
+
+State 2: <Make(r1,{a}) line 22, col 5 to line 26, col 31 of module PatchTransfer>
+/\ facts = (r1 :> {a} @@ r2 :> {})
+/\ journal = (r1 :> {1} @@ r2 :> {})
+/\ v = (r1 :> (r1 :> 1 @@ r2 :> 0) @@ r2 :> (r1 :> 0 @@ r2 :> 0))
+/\ pulse = FALSE
+/\ events = << [ full |-> {a},
+     n |-> 1,
+     o |-> r1,
+     base |-> (r1 :> 0 @@ r2 :> 0),
+     ending |-> (r1 :> 1 @@ r2 :> 0),
+     delta |-> {a} ] >>
+/\ plan = [ todo |-> {},
+  work |-> (r1 :> 0 @@ r2 :> 0),
+  base |-> (r1 :> 0 @@ r2 :> 0),
+  on |-> FALSE,
+  src |-> r1,
+  dst |-> r1,
+  goal |-> (r1 :> 0 @@ r2 :> 0),
+  source |-> {},
+  fields |-> {} ]
+
+State 3: <Make(r1,{}) line 22, col 5 to line 26, col 31 of module PatchTransfer>
+/\ facts = (r1 :> {a} @@ r2 :> {})
+/\ journal = (r1 :> {1, 2} @@ r2 :> {})
+/\ v = (r1 :> (r1 :> 2 @@ r2 :> 0) @@ r2 :> (r1 :> 0 @@ r2 :> 0))
+/\ pulse = FALSE
+/\ events = << [ full |-> {a},
+     n |-> 1,
+     o |-> r1,
+     base |-> (r1 :> 0 @@ r2 :> 0),
+     ending |-> (r1 :> 1 @@ r2 :> 0),
+     delta |-> {a} ],
+   [ full |-> {},
+     n |-> 2,
+     o |-> r1,
+     base |-> (r1 :> 1 @@ r2 :> 0),
+     ending |-> (r1 :> 2 @@ r2 :> 0),
+     delta |-> {} ] >>
+/\ plan = [ todo |-> {},
+  work |-> (r1 :> 0 @@ r2 :> 0),
+  base |-> (r1 :> 0 @@ r2 :> 0),
+  on |-> FALSE,
+  src |-> r1,
+  dst |-> r1,
+  goal |-> (r1 :> 0 @@ r2 :> 0),
+  source |-> {},
+  fields |-> {} ]
+
+State 4: <Next line 66, col 12 to line 66, col 65 of module PatchTransfer>
+/\ facts = (r1 :> {a} @@ r2 :> {})
+/\ journal = (r1 :> {1, 2} @@ r2 :> {2})
+/\ v = (r1 :> (r1 :> 2 @@ r2 :> 0) @@ r2 :> (r1 :> 2 @@ r2 :> 0))
+/\ pulse = FALSE
+/\ events = << [ full |-> {a},
+     n |-> 1,
+     o |-> r1,
+     base |-> (r1 :> 0 @@ r2 :> 0),
+     ending |-> (r1 :> 1 @@ r2 :> 0),
+     delta |-> {a} ],
+   [ full |-> {},
+     n |-> 2,
+     o |-> r1,
+     base |-> (r1 :> 1 @@ r2 :> 0),
+     ending |-> (r1 :> 2 @@ r2 :> 0),
+     delta |-> {} ] >>
+/\ plan = [ todo |-> {},
+  work |-> (r1 :> 0 @@ r2 :> 0),
+  base |-> (r1 :> 0 @@ r2 :> 0),
+  on |-> FALSE,
+  src |-> r1,
+  dst |-> r1,
+  goal |-> (r1 :> 0 @@ r2 :> 0),
+  source |-> {},
+  fields |-> {} ]
+
+"CounterExample written: C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\fault_NoGuard_01_trace.json"
+The coverage statistics at 2026-12-03 15:08:47 (see https://explain.tlapl.us/module-coverage-statistics for how to interpret the following statistics).
+<facts line 7, col 22 to line 7, col 26 of module PatchTransfer>: 16
+<journal line 7, col 29 to line 7, col 35 of module PatchTransfer>: 14
+<v line 7, col 19 to line 7, col 19 of module PatchTransfer>: 14
+<pulse line 7, col 44 to line 7, col 48 of module PatchTransfer>: 2
+<events line 7, col 11 to line 7, col 16 of module PatchTransfer>: 81
+<plan line 7, col 38 to line 7, col 41 of module PatchTransfer>: 48
+<Init line 14, col 1 to line 14, col 4 of module PatchTransfer>: 3:3
+  line 15, col 5 to line 15, col 17 of module PatchTransfer: 3
+  line 15, col 24 to line 15, col 41 of module PatchTransfer: 3:6
+  |line 15, col 37 to line 15, col 40 of module PatchTransfer: 6
+  |line 15, col 31 to line 15, col 31 of module PatchTransfer: 3
+  line 15, col 52 to line 15, col 67 of module PatchTransfer: 3:6
+  |line 15, col 65 to line 15, col 66 of module PatchTransfer: 6:12
+  |line 15, col 59 to line 15, col 59 of module PatchTransfer: 3
+  line 16, col 13 to line 16, col 28 of module PatchTransfer: 3:6
+  |line 16, col 26 to line 16, col 27 of module PatchTransfer: 6:8
+  |line 16, col 20 to line 16, col 20 of module PatchTransfer: 3
+  line 16, col 33 to line 16, col 43 of module PatchTransfer: 3
+  line 17, col 5 to line 18, col 93 of module PatchTransfer: 3
+<Make line 19, col 1 to line 19, col 9 of module PatchTransfer (22 5 26 31)>: 152:200
+  line 22, col 8 to line 22, col 25 of module PatchTransfer: 200
+  |line 22, col 8 to line 22, col 18 of module PatchTransfer: 352
+  |line 22, col 20 to line 22, col 25 of module PatchTransfer: 352
+  line 22, col 30 to line 22, col 42 of module PatchTransfer: 400
+  |line 22, col 30 to line 22, col 30 of module PatchTransfer: 200
+  |line 22, col 42 to line 22, col 42 of module PatchTransfer: 200
+  line 23, col 8 to line 23, col 31 of module PatchTransfer: 200
+  line 24, col 8 to line 24, col 72 of module PatchTransfer: 200
+  line 25, col 8 to line 25, col 58 of module PatchTransfer: 200
+  |line 25, col 17 to line 25, col 58 of module PatchTransfer: 200
+  ||line 25, col 18 to line 25, col 24 of module PatchTransfer: 200
+  ||line 25, col 33 to line 25, col 57 of module PatchTransfer: 200
+  ||line 25, col 38 to line 25, col 57 of module PatchTransfer: 200
+  |||line 25, col 43 to line 25, col 57 of module PatchTransfer: 200:172
+  ||||line 25, col 44 to line 25, col 56 of module PatchTransfer: 200
+  line 26, col 8 to line 26, col 31 of module PatchTransfer: 200
+<Checkpoint line 37, col 1 to line 37, col 15 of module PatchTransfer>: 36:80
+  line 38, col 5 to line 38, col 7 of module PatchTransfer: 240
+  |line 38, col 5 to line 38, col 5 of module PatchTransfer: 160
+  |line 38, col 7 to line 38, col 7 of module PatchTransfer: 160
+  line 38, col 12 to line 38, col 42 of module PatchTransfer: 80
+  |line 38, col 15 to line 38, col 42 of module PatchTransfer: 80
+  ||line 38, col 16 to line 38, col 16 of module PatchTransfer: 80
+  ||line 38, col 25 to line 38, col 41 of module PatchTransfer: 80
+  ||line 38, col 30 to line 38, col 41 of module PatchTransfer: 80
+  |||line 6, col 14 to line 6, col 60 of module PatchTransfer: 80:160
+  ||||line 6, col 27 to line 6, col 59 of module PatchTransfer: 160
+  |||||line 6, col 30 to line 6, col 39 of module PatchTransfer: 160
+  |||||line 6, col 46 to line 6, col 49 of module PatchTransfer: 120
+  |||||line 6, col 56 to line 6, col 59 of module PatchTransfer: 40
+  ||||line 6, col 21 to line 6, col 21 of module PatchTransfer: 80
+  |||line 38, col 37 to line 38, col 40 of module PatchTransfer: 80
+  line 39, col 5 to line 39, col 45 of module PatchTransfer: 80
+  line 40, col 5 to line 40, col 43 of module PatchTransfer: 80
+<Discard line 41, col 1 to line 41, col 10 of module PatchTransfer>: 40:44
+  line 42, col 5 to line 42, col 17 of module PatchTransfer: 124
+  |line 42, col 5 to line 42, col 14 of module PatchTransfer: 80
+  |line 42, col 16 to line 42, col 17 of module PatchTransfer: 80
+  line 42, col 22 to line 42, col 54 of module PatchTransfer: 44
+  line 43, col 5 to line 43, col 43 of module PatchTransfer: 44
+<Begin line 44, col 1 to line 44, col 10 of module PatchTransfer>: 60:68
+  line 45, col 5 to line 45, col 12 of module PatchTransfer: 228
+  |line 45, col 6 to line 45, col 12 of module PatchTransfer: 160
+  line 45, col 17 to line 45, col 19 of module PatchTransfer: 204
+  |line 45, col 17 to line 45, col 17 of module PatchTransfer: 136
+  |line 45, col 19 to line 45, col 19 of module PatchTransfer: 136
+  line 46, col 5 to line 47, col 75 of module PatchTransfer: 68
+  |line 46, col 11 to line 47, col 75 of module PatchTransfer: 68
+  ||line 46, col 12 to line 46, col 22 of module PatchTransfer: 68
+  ||line 46, col 24 to line 46, col 32 of module PatchTransfer: 68
+  ||line 46, col 34 to line 46, col 42 of module PatchTransfer: 68
+  ||line 46, col 44 to line 46, col 56 of module PatchTransfer: 68
+  ||line 46, col 58 to line 46, col 70 of module PatchTransfer: 68
+  ||line 47, col 8 to line 47, col 20 of module PatchTransfer: 68
+  ||line 47, col 22 to line 47, col 40 of module PatchTransfer: 68
+  ||line 47, col 42 to line 47, col 54 of module PatchTransfer: 68:18
+  ||line 47, col 56 to line 47, col 74 of module PatchTransfer: 68
+  line 48, col 5 to line 48, col 46 of module PatchTransfer: 68
+<Extend line 49, col 1 to line 49, col 6 of module PatchTransfer>: 2:2
+  line 50, col 5 to line 50, col 11 of module PatchTransfer: 42
+  |line 50, col 5 to line 50, col 8 of module PatchTransfer: 40
+  line 11, col 16 to line 11, col 30 of module PatchTransfer: 4
+  |line 11, col 16 to line 11, col 16 of module PatchTransfer: 2
+  |line 11, col 22 to line 11, col 30 of module PatchTransfer: 2
+  line 5, col 28 to line 5, col 37 of module PatchTransfer: 4
+  line 5, col 24 to line 5, col 24 of module PatchTransfer: 2
+  line 11, col 41 to line 11, col 49 of module PatchTransfer: 2
+  line 11, col 51 to line 11, col 64 of module PatchTransfer: 2
+  line 12, col 39 to line 12, col 72 of module PatchTransfer: 4
+  |line 12, col 40 to line 12, col 72 of module PatchTransfer: 2
+  ||line 5, col 15 to line 5, col 37 of module PatchTransfer: 2
+  |||line 5, col 28 to line 5, col 37 of module PatchTransfer: 3
+  |||line 5, col 24 to line 5, col 24 of module PatchTransfer: 2
+  ||line 12, col 46 to line 12, col 54 of module PatchTransfer: 2
+  ||line 12, col 56 to line 12, col 71 of module PatchTransfer: 2
+  line 51, col 38 to line 51, col 38 of module PatchTransfer: 2
+  line 52, col 11 to line 53, col 72 of module PatchTransfer: 2
+  |line 52, col 17 to line 53, col 72 of module PatchTransfer: 2
+  ||line 52, col 18 to line 52, col 21 of module PatchTransfer: 2
+  ||line 52, col 37 to line 52, col 60 of module PatchTransfer: 2
+  |||line 6, col 14 to line 6, col 60 of module PatchTransfer: 2:4
+  ||||line 6, col 27 to line 6, col 59 of module PatchTransfer: 4
+  |||||line 6, col 30 to line 6, col 39 of module PatchTransfer: 4
+  |||||line 6, col 46 to line 6, col 49 of module PatchTransfer: 2
+  |||||line 6, col 56 to line 6, col 59 of module PatchTransfer: 2
+  ||||line 6, col 21 to line 6, col 21 of module PatchTransfer: 2
+  |||line 52, col 44 to line 52, col 59 of module PatchTransfer: 2
+  ||line 53, col 28 to line 53, col 57 of module PatchTransfer: 2
+  ||line 53, col 60 to line 53, col 71 of module PatchTransfer: 2
+  line 51, col 14 to line 51, col 22 of module PatchTransfer: 6
+  line 54, col 5 to line 54, col 46 of module PatchTransfer: 2
+<Finish line 55, col 1 to line 55, col 6 of module PatchTransfer (59 5 63 41)>: 4:8
+  line 59, col 8 to line 59, col 14 of module PatchTransfer: 44
+  |line 59, col 8 to line 59, col 11 of module PatchTransfer: 40
+  line 5, col 28 to line 5, col 37 of module PatchTransfer: 8
+  |line 5, col 28 to line 5, col 31 of module PatchTransfer: 11
+  |line 5, col 34 to line 5, col 37 of module PatchTransfer: 11
+  line 5, col 24 to line 5, col 24 of module PatchTransfer: 6
+  line 56, col 24 to line 56, col 32 of module PatchTransfer: 6
+  line 56, col 34 to line 56, col 42 of module PatchTransfer: 6
+  line 59, col 32 to line 59, col 41 of module PatchTransfer: 10
+  |line 59, col 33 to line 59, col 41 of module PatchTransfer: 6
+  ||line 13, col 14 to line 13, col 45 of module PatchTransfer: 6
+  |||line 13, col 35 to line 13, col 45 of module PatchTransfer: 2
+  ||||line 11, col 16 to line 12, col 72 of module PatchTransfer: 2
+  |||||line 11, col 16 to line 11, col 65 of module PatchTransfer: 2
+  ||||||line 11, col 16 to line 11, col 30 of module PatchTransfer: 2
+  ||||||line 11, col 35 to line 11, col 65 of module PatchTransfer: 2
+  |||||||line 5, col 15 to line 5, col 37 of module PatchTransfer: 2
+  ||||||||line 5, col 28 to line 5, col 37 of module PatchTransfer: 4
+  ||||||||line 5, col 24 to line 5, col 24 of module PatchTransfer: 2
+  |||||||line 11, col 41 to line 11, col 49 of module PatchTransfer: 2
+  |||||||line 11, col 51 to line 11, col 64 of module PatchTransfer: 2
+  |||||line 12, col 39 to line 12, col 72 of module PatchTransfer: 2
+  ||||||line 12, col 40 to line 12, col 72 of module PatchTransfer: 2
+  |||||||line 5, col 15 to line 5, col 37 of module PatchTransfer: 2
+  ||||||||line 5, col 28 to line 5, col 37 of module PatchTransfer: 3
+  ||||||||line 5, col 24 to line 5, col 24 of module PatchTransfer: 2
+  |||||||line 12, col 46 to line 12, col 54 of module PatchTransfer: 2
+  |||||||line 12, col 56 to line 12, col 71 of module PatchTransfer: 2
+  ||||line 13, col 44 to line 13, col 44 of module PatchTransfer: 2
+  |||line 13, col 23 to line 13, col 31 of module PatchTransfer: 6
+  line 60, col 8 to line 60, col 44 of module PatchTransfer: 8
+  |line 60, col 11 to line 60, col 44 of module PatchTransfer: 8
+  ||line 60, col 12 to line 60, col 12 of module PatchTransfer: 8
+  ||line 60, col 21 to line 60, col 43 of module PatchTransfer: 8
+  ||line 60, col 33 to line 60, col 43 of module PatchTransfer: 8
+  |||line 6, col 14 to line 6, col 60 of module PatchTransfer: 8:16
+  ||||line 6, col 27 to line 6, col 59 of module PatchTransfer: 16
+  ||||line 6, col 21 to line 6, col 21 of module PatchTransfer: 8
+  |||line 60, col 40 to line 60, col 42 of module PatchTransfer: 8
+  ||||line 57, col 13 to line 57, col 53 of module PatchTransfer: 8
+  |||||line 57, col 16 to line 57, col 23 of module PatchTransfer: 8
+  ||||||line 56, col 18 to line 56, col 43 of module PatchTransfer: 8
+  |||||||line 5, col 15 to line 5, col 37 of module PatchTransfer: 8
+  ||||||||line 5, col 28 to line 5, col 37 of module PatchTransfer: 16
+  ||||||||line 5, col 24 to line 5, col 24 of module PatchTransfer: 8
+  |||||||line 56, col 24 to line 56, col 32 of module PatchTransfer: 8
+  |||||||line 56, col 34 to line 56, col 42 of module PatchTransfer: 8
+  |||||line 57, col 30 to line 57, col 38 of module PatchTransfer: 8
+  line 61, col 8 to line 61, col 51 of module PatchTransfer: 8
+  |line 61, col 15 to line 61, col 51 of module PatchTransfer: 8
+  ||line 61, col 16 to line 61, col 20 of module PatchTransfer: 8
+  ||line 61, col 29 to line 61, col 50 of module PatchTransfer: 8
+  ||line 61, col 41 to line 61, col 50 of module PatchTransfer: 8
+  |||line 61, col 47 to line 61, col 50 of module PatchTransfer: 8
+  ||||line 58, col 14 to line 58, col 58 of module PatchTransfer: 8
+  |||||line 58, col 17 to line 58, col 24 of module PatchTransfer: 8
+  ||||||line 56, col 18 to line 56, col 43 of module PatchTransfer: 8
+  |||||||line 5, col 15 to line 5, col 37 of module PatchTransfer: 8
+  ||||||||line 5, col 28 to line 5, col 37 of module PatchTransfer: 16
+  ||||||||line 5, col 24 to line 5, col 24 of module PatchTransfer: 8
+  |||||||line 56, col 24 to line 56, col 32 of module PatchTransfer: 8
+  |||||||line 56, col 34 to line 56, col 42 of module PatchTransfer: 8
+  |||||line 58, col 31 to line 58, col 41 of module PatchTransfer: 8
+  line 62, col 8 to line 62, col 37 of module PatchTransfer: 8
+  line 63, col 8 to line 63, col 41 of module PatchTransfer: 8
+<Noise line 64, col 1 to line 64, col 5 of module PatchTransfer>: 37:40
+  line 64, col 13 to line 64, col 25 of module PatchTransfer: 40
+  line 64, col 30 to line 64, col 70 of module PatchTransfer: 40
+<Next line 65, col 1 to line 65, col 4 of module PatchTransfer (66 12 66 65)>: 45:217
+  line 28, col 5 to line 28, col 20 of module PatchTransfer: 1016
+  |line 28, col 5 to line 28, col 5 of module PatchTransfer: 903
+  |line 28, col 11 to line 28, col 20 of module PatchTransfer: 903
+  line 29, col 6 to line 29, col 20 of module PatchTransfer: 565
+  |line 29, col 6 to line 29, col 10 of module PatchTransfer: 452
+  line 5, col 28 to line 5, col 37 of module PatchTransfer: 206
+  |line 5, col 28 to line 5, col 31 of module PatchTransfer: 878
+  |line 5, col 34 to line 5, col 37 of module PatchTransfer: 878
+  line 5, col 24 to line 5, col 24 of module PatchTransfer: 451
+  line 29, col 31 to line 29, col 34 of module PatchTransfer: 451
+  line 29, col 36 to line 29, col 49 of module PatchTransfer: 451
+  line 30, col 8 to line 30, col 22 of module PatchTransfer: 863
+  line 32, col 13 to line 32, col 29 of module PatchTransfer: 1079
+  |line 32, col 13 to line 32, col 13 of module PatchTransfer: 863
+  |line 32, col 15 to line 32, col 29 of module PatchTransfer: 863
+  line 33, col 5 to line 33, col 47 of module PatchTransfer: 216
+  |line 33, col 8 to line 33, col 47 of module PatchTransfer: 217
+  ||line 33, col 9 to line 33, col 9 of module PatchTransfer: 217
+  ||line 33, col 18 to line 33, col 46 of module PatchTransfer: 217
+  ||line 33, col 23 to line 33, col 46 of module PatchTransfer: 217
+  |||line 6, col 14 to line 6, col 60 of module PatchTransfer: 217:434
+  ||||line 6, col 27 to line 6, col 59 of module PatchTransfer: 434
+  |||||line 6, col 30 to line 6, col 39 of module PatchTransfer: 434
+  |||||line 6, col 46 to line 6, col 49 of module PatchTransfer: 343
+  |||||line 6, col 56 to line 6, col 59 of module PatchTransfer: 91
+  ||||line 6, col 21 to line 6, col 21 of module PatchTransfer: 217
+  |||line 33, col 30 to line 33, col 45 of module PatchTransfer: 217
+  line 34, col 5 to line 34, col 38 of module PatchTransfer: 216
+  |line 34, col 12 to line 34, col 38 of module PatchTransfer: 217
+  line 35, col 5 to line 35, col 43 of module PatchTransfer: 216
+  |line 35, col 14 to line 35, col 43 of module PatchTransfer: 217
+  ||line 35, col 15 to line 35, col 21 of module PatchTransfer: 217
+  ||line 35, col 30 to line 35, col 42 of module PatchTransfer: 217
+  ||line 35, col 35 to line 35, col 42 of module PatchTransfer: 217
+  |||line 35, col 40 to line 35, col 42 of module PatchTransfer: 217:308
+  ||||line 35, col 41 to line 35, col 41 of module PatchTransfer: 217
+  line 36, col 5 to line 36, col 35 of module PatchTransfer: 216
+  line 66, col 58 to line 66, col 58 of module PatchTransfer: 903
+  line 66, col 60 to line 66, col 60 of module PatchTransfer: 452
+  line 66, col 62 to line 66, col 62 of module PatchTransfer: 903
+  line 66, col 64 to line 66, col 64 of module PatchTransfer: 452
+  line 66, col 23 to line 66, col 23 of module PatchTransfer: 43
+  line 66, col 31 to line 66, col 33 of module PatchTransfer: 43
+  line 66, col 41 to line 66, col 48 of module PatchTransfer: 43:122
+  |line 66, col 48 to line 66, col 48 of module PatchTransfer: 43
+<Safety line 79, col 1 to line 79, col 6 of module PatchTransfer>
+  line 79, col 11 to line 79, col 45 of module PatchTransfer: 377
+  |line 79, col 11 to line 79, col 26 of module PatchTransfer: 377
+  ||line 72, col 21 to line 74, col 79 of module PatchTransfer: 377
+  |||line 73, col 2 to line 74, col 79 of module PatchTransfer: 754
+  ||||line 73, col 5 to line 73, col 27 of module PatchTransfer: 754
+  |||||line 73, col 5 to line 73, col 12 of module PatchTransfer: 754
+  |||||line 73, col 14 to line 73, col 27 of module PatchTransfer: 754
+  ||||||line 10, col 16 to line 10, col 87 of module PatchTransfer: 754
+  |||||||line 10, col 22 to line 10, col 87 of module PatchTransfer: 754
+  ||||||||line 10, col 23 to line 10, col 36 of module PatchTransfer: 764
+  ||||||||line 10, col 46 to line 10, col 86 of module PatchTransfer: 754:1518
+  |||||||||line 10, col 59 to line 10, col 85 of module PatchTransfer: 1252
+  |||||||||line 10, col 53 to line 10, col 55 of module PatchTransfer: 754
+  ||||||line 73, col 23 to line 73, col 26 of module PatchTransfer: 738
+  ||||line 74, col 5 to line 74, col 79 of module PatchTransfer: 753
+  |||||line 74, col 20 to line 74, col 79 of module PatchTransfer: 1250
+  ||||||line 74, col 20 to line 74, col 49 of module PatchTransfer: 1250
+  ||||||line 74, col 54 to line 74, col 79 of module PatchTransfer: 762
+  |||||||line 5, col 15 to line 5, col 37 of module PatchTransfer: 762
+  ||||||||line 5, col 28 to line 5, col 37 of module PatchTransfer: 1524
+  ||||||||line 5, col 24 to line 5, col 24 of module PatchTransfer: 762
+  |||||||line 74, col 60 to line 74, col 63 of module PatchTransfer: 762
+  |||||||line 74, col 65 to line 74, col 78 of module PatchTransfer: 762
+  |||||line 74, col 14 to line 74, col 16 of module PatchTransfer: 753
+  |||line 72, col 30 to line 72, col 30 of module PatchTransfer: 377
+  |line 79, col 31 to line 79, col 45 of module PatchTransfer: 376
+  ||line 75, col 20 to line 78, col 35 of module PatchTransfer: 376
+  |||line 75, col 20 to line 75, col 26 of module PatchTransfer: 376
+  |||line 76, col 2 to line 78, col 35 of module PatchTransfer: 128
+  ||||line 76, col 5 to line 76, col 32 of module PatchTransfer: 128
+  |||||line 5, col 15 to line 5, col 37 of module PatchTransfer: 128
+  ||||||line 5, col 28 to line 5, col 37 of module PatchTransfer: 256
+  ||||||line 5, col 24 to line 5, col 24 of module PatchTransfer: 128
+  |||||line 76, col 11 to line 76, col 21 of module PatchTransfer: 128
+  |||||line 76, col 23 to line 76, col 31 of module PatchTransfer: 128
+  ||||line 77, col 5 to line 77, col 62 of module PatchTransfer: 128
+  |||||line 77, col 5 to line 77, col 40 of module PatchTransfer: 128
+  ||||||line 77, col 5 to line 77, col 23 of module PatchTransfer: 128
+  |||||||line 10, col 16 to line 10, col 87 of module PatchTransfer: 128
+  ||||||||line 10, col 22 to line 10, col 87 of module PatchTransfer: 128
+  |||||||||line 10, col 23 to line 10, col 36 of module PatchTransfer: 72
+  |||||||||line 10, col 46 to line 10, col 86 of module PatchTransfer: 128:200
+  ||||||||||line 10, col 59 to line 10, col 85 of module PatchTransfer: 188
+  ||||||||||line 10, col 53 to line 10, col 55 of module PatchTransfer: 128
+  |||||||line 77, col 14 to line 77, col 22 of module PatchTransfer: 124
+  ||||||line 77, col 30 to line 77, col 40 of module PatchTransfer: 128
+  |||||line 77, col 44 to line 77, col 62 of module PatchTransfer: 128
+  ||||||line 10, col 16 to line 10, col 87 of module PatchTransfer: 128
+  |||||||line 10, col 22 to line 10, col 87 of module PatchTransfer: 128
+  ||||||||line 10, col 23 to line 10, col 36 of module PatchTransfer: 74
+  ||||||||line 10, col 46 to line 10, col 86 of module PatchTransfer: 128:202
+  |||||||||line 10, col 59 to line 10, col 85 of module PatchTransfer: 188
+  |||||||||line 10, col 53 to line 10, col 55 of module PatchTransfer: 128
+  ||||||line 77, col 53 to line 77, col 61 of module PatchTransfer: 124
+  ||||line 78, col 5 to line 78, col 35 of module PatchTransfer: 128
+  |||||line 78, col 5 to line 78, col 15 of module PatchTransfer: 128
+  |||||line 78, col 17 to line 78, col 35 of module PatchTransfer: 128
+  ||||||line 10, col 16 to line 10, col 87 of module PatchTransfer: 128
+  |||||||line 10, col 22 to line 10, col 87 of module PatchTransfer: 128
+  ||||||||line 10, col 23 to line 10, col 36 of module PatchTransfer: 76
+  ||||||||line 10, col 46 to line 10, col 86 of module PatchTransfer: 128:204
+  |||||||||line 10, col 59 to line 10, col 85 of module PatchTransfer: 188
+  |||||||||line 10, col 53 to line 10, col 55 of module PatchTransfer: 128
+  ||||||line 78, col 26 to line 78, col 34 of module PatchTransfer: 124
+End of statistics.
+638 states generated, 377 distinct states found, 335 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 00s at (2026-12-03 15:08:47)

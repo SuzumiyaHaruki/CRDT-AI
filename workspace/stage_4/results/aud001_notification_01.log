@@ -1,0 +1,81 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed -5355133781130559983 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 12248] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_4\NotificationProgress.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-2733297621767632301\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-2733297621767632301\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-2733297621767632301\_JsonTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-2733297621767632301\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-2733297621767632301\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-2733297621767632301\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-2733297621767632301\Json.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-2733297621767632301\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module NotificationProgress
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module NotificationProgress
+Starting... (2026-12-03 18:12:09)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-03 18:12:09.
+Progress(5) at 2026-12-03 18:12:09: 27 states generated, 12 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 12 total distinct states at (2026-12-03 18:12:09)
+Finished checking temporal properties in 00s at 2026-12-03 18:12:09
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 9.8E-18
+The coverage statistics at 2026-12-03 18:12:09 (see https://explain.tlapl.us/module-coverage-statistics for how to interpret the following statistics).
+<pending line 4, col 44 to line 4, col 50 of module NotificationProgress>: 2
+<incorporated line 4, col 21 to line 4, col 32 of module NotificationProgress>: 2
+<deleted line 4, col 35 to line 4, col 41 of module NotificationProgress>: 2
+<pulse line 4, col 53 to line 4, col 57 of module NotificationProgress>: 2
+<notified line 4, col 11 to line 4, col 18 of module NotificationProgress>: 2
+<Init line 6, col 1 to line 6, col 4 of module NotificationProgress>: 1:1
+  line 6, col 9 to line 7, col 38 of module NotificationProgress: 1
+<Notify line 8, col 1 to line 8, col 6 of module NotificationProgress>: 1:6
+  line 8, col 14 to line 8, col 22 of module NotificationProgress: 18
+  |line 8, col 15 to line 8, col 22 of module NotificationProgress: 12
+  line 8, col 27 to line 8, col 40 of module NotificationProgress: 6
+  line 9, col 14 to line 9, col 68 of module NotificationProgress: 6
+  line 10, col 14 to line 10, col 53 of module NotificationProgress: 6
+<Sync line 11, col 1 to line 11, col 4 of module NotificationProgress>: 2:4
+  line 11, col 12 to line 11, col 24 of module NotificationProgress: 16
+  |line 11, col 13 to line 11, col 24 of module NotificationProgress: 12
+  line 11, col 29 to line 11, col 42 of module NotificationProgress: 8
+  |line 11, col 29 to line 11, col 33 of module NotificationProgress: 4
+  line 12, col 12 to line 12, col 47 of module NotificationProgress: 4
+  line 13, col 12 to line 13, col 47 of module NotificationProgress: 4
+<Resolve line 14, col 1 to line 14, col 7 of module NotificationProgress>: 2:4
+  line 14, col 15 to line 14, col 21 of module NotificationProgress: 4
+  line 14, col 26 to line 14, col 37 of module NotificationProgress: 12
+  |line 14, col 31 to line 14, col 37 of module NotificationProgress: 8
+  line 14, col 42 to line 14, col 55 of module NotificationProgress: 4
+  line 15, col 15 to line 15, col 63 of module NotificationProgress: 4
+<Noise line 16, col 1 to line 16, col 5 of module NotificationProgress>: 6:12
+  line 16, col 13 to line 16, col 25 of module NotificationProgress: 12
+  line 16, col 30 to line 16, col 80 of module NotificationProgress: 12
+<Safety line 19, col 1 to line 19, col 6 of module NotificationProgress>
+  line 19, col 11 to line 19, col 84 of module NotificationProgress: 12
+  |line 19, col 11 to line 19, col 54 of module NotificationProgress: 12
+  ||line 19, col 11 to line 19, col 17 of module NotificationProgress: 12
+  ||line 19, col 20 to line 19, col 53 of module NotificationProgress: 12
+  |||line 19, col 23 to line 19, col 34 of module NotificationProgress: 12
+  |||line 19, col 41 to line 19, col 45 of module NotificationProgress: 8
+  |||line 19, col 52 to line 19, col 53 of module NotificationProgress: 4
+  |line 19, col 60 to line 19, col 83 of module NotificationProgress: 12
+  ||line 19, col 60 to line 19, col 67 of module NotificationProgress: 12
+  ||line 19, col 72 to line 19, col 83 of module NotificationProgress: 4
+End of statistics.
+27 states generated, 12 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 5.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile is 3).
+Finished in 00s at (2026-12-03 18:12:09)

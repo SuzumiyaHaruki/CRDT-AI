@@ -1,34 +1,805 @@
 {
-  "current_document_hashes": {
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_1\\requirements_analysis.md": "9662490b4a886b89f79af594104071f04458c4ff43501cf42d1ba5578c099181",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_1\\formal_properties.md": "8075b7269c22191761f5d224e8fba2a58a3e47105ce448e0e97be12c69e6c658",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\candidate_designs.md": "6c648d859004e02eaec7f74d4805813167035ea20c093178443f1d7c30f6955e",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\algorithm_specification.md": "65b50588e62d0aaa2fec3834690e2f3882f25e20a93209f0cad530edb57f1d45",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\pseudocode.md": "86fb1d677b13000182808bd637612683c2145a60ecd7169bc76498d487870f24",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\correctness_proof.md": "73e43b445cf6336d7065f4bd14348e3b01d53f84b73c54986a3b4b56dbcb1960",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\counterexample_analysis.md": "9997db5f66739e9c50db8cd85e7e9fcdb6ca068772450252b1b8f059ffaf5de4",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ChatHistory.tla": "09719c02dac5d5d5c1b269ce1ec99b0ba7ab5acc231543d450d064951d63cd6d",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\ChatHistory.cfg": "6ac3130f2b8941897618d104899dbd91d05a3b813597b9855942cbc5295116cb",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\verification_report.md": "44276d5cd3f863a98e36f21665e987e3313cf43a37b24eac0f0c1f5485bf1c1c",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\complexity_analysis.md": "6cbfc6033f09cd9a5a5ca878cd78fb8306c85fb5987e261baa814132e9d7228e",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\limitations.md": "3340f13103b0041761e4db3c6cccfceb8df578b69da24af97d9de731a0dee749",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\traceability_matrix.md": "c7b837ac123c061586a9721ca9afa853e2fae3ff7ba4835fec2bdb33bbda6321",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_1\\input.md": "afe2030782a86c2c6b266a182a51196f85a0fb0f6b707ff8e5a2681fe7591395",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\input.md": "9a641ef0e0fba2ebceb77b07c7fcb7a221ace5fd538b4cd935daf000f56bd9f7",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\input.md": "964c6f8cf80c7c293be2bb7f570396925eecd130386d9da4ceb47556c1ebcc87",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\input.md": "a67d883b985e121108ae8ac5a58a2aa1a2e62209348e6d948d3a41cb5dbae0c8"
-  },
-  "unchanged_requirement_packs": [
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_1\\input.md",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_2\\input.md",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\input.md",
-    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_4\\input.md"
+  "result": "PASS",
+  "documents": [
+    {
+      "path": "stage_1/requirements_analysis.md",
+      "sha256": "5bed7ab94c1d59fc563c7069f6ae1e282be55324910e4783fbda3de33fed5754",
+      "unchanged_since_audit_001": true
+    },
+    {
+      "path": "stage_1/formal_properties.md",
+      "sha256": "957d488b0e37eb8360b3b308773e8cac57e875baad3e68d532181e2fecf85c85",
+      "unchanged_since_audit_001": true
+    },
+    {
+      "path": "stage_2/candidate_designs.md",
+      "sha256": "b6669e143371421ebffcdec70645e1af3e868538fd6098aba7d6cccde78a35d0",
+      "unchanged_since_audit_001": false
+    },
+    {
+      "path": "stage_2/algorithm_specification.md",
+      "sha256": "e74fbbb9f2722406660de50beade669382852bb89d92be131a8fd20c62101fe3",
+      "unchanged_since_audit_001": false
+    },
+    {
+      "path": "stage_2/pseudocode.md",
+      "sha256": "66defa1ccad44cea0bdcd9a03393edc8e342c65df049bfa9ee8a6ef11374fd35",
+      "unchanged_since_audit_001": false
+    },
+    {
+      "path": "stage_3/correctness_proof.md",
+      "sha256": "d86bb6f34f888cd16480f01f7f5440824199fc536a8485915a6fb4bd45854b9b",
+      "unchanged_since_audit_001": false
+    },
+    {
+      "path": "stage_3/counterexample_analysis.md",
+      "sha256": "7353f3070776e058535a772ea5828e6188461c0851ba9125f1ac5d170dd45729",
+      "unchanged_since_audit_001": false
+    },
+    {
+      "path": "stage_3/verification_report.md",
+      "sha256": "d26316654e0b4f9d4c9f25698ef90b516cb36057f1887e5d69d13639f398b3ab",
+      "unchanged_since_audit_001": false
+    },
+    {
+      "path": "stage_4/complexity_analysis.md",
+      "sha256": "4317ece322ac0371653aaf2818b1e03a1f874c840eac37606baebf243c4c3347",
+      "unchanged_since_audit_001": false
+    },
+    {
+      "path": "stage_4/limitations.md",
+      "sha256": "60d9736de73172953b9d508ca2dc61626520b214e64a06125767ead7dfbcbb4a",
+      "unchanged_since_audit_001": false
+    },
+    {
+      "path": "stage_4/traceability_matrix.md",
+      "sha256": "25de96d021510618daf7af5f19a93ba9c10331fe4c484a384c149d436bcd1d9b",
+      "unchanged_since_audit_001": false
+    }
   ],
-  "current_experiment_hashes_verified": [
-    "costs_v3",
-    "queries_v3"
+  "validated_tlc_runs": 64,
+  "tlc": [
+    {
+      "label": "aud001_final4_core_small_05",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "ChatHistory.cfg"
+      ],
+      "log_sha256": "29d4a00567805591a76cfd9878075047cca131d2207d11ae7107ca2174680f32"
+    },
+    {
+      "label": "aud001_final4_core_three_02",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "ChatHistoryThree.cfg"
+      ],
+      "log_sha256": "88c9d0559e3b054dd60395fc0fc7102151e057b72316c6640c4cd9748915b4c0"
+    },
+    {
+      "label": "aud001_final4_single_replica_01",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "SingleReplica.cfg"
+      ],
+      "log_sha256": "b1c1e2a920c58d9c3b62b0b96c5652f1cd3206d631b09f007dce11405dbc99d9"
+    },
+    {
+      "label": "aud001_final4_reminder_compression_01",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ReminderCompression.tla",
+        "ReminderCompression.cfg"
+      ],
+      "log_sha256": "03410a240f9c6c44469aff7622664262a67d1a41f7799c0c0564494def745154"
+    },
+    {
+      "label": "aud001_final4_patches_02",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "PatchTransfer.tla",
+        "PatchTransfer.cfg"
+      ],
+      "log_sha256": "ed0b374569a17388ed108be89eb786eca803dbe586669736106713ba142e8ba5"
+    },
+    {
+      "label": "aud001_final4_sessions_03",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "SessionSafety.tla",
+        "SessionSafety.cfg"
+      ],
+      "log_sha256": "1b4a882199dbfde855b832f2fc8303166ee3aa576371b047ebecebd9041443e9"
+    },
+    {
+      "label": "aud001_final4_initialization_02",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "Initialization.tla",
+        "Initialization.cfg"
+      ],
+      "log_sha256": "16bff1363a194af017ea87875d2f8a9501d7a1f1885205391a8c9f0f24c7cf2e"
+    },
+    {
+      "label": "aud001_final4_initialization_zero_01",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "Initialization.tla",
+        "InitializationZero.cfg"
+      ],
+      "log_sha256": "c505dd39e5e4d117bd8f6044efb18b2e57b6062eda45fe484a780661044ef0d6"
+    },
+    {
+      "label": "aud001_final4_transfer_live_02",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "FixedTransfer.tla",
+        "FixedTransfer.cfg"
+      ],
+      "log_sha256": "9c0e947d5c5864fa879a82d3c76fe354eacacb2d9127a87da56757adffa16b76"
+    },
+    {
+      "label": "aud001_final4_transfer_absent_01",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "FixedTransfer.tla",
+        "AbsentTransfer.cfg"
+      ],
+      "log_sha256": "72d0819592da07a683c7622ac81b0b79bf3c72b42a9e3142134585b1e37cc27b"
+    },
+    {
+      "label": "aud001_final4_transfer_four_01",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "FixedTransfer.tla",
+        "FourChunks.cfg"
+      ],
+      "log_sha256": "e34201d43e5780867c9b2971268414415918b0a1ba5721ae4fec901e85d69033"
+    },
+    {
+      "label": "aud001_final4_core_simulation_02",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "simulation",
+      "dependencies": [
+        "ChatHistory.tla",
+        "ChatHistorySimulation.cfg"
+      ],
+      "log_sha256": "3da86a6666a27e1285ab5967258dd4e9145cb361ff8a8c8a1e72a04f171809ed"
+    },
+    {
+      "label": "aud001_final4_scenario_1_02",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "Scenario1.cfg"
+      ],
+      "log_sha256": "87ecf0a0bb55aa417deb1aca6a511e7f99b0936dc3fcb21a40474a379f1f90d6"
+    },
+    {
+      "label": "aud001_final4_scenario_2_02",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "Scenario2.cfg"
+      ],
+      "log_sha256": "834f5bb542030b0a60de01e3ca2a9c163a8fd44c9018319a59b19a7b12c5f598"
+    },
+    {
+      "label": "aud001_final4_scenario_3_02",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "Scenario3.cfg"
+      ],
+      "log_sha256": "172f12a1cf152b5cc1d824a21f470e93ac8fb64d3d10b1eb60348cd7850cce6e"
+    },
+    {
+      "label": "aud001_final4_scenario_4_02",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "Scenario4.cfg"
+      ],
+      "log_sha256": "78a282b220b71659ab7ac7e0c5e7e31275532809457094c6ca2f15d7d9ddcaf7"
+    },
+    {
+      "label": "aud001_final4_scenario_5_02",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "Scenario5.cfg"
+      ],
+      "log_sha256": "12b699a02a3c9b173770b322fe7a6235d9cda47ea62c6b3b9f022a118fa69659"
+    },
+    {
+      "label": "aud001_final4_scenario_6_02",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "Scenario6.cfg"
+      ],
+      "log_sha256": "4f9eceabaa593a1db99d4c9950ad741904e4dbf1cab337d0502674470213d79c"
+    },
+    {
+      "label": "aud001_final4_scenario_7_02",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "Scenario7.cfg"
+      ],
+      "log_sha256": "5c488810497816531664b1c5a0c06805e0614a1794fb86157c721b977c8c717c"
+    },
+    {
+      "label": "aud001_final4_scenario_8_02",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "Scenario8.cfg"
+      ],
+      "log_sha256": "5400cc5accb961c40651a95199f59d39f5b1d742b7906d0c2c7d09d059d8b6ab"
+    },
+    {
+      "label": "aud001_final4_witness_scenario_1_02",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "WitnessScenario1.cfg"
+      ],
+      "log_sha256": "8bab5af5f4bba3bfa99b6d7b0a70b0c33b0fa93180a053d147addf132c8c21ea"
+    },
+    {
+      "label": "aud001_final4_witness_scenario_2_02",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "WitnessScenario2.cfg"
+      ],
+      "log_sha256": "2350f01eb8995855aa530c54b201d59420eb22f5b6a5d468e9708a52e4211fe5"
+    },
+    {
+      "label": "aud001_final4_witness_scenario_3_02",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "WitnessScenario3.cfg"
+      ],
+      "log_sha256": "a5897df586818420ffaefab3962c293c982feffb0c85e646c076a7e5fbb251c0"
+    },
+    {
+      "label": "aud001_final4_witness_scenario_4_02",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "WitnessScenario4.cfg"
+      ],
+      "log_sha256": "0da06e90bbf73c6b09c367366ca184b3e02ee30f5b57e2100abd3f791edfdb4c"
+    },
+    {
+      "label": "aud001_final4_witness_scenario_5_02",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "WitnessScenario5.cfg"
+      ],
+      "log_sha256": "d841ce7c47cd280e83afa8e24e0bd93e75ceabb8a980a59172cbd40c2e7d747c"
+    },
+    {
+      "label": "aud001_final4_witness_scenario_6_02",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "WitnessScenario6.cfg"
+      ],
+      "log_sha256": "8104e537dd9a165ab7591ef67ad27b11e3bab2881e69980b95749aee0ccae792"
+    },
+    {
+      "label": "aud001_final4_witness_scenario_7_02",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "WitnessScenario7.cfg"
+      ],
+      "log_sha256": "801b3a2333e2f30fb2960b50172c25051279f03a333a454454fbad686a4fe548"
+    },
+    {
+      "label": "aud001_final4_witness_scenario_8_02",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "WitnessScenario8.cfg"
+      ],
+      "log_sha256": "d308461280e80355c3dea6f41943c42b48dfa16be1a5dccf73c4bd769fbbaaa7"
+    },
+    {
+      "label": "aud001_final4_witness_Three_02",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Witnesses.tla",
+        "WitnessThree.cfg"
+      ],
+      "log_sha256": "336f629af9b6032ba9ea57efb3cd5d98282ab4382a0fa873dd4c87a8d3f8e77c"
+    },
+    {
+      "label": "aud001_final4_witness_ExternalAuto_02",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Witnesses.tla",
+        "WitnessExternalAuto.cfg"
+      ],
+      "log_sha256": "2c21b8955ce493bc889988639aa3b4c1a08df3b51775cf9e55cc584391a84b75"
+    },
+    {
+      "label": "aud001_final4_witness_SyncAuto_02",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "Witnesses.tla",
+        "WitnessSyncAuto.cfg"
+      ],
+      "log_sha256": "e4d0e845fab08e3ca5ee6ee6781d257d0c05b29e9d84771dfed3813f3e2c7261"
+    },
+    {
+      "label": "aud001_final4_control_NoAuto_final",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "FaultNoAuto.cfg"
+      ],
+      "log_sha256": "5d2e4479e1dde12b2979b69c98e743e514d19577592e5010c3ad82022783f4ce"
+    },
+    {
+      "label": "aud001_final4_control_Retarget_final",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "FaultRetarget.cfg"
+      ],
+      "log_sha256": "e51ca2ea5b2e35938d18348a68aee58c212a17676e2724e497fe47671b2f63b3"
+    },
+    {
+      "label": "aud001_final4_control_ForgetDeletion_final",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "FaultForgetDeletion.cfg"
+      ],
+      "log_sha256": "268b41adc73ca5bb99caf8ebb29afae549f2fb18f3c15b4d33df023df1155008"
+    },
+    {
+      "label": "aud001_final4_control_EvictPin_final",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "FaultEvictPin.cfg"
+      ],
+      "log_sha256": "9a1cb4c0755e86776ed0d5cf542cf4c4ef67b87b639ea246f56719f856bded70"
+    },
+    {
+      "label": "aud001_final4_control_ClearWins_final",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "ChatHistory.tla",
+        "FaultClearWins.cfg"
+      ],
+      "log_sha256": "053bbff7e7447a32a0339d92fac0b548b241b867a3776b4051077941c592f606"
+    },
+    {
+      "label": "aud001_final4_fault_NoGuard_01",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "PatchTransfer.tla",
+        "FaultNoGuard.cfg"
+      ],
+      "log_sha256": "111c26efaaecfe5997f35d2fd528301d169dc0de6cae7c9e5fff0727bc066676"
+    },
+    {
+      "label": "aud001_final4_fault_Partial_01",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "PatchTransfer.tla",
+        "FaultPartial.cfg"
+      ],
+      "log_sha256": "dc213c024e0f80b3bff26c28012b54c2e38b6ed2c3ece850244a799fe98cd79e"
+    },
+    {
+      "label": "aud001_final4_fault_moving_01",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "FixedTransfer.tla",
+        "FaultMoving.cfg"
+      ],
+      "log_sha256": "7cb9266b7b7d920681a822d05952cf4de8d78e83b91ea401366bc29b9904dd08"
+    },
+    {
+      "label": "aud001_final4_fault_stale_02",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "SessionSafety.tla",
+        "FaultStale.cfg"
+      ],
+      "log_sha256": "d0a498840733491cf0ef46d222d858ed95397f69f70df96129b9003d160db4cc"
+    },
+    {
+      "label": "aud001_final4_fault_latebody_02",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "Initialization.tla",
+        "FaultLateBody.cfg"
+      ],
+      "log_sha256": "09b99ab485ff409240e3bf3ad15126473e031f11ddfab63b6ca997b6cd551f6c"
+    },
+    {
+      "label": "aud001_optimization_Vectors_04",
+      "stage": "stage_4",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "OptimizationRefinement.tla",
+        "OptimizationVectors.cfg"
+      ],
+      "log_sha256": "4306ab10238296b11ab2ca6405dd33f24bbcbc153dd5a9b9ea8f8f6cd59d2cbb"
+    },
+    {
+      "label": "aud001_optimization_Rows_04",
+      "stage": "stage_4",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "OptimizationRefinement.tla",
+        "OptimizationRows.cfg"
+      ],
+      "log_sha256": "aaa412e0833de95932537cd2219989d74941be6b5be0c5c73eb392fc60b934d0"
+    },
+    {
+      "label": "aud001_optimization_Bulk_04",
+      "stage": "stage_4",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "OptimizationRefinement.tla",
+        "OptimizationBulk.cfg"
+      ],
+      "log_sha256": "0b0bd9f914031fa836dc621a4d04a17e8e227b909184a67211ad07ea0aa91939"
+    },
+    {
+      "label": "aud001_optimization_Tombstones_04",
+      "stage": "stage_4",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "OptimizationRefinement.tla",
+        "OptimizationTombstones.cfg"
+      ],
+      "log_sha256": "1141826443f862aedbf66f1421f732ec4f018508658cf4a96e42d67efdbde18d"
+    },
+    {
+      "label": "aud001_fault_DropBase_04",
+      "stage": "stage_4",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "OptimizationRefinement.tla",
+        "FaultDropBase.cfg"
+      ],
+      "log_sha256": "42e6685f48e7cbd8ca2570622d38c2caa31c0b79c05414d51fc28d1b25b1d8f7"
+    },
+    {
+      "label": "aud001_fault_BadPrefix_04",
+      "stage": "stage_4",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "OptimizationRefinement.tla",
+        "FaultBadPrefix.cfg"
+      ],
+      "log_sha256": "1820c32df4f9c2ca9fbe3eda6936df852ce5e124a5769aa000d4037bfa1ce22e"
+    },
+    {
+      "label": "aud001_fault_DropUntouched_04",
+      "stage": "stage_4",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "OptimizationRefinement.tla",
+        "FaultDropUntouched.cfg"
+      ],
+      "log_sha256": "f5303a673a3a20bc4f4ff99f44bd15faf5e3d894a9227d296685a35a6eb420e1"
+    },
+    {
+      "label": "aud001_fault_ReviveDead_04",
+      "stage": "stage_4",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "OptimizationRefinement.tla",
+        "FaultReviveDead.cfg"
+      ],
+      "log_sha256": "cc2588288b2d763de5283abb70b40afbc7a5b64de68fb94963fede1d1afcabd0"
+    },
+    {
+      "label": "aud001_notification_01",
+      "stage": "stage_4",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "NotificationProgress.tla",
+        "NotificationProgress.cfg"
+      ],
+      "log_sha256": "9e9ef0676f548dcc8ea200a2daa32b92573d4e278b7a60e334ecf145f2d17d8f"
+    },
+    {
+      "label": "aud001_fault_notification_01",
+      "stage": "stage_4",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "NotificationProgress.tla",
+        "FaultTrustNotice.cfg"
+      ],
+      "log_sha256": "842c14908d5d454c70113053df3e620053eb746238405c43a29fe5162e8a2117"
+    },
+    {
+      "label": "aud001_fault_no_sync_01",
+      "stage": "stage_4",
+      "exit": 13,
+      "mode": "exhaustive",
+      "dependencies": [
+        "NotificationProgress.tla",
+        "FaultNoSync.cfg"
+      ],
+      "log_sha256": "8b3eb4b6cdee6880e9a685449b5d1f894ea739fe666a41f304a2f4c4a448c001"
+    },
+    {
+      "label": "aud001_coalesce",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "AuditCoalesce.tla",
+        "AuditCoalesce.cfg"
+      ],
+      "log_sha256": "857b1c1d545ec4427389df604cba76bf559dbd014e2d484d32badb8a33e21f08"
+    },
+    {
+      "label": "aud001_coalesce_seeded",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "AuditCoalesce.tla",
+        "AuditCoalesceSeeded.tla",
+        "AuditCoalesceSeeded.cfg"
+      ],
+      "log_sha256": "c3ed97cb291625688534f1b6a978a65583222f14dea2029f18ac235e623f8b23"
+    },
+    {
+      "label": "aud001_coalesce_fault",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "AuditCoalesce.tla",
+        "AuditCoalesceFault.cfg"
+      ],
+      "log_sha256": "d76c04b9c7e80e230512aec53d003565e4f6c4aa13cc37cd01bf6311787b1e5e"
+    },
+    {
+      "label": "aud001_coalesce_witness",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "AuditCoalesce.tla",
+        "AuditCoalesceSeeded.tla",
+        "AuditCoalesceWitness.cfg"
+      ],
+      "log_sha256": "98bbff82171fe27896fa5f0aa25eb0e7888c7c28e91a052c97e3500df8f3686b"
+    },
+    {
+      "label": "aud001_lifecycle",
+      "stage": "stage_3",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "AuditLifecycle.tla",
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "AuditLifecycle.cfg"
+      ],
+      "log_sha256": "45a57d4dbb566c0e8c5c8047141fe03acce44ba277913708789c4a769f533a4e"
+    },
+    {
+      "label": "aud001_lifecycle_fault",
+      "stage": "stage_3",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "AuditLifecycle.tla",
+        "ChatHistory.tla",
+        "Scenarios.tla",
+        "AuditLifecycleFault.cfg"
+      ],
+      "log_sha256": "9dbcc2cc1430f259c98e28d6f395e13c8d6f573a39ae59cf250f45ced48b2152"
+    },
+    {
+      "label": "aud001_JournalCacheSmall_02",
+      "stage": "stage_4",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "JournalCache.tla",
+        "JournalCacheSmall.cfg"
+      ],
+      "log_sha256": "e55bdc3e56aa7cefd554864d18f0a30f2c10221b7c2b53fe5d23867e89eb60d1"
+    },
+    {
+      "label": "aud001_JournalCache_02",
+      "stage": "stage_4",
+      "exit": 0,
+      "mode": "exhaustive",
+      "dependencies": [
+        "JournalCache.tla",
+        "JournalCache.cfg"
+      ],
+      "log_sha256": "fc9e3630601c3edf7886355fdabfff1425c7ae089d72f46d89603c643399c7d5"
+    },
+    {
+      "label": "aud001_JournalCacheBudgetFault_02",
+      "stage": "stage_4",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "JournalCache.tla",
+        "JournalCacheBudgetFault.cfg"
+      ],
+      "log_sha256": "33d6b7fa7a71203adc7f489679f098745515ab702863421f81e9e730349d1ab6"
+    },
+    {
+      "label": "aud001_JournalCacheCaptureFault_02",
+      "stage": "stage_4",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "JournalCache.tla",
+        "JournalCacheCaptureFault.cfg"
+      ],
+      "log_sha256": "24ab38e2105d14f78e0c021f0239268aebdee14082080539bb97bfb74f6161e3"
+    },
+    {
+      "label": "aud001_JournalCacheAdjacencyFault_02",
+      "stage": "stage_4",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "JournalCache.tla",
+        "JournalCacheAdjacencyFault.cfg"
+      ],
+      "log_sha256": "c533958762474827284e36f22e9ff09f7b559c7d0551489e4f65aa6588ce3d7d"
+    },
+    {
+      "label": "aud001_JournalCacheWitness_02",
+      "stage": "stage_4",
+      "exit": 12,
+      "mode": "exhaustive",
+      "dependencies": [
+        "JournalCache.tla",
+        "JournalCacheWitness.cfg"
+      ],
+      "log_sha256": "4eb51d4acdc0ca3a49f1b2db1a04b650ba9703ef0998be6641d2a1b090acd8f8"
+    }
   ],
-  "selected_run_archived_input_files_verified": 409,
-  "reviewed_C2_matches_prior_audit": true,
-  "designer_preserved_original_audit_probes": true
+  "validated_experiments": [
+    "evaluation_02",
+    "initialization_pipeline_01",
+    "final_checks_03",
+    "final_field_metrics_02",
+    "aud001_journal_01",
+    "aud001_tradeoffs_02"
+  ],
+  "prior_model_changes": [],
+  "codec_and_tree_sources_unchanged": {
+    "optimization_kernels.py": true,
+    "optimization_checks.py": true
+  }
 }

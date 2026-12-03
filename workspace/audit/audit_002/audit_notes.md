@@ -1,144 +1,65 @@
-# Independent re-audit of candidate C3
+# Follow-up audit disposition
 
-Decision: **ready**. AUD-001 and AUD-002 are resolved. No material new finding
-remains open. This completes automated review and submits C3 for the independent
-human acceptance required by Section 18.
+AUD-001 is closed. The candidate adopted the restricted adjacent-empty certificate composition proposed in the first audit, specified exact budget accounting, supplied the additional correctness argument and checks, and evaluated actual journal/planner behavior over mixed workloads. The evidence satisfies Sections 14.1, 15.3 and 19. No material open finding or unfinished examination remains. The ready decision submits the candidate for Section 17 human acceptance; it does not grant that acceptance.
 
-## Scope and evidence identity
+This review used all four input packs and the previous audit's completed review, the latest Stage 4 report, the supplied audit_001 report, current artifacts and supporting evidence. The previously unfinished work concerned journal semantics, immutable captures, budget accounting, affected regressions, and mixed routine/recovery costs. All candidate and earlier audit files remained read-only. All new files and execution output are under audit_002.
 
-The review applies the four input packs and original independent audit to the
-current D-01 through D-10 artifacts and Stage 4 report. The four requirement packs
-are byte-identical to the reviewed C2 versions. The archived Stage 2 C2 files match
-the identities recorded in audit_001. The authorized Section 20 amendment permits
-the separate audit session; no new business decision or assumption is required.
+`revision_integrity.json` independently validates all 64 current TLC manifests, their transitive local model imports and configurations, expected results and traces, plus six experiment manifests and current design hashes. All 52 previously reviewed model/configuration families remain unchanged. The Stage 1 requirements analysis/formal properties and executable codec/tree kernels match the previously reviewed versions. `reviewed_changes.diff` records the specification, pseudocode and efficiency changes against the saved pre-AUD-001 baseline. The only changed normative transition is journal caching; business operations, state projection, transport, retrieval and lifecycle rules are unchanged.
 
-The complete Stage 2 specification/pseudocode diff is limited to corrected cost
-accounting and the guarded local-clear specialization, including its ownership
-contract. The core semantic, causal, transport, retirement and certificate rules
-are unchanged. `candidate_diff.txt` preserves the reviewed differences, including
-candidate selection, proofs and costs. Current assumptions, traceability and
-completion claims were reconciled with the requirement packs and evidence.
+## Semantics and verification
 
-Independent integrity checks verified 81 unique current files used by the 66
-selected formal runs, their raw outcomes, and 409 archived input files. The
-selected runs consist of 23 positive checks, 19 fault controls and 24 witnesses.
-Current document and cost/query experiment hashes also match their recorded
-identities. See `evidence_integrity.json` and `revision_integrity.json`.
+In `stage_2/pseudocode.md:180` and Section 11.5, a current tail q and incoming p combine only when all six field collections are empty and q.end equals p.base componentwise. The resulting fresh immutable certificate preserves q.base and p.end. This is a representation step after canonical publication, so original identities, targets, causal prefixes, active status and content remain unchanged. P13 at `stage_3/correctness_proof.md:139` correctly derives the replacement from the existing universal P5 certificate contract. A receiver covering the earlier base can apply the first certificate, then the second; vector maximum preserves concurrent work. Iteration gives the finite-run argument.
 
-## AUD-001 — resolved
+The fit rule is also explicit and sound. The exact typed encoding `["J1",B,E,Fields]` contributes six framing bytes plus exact component sizes. Combination is attempted before rejecting an oversized incoming patch; an earlier base may make the replacement smaller. A failed combination leaves the old tail intact. Successful replacement subtracts the old charge once, evicts FIFO entries only as necessary, and charges the new entry once. The candidate's immutable certificate objects, captured tuples and specified independent root ownership prevent later journal replacement from mutating a captured planner or encoded response. No new remote wait, fairness premise or authority is introduced. Fixed-plan termination and absent-peer reclamation retain their previous arguments.
 
-The corrected accounting appears in D-03, D-04 and D-08 and their traceability.
-`workspace/stage_2/algorithm_specification.md:217` explains that each of the
-O(log(V_c+2)) AVL levels performs O(lambda) balanced-map work. Admission and
-individual/remote deletion costs now reflect the product. Conversation-query
-costs include O(V_c log(M+2)) Messages/Payload lookup work. Collection, registration,
-extrema/closure bookkeeping and query ownership are accounted for rather than
-silently assuming constant-time handles.
+The model abstractions remain appropriately separated. The imported coalescing model checks generic monotone facts against original effects, allowing more matching-pair compositions than the implementation's tail-only rule. JournalCache checks actual tail order, fit/eviction, budget and capture invariants with abstract size units. Exact byte sizes and counter-encoding boundaries are exercised by the executable reference. The existing chat model and lifecycle regression carry the operation/acknowledgement/content semantics. The unchanged original proof/model correspondence and the new P13 argument support composition; no single bounded model is presented as a production implementation.
 
-`workspace/stage_4/complexity_analysis.md`, Sections 7 and 9, evaluates direct
-handles and expected-time hashing and states the reasons and workload trade-offs
-for retaining deterministic maps. It no longer claims the rejected additive
-bounds or a CPU advantage over a handle layout.
+Eight TLC runs were independently reproduced from copies, with the following outcomes. All completed; no timeout or resource interruption was imposed.
 
-The original audit map probe was preserved unchanged and independently rerun from
-this directory. Its 4,096-ID result remains 118 dictionary operations/1,930
-comparisons for one further insertion into one target index and 12,288
-operations/135,210 comparisons for the query. These restricted counts corroborate
-the corrected analysis; they are not production timings. The probe's historical
-`claimed_*` fields describe the rejected C2 claims, not the corrected C3 tables.
+| Result label | Outcome | Distinct states |
+|---|---|---:|
+| audit002_cache | Safety passes | 1,062 |
+| audit002_coalesce_seeded | Safety and Terminates pass | 302,842 |
+| audit002_lifecycle | Safety and Finished pass | 24 |
+| audit002_capture_fault | Expected invariant failure | 117 |
+| audit002_budget_fault | Expected invariant failure | 5 |
+| audit002_adjacency_fault | Expected invariant failure | 31 |
+| audit002_cache_witness | Expected witness of fitting composition when standalone p is oversized | 44 |
+| audit002_lifecycle_fault | Expected rejection of a late deleted body | 22 |
 
-## AUD-002 — resolved
+Each `models/results/<label>.json` records exact absolute Java/TLC commands, hashes, working directory and exit code. Adjacent logs are unedited; expected failures retain JSON traces. Positive checks require TLC exit 0; faults and witnesses require 12. The copied wrapper itself returns zero even for expected TLC failures, so the manifests and logs were checked directly.
 
-`workspace/stage_2/pseudocode.md:169` defines ApplyLocalFullClear, and `:209`
-guards its transient dispatch by origin=self, DELETE_ALL and exact pre-state
-visible-root identity. Only originating ClearHistory (`:305`) enables it. Remote
-incorporation and individual deletes retain per-ID index updates. The dispatch
-hint is not serialized.
+## Efficiency and AUD-001 closure
 
-The common traversal retains deletion flags, safe payload release and Covered
-memos, then resets both target indexes, the display index and unread atomically.
-Outbox pins the original target before traversal; KeepRoot and later certificate
-ownership remain unchanged. Active, acknowledgement/reminder facts and identity
-counters are preserved. Query snapshot ownership is explicit. Nonempty memoized
-DELETE subtrees cannot contain visible pre-state IDs, so memo skipping cannot
-omit a required deletion. No intermediate inconsistent indexes are observable.
+The copied `verify_journal.py` passed the same 2,000 generated cases / 120,000 actions and all fourteen boundary checks. It exercised 18,424 combinations, 12,922 evictions, 9,576 oversize rejections, mixed fields, remote incorporation, checkpoint repair and delayed frozen-plan completion. The eight workload results match the submitted measurements exactly. They use reachable shared chat cuts, valid OPEN/CLOSE and reminder operations, duplicate admissions, and concurrent remote operations, followed by actual journal selection rather than manually supplied successful replies.
 
-D-05 Section 12 provides a valid general refinement/continuation argument.
-Removing all of the origin's visible IDs yields empty derived indexes and zero
-unread in both implementations, while all permanent and payload-ownership facts
-agree. Newly allocated intermediate erasure nodes were never exposed or captured
-by an intervening event; not allocating them changes neither a logical target nor
-source responsibility. Later node numbers may differ while remaining unique.
-The argument does not extend full reset to remote subsets.
+For 100,000 messages, four historical origins, a 64 KiB journal and 512 empty-field effects, the baseline sends a 2,210,483-byte checkpoint. The final policy sends a 43-byte patch, retains one 243-byte journal certificate including its envelope, and leaves the 99-byte request unchanged. With 16 intervening nonempty reminder effects, the final selected reply is 129 bytes. Mixed remote/reminder updates produce 147 bytes in the 10,000-message workload. The nonempty-only control still falls back to a checkpoint under both policies; this limit is disclosed rather than hidden.
 
-The new ClearRefinement model compares separately represented indexes and unread
-counts, recursive erasure and bulk reset from arbitrary well-formed finite states.
-It checks remote subsets and old/new admission continuations, including active
-automatic acknowledgement. Its abstractions and bounds are accurately disclosed;
-the unchanged core, target/transport/retention models and AVL supplement cover the
-remaining components.
+The broader nonempty-composition comparison also reproduced: after 100 new messages with a requester already covering 99, the selected narrow policy sends 133 bytes after 200 guard comparisons; broad composition sends 7,765 bytes after two comparisons. Both reconstruct the same final canonical state. This supports the documented traffic-versus-planner-work trade-off and retention of the restricted rule. Selective hierarchical alternatives may help other workloads, but the remaining choice is justified under Section 14.1 rather than rejected only for proof effort.
 
-## Independent executed checks
-
-All copied-model runs completed. Passing configurations exhausted their queues.
-Exact Java commands, copied model/config hashes and raw output are in
-`tlc_results.json`, `models/` and `raw/`.
-
-| Positive configuration | Distinct states |
-|---|---:|
-| ClearRefinement | 46,500 |
-| Transfer | 858 |
-| Retention | 7,337 |
-| TargetGraph | 54 |
-| target_ephemeral | 122 |
-| EmptyCertificates | 1,496 |
-| core_3rep | 57,697 |
-| core_bulk | 99,436 |
-| core_reminder_reset | 70,807 |
-
-All six controls were detected: remote-subset reset, skipped deletion facts, lost
-original target pin, premature admission-based payload release, missing cached
-target pin, and omitted automatic acknowledgement. The clear-then-fresh-admission
-witness was reached. Controls/witnesses intentionally stop at counterexamples and
-are not counted as positive exhausted checks.
-
-The unchanged clear probe passed all 70,240 state/continuation comparisons. At
-4,096 mixed-direction messages it reproduced 53,058 newly allocated target nodes
-for individual erasure versus zero for reset; at 16,384, 253,246 versus zero.
-
-Two affected workloads were independently executed from unmodified copies of the
-designer's current cost simulator and AVL implementation. All counters match the
-saved C3 results, and C2/C3 semantic-history digests agree:
-
-| Workload | C2 local-clear nodes | C3 local-clear nodes | Wire bytes, each |
-|---|---:|---:|---:|
-| 2,048 records, 500 clears | 23,965 | 0 | 3,595,558 |
-| 256 initial records, 32 clear/regrow cycles | 3,392 | 0 | 1,226,258 |
-
-The source simulator executes separate C2/C3 persistent indexes and charges their
-actual node identities/encodings. Equal wire totals in these workloads are an
-observation, not an assumption for every future workload. The original audit
-probe uses a different direction/acknowledgement pattern; its allocation counts
-are not directly interchangeable with these integrated workload counts.
+The revised complexity analysis discloses O(R) exact vector equality when roots differ and the O(1) shared-root fast path for consecutive local effects. Journal/capture memory ownership and remaining full-metadata fallback costs are retained. The measurements are exact byte counts and planner work, not production timing, network latency or universal savings. Prior accepted trade-offs concerning full metadata initialization, retained IDs/origins, pin placement and topology remain supported by the unchanged design and prior audit. No further optimization obligation was identified.
 
 ## Reproduction and limits
 
-Run from `C:\Users\23359\Desktop\CRDT\workspace\audit\audit_002`:
+From `workspace/audit/audit_002`:
 
 ```powershell
-& 'C:\Users\23359\AppData\Local\Programs\Python\Python313\python.exe' '.\run_audit_checks.py'
-& 'C:\Users\23359\AppData\Local\Programs\Python\Python313\python.exe' '.\check_revision.py'
+& 'C:\Users\23359\AppData\Local\Programs\Python\Python313\python.exe' -B inspect_revision.py
 ```
 
-The first script uses the supplied absolute Java path, one TLC worker and a
-1536 MB maximum heap. The second verifies evidence identities and runs copied
-probes and affected workloads. All new model, trace, script and result output is
-confined to this audit directory; candidate and earlier audit artifacts were
-read-only. Text artifacts are UTF-8.
+From its `prototype` directory, with fresh labels:
 
-The audit independently reran nine positive configurations, six controls and one
-witness, rather than all 66 selected original runs. Finite compositional checks
-and written general proofs are not an unbounded machine-checked refinement or a
-production implementation certification. The cost checks measure serialized
-traffic and operation/allocation counts, not deployed latency, throughput or RSS.
-These disclosed limits do not leave an assigned algorithm-design obligation open.
+```powershell
+& 'C:\Users\23359\AppData\Local\Programs\Python\Python313\python.exe' -B verify_journal.py --label reproduce_journal --cases 2000 --seed 20261205
+& 'C:\Users\23359\AppData\Local\Programs\Python\Python313\python.exe' -B journal_tradeoffs.py --label reproduce_tradeoffs
+```
+
+From its `models` directory:
+
+```powershell
+& 'C:\Users\23359\AppData\Local\Programs\Python\Python313\python.exe' -B run_verification.py JournalCache.tla JournalCache.cfg reproduce_cache
+& 'C:\Users\23359\AppData\Local\Programs\Python\Python313\python.exe' -B run_verification.py AuditCoalesceSeeded.tla AuditCoalesceSeeded.cfg reproduce_coalesce_seeded
+& 'C:\Users\23359\AppData\Local\Programs\Python\Python313\python.exe' -B run_verification.py AuditLifecycle.tla AuditLifecycle.cfg reproduce_lifecycle
+```
+
+Other configurations and exact executed commands are in the saved manifests. TLC checks are finite and fingerprint-based; P13 and the earlier general arguments were reviewed rather than mechanically proved. Generated tests use a monotone-fact abstraction, while byte workloads use valid chat histories. The lifecycle regression is scripted. All 64 submitted runs were validated for evidence integrity; eight relevant configurations were rerun in this follow-up. Production storage, service/network integration and end-to-end timing remain outside the supplied executable package. These are disclosed limits of completed checks, not unfinished required work.

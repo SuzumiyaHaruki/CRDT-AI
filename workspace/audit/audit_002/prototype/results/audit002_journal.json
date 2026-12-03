@@ -1,0 +1,501 @@
+{
+  "command": [
+    "C:\\Users\\23359\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\audit\\audit_002\\prototype\\verify_journal.py",
+    "--label",
+    "audit002_journal",
+    "--cases",
+    "2000",
+    "--seed",
+    "20261205"
+  ],
+  "inputs_sha256": {
+    "verify_journal.py": "88b9df68aa50c3423df39eb357bd84b8aaee8ba8eeaf5fff3d7ec126d45db25d",
+    "journal_coalescing.py": "6a7cc3edf32b9a8cb267b10aeae53f9075e136615f5af61ff3fedc8bdb97ea82",
+    "optimization_kernels.py": "f26b27caf3e810359b5a52ddd2d2e206339f253afa785b3823a0206cc30379c6",
+    "optimization_checks.py": "fdeee49edb4d2753e45cedc834bbb3a19166454f22d38740c6dc68819da74dfb"
+  },
+  "status": "finished",
+  "cost_kind": "exact encoded bytes and journal/planner executions; no latency measurement",
+  "boundaries": {
+    "result": "PASS",
+    "checks": 14,
+    "envelope_bytes": 6
+  },
+  "generated": {
+    "result": "PASS",
+    "seed": 20261205,
+    "cases": 2000,
+    "steps": 120000,
+    "local": 51650,
+    "remote_entries": 7735,
+    "checkpoints": 16993,
+    "captures": 17144,
+    "frozen_completions": 12816,
+    "combined": 18424,
+    "evicted": 12922,
+    "oversized": 9576,
+    "nonempty_barrier": 13248,
+    "nonadjacent_barrier": 9658
+  },
+  "workloads": [
+    {
+      "n": 10000,
+      "historical_origins": 4,
+      "available_source_devices": 1,
+      "requester": "returning initialized peer",
+      "workload": "read_cycles",
+      "cycles": 256,
+      "accepted_effects": 512,
+      "empty_effects": 512,
+      "nonempty_effects": 0,
+      "remote_effects": 0,
+      "journal_limit": 65536,
+      "journal_envelope_bytes": 6,
+      "request_metadata_bytes": 95,
+      "payload_bytes": 0,
+      "protocol_bytes": "excluded; unchanged framing/retry/service rules",
+      "before": {
+        "reply": "CHECKPOINT",
+        "response_metadata_bytes": 220479,
+        "retained_entries": 278,
+        "journal_bytes": 65330,
+        "policy_counts": {
+          "combined": 0,
+          "evicted": 234,
+          "oversized": 0,
+          "nonempty_barrier": 0,
+          "nonadjacent_barrier": 0,
+          "oversized_p_saved": 0
+        },
+        "planner": {
+          "entries_selected": 0,
+          "guard_comparisons": 278,
+          "vector_coordinates": 1112,
+          "fallback_reason": "coverage_gap"
+        }
+      },
+      "after": {
+        "reply": "PATCH",
+        "response_metadata_bytes": 43,
+        "retained_entries": 1,
+        "journal_bytes": 235,
+        "policy_counts": {
+          "combined": 511,
+          "evicted": 0,
+          "oversized": 0,
+          "nonempty_barrier": 0,
+          "nonadjacent_barrier": 0,
+          "oversized_p_saved": 0
+        },
+        "planner": {
+          "entries_selected": 1,
+          "guard_comparisons": 2,
+          "vector_coordinates": 8,
+          "fallback_reason": null
+        }
+      }
+    },
+    {
+      "n": 100000,
+      "historical_origins": 4,
+      "available_source_devices": 1,
+      "requester": "returning initialized peer",
+      "workload": "read_cycles",
+      "cycles": 256,
+      "accepted_effects": 512,
+      "empty_effects": 512,
+      "nonempty_effects": 0,
+      "remote_effects": 0,
+      "journal_limit": 65536,
+      "journal_envelope_bytes": 6,
+      "request_metadata_bytes": 99,
+      "payload_bytes": 0,
+      "protocol_bytes": "excluded; unchanged framing/retry/service rules",
+      "before": {
+        "reply": "CHECKPOINT",
+        "response_metadata_bytes": 2210483,
+        "retained_entries": 269,
+        "journal_bytes": 65367,
+        "policy_counts": {
+          "combined": 0,
+          "evicted": 243,
+          "oversized": 0,
+          "nonempty_barrier": 0,
+          "nonadjacent_barrier": 0,
+          "oversized_p_saved": 0
+        },
+        "planner": {
+          "entries_selected": 0,
+          "guard_comparisons": 269,
+          "vector_coordinates": 1076,
+          "fallback_reason": "coverage_gap"
+        }
+      },
+      "after": {
+        "reply": "PATCH",
+        "response_metadata_bytes": 43,
+        "retained_entries": 1,
+        "journal_bytes": 243,
+        "policy_counts": {
+          "combined": 511,
+          "evicted": 0,
+          "oversized": 0,
+          "nonempty_barrier": 0,
+          "nonadjacent_barrier": 0,
+          "oversized_p_saved": 0
+        },
+        "planner": {
+          "entries_selected": 1,
+          "guard_comparisons": 2,
+          "vector_coordinates": 8,
+          "fallback_reason": null
+        }
+      }
+    },
+    {
+      "n": 100000,
+      "historical_origins": 128,
+      "available_source_devices": 1,
+      "requester": "returning initialized peer",
+      "workload": "read_cycles",
+      "cycles": 256,
+      "accepted_effects": 512,
+      "empty_effects": 512,
+      "nonempty_effects": 0,
+      "remote_effects": 0,
+      "journal_limit": 1048576,
+      "journal_envelope_bytes": 6,
+      "request_metadata_bytes": 2700,
+      "payload_bytes": 0,
+      "protocol_bytes": "excluded; unchanged framing/retry/service rules",
+      "before": {
+        "reply": "CHECKPOINT",
+        "response_metadata_bytes": 2213581,
+        "retained_entries": 192,
+        "journal_bytes": 1045440,
+        "policy_counts": {
+          "combined": 0,
+          "evicted": 320,
+          "oversized": 0,
+          "nonempty_barrier": 0,
+          "nonadjacent_barrier": 0,
+          "oversized_p_saved": 0
+        },
+        "planner": {
+          "entries_selected": 0,
+          "guard_comparisons": 192,
+          "vector_coordinates": 24576,
+          "fallback_reason": "coverage_gap"
+        }
+      },
+      "after": {
+        "reply": "PATCH",
+        "response_metadata_bytes": 43,
+        "retained_entries": 1,
+        "journal_bytes": 5445,
+        "policy_counts": {
+          "combined": 511,
+          "evicted": 0,
+          "oversized": 0,
+          "nonempty_barrier": 0,
+          "nonadjacent_barrier": 0,
+          "oversized_p_saved": 0
+        },
+        "planner": {
+          "entries_selected": 1,
+          "guard_comparisons": 2,
+          "vector_coordinates": 256,
+          "fallback_reason": null
+        }
+      }
+    },
+    {
+      "n": 100000,
+      "historical_origins": 4,
+      "available_source_devices": 1,
+      "requester": "returning initialized peer",
+      "workload": "duplicate_admissions",
+      "cycles": 256,
+      "accepted_effects": 512,
+      "empty_effects": 512,
+      "nonempty_effects": 0,
+      "remote_effects": 0,
+      "journal_limit": 65536,
+      "journal_envelope_bytes": 6,
+      "request_metadata_bytes": 99,
+      "payload_bytes": 0,
+      "protocol_bytes": "excluded; unchanged framing/retry/service rules",
+      "before": {
+        "reply": "CHECKPOINT",
+        "response_metadata_bytes": 2210483,
+        "retained_entries": 269,
+        "journal_bytes": 65367,
+        "policy_counts": {
+          "combined": 0,
+          "evicted": 243,
+          "oversized": 0,
+          "nonempty_barrier": 0,
+          "nonadjacent_barrier": 0,
+          "oversized_p_saved": 0
+        },
+        "planner": {
+          "entries_selected": 0,
+          "guard_comparisons": 269,
+          "vector_coordinates": 1076,
+          "fallback_reason": "coverage_gap"
+        }
+      },
+      "after": {
+        "reply": "PATCH",
+        "response_metadata_bytes": 43,
+        "retained_entries": 1,
+        "journal_bytes": 243,
+        "policy_counts": {
+          "combined": 511,
+          "evicted": 0,
+          "oversized": 0,
+          "nonempty_barrier": 0,
+          "nonadjacent_barrier": 0,
+          "oversized_p_saved": 0
+        },
+        "planner": {
+          "entries_selected": 1,
+          "guard_comparisons": 2,
+          "vector_coordinates": 8,
+          "fallback_reason": null
+        }
+      }
+    },
+    {
+      "n": 100000,
+      "historical_origins": 4,
+      "available_source_devices": 1,
+      "requester": "returning initialized peer",
+      "workload": "mixed_reminders",
+      "cycles": 256,
+      "accepted_effects": 528,
+      "empty_effects": 512,
+      "nonempty_effects": 16,
+      "remote_effects": 0,
+      "journal_limit": 65536,
+      "journal_envelope_bytes": 6,
+      "request_metadata_bytes": 99,
+      "payload_bytes": 0,
+      "protocol_bytes": "excluded; unchanged framing/retry/service rules",
+      "before": {
+        "reply": "CHECKPOINT",
+        "response_metadata_bytes": 2210503,
+        "retained_entries": 267,
+        "journal_bytes": 65311,
+        "policy_counts": {
+          "combined": 0,
+          "evicted": 261,
+          "oversized": 0,
+          "nonempty_barrier": 0,
+          "nonadjacent_barrier": 0,
+          "oversized_p_saved": 0
+        },
+        "planner": {
+          "entries_selected": 0,
+          "guard_comparisons": 267,
+          "vector_coordinates": 1068,
+          "fallback_reason": "coverage_gap"
+        }
+      },
+      "after": {
+        "reply": "PATCH",
+        "response_metadata_bytes": 129,
+        "retained_entries": 24,
+        "journal_bytes": 6520,
+        "policy_counts": {
+          "combined": 504,
+          "evicted": 0,
+          "oversized": 0,
+          "nonempty_barrier": 23,
+          "nonadjacent_barrier": 0,
+          "oversized_p_saved": 0
+        },
+        "planner": {
+          "entries_selected": 24,
+          "guard_comparisons": 48,
+          "vector_coordinates": 192,
+          "fallback_reason": null
+        }
+      }
+    },
+    {
+      "n": 10000,
+      "historical_origins": 4,
+      "available_source_devices": 1,
+      "requester": "returning initialized peer",
+      "workload": "remote_empty",
+      "cycles": 256,
+      "accepted_effects": 520,
+      "empty_effects": 520,
+      "nonempty_effects": 0,
+      "remote_effects": 8,
+      "journal_limit": 65536,
+      "journal_envelope_bytes": 6,
+      "request_metadata_bytes": 95,
+      "payload_bytes": 0,
+      "protocol_bytes": "excluded; unchanged framing/retry/service rules",
+      "before": {
+        "reply": "CHECKPOINT",
+        "response_metadata_bytes": 220479,
+        "retained_entries": 278,
+        "journal_bytes": 65330,
+        "policy_counts": {
+          "combined": 0,
+          "evicted": 242,
+          "oversized": 0,
+          "nonempty_barrier": 0,
+          "nonadjacent_barrier": 0,
+          "oversized_p_saved": 0
+        },
+        "planner": {
+          "entries_selected": 0,
+          "guard_comparisons": 278,
+          "vector_coordinates": 1112,
+          "fallback_reason": "coverage_gap"
+        }
+      },
+      "after": {
+        "reply": "PATCH",
+        "response_metadata_bytes": 63,
+        "retained_entries": 16,
+        "journal_bytes": 3760,
+        "policy_counts": {
+          "combined": 504,
+          "evicted": 0,
+          "oversized": 0,
+          "nonempty_barrier": 0,
+          "nonadjacent_barrier": 15,
+          "oversized_p_saved": 0
+        },
+        "planner": {
+          "entries_selected": 16,
+          "guard_comparisons": 32,
+          "vector_coordinates": 128,
+          "fallback_reason": null
+        }
+      }
+    },
+    {
+      "n": 10000,
+      "historical_origins": 4,
+      "available_source_devices": 1,
+      "requester": "returning initialized peer",
+      "workload": "mixed_reminders_remote",
+      "cycles": 256,
+      "accepted_effects": 536,
+      "empty_effects": 520,
+      "nonempty_effects": 16,
+      "remote_effects": 8,
+      "journal_limit": 65536,
+      "journal_envelope_bytes": 6,
+      "request_metadata_bytes": 95,
+      "payload_bytes": 0,
+      "protocol_bytes": "excluded; unchanged framing/retry/service rules",
+      "before": {
+        "reply": "CHECKPOINT",
+        "response_metadata_bytes": 220497,
+        "retained_entries": 277,
+        "journal_bytes": 65515,
+        "policy_counts": {
+          "combined": 0,
+          "evicted": 259,
+          "oversized": 0,
+          "nonempty_barrier": 0,
+          "nonadjacent_barrier": 0,
+          "oversized_p_saved": 0
+        },
+        "planner": {
+          "entries_selected": 0,
+          "guard_comparisons": 277,
+          "vector_coordinates": 1108,
+          "fallback_reason": "coverage_gap"
+        }
+      },
+      "after": {
+        "reply": "PATCH",
+        "response_metadata_bytes": 147,
+        "retained_entries": 32,
+        "journal_bytes": 8192,
+        "policy_counts": {
+          "combined": 504,
+          "evicted": 0,
+          "oversized": 0,
+          "nonempty_barrier": 24,
+          "nonadjacent_barrier": 7,
+          "oversized_p_saved": 0
+        },
+        "planner": {
+          "entries_selected": 32,
+          "guard_comparisons": 64,
+          "vector_coordinates": 256,
+          "fallback_reason": null
+        }
+      }
+    },
+    {
+      "n": 10000,
+      "historical_origins": 4,
+      "available_source_devices": 1,
+      "requester": "returning initialized peer",
+      "workload": "all_nonempty",
+      "cycles": 256,
+      "accepted_effects": 512,
+      "empty_effects": 0,
+      "nonempty_effects": 512,
+      "remote_effects": 0,
+      "journal_limit": 65536,
+      "journal_envelope_bytes": 6,
+      "request_metadata_bytes": 95,
+      "payload_bytes": 0,
+      "protocol_bytes": "excluded; unchanged framing/retry/service rules",
+      "before": {
+        "reply": "CHECKPOINT",
+        "response_metadata_bytes": 220497,
+        "retained_entries": 236,
+        "journal_bytes": 65372,
+        "policy_counts": {
+          "combined": 0,
+          "evicted": 276,
+          "oversized": 0,
+          "nonempty_barrier": 0,
+          "nonadjacent_barrier": 0,
+          "oversized_p_saved": 0
+        },
+        "planner": {
+          "entries_selected": 0,
+          "guard_comparisons": 236,
+          "vector_coordinates": 944,
+          "fallback_reason": "coverage_gap"
+        }
+      },
+      "after": {
+        "reply": "CHECKPOINT",
+        "response_metadata_bytes": 220497,
+        "retained_entries": 236,
+        "journal_bytes": 65372,
+        "policy_counts": {
+          "combined": 0,
+          "evicted": 276,
+          "oversized": 0,
+          "nonempty_barrier": 511,
+          "nonadjacent_barrier": 0,
+          "oversized_p_saved": 0
+        },
+        "planner": {
+          "entries_selected": 0,
+          "guard_comparisons": 236,
+          "vector_coordinates": 944,
+          "fallback_reason": "coverage_gap"
+        }
+      }
+    }
+  ],
+  "result": "PASS"
+}

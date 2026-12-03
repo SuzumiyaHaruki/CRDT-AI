@@ -1,0 +1,352 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed 6052169631241590868 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 4984] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_4\OptimizationRefinement.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-12758638487444417630\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-12758638487444417630\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-12758638487444417630\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-12758638487444417630\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-12758638487444417630\_JsonTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-12758638487444417630\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-12758638487444417630\Json.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{07ed5cf9-841a-4118-b2fe-6ea0707b8ce0}\AC\Temp\tlc-12758638487444417630\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module OptimizationRefinement
+Linting of module TLCExt
+Linting of module Json
+Linting of module _JsonTrace
+Linting of module OptimizationRefinement
+Starting... (2026-12-03 18:12:05)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Computed 512 initial states...
+Computed 1024 initial states...
+Computed 2048 initial states...
+Computed 4096 initial states...
+Computed 8192 initial states...
+Finished computing initial states: 15625 distinct states generated at 2026-12-03 18:12:07.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.3E-11
+The coverage statistics at 2026-12-03 18:12:07 (see https://explain.tlapl.us/module-coverage-statistics for how to interpret the following statistics).
+<flags line 9, col 41 to line 9, col 45 of module OptimizationRefinement>: 0
+<old line 9, col 48 to line 9, col 50 of module OptimizationRefinement>: 0
+<source line 9, col 25 to line 9, col 30 of module OptimizationRefinement>: 0
+<base line 9, col 11 to line 9, col 14 of module OptimizationRefinement>: 0
+<chosen line 9, col 33 to line 9, col 38 of module OptimizationRefinement>: 0
+<entryA line 9, col 60 to line 9, col 65 of module OptimizationRefinement>: 0
+<entryB line 9, col 68 to line 9, col 73 of module OptimizationRefinement>: 0
+<entryC line 9, col 76 to line 9, col 81 of module OptimizationRefinement>: 0
+<edits line 9, col 53 to line 9, col 57 of module OptimizationRefinement>: 0
+<ending line 9, col 17 to line 9, col 22 of module OptimizationRefinement>: 0
+<Init line 53, col 1 to line 53, col 4 of module OptimizationRefinement>: 15625:15625
+  line 54, col 5 to line 55, col 42 of module OptimizationRefinement: 1
+  line 56, col 8 to line 56, col 21 of module OptimizationRefinement: 1
+  line 61, col 14 to line 61, col 24 of module OptimizationRefinement: 1
+  line 65, col 14 to line 65, col 24 of module OptimizationRefinement: 1
+  line 66, col 11 to line 66, col 49 of module OptimizationRefinement: 1
+  line 67, col 11 to line 67, col 19 of module OptimizationRefinement: 1
+  line 67, col 30 to line 67, col 52 of module OptimizationRefinement: 1:4
+  |line 67, col 36 to line 67, col 47 of module OptimizationRefinement: 1
+  ||line 17, col 13 to line 17, col 33 of module OptimizationRefinement: 1:5
+  |||line 17, col 14 to line 17, col 17 of module OptimizationRefinement: 4
+  |||line 17, col 24 to line 17, col 32 of module OptimizationRefinement: 1
+  ||line 67, col 42 to line 67, col 46 of module OptimizationRefinement: 1
+  line 68, col 18 to line 68, col 29 of module OptimizationRefinement: 1:375
+  |line 68, col 19 to line 68, col 22 of module OptimizationRefinement: 1
+  |line 68, col 25 to line 68, col 28 of module OptimizationRefinement: 1
+  line 68, col 34 to line 68, col 54 of module OptimizationRefinement: 15625
+  |line 68, col 43 to line 68, col 54 of module OptimizationRefinement: 125:46875
+  ||line 68, col 44 to line 68, col 47 of module OptimizationRefinement: 125
+  ||line 68, col 50 to line 68, col 53 of module OptimizationRefinement: 125
+<Action line 73, col 20 to line 73, col 33 of module OptimizationRefinement>: 0:15625
+  line 73, col 20 to line 73, col 33 of module OptimizationRefinement: 15625
+<Safety line 86, col 1 to line 86, col 6 of module OptimizationRefinement>
+  line 86, col 11 to line 86, col 82 of module OptimizationRefinement: 15625
+  |line 86, col 11 to line 86, col 59 of module OptimizationRefinement: 15625
+  ||line 86, col 11 to line 86, col 41 of module OptimizationRefinement: 15625
+  |||line 86, col 11 to line 86, col 25 of module OptimizationRefinement: 15625
+  ||||line 74, col 20 to line 74, col 60 of module OptimizationRefinement: 15625
+  |||||line 74, col 20 to line 74, col 36 of module OptimizationRefinement: 15625
+  ||||||line 74, col 20 to line 74, col 29 of module OptimizationRefinement: 15625
+  |||||||line 14, col 15 to line 14, col 75 of module OptimizationRefinement: 15625:31250
+  ||||||||line 14, col 27 to line 14, col 74 of module OptimizationRefinement: 31250
+  ||||||||line 14, col 21 to line 14, col 21 of module OptimizationRefinement: 15625
+  ||||||line 74, col 31 to line 74, col 36 of module OptimizationRefinement: 15625
+  |||||line 74, col 41 to line 74, col 60 of module OptimizationRefinement: 15625
+  ||||||line 74, col 41 to line 74, col 53 of module OptimizationRefinement: 15625
+  |||||||line 15, col 18 to line 15, col 54 of module OptimizationRefinement: 15625:31250
+  ||||||||line 15, col 30 to line 15, col 53 of module OptimizationRefinement: 31250
+  ||||||||line 15, col 24 to line 15, col 24 of module OptimizationRefinement: 15625
+  ||||||line 74, col 55 to line 74, col 60 of module OptimizationRefinement: 15625
+  |||line 86, col 30 to line 86, col 41 of module OptimizationRefinement: 15625
+  ||line 86, col 46 to line 86, col 59 of module OptimizationRefinement: 15625
+  |||line 77, col 19 to line 78, col 71 of module OptimizationRefinement: 15625
+  ||||line 77, col 22 to line 77, col 65 of module OptimizationRefinement: 15625
+  |||||line 77, col 35 to line 77, col 65 of module OptimizationRefinement: 46875
+  ||||||line 77, col 35 to line 77, col 46 of module OptimizationRefinement: 46875
+  |||||||line 42, col 17 to line 43, col 75 of module OptimizationRefinement: 46875
+  ||||||||line 42, col 20 to line 42, col 53 of module OptimizationRefinement: 46875
+  |||||||||line 42, col 41 to line 42, col 53 of module OptimizationRefinement: 91800
+  |||||||||line 42, col 28 to line 42, col 39 of module OptimizationRefinement: 46875
+  ||||||||line 43, col 7 to line 43, col 63 of module OptimizationRefinement: 45000
+  |||||||||line 43, col 8 to line 43, col 58 of module OptimizationRefinement: 45000
+  ||||||||||line 43, col 50 to line 43, col 58 of module OptimizationRefinement: 88200
+  ||||||||||line 43, col 22 to line 43, col 48 of module OptimizationRefinement: 45000:88200
+  |||||||||||line 43, col 23 to line 43, col 29 of module OptimizationRefinement: 131400
+  |||||||||||line 43, col 36 to line 43, col 47 of module OptimizationRefinement: 45000
+  ||||||||line 43, col 70 to line 43, col 75 of module OptimizationRefinement: 1875
+  |||||||line 77, col 40 to line 77, col 43 of module OptimizationRefinement: 46875
+  ||||||||line 41, col 9 to line 41, col 36 of module OptimizationRefinement: 46875
+  |||||||||line 35, col 15 to line 40, col 87 of module OptimizationRefinement: 163275
+  ||||||||||line 35, col 18 to line 35, col 25 of module OptimizationRefinement: 163275
+  ||||||||||line 35, col 32 to line 35, col 32 of module OptimizationRefinement: 39063
+  ||||||||||line 35, col 39 to line 40, col 87 of module OptimizationRefinement: 124212
+  |||||||||||line 35, col 42 to line 35, col 49 of module OptimizationRefinement: 124212
+  |||||||||||line 36, col 17 to line 36, col 57 of module OptimizationRefinement: 7812
+  |||||||||||line 37, col 7 to line 40, col 87 of module OptimizationRefinement: 116400
+  ||||||||||||line 37, col 10 to line 37, col 32 of module OptimizationRefinement: 116400
+  ||||||||||||line 38, col 9 to line 38, col 90 of module OptimizationRefinement: 13200
+  ||||||||||||line 39, col 7 to line 40, col 87 of module OptimizationRefinement: 103200
+  |||||||||||||line 39, col 10 to line 39, col 32 of module OptimizationRefinement: 103200
+  |||||||||||||line 39, col 39 to line 39, col 68 of module OptimizationRefinement: 13200
+  |||||||||||||line 40, col 7 to line 40, col 87 of module OptimizationRefinement: 90000
+  ||||||||||||||line 40, col 7 to line 40, col 62 of module OptimizationRefinement: 90000
+  |||||||||||||||line 40, col 9 to line 40, col 60 of module OptimizationRefinement: 90000
+  ||||||||||||||||line 40, col 10 to line 40, col 26 of module OptimizationRefinement: 90000
+  ||||||||||||||||line 40, col 34 to line 40, col 59 of module OptimizationRefinement: 90000
+  |||||||||||||||||line 32, col 11 to line 32, col 70 of module OptimizationRefinement: 90000
+  ||||||||||||||||||line 32, col 14 to line 32, col 21 of module OptimizationRefinement: 90000
+  ||||||||||||||||||line 32, col 35 to line 32, col 70 of module OptimizationRefinement: 90000
+  |||||||||||||||||||line 32, col 38 to line 32, col 45 of module OptimizationRefinement: 90000
+  |||||||||||||||||||line 32, col 59 to line 32, col 70 of module OptimizationRefinement: 90000
+  ||||||||||||||||||||line 30, col 17 to line 31, col 59 of module OptimizationRefinement: 90000
+  |||||||||||||||||||||line 30, col 18 to line 30, col 48 of module OptimizationRefinement: 90000
+  ||||||||||||||||||||||line 30, col 21 to line 30, col 34 of module OptimizationRefinement: 90000
+  |||||||||||||||||||||||line 30, col 21 to line 30, col 25 of module OptimizationRefinement: 90000
+  |||||||||||||||||||||||line 30, col 30 to line 30, col 34 of module OptimizationRefinement: 45000
+  |||||||||||||||||||||line 31, col 20 to line 31, col 58 of module OptimizationRefinement: 90000
+  ||||||||||||||||||||||line 31, col 23 to line 31, col 44 of module OptimizationRefinement: 90000
+  |||||||||||||||||||||||line 31, col 23 to line 31, col 31 of module OptimizationRefinement: 90000
+  |||||||||||||||||||||||line 31, col 36 to line 31, col 44 of module OptimizationRefinement: 45000
+  ||||||||||||||||||||line 32, col 67 to line 32, col 67 of module OptimizationRefinement: 90000
+  ||||||||||||||||||||line 32, col 69 to line 32, col 69 of module OptimizationRefinement: 67500
+  |||||||||||||||||line 40, col 36 to line 40, col 46 of module OptimizationRefinement: 90000
+  |||||||||||||||||line 40, col 48 to line 40, col 58 of module OptimizationRefinement: 90000
+  ||||||||||||||line 40, col 66 to line 40, col 87 of module OptimizationRefinement: 90000
+  |||||||||line 41, col 15 to line 41, col 23 of module OptimizationRefinement: 46875
+  ||||||||||line 33, col 12 to line 33, col 84 of module OptimizationRefinement: 46875
+  |||||||||||line 33, col 22 to line 33, col 57 of module OptimizationRefinement: 46875:140625
+  ||||||||||||line 33, col 37 to line 33, col 56 of module OptimizationRefinement: 140625
+  ||||||||||||line 33, col 28 to line 33, col 31 of module OptimizationRefinement: 46875
+  ||||||||||line 41, col 20 to line 41, col 22 of module OptimizationRefinement: 46875
+  |||||||||line 41, col 25 to line 41, col 35 of module OptimizationRefinement: 46875
+  ||||||||||line 33, col 12 to line 33, col 84 of module OptimizationRefinement: 46875
+  |||||||||||line 33, col 22 to line 33, col 57 of module OptimizationRefinement: 46875:140625
+  ||||||||||||line 33, col 37 to line 33, col 56 of module OptimizationRefinement: 140625
+  ||||||||||||line 33, col 28 to line 33, col 31 of module OptimizationRefinement: 46875
+  ||||||||||line 41, col 30 to line 41, col 34 of module OptimizationRefinement: 46875
+  |||||||line 77, col 45 to line 77, col 45 of module OptimizationRefinement: 46872
+  ||||||line 77, col 48 to line 77, col 65 of module OptimizationRefinement: 46875
+  |||||||line 32, col 11 to line 32, col 70 of module OptimizationRefinement: 46875
+  ||||||||line 32, col 14 to line 32, col 21 of module OptimizationRefinement: 46875
+  ||||||||line 32, col 28 to line 32, col 28 of module OptimizationRefinement: 9375
+  ||||||||line 32, col 35 to line 32, col 70 of module OptimizationRefinement: 37500
+  |||||||||line 32, col 38 to line 32, col 45 of module OptimizationRefinement: 37500
+  |||||||||line 32, col 52 to line 32, col 52 of module OptimizationRefinement: 7500
+  |||||||||line 32, col 59 to line 32, col 70 of module OptimizationRefinement: 30000
+  ||||||||||line 30, col 17 to line 31, col 59 of module OptimizationRefinement: 30000
+  |||||||||||line 30, col 18 to line 30, col 48 of module OptimizationRefinement: 30000
+  ||||||||||||line 30, col 21 to line 30, col 34 of module OptimizationRefinement: 30000
+  |||||||||||||line 30, col 21 to line 30, col 25 of module OptimizationRefinement: 30000
+  |||||||||||||line 30, col 30 to line 30, col 34 of module OptimizationRefinement: 15000
+  |||||||||||line 31, col 20 to line 31, col 58 of module OptimizationRefinement: 30000
+  ||||||||||||line 31, col 23 to line 31, col 44 of module OptimizationRefinement: 30000
+  |||||||||||||line 31, col 23 to line 31, col 31 of module OptimizationRefinement: 30000
+  |||||||||||||line 31, col 36 to line 31, col 44 of module OptimizationRefinement: 15000
+  ||||||||||line 32, col 67 to line 32, col 67 of module OptimizationRefinement: 30000
+  ||||||||||line 32, col 69 to line 32, col 69 of module OptimizationRefinement: 22500
+  |||||||line 77, col 50 to line 77, col 55 of module OptimizationRefinement: 46875
+  |||||||line 77, col 57 to line 77, col 64 of module OptimizationRefinement: 46875
+  |||||line 77, col 30 to line 77, col 33 of module OptimizationRefinement: 15625
+  ||||line 78, col 22 to line 78, col 71 of module OptimizationRefinement: 15625
+  |||||line 78, col 47 to line 78, col 71 of module OptimizationRefinement: 29376
+  ||||||line 78, col 47 to line 78, col 57 of module OptimizationRefinement: 29376
+  |||||||line 78, col 47 to line 78, col 53 of module OptimizationRefinement: 29376
+  ||||||||line 78, col 47 to line 78, col 50 of module OptimizationRefinement: 29376
+  |||||||||line 41, col 9 to line 41, col 36 of module OptimizationRefinement: 29376
+  ||||||||||line 35, col 15 to line 40, col 87 of module OptimizationRefinement: 104096
+  |||||||||||line 35, col 18 to line 35, col 25 of module OptimizationRefinement: 104096
+  |||||||||||line 35, col 32 to line 35, col 32 of module OptimizationRefinement: 24480
+  |||||||||||line 35, col 39 to line 40, col 87 of module OptimizationRefinement: 79616
+  ||||||||||||line 35, col 42 to line 35, col 49 of module OptimizationRefinement: 79616
+  ||||||||||||line 36, col 17 to line 36, col 57 of module OptimizationRefinement: 4896
+  ||||||||||||line 37, col 7 to line 40, col 87 of module OptimizationRefinement: 74720
+  |||||||||||||line 37, col 10 to line 37, col 32 of module OptimizationRefinement: 74720
+  |||||||||||||line 38, col 9 to line 38, col 90 of module OptimizationRefinement: 8560
+  |||||||||||||line 39, col 7 to line 40, col 87 of module OptimizationRefinement: 66160
+  ||||||||||||||line 39, col 10 to line 39, col 32 of module OptimizationRefinement: 66160
+  ||||||||||||||line 39, col 39 to line 39, col 68 of module OptimizationRefinement: 8560
+  ||||||||||||||line 40, col 7 to line 40, col 87 of module OptimizationRefinement: 57600
+  |||||||||||||||line 40, col 7 to line 40, col 62 of module OptimizationRefinement: 57600
+  ||||||||||||||||line 40, col 9 to line 40, col 60 of module OptimizationRefinement: 57600
+  |||||||||||||||||line 40, col 10 to line 40, col 26 of module OptimizationRefinement: 57600
+  |||||||||||||||||line 40, col 34 to line 40, col 59 of module OptimizationRefinement: 57600
+  ||||||||||||||||||line 32, col 11 to line 32, col 70 of module OptimizationRefinement: 57600
+  |||||||||||||||||||line 32, col 14 to line 32, col 21 of module OptimizationRefinement: 57600
+  |||||||||||||||||||line 32, col 35 to line 32, col 70 of module OptimizationRefinement: 57600
+  ||||||||||||||||||||line 32, col 38 to line 32, col 45 of module OptimizationRefinement: 57600
+  ||||||||||||||||||||line 32, col 59 to line 32, col 70 of module OptimizationRefinement: 57600
+  |||||||||||||||||||||line 30, col 17 to line 31, col 59 of module OptimizationRefinement: 57600
+  ||||||||||||||||||||||line 30, col 18 to line 30, col 48 of module OptimizationRefinement: 57600
+  |||||||||||||||||||||||line 30, col 21 to line 30, col 34 of module OptimizationRefinement: 57600
+  ||||||||||||||||||||||||line 30, col 21 to line 30, col 25 of module OptimizationRefinement: 57600
+  ||||||||||||||||||||||||line 30, col 30 to line 30, col 34 of module OptimizationRefinement: 28800
+  ||||||||||||||||||||||line 31, col 20 to line 31, col 58 of module OptimizationRefinement: 57600
+  |||||||||||||||||||||||line 31, col 23 to line 31, col 44 of module OptimizationRefinement: 57600
+  ||||||||||||||||||||||||line 31, col 23 to line 31, col 31 of module OptimizationRefinement: 57600
+  ||||||||||||||||||||||||line 31, col 36 to line 31, col 44 of module OptimizationRefinement: 28800
+  |||||||||||||||||||||line 32, col 67 to line 32, col 67 of module OptimizationRefinement: 57600
+  |||||||||||||||||||||line 32, col 69 to line 32, col 69 of module OptimizationRefinement: 43200
+  ||||||||||||||||||line 40, col 36 to line 40, col 46 of module OptimizationRefinement: 57600
+  ||||||||||||||||||line 40, col 48 to line 40, col 58 of module OptimizationRefinement: 57600
+  |||||||||||||||line 40, col 66 to line 40, col 87 of module OptimizationRefinement: 57600
+  ||||||||||line 41, col 15 to line 41, col 23 of module OptimizationRefinement: 29376
+  |||||||||||line 33, col 12 to line 33, col 84 of module OptimizationRefinement: 29376
+  ||||||||||||line 33, col 22 to line 33, col 57 of module OptimizationRefinement: 29376:88128
+  |||||||||||||line 33, col 37 to line 33, col 56 of module OptimizationRefinement: 88128
+  |||||||||||||line 33, col 28 to line 33, col 31 of module OptimizationRefinement: 29376
+  |||||||||||line 41, col 20 to line 41, col 22 of module OptimizationRefinement: 29376
+  ||||||||||line 41, col 25 to line 41, col 35 of module OptimizationRefinement: 29376
+  |||||||||||line 33, col 12 to line 33, col 84 of module OptimizationRefinement: 29376
+  ||||||||||||line 33, col 22 to line 33, col 57 of module OptimizationRefinement: 29376:88128
+  |||||||||||||line 33, col 37 to line 33, col 56 of module OptimizationRefinement: 88128
+  |||||||||||||line 33, col 28 to line 33, col 31 of module OptimizationRefinement: 29376
+  |||||||||||line 41, col 30 to line 41, col 34 of module OptimizationRefinement: 29376
+  ||||||||line 78, col 52 to line 78, col 52 of module OptimizationRefinement: 29376
+  ||||||line 78, col 59 to line 78, col 71 of module OptimizationRefinement: 29376
+  |||||||line 78, col 59 to line 78, col 67 of module OptimizationRefinement: 29376
+  ||||||||line 78, col 59 to line 78, col 62 of module OptimizationRefinement: 29376
+  |||||||||line 41, col 9 to line 41, col 36 of module OptimizationRefinement: 29376
+  ||||||||||line 35, col 15 to line 40, col 87 of module OptimizationRefinement: 104096
+  |||||||||||line 35, col 18 to line 35, col 25 of module OptimizationRefinement: 104096
+  |||||||||||line 35, col 32 to line 35, col 32 of module OptimizationRefinement: 24480
+  |||||||||||line 35, col 39 to line 40, col 87 of module OptimizationRefinement: 79616
+  ||||||||||||line 35, col 42 to line 35, col 49 of module OptimizationRefinement: 79616
+  ||||||||||||line 36, col 17 to line 36, col 57 of module OptimizationRefinement: 4896
+  ||||||||||||line 37, col 7 to line 40, col 87 of module OptimizationRefinement: 74720
+  |||||||||||||line 37, col 10 to line 37, col 32 of module OptimizationRefinement: 74720
+  |||||||||||||line 38, col 9 to line 38, col 90 of module OptimizationRefinement: 8560
+  |||||||||||||line 39, col 7 to line 40, col 87 of module OptimizationRefinement: 66160
+  ||||||||||||||line 39, col 10 to line 39, col 32 of module OptimizationRefinement: 66160
+  ||||||||||||||line 39, col 39 to line 39, col 68 of module OptimizationRefinement: 8560
+  ||||||||||||||line 40, col 7 to line 40, col 87 of module OptimizationRefinement: 57600
+  |||||||||||||||line 40, col 7 to line 40, col 62 of module OptimizationRefinement: 57600
+  ||||||||||||||||line 40, col 9 to line 40, col 60 of module OptimizationRefinement: 57600
+  |||||||||||||||||line 40, col 10 to line 40, col 26 of module OptimizationRefinement: 57600
+  |||||||||||||||||line 40, col 34 to line 40, col 59 of module OptimizationRefinement: 57600
+  ||||||||||||||||||line 32, col 11 to line 32, col 70 of module OptimizationRefinement: 57600
+  |||||||||||||||||||line 32, col 14 to line 32, col 21 of module OptimizationRefinement: 57600
+  |||||||||||||||||||line 32, col 35 to line 32, col 70 of module OptimizationRefinement: 57600
+  ||||||||||||||||||||line 32, col 38 to line 32, col 45 of module OptimizationRefinement: 57600
+  ||||||||||||||||||||line 32, col 59 to line 32, col 70 of module OptimizationRefinement: 57600
+  |||||||||||||||||||||line 30, col 17 to line 31, col 59 of module OptimizationRefinement: 57600
+  ||||||||||||||||||||||line 30, col 18 to line 30, col 48 of module OptimizationRefinement: 57600
+  |||||||||||||||||||||||line 30, col 21 to line 30, col 34 of module OptimizationRefinement: 57600
+  ||||||||||||||||||||||||line 30, col 21 to line 30, col 25 of module OptimizationRefinement: 57600
+  ||||||||||||||||||||||||line 30, col 30 to line 30, col 34 of module OptimizationRefinement: 28800
+  ||||||||||||||||||||||line 31, col 20 to line 31, col 58 of module OptimizationRefinement: 57600
+  |||||||||||||||||||||||line 31, col 23 to line 31, col 44 of module OptimizationRefinement: 57600
+  ||||||||||||||||||||||||line 31, col 23 to line 31, col 31 of module OptimizationRefinement: 57600
+  ||||||||||||||||||||||||line 31, col 36 to line 31, col 44 of module OptimizationRefinement: 28800
+  |||||||||||||||||||||line 32, col 67 to line 32, col 67 of module OptimizationRefinement: 57600
+  |||||||||||||||||||||line 32, col 69 to line 32, col 69 of module OptimizationRefinement: 43200
+  ||||||||||||||||||line 40, col 36 to line 40, col 46 of module OptimizationRefinement: 57600
+  ||||||||||||||||||line 40, col 48 to line 40, col 58 of module OptimizationRefinement: 57600
+  |||||||||||||||line 40, col 66 to line 40, col 87 of module OptimizationRefinement: 57600
+  ||||||||||line 41, col 15 to line 41, col 23 of module OptimizationRefinement: 29376
+  |||||||||||line 33, col 12 to line 33, col 84 of module OptimizationRefinement: 29376
+  ||||||||||||line 33, col 22 to line 33, col 57 of module OptimizationRefinement: 29376:88128
+  |||||||||||||line 33, col 37 to line 33, col 56 of module OptimizationRefinement: 88128
+  |||||||||||||line 33, col 28 to line 33, col 31 of module OptimizationRefinement: 29376
+  |||||||||||line 41, col 20 to line 41, col 22 of module OptimizationRefinement: 29376
+  ||||||||||line 41, col 25 to line 41, col 35 of module OptimizationRefinement: 29376
+  |||||||||||line 33, col 12 to line 33, col 84 of module OptimizationRefinement: 29376
+  ||||||||||||line 33, col 22 to line 33, col 57 of module OptimizationRefinement: 29376:88128
+  |||||||||||||line 33, col 37 to line 33, col 56 of module OptimizationRefinement: 88128
+  |||||||||||||line 33, col 28 to line 33, col 31 of module OptimizationRefinement: 29376
+  |||||||||||line 41, col 30 to line 41, col 34 of module OptimizationRefinement: 29376
+  ||||||||line 78, col 64 to line 78, col 66 of module OptimizationRefinement: 29376
+  |||||line 78, col 30 to line 78, col 45 of module OptimizationRefinement: 15625
+  ||||||line 78, col 34 to line 78, col 44 of module OptimizationRefinement: 15625
+  |||||||line 78, col 34 to line 78, col 42 of module OptimizationRefinement: 15625
+  ||||||||line 78, col 38 to line 78, col 41 of module OptimizationRefinement: 15625
+  |||||||||line 41, col 9 to line 41, col 36 of module OptimizationRefinement: 15625
+  ||||||||||line 35, col 15 to line 40, col 87 of module OptimizationRefinement: 54425
+  |||||||||||line 35, col 18 to line 35, col 25 of module OptimizationRefinement: 54425
+  |||||||||||line 35, col 32 to line 35, col 32 of module OptimizationRefinement: 13021
+  |||||||||||line 35, col 39 to line 40, col 87 of module OptimizationRefinement: 41404
+  ||||||||||||line 35, col 42 to line 35, col 49 of module OptimizationRefinement: 41404
+  ||||||||||||line 36, col 17 to line 36, col 57 of module OptimizationRefinement: 2604
+  ||||||||||||line 37, col 7 to line 40, col 87 of module OptimizationRefinement: 38800
+  |||||||||||||line 37, col 10 to line 37, col 32 of module OptimizationRefinement: 38800
+  |||||||||||||line 38, col 9 to line 38, col 90 of module OptimizationRefinement: 4400
+  |||||||||||||line 39, col 7 to line 40, col 87 of module OptimizationRefinement: 34400
+  ||||||||||||||line 39, col 10 to line 39, col 32 of module OptimizationRefinement: 34400
+  ||||||||||||||line 39, col 39 to line 39, col 68 of module OptimizationRefinement: 4400
+  ||||||||||||||line 40, col 7 to line 40, col 87 of module OptimizationRefinement: 30000
+  |||||||||||||||line 40, col 7 to line 40, col 62 of module OptimizationRefinement: 30000
+  ||||||||||||||||line 40, col 9 to line 40, col 60 of module OptimizationRefinement: 30000
+  |||||||||||||||||line 40, col 10 to line 40, col 26 of module OptimizationRefinement: 30000
+  |||||||||||||||||line 40, col 34 to line 40, col 59 of module OptimizationRefinement: 30000
+  ||||||||||||||||||line 32, col 11 to line 32, col 70 of module OptimizationRefinement: 30000
+  |||||||||||||||||||line 32, col 14 to line 32, col 21 of module OptimizationRefinement: 30000
+  |||||||||||||||||||line 32, col 35 to line 32, col 70 of module OptimizationRefinement: 30000
+  ||||||||||||||||||||line 32, col 38 to line 32, col 45 of module OptimizationRefinement: 30000
+  ||||||||||||||||||||line 32, col 59 to line 32, col 70 of module OptimizationRefinement: 30000
+  |||||||||||||||||||||line 30, col 17 to line 31, col 59 of module OptimizationRefinement: 30000
+  ||||||||||||||||||||||line 30, col 18 to line 30, col 48 of module OptimizationRefinement: 30000
+  |||||||||||||||||||||||line 30, col 21 to line 30, col 34 of module OptimizationRefinement: 30000
+  ||||||||||||||||||||||||line 30, col 21 to line 30, col 25 of module OptimizationRefinement: 30000
+  ||||||||||||||||||||||||line 30, col 30 to line 30, col 34 of module OptimizationRefinement: 15000
+  ||||||||||||||||||||||line 31, col 20 to line 31, col 58 of module OptimizationRefinement: 30000
+  |||||||||||||||||||||||line 31, col 23 to line 31, col 44 of module OptimizationRefinement: 30000
+  ||||||||||||||||||||||||line 31, col 23 to line 31, col 31 of module OptimizationRefinement: 30000
+  ||||||||||||||||||||||||line 31, col 36 to line 31, col 44 of module OptimizationRefinement: 15000
+  |||||||||||||||||||||line 32, col 67 to line 32, col 67 of module OptimizationRefinement: 30000
+  |||||||||||||||||||||line 32, col 69 to line 32, col 69 of module OptimizationRefinement: 22500
+  ||||||||||||||||||line 40, col 36 to line 40, col 46 of module OptimizationRefinement: 30000
+  ||||||||||||||||||line 40, col 48 to line 40, col 58 of module OptimizationRefinement: 30000
+  |||||||||||||||line 40, col 66 to line 40, col 87 of module OptimizationRefinement: 30000
+  ||||||||||line 41, col 15 to line 41, col 23 of module OptimizationRefinement: 15625
+  |||||||||||line 33, col 12 to line 33, col 84 of module OptimizationRefinement: 15625
+  ||||||||||||line 33, col 22 to line 33, col 57 of module OptimizationRefinement: 15625:46875
+  |||||||||||||line 33, col 37 to line 33, col 56 of module OptimizationRefinement: 46875
+  |||||||||||||line 33, col 28 to line 33, col 31 of module OptimizationRefinement: 15625
+  |||||||||||line 41, col 20 to line 41, col 22 of module OptimizationRefinement: 15625
+  ||||||||||line 41, col 25 to line 41, col 35 of module OptimizationRefinement: 15625
+  |||||||||||line 33, col 12 to line 33, col 84 of module OptimizationRefinement: 15625
+  ||||||||||||line 33, col 22 to line 33, col 57 of module OptimizationRefinement: 15625:46875
+  |||||||||||||line 33, col 37 to line 33, col 56 of module OptimizationRefinement: 46875
+  |||||||||||||line 33, col 28 to line 33, col 31 of module OptimizationRefinement: 15625
+  |||||||||||line 41, col 30 to line 41, col 34 of module OptimizationRefinement: 15625
+  |line 86, col 64 to line 86, col 82 of module OptimizationRefinement: 15625
+End of statistics.
+31250 states generated, 15625 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 1.
+The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
+Finished in 02s at (2026-12-03 18:12:07)

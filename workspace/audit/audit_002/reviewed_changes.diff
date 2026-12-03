@@ -1,0 +1,194 @@
+--- pre_aud001/pseudocode.md
++++ stage_2/pseudocode.md
+@@ -178,10 +178,30 @@
+     # One accepted automatic acknowledgement with original target exactly T.
+     return Patch(B,b.proposedCore.V.root(),P)
+ 
++function JOURNAL_CHARGE(p):
++    # Exact logical encoding ["J1", p.baseVector, p.endVector, p.Fields].
++    # The typed codec's four-element array and text "J1" contribute 6 bytes.
++    return 6 + ENCODED_SIZE(p.baseVector) + ENCODED_SIZE(p.endVector)
++             + ENCODED_SIZE(p.Fields)
++
+ function CACHE_PATCH(p):
+     if p == NONE: return
+-    size = ENCODED_SIZE(p.baseVector) + ENCODED_SIZE(p.endVector)
+-           + ENCODED_SIZE(p.Fields) + fixed envelope size
++    # A patch and every referenced map/vector root are immutable.
++    if Journal is nonempty and ALL_FIELDS_EMPTY(p.Fields):
++        q = Journal.last
++        if ALL_FIELDS_EMPTY(q.Fields) and VECTOR_EQUAL(q.endVector,p.baseVector):
++            combined = Patch(q.baseVector,p.endVector,empty Fields)
++            combinedSize = JOURNAL_CHARGE(combined)
++            if combinedSize <= journalLimit:
++                # Mutate only the current journal's deque, never q/p or a captured list.
++                remove last Journal entry; Journal.chargedBytes -= JOURNAL_CHARGE(q)
++                while Journal.chargedBytes + combinedSize > journalLimit:
++                    evict oldest Journal entry; release its journal-owned references
++                append combined; Journal.chargedBytes += combinedSize
++                release the removed tail's journal-owned references
++                return
++            # Keep the old journal if combined does not fit; try normal p admission.
++    size = JOURNAL_CHARGE(p)
+     if size > journalLimit: return
+     while Journal.chargedBytes + size > journalLimit:
+         evict oldest Journal entry; release its references
+@@ -199,7 +219,9 @@
+     return SUCCESS
+ ```
+ 
+-Journal FIFO removals cost O(number removed); across insertions each entry is removed once. Node deallocation can run in the fair garbage queue after references are released. The L bound is on reachable charged journal contents, not on transient garbage awaiting local collection or active transfers. Optional journal maintenance does not hold a remote wait or determine whether an operation is accepted.
++ALL_FIELDS_EMPTY tests all six field collections (Header, Hint, Ack, Del, SetMax, CancelMax), using stored sizes. VECTOR_EQUAL means exact componentwise equality with zero defaults, not one-way coverage: identical immutable roots are a constant-time fast path; otherwise compare ordered nonzero entries. No hash or physical time establishes equality. An empty semantic effect is not required: an opening with an already-covered acknowledgement target may have empty changed Fields. Its original accepted update remains covered by the certificate.
++
++Journal FIFO/tail removals cost O(number removed); each stored entry is removed once by eviction or replacement. The combined certificate occupies the new tail position and is charged exactly once. Try combination before rejecting an oversized p, because using the earlier base can make the combined entry fit. A failed fit does not destructively pop q. Already captured planning lists and their entries retain their old references/values; replacement changes only the current journal, and no encoded active response is recaptured. Node deallocation can run in the fair garbage queue after references are released. The L bound is on reachable charged journal contents, not transient garbage or active captures. Optional journal maintenance does not hold a remote wait or determine whether an operation is accepted. The safety/cost argument for this restricted rule is in Section 11.5.
+ 
+ ## 4. Local operation constructors
+ 
+@@ -872,3 +894,13 @@
+ All header/hint dereferences require a live entry first. In particular, IS_LIVE precedes incoming/order/participant checks; source content handling checks del before looking for bodies; delayed HAVE handling checks current del before validating the header. Existing live-header compatibility checks remain; consistency of a newly supplied record for an already deleted ID follows A-03/A-04. This is not a malicious-record validation service. Accepted message-ID membership, every acknowledgement/deletion fact and complete causal prefix remain retained, so no future command can target a deleted message as known live history. Body pins can be physically released after local effective deletion as before; frozen old responses/roots may retain bytes temporarily.
+ 
+ The per-ID algebra is the quotient of the old full-header representation by identifying all deleted entries with equal ID/ack. Normalization commutes with join: `compact(join_old(x,y)) = join_final(compact(x),compact(y))`. The same equivalence holds after any compatible future acceptance/acknowledgement/deletion, not merely at cleanup. Explicit proof and focused finite algebra checks are in Stage 4 and the updated D-05.
++
++### 11.5 Restricted adjacent-empty journal composition (AUD-001)
++
++CACHE_PATCH above is the final policy. Combine only the current tail q with the incoming p, only if all six field collections in both entries are empty and q.endVector equals p.baseVector exactly. The new entry is `(q.baseVector,p.endVector,empty Fields)` and shares immutable roots. Do not extend an entry in place, drop a nonempty field, use one-way coverage in place of equality, fill an evicted prefix from counters alone, or suppress any original invocation/dot. A semantic target may be nonempty even when its new field changes are empty: the certified base supplies the already-acknowledged/known facts.
++
++For any receiver covering q.base, q's certificate extends coverage to q.end without field changes. The endpoint equality then enables p and extends to p.end without field changes. This proves the replacement certificate under the original P5 contract, including concurrent receiver effects and duplicate retransmission. Iteration proves finite runs; replacement itself is not a logical update and changes no active status, metadata projection, content or causal relation.
++
++Journal charging uses uncompressed logical values in `["J1",B,E,Fields]`, independently of W1 wire packing; exact encoded sizes are cached in persistent roots. Both the comparison baseline and final policy use this same 6-byte envelope in D-08's new measurements. Check the candidate's fit before removing q; if it does not fit, ordinary admission of p runs with q still present. A combined entry can fit even if standalone p would not, so the combination attempt precedes the oversized-p test. Reclaim only removed journal-owned references; frozen planner lists, snapshots and already encoded responses keep their independent immutable ownership.
++
++Tail replacement is constant reference/deque work, plus any FIFO evictions. Exact vector equality costs O(R) in the worst case; identical roots give O(1), including ordinary consecutive local empty operations because each cached end is the published V used by the next operation's base. A remote interleaving may require a full comparison or block combination. Nonempty or nonadjacent certificates retain their original behavior; bounded journals may still fall back to checkpoints. This is a supported reduction of redundant empty-effect records, not a promise to retain arbitrary operation histories within a constant budget.
+--- pre_aud001/algorithm_specification.md
++++ stage_2/algorithm_specification.md
+@@ -31,7 +31,7 @@
+ - Canonical X; `active` in C or none; lifecycle flags `metadataReady`, `initialized` and a recovery certificate.
+ - Derived persistent ordered indices `Live[c]` and `Unread[c]`, plus a set of origins with `SetMax > CancelMax` per conversation. Counts are stored in tree nodes/sets. These indices are rebuilt or updated from X and are not separately merged.
+ - `Pins[m]`, complete records externally admitted on this device, retained until local `Msg[m].del` is true; an optional bounded LRU cache of downloaded copies; and transient complete fetch results awaiting consumption. Pins are outside the cache budget.
+-- A bounded journal of certified contextual patches. Its logical serialized-byte budget L is configurable; an entry larger than L is simply not cached. L=0 gives the full-state path. Budget eviction needs no peer receipt.
++- A bounded journal of certified contextual patches. Its logical serialized-byte budget L is configurable; an entry larger than L is not cached unless adjacent-empty composition first produces a fitting certificate. L=0 gives the full-state path. Budget eviction needs no peer receipt. Only the newest stored certificate may be combined with an incoming certificate, both must have empty Fields, and their end/base vectors must be exactly equal. The replacement retains the earlier base and later end; canonical accepted effects are unchanged.
+ - A bootstrap core before the first source baseline: complete external records are accepted and pinned immediately with active=none, retaining their original counters. The complete fixed conversation mapping is initially unknown; supplied records are valid by A-04. No ordinary management/query operations or checkpoint serving run before the required lifecycle milestones.
+ - Known service device records; per-peer/channel outgoing request sequences, incoming highest-seen sequences and active/closed status; current transfers, chunks and work queues. Two fixed channels per ordered pair are used: `sync` and `content`. No new permanent channel is allocated for each page request.
+ - One latest completed synchronization report `(peer,requestID,capturedSourceV)`, replacing its predecessor. There is no append-only synchronization report history. Completed fetch-job bookkeeping is released after result ownership and queue/transfer references end.
+@@ -87,6 +87,8 @@
+ A journal entry is `Patch(B,E,P)`, with immutable base vector B, covered end vector E >= B, and changed fields P. It certifies: for any compatible causal-closed receiver X with `X.V >= B`, joining P and advancing its coverage to `max(X.V,E)` incorporates complete original effects for the additional prefixes and preserves their original meanings. Changes whose facts already hold at B may be omitted. A patch is not a self-contained state and cannot be merged outside this guard.
+ 
+ Local construction records the pre-effect vector B, post-effect vector E and actual changed map fields. A local acceptance plus its automatic acknowledgement is cached as one complete patch. The two identities and causal order are fixed even though both publish together. A remote patch can be cached unchanged after guarded incorporation; any newly generated local acknowledgement is a separate certified patch with the merged state as base. A checkpoint is a self-contained X and requires no missing-dependency fetch.
++
++The final journal policy additionally replaces adjacent empty certificates `(B,E,empty)` and `(E,F,empty)` by a fresh immutable `(B,F,empty)` at the current journal tail. Exact endpoint equality and both empty field collections are required; no missing prefix or nonempty effect is inferred away. Every original effect remains represented by canonical state/V. Existing planner captures retain their old list and immutable entries. Charge each journal entry by the exact logical typed encoding `["J1",B,E,Fields]`, whose fixed framing is 6 bytes, and apply the same budget to both normal and combined entries. Pseudocode CACHE_PATCH/Section 11.5 specify fit failure, FIFO eviction and ownership; D-05 P13 establishes the composition. This resolves audit finding AUD-001 without changing local operation semantics.
+ 
+ To serve a synchronization request with requester vector B_req:
+ 
+@@ -221,7 +223,7 @@
+ | Recovery | Local validation/reindex may scan retained N and KR entries; first service response plus registered work completes the declared milestone. Reconciliation costs depend on patch coverage, with O(M_s) fallback and no requirement to download all bodies. |
+ | Page retrieval | At most p requested IDs; HAVE bytes <= sum their complete lengths. Batch probes may visit all reported-online peers per round; final WAIT_SYNC replies add no checkpoint; a pending deleted slot may wait for a normal synchronization cut. Multiple holders and retries can duplicate payload transmission. |
+ 
+-The table gives core/index work; optional FIFO journal admission also costs O(entries evicted), amortized over entries inserted/removed, and local node collection is separately scheduled. After the final tombstone refinement, canonical metadata is O(Hh + (N-H)i + KRz + R + K), where i is the deleted ID/flag size; the historical full-header baseline was O(Nh + KRz + R + K) in uniform-size notation, with h including actual header, hint and ID encoding. It does not grow linearly with repeated openings, clears or admissions of the same ID; E affects counter bit lengths. Deleted IDs and historical replica identities remain. Live/unread indices use O(H+K) entries and the reminder-origin index uses up to O(KR). Body storage is B_pin(self) plus configured cache and outstanding owned results; system-wide pin duplication can reach the number of distinct external admitting devices per message. A metadata hint is one origin ID per live message, not a complete holder list.
++The table gives core/index work; optional journal admission also costs O(entries evicted), amortized over entries inserted/removed, plus O(R) worst-case exact endpoint equality on two empty certificates (O(1) for identical roots), and local node collection is separately scheduled. After the final tombstone refinement, canonical metadata is O(Hh + (N-H)i + KRz + R + K), where i is the deleted ID/flag size; the historical full-header baseline was O(Nh + KRz + R + K) in uniform-size notation, with h including actual header, hint and ID encoding. It does not grow linearly with repeated openings, clears or admissions of the same ID; E affects counter bit lengths. Deleted IDs and historical replica identities remain. Live/unread indices use O(H+K) entries and the reminder-origin index uses up to O(KR). Body storage is B_pin(self) plus configured cache and outstanding owned results; system-wide pin duplication can reach the number of distinct external admitting devices per message. A metadata hint is one origin ID per live message, not a complete holder list.
+ 
+ The recent journal occupies at most its L logical-byte budget plus bookkeeping, with shared roots charged conservatively by their referenced serialized vector sizes. Captured planner inputs can transiently retain another O(Q*L) logical bytes until planning/encoding releases them. Active transfers/staging add O(sum of their captured metadata/body bytes), worst O(Q*M) for Q full snapshots of comparable size. There are at most two outgoing and two incoming active channel transfers per known peer, but false online reports mean Q depends on reported-online identities, not only actually available A. Pending user fetch jobs and local work add W. Persistent request watermarks cost O(R*z_s) plus identity bytes, where z_s grows logarithmically with request count even under repeated unchanged-state synchronization. The latest report/certificates add O(Rz) vectors and finite initialization-selection metadata; old reports/jobs are released, not accumulated. Persistent sharing often reduces physical memory; no constant-memory claim relies on it.
+ 
+@@ -248,4 +250,4 @@
+ 
+ The Section 11 point-update bounds remain valid upper bounds on the small-change path; bulk local open/clear can use O(N+T) entry work plus a causal increment and one conversation-root replacement. Bulk checkpoint Msg merge is O(N_receiver+N_source); rebuilding live/unread ordering still requires sorting arbitrary supplied order tokens, O(H log(H+1)) comparisons in the worst case. It is not constant-time or universally linear initialization. Sparse changes avoid whole-history scans. Serialized metadata after compaction is proportional to live headers plus all IDs/tombstones and historical-origin counters. Header pruning never removes a deletion or acknowledgement flag, V entry, reminder maximum or request watermark.
+ 
+-D-08 supplies precise costs, representative measurements, baseline variants, trade-offs and final retention decisions. D-09 states scope/limitations; D-10 is the final six-column requirement matrix. Verification includes the retained Stage 3 semantic models, reruns of all 41 established configurations, focused optimization refinement checks and seeded executable kernels. No centralized ordering, extra availability assumption, body-history download or remote wait for a local management operation is introduced.
++D-08 supplies precise costs, representative measurements, baseline variants, trade-offs and final retention decisions. D-09 states scope/limitations; D-10 is the final six-column requirement matrix. After AUD-001, restricted adjacent-empty journal composition is also selected as specified in Section 5 and pseudocode Section 11.5. Its exact equality comparison costs O(R) in the worst case and O(1) for identical roots; other journal ownership/space bounds remain. The current verification inventory reruns all 52 previously submitted configurations and adds twelve audit/cache checks, with the P13 composition/budget argument and generated journal/planner tests. No centralized ordering, extra availability assumption, body-history download or remote wait for a local management operation is introduced.
+--- pre_aud001/complexity_analysis.md
++++ stage_4/complexity_analysis.md
+@@ -1,8 +1,8 @@
+ # D-08 — Efficiency analysis and final selection
+ 
+-The final candidate retains the causal-prefix state CRDT, exact observed targets, bounded patch journal, fixed-response synchronization and origin content pins. It adds compact wire layouts, request-relative patch vectors, adaptive bulk construction, absorbing compact tombstones and deletion notifications that use ordinary synchronization. All changes are specified in [D-04](../stage_2/pseudocode.md), Section 11, and justified by [D-05](../stage_3/correctness_proof.md), P12. There is no changed business requirement or additional environmental assumption.
+-
+-The final evidence inventory is [final_evidence.json](final_evidence.json), with a readable [regression summary](regression_summary.md). It validates 52 completed TLC runs: 24 positive exhaustive configurations, one seeded simulation, 16 detected deliberate faults and 11 reachability witnesses. Current executable refinement checks also pass. Bounded checks support, rather than replace, the unbounded arguments in D-05. This candidate is submitted for independent audit, not declared accepted under Section 17.
++The final candidate retains the causal-prefix state CRDT, exact observed targets, bounded patch journal, fixed-response synchronization and origin content pins. It adds compact wire layouts, request-relative patch vectors, adaptive bulk construction, absorbing compact tombstones and deletion notifications that use ordinary synchronization. Following AUD-001, it also combines adjacent empty journal certificates under exact causal endpoint equality. All changes are specified in [D-04](../stage_2/pseudocode.md), Section 11, and justified by [D-05](../stage_3/correctness_proof.md), P12–P13. There is no changed business requirement or additional environmental assumption. Section 8 records the audit correction, actual journal-selection workloads and final retention decision.
++
++The final evidence inventory is [final_evidence.json](final_evidence.json), with a readable [regression summary](regression_summary.md). It validates 64 completed TLC runs: 29 positive exhaustive configurations, one seeded simulation, 21 detected deliberate faults and 13 reachability witnesses. All 52 previously submitted configurations were rerun; twelve audit/cache configurations were added. Current executable refinement checks also pass. Bounded checks support, rather than replace, the unbounded arguments in D-05. This revised candidate is submitted for re-audit, not declared accepted under Section 17.
+ 
+ ## 1. Baselines, priorities and workloads
+ 
+@@ -196,4 +196,83 @@
+ * **Pinned bodies and retrieval placement:** durable custody transfer can remove redundant origin pins after a recipient has durably accepted custody and retains it across absence; a full holder directory costs O(NR) in the worst case and creates churn traffic. A smaller holder scheme can worsen source availability when custodians are absent. B1 retains simple origin obligations plus a single preferred hint and fair fallback probes. This is attractive when each message is externally admitted on few devices; custody transfer is preferable when many devices receive every large body. Cache limits cannot safely cap S_pin under the present preservation requirement.
+ * **Publication memory/latency:** full bulk construction reduces CPU paths but duplicates O(N) nodes and can hold a local actor for finite substantial work. Incremental private preparation with version checks can reduce pauses, yet repeated interference can cause rework; persistent immutable preparation plus one commit already preserves observable atomicity. No latency threshold is promised. Journal/captured-root budgets and fair release prevent receipt-only retention, but do not bound arbitrary user backlog or history size.
+ 
+-These decisions retain the verified final design with quantified costs and explicit workload limits. D-09 separates these accepted trade-offs from mandatory unfinished work; D-10 maps every requirement to the final evidence.
++These decisions retain the verified design with quantified costs and explicit workload limits, subject to the AUD-001 correction below. D-09 separates these accepted trade-offs from mandatory unfinished work; D-10 maps every requirement to the current evidence.
++
++## 8. AUD-001 — adjacent-empty journal composition and actual fallback evaluation
++
++### 8.1 Finding, adopted rule and cost correction
++
++The independent audit found a material performance/evaluation omission, not a semantic counterexample. The earlier 42-byte no-field comparison assumed a retained applicable certificate. Repeated already-read opens/closes still create distinct accepted dots and, with one full-base/full-end journal entry per event, can evict the first required certificate. Send-time aggregation cannot recover an evicted prerequisite; the correct planner then sends full-history metadata solely because redundant empty-field events filled the cache. The finding is accepted. Increasing L alone merely moves that boundary.
++
++The adopted OPT-06 rule replaces only a current tail `(B,E,empty)` and incoming `(E,F,empty)` with a fresh immutable `(B,F,empty)`. Both six-collection Fields values must be empty and endpoint vectors exactly equal. No logical invocation, dot, target, causal relation or current account field is removed. Composition happens after canonical publication; existing captured plans/encoded responses retain their original immutable objects. P13 proves the original universal guarded-certificate contract and the budget/capture invariants. The proof also explains why nonempty effects and an unmatched vector gap cannot simply be discarded.
++
++Journal charges are now fully specified as the exact generic typed encoding `["J1",B,E,Fields]`, including a 6-byte fixed envelope. The same charge is used for the before/after policies. This removes the audit's favorable-to-baseline zero-envelope lower bound and the former unspecified constant. Try composition before rejecting a standalone oversized p; its earlier combined base can make it fit. Do not remove the old tail if the candidate fails to fit. Release only journal-owned references, accounting for independent captured-root ownership as before.
++
++The Section 3 operation bounds describe core/index work. Add at most O(R) exact endpoint-comparison work when both candidate field collections are empty and their roots differ; identical immutable roots give O(1). In uninterrupted consecutive local empty operations, the prior end is exactly the published V used by the next operation's base, so this fast path applies. Constructing a combined immutable entry and charging cached encoded sizes take O(1) reference work, plus FIFO evictions if needed. The Python reference explicitly encodes vectors for sizing instead of using tree aggregates; its byte results are not CPU measurements. Nonempty fields stop the attempt with constant-time size checks. The logical L budget and O(QL) captured-root bound remain; physical reclamation can await an old capture's closure.
++
++If k consecutive compatible empty certificates formerly cost about k*(2v+field-envelope), the current journal needs one earlier base/later end certificate of O(v) bytes, with growing counter lengths still counted. J and planner scan work can therefore fall substantially. Neither worst-case O(R) vectors nor checkpoint fallback for arbitrary misses disappear. The ordinary checkpoint, page, initialization and byte-codec results in Sections 3–7 remain applicable because their code/functions are unchanged. Their conditional successful-patch templates are now supplemented, not retroactively reinterpreted, by actual journal/cache/planner executions.
++
++### 8.2 Reachable histories and exact results
++
++[verify_journal.py](verify_journal.py) builds a reachable common cut: each historical origin externally admits its assigned immutable messages; all admission cuts are joined; origin zero opens/closes both conversations so every incoming ID is acknowledged; the requester incorporates this complete metadata cut. Pins remain at their admitting origins. The optional journal begins empty after this shared cut. Subsequent source/remote operations use their actual original vectors, and the requester misses their updates until the measured return. Both policies get identical effects, fixed request, byte budget, planner budget and W1 codec.
++
++The reference [journal_coalescing.py](journal_coalescing.py) implements immutable certificates, exact FIFO/tail budget accounting, guarded original-FIFO-order planning, sparse field aggregation and frozen checkpoint fallback. Therefore these results measure selected replies after a workload; they do not simply serialize a manually supplied successful patch. Configured limits are experimental, not proposed defaults. One source is available for the return; historical origins may have participated earlier. Payload, framing, retries, service traffic and latency are unchanged/excluded from these metadata-response comparisons; request-vector bytes are reported separately.
++
++| History N / historical R | Missed workload | L bytes | Entries before / after | Response metadata before / after | Final journal bytes |
++|---|---|---:|---:|---:|---:|
++| 10,000 / 4 | 256 read OPEN/CLOSE cycles; 512 empty effects | 65,536 | 278 / 1 | 220,479 checkpoint / 43 patch | 235 |
++| 100,000 / 4 | Same 512 effects | 65,536 | 269 / 1 | 2,210,483 checkpoint / 43 patch | 243 |
++| 100,000 / 128 | Same 512 effects | 1,048,576 | 192 / 1 | 2,213,581 checkpoint / 43 patch | 5,445 |
++| 100,000 / 4 | 512 independent repeated admissions of already-known records | 65,536 | 269 / 1 | 2,210,483 checkpoint / 43 patch | 243 |
++| 100,000 / 4 | 512 empty open/close effects plus 16 nonempty reminder set/clear effects | 65,536 | 267 / 24 | 2,210,503 checkpoint / 129 patch | 6,520 |
++| 10,000 / 4 | 512 local empty effects plus 8 concurrent remote empty effects | 65,536 | 278 / 16 | 220,479 checkpoint / 63 patch | 3,760 |
++| 10,000 / 4 | 512 local empty, 16 nonempty reminder and 8 remote empty effects | 65,536 | 277 / 32 | 220,497 checkpoint / 147 patch | 8,192 |
++| 10,000 / 4 | 256 valid reminder set/clear pairs; all 512 effects nonempty | 65,536 | 236 / 236 | 220,497 checkpoint / 220,497 checkpoint | 65,372 |
++
++The first three request-vector metadata sizes remain 95, 99 and 2,700 bytes. The first two patch results are 43 rather than the earlier 42-byte single-effect template because the accumulated counter increment has a larger encoding. In the mixed-reminder case the planner selects 24 entries and performs 48 guard comparisons instead of finding a missing prerequisite after 267 rejected guards. In the combined remote/reminder case, exact nonadjacency blocks seven combinations and nonempty fields block 24; no unmatched gap is inferred. All needed retained certificates still form a guarded plan. The last row is an important limit: the narrow policy preserves the original fallback behavior for nonempty-only workloads instead of claiming an unconditional small reply.
++
++Full counters, selected-entry/guard work, eviction/combination counts and byte results are in [aud001_journal_01.json](results/aud001_journal_01.json). There are 512 distinct accepted source effects in a read-cycle row even though only one cache certificate remains. Independent duplicate admissions also preserve separate identities; the selected records already have the source's minimum hint and durable pin, so repeating them adds no new message field. Reminder pairs are on the other conversation and respect inactive/active preconditions. Remote opens/closes use their own retained cut, producing genuine unmatched/concurrent vector endpoints. These histories therefore cover the audit's routine/disconnection case and mixed-field/remote interactions under equivalent semantics.
++
++### 8.3 Why composition stays restricted
++
++Arbitrary adjacent nonempty certificates can also be composed with a proper union of fields, but doing so unconditionally trades away efficient later incremental requests. A requester that already covers most of a large composed interval would still receive all its joined fields under the current planner. Smaller journal/scan work can then mean much larger ordinary update traffic. The restriction to empty fields obtains the cache-coverage benefit without sending additional old field data.
++
++[journal_tradeoffs.py](journal_tradeoffs.py) compares this alternative on another reachable history: 100 new incoming records accepted after a common 100-ID cut, with the returning requester already covering the first 99. Both policies fit the same 65,536-byte budget. The retained narrow policy stores 100 entries (37,603 charged bytes), selects the final one after 200 guard comparisons, and sends 133 bytes. Broad nonempty composition stores one 15,128-byte certificate and needs two guard comparisons but sends 7,765 bytes containing all 100 headers. Both replies are applied to the same requester state and checked against the same final canonical source state. [aud001_tradeoffs_02.json](results/aud001_tradeoffs_02.json) retains exact commands/source hashes and results.
++
++Selective nonempty composition, per-interval indexes or a second hierarchical journal could help frequent nonempty reminder churn or long missed histories, but require a selection policy balancing fine-grained incremental traffic, lookup work and coarse eviction. The explicit trade-off above favors the narrow transformation for the selected routine sparse-update priority; this is a measured byte/work rationale, not a rejection for proof difficulty. The nonempty-only fallback remains disclosed. Increasing L, Merkle reconciliation and the earlier alternatives remain workload-dependent options, not prerequisites to closing the avoidable empty-effect issue.
++
++### 8.4 Reverification, correspondence and reproduction
++
++All 52 prior final TLC configurations were rerun with an `aud001_` label prefix, including their negative controls, witnesses and the seeded simulation. Business-state transitions, pin placement, codec/tree kernels, fixed-response transport and page semantics are unchanged; P13 supplies the new journal-to-P5 refinement. Twelve added configurations provide these checks:
++
++| Model/configuration family | Bounds and checked obligations | Completed result |
++|---|---|---|
++| Imported AuditCoalesce | 2 origins, 2 monotone facts, 2 accepted effects; arbitrary target subsets, remote entries/checkpoints, journal discard, composition and frozen plans; Safety/Terminates | 229,954 distinct states, positive exhaustive |
++| Imported AuditCoalesceSeeded | Shared reachable nonempty baseline plus 2 further effects; redundant targets and remote interleavings; same safety/temporal obligations | 302,842 states, positive exhaustive |
++| Audit coalescing fault/witness | Wrongly drop nonempty fields / reach a genuinely combined certificate from the seeded cut | Expected invariant traces, 1,386 / 151 states |
++| JournalCacheSmall / JournalCache | Exact ordered tail/fit/evict/capture rule; 2 vector origins with components 0..1; empty/nonempty fields; budgets {0,14,16,30} in abstract size units; 2 then 3 insertions | 312 / 1,062 states, positive exhaustive |
++| JournalCache three faults/witness | Ignore budget, mutate frozen capture, omit exact adjacency; witness fitting combination with an oversized standalone p | Expected invariant traces, 5 / 117 / 31 / 44 states |
++| Imported AuditLifecycle and fault | Scripted 3-replica partial retrieval, offline clear, cleanup, return, switch/auto-ack; wrong final body filter | Positive 24 states; expected fault at 22 states |
++
++The algebra model composes any stored matching pair and so overapproximates the implementation's tail-only choice; the ordered cache model checks that choice and its resource rules. Its small vector/field size function abstracts byte counts; it is not asserted to be the actual UTF-8 codec. Exact byte accounting is checked by the executable reference. Captures have independent immutable snapshots in all three mechanisms. The imported lifecycle test adds useful audit coverage while remaining explicitly scripted. All models/configs/results are retained in the stage directories; reproduction does not require running or modifying the read-only audit files.
++
++The current generated journal test uses seed 20261205, 2,000 cases and 120,000 actions: 51,650 local effects, 7,735 remote certificate incorporations, 16,993 checkpoints, 17,144 captures and 12,816 delayed frozen-plan completions. It checks an independent original-event fact/prefix oracle after every action. It exercises 18,424 combinations, 12,922 evictions, 9,576 oversize rejections, 13,248 nonempty barriers and 9,658 nonadjacent barriers. Fourteen focused checks cover all six nonempty field families, zero/exact-fit budgets, counter-size growth, FIFO eviction, duplicate empty certificates and combining before standalone oversize rejection. These are generated tests of the generic monotone-fact patch refinement, not a replacement for chat semantics in the TLA core/lifecycle models.
++
++From the repository root:
++
++```powershell
++$py = 'C:\Users\23359\AppData\Local\Programs\Python\Python313\python.exe'
++& $py -B workspace/stage_4/verify_journal.py --label reproduce_journal --cases 2000 --seed 20261205
++& $py -B workspace/stage_4/journal_tradeoffs.py --label reproduce_tradeoffs
++$suite = Get-Content workspace/stage_4/revision_suite.json -Raw -Encoding UTF8 | ConvertFrom-Json
++foreach ($case in $suite) {
++    $label = 'reproduce_' + $case.label
++    $extra = @($case.options)
++    & $py -B workspace/stage_3/run_verification.py $case.module $case.config $label --workspace ('workspace/' + $case.stage) @extra
++    $r = Get-Content ('workspace/' + $case.stage + '/results/' + $label + '.json') -Raw -Encoding UTF8 | ConvertFrom-Json
++    if ($r.returncode -ne $case.expected_exit) { throw ('Unexpected TLC result: ' + $label) }
++}
++& $py -B workspace/stage_4/validate_package.py
++```
++
++The final validator checks transitive local TLA imports, exact commands/results/traces and current source hashes. Pre-audit D-04/D-08 and its 52-run index are preserved under [baseline/pre_aud001](baseline/pre_aud001/final_evidence.json). The audit report's raw findings remain read-only. The old successful measurements retain their stated scope; new journal/cost results close AUD-001 and correct the previously missing fallback evaluation. No mandatory property was weakened or fairness assumption strengthened. OPT-06 is retained, and the revised complete package is ready for re-audit.

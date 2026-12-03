@@ -1,0 +1,43 @@
+{
+  "command": [
+    "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe",
+    "-Xmx1536m",
+    "-XX:+UseParallelGC",
+    "-cp",
+    "C:\\Users\\23359\\Desktop\\CRDT\\.tools\\tla2tools.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-fp",
+    "0",
+    "-fpmem",
+    "0.2",
+    "-coverage",
+    "1",
+    "-noGenerateSpecTE",
+    "-config",
+    "WitnessScenario1.cfg",
+    "-metadir",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\witness_scenario_1_02_states",
+    "-dumpTrace",
+    "json",
+    "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3\\results\\witness_scenario_1_02_trace.json",
+    "Scenarios.tla"
+  ],
+  "cwd": "C:\\Users\\23359\\Desktop\\CRDT\\workspace\\stage_3",
+  "inputs_sha256": {
+    "ChatHistory.tla": "bc972615512818617bd86bd63e9210608950822944b7d73f907b674887397f2e",
+    "FixedTransfer.tla": "a7f8e147f781138b02a773ecec06fb318e76409777b0edc25dbf218aa70af3b7",
+    "Initialization.tla": "ad514c1d289d84340515640a41ddd3c9740a64a39a6dfafb251648edb5643933",
+    "PatchTransfer.tla": "90423a6cb3c0fa71883e422fe2342b0fcab69c05c106a3d06aaed54e5e3c493d",
+    "Scenarios.tla": "19c7106c74e4a46730aff54403e85d0c274be60b91ca9f7403129b8e62a27d88",
+    "SessionSafety.tla": "12558867378dd67aa704275044a319b7f46ff877a62d60949b4aee2cb7d15694",
+    "Witnesses.tla": "ad1513b4ed7cf6f23e6243f00ac8e403ea222a3ca52a89a79b2a7c9693c897cb",
+    "WitnessScenario1.cfg": "71126a698fb2d493a8e03e0a38f55fc86172e611642ae03186bbb6815e89188b"
+  },
+  "started_utc": "2026-12-03T07:11:15.876630+00:00",
+  "mode": "exhaustive",
+  "status": "finished",
+  "returncode": 12,
+  "elapsed_seconds": 0.949
+}

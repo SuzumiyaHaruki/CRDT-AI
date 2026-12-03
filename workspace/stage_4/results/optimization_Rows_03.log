@@ -1,0 +1,87 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 0 and seed 2309462632388130215 with 1 worker on 8 cores with 1365MB heap and 64MB offheap memory [pid: 24148] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\23359\Desktop\CRDT\workspace\stage_4\OptimizationRefinement.tla
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{4313f017-1278-4381-9dc7-f4549c94a934}\AC\Temp\tlc-6346649902226250190\Naturals.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{4313f017-1278-4381-9dc7-f4549c94a934}\AC\Temp\tlc-6346649902226250190\Sequences.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{4313f017-1278-4381-9dc7-f4549c94a934}\AC\Temp\tlc-6346649902226250190\FiniteSets.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{4313f017-1278-4381-9dc7-f4549c94a934}\AC\Temp\tlc-6346649902226250190\TLC.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{4313f017-1278-4381-9dc7-f4549c94a934}\AC\Temp\tlc-6346649902226250190\_JsonTrace.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/_JsonTrace.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{4313f017-1278-4381-9dc7-f4549c94a934}\AC\Temp\tlc-6346649902226250190\TLCExt.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{4313f017-1278-4381-9dc7-f4549c94a934}\AC\Temp\tlc-6346649902226250190\Json.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Json.tla)
+Parsing file C:\Users\23359\AppData\Local\Packages\sandbox.{4313f017-1278-4381-9dc7-f4549c94a934}\AC\Temp\tlc-6346649902226250190\Integers.tla (jar:file:/C:/Users/23359/Desktop/CRDT/.tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module Json
+Semantic processing of module _JsonTrace
+Semantic processing of module OptimizationRefinement
+Semantic errors:
+
+*** Errors: 10
+
+line 11, col 7 to line 11, col 7 of module OptimizationRefinement
+
+Multiply-defined symbol 'a': this definition or declaration conflicts 
+with the one at line 9, col 60 to line 9, col 60 of module OptimizationRefinement.
+
+
+line 11, col 9 to line 11, col 9 of module OptimizationRefinement
+
+Multiply-defined symbol 'b': this definition or declaration conflicts 
+with the one at line 9, col 63 to line 9, col 63 of module OptimizationRefinement.
+
+
+line 18, col 8 to line 18, col 8 of module OptimizationRefinement
+
+Multiply-defined symbol 'a': this definition or declaration conflicts 
+with the one at line 9, col 60 to line 9, col 60 of module OptimizationRefinement.
+
+
+line 18, col 10 to line 18, col 10 of module OptimizationRefinement
+
+Multiply-defined symbol 'b': this definition or declaration conflicts 
+with the one at line 9, col 63 to line 9, col 63 of module OptimizationRefinement.
+
+
+line 30, col 9 to line 30, col 9 of module OptimizationRefinement
+
+Multiply-defined symbol 'a': this definition or declaration conflicts 
+with the one at line 9, col 60 to line 9, col 60 of module OptimizationRefinement.
+
+
+line 30, col 11 to line 30, col 11 of module OptimizationRefinement
+
+Multiply-defined symbol 'b': this definition or declaration conflicts 
+with the one at line 9, col 63 to line 9, col 63 of module OptimizationRefinement.
+
+
+line 32, col 3 to line 32, col 3 of module OptimizationRefinement
+
+Multiply-defined symbol 'a': this definition or declaration conflicts 
+with the one at line 9, col 60 to line 9, col 60 of module OptimizationRefinement.
+
+
+line 32, col 5 to line 32, col 5 of module OptimizationRefinement
+
+Multiply-defined symbol 'b': this definition or declaration conflicts 
+with the one at line 9, col 63 to line 9, col 63 of module OptimizationRefinement.
+
+
+line 35, col 7 to line 35, col 7 of module OptimizationRefinement
+
+Multiply-defined symbol 'a': this definition or declaration conflicts 
+with the one at line 9, col 60 to line 9, col 60 of module OptimizationRefinement.
+
+
+line 35, col 9 to line 35, col 9 of module OptimizationRefinement
+
+Multiply-defined symbol 'b': this definition or declaration conflicts 
+with the one at line 9, col 63 to line 9, col 63 of module OptimizationRefinement.
+
+
+Starting... (2026-12-03 16:33:54)
+Error: Parsing or semantic analysis failed.
+Finished in 00s at (2026-12-03 16:33:54)

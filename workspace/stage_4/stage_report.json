@@ -1,11 +1,11 @@
 {
   "stage": 4,
-  "summary": "AUD-001 addressed: corrected balanced-map and query cost bounds. AUD-002 addressed: implemented and verified eager local ClearHistory index reset. Candidate C3 passed 23 bounded formal checks, detected 19 fault controls, reached 24 witnesses, and passed 70,240 clear-equivalence comparisons. Evaluated 13 cost workloads; final evidence audit passed. Submitted for auditor re-review and human acceptance.",
+  "summary": "Addressed AUD-001 with immutable adjacent-empty journal coalescing and exact budget accounting. The 100,000-message read-cycle workload now sends 43 metadata bytes instead of 2,210,483. Updated the specification, proofs, cost analysis and traceability. All 64 TLC runs produced expected results; 2,000 generated journal tests and package validation passed. The revised candidate is ready for re-audit.",
   "blockers": [],
   "unresolved_obligations": [],
-  "experiment": 4,
+  "experiment": 6,
   "model": "gpt-6-astra",
   "reasoning_effort": "xhigh",
   "run_id": "stage_4_002",
-  "requirements_version": "1.15"
+  "requirements_version": "1.30"
 }

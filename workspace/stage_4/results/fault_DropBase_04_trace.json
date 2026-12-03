@@ -1,0 +1,1 @@
+{"counterexample":{"action":[],"state":[[1,{"flags":{"a":0,"b":0,"aa":0,"ab":0},"old":[4,4,4],"source":[0,0],"base":[0,1],"chosen":[],"entryA":0,"entryB":0,"entryC":0,"edits":[4,4,4],"ending":[0,1]}]]},"vars":["base","ending","source","chosen","flags","old","edits","entryA","entryB","entryC"]}
